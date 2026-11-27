@@ -70,7 +70,7 @@ class Polish292Test(unittest.TestCase):
         skill = " ".join((load(os.path.join(REPO, "skills", "zoho-command-center", "SKILL.md")) +
                           load(os.path.join(REF, "how-we-talk.md"))).split())  # 2.11.0: moved there unchanged
         self.assertIn("approves only the briefs, never a task's plan", skill)
-        self.assertIn("with the plan itself", skill)
+        self.assertIn("Report PLAN READY in this chat, in every tool", skill)
 
     def test_briefs_carry_checks_required(self):
         text = load(os.path.join(REF, "command-center.md"))

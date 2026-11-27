@@ -26,7 +26,7 @@ zcc-managed: zoho-command-center antigravity setup
 """
 TITLE = "zoho-command-center hard rules (every turn)"
 SKILL_HEAD = "## Hard rules (every tool, every turn)"
-SKILL_NOTE = "Always on in the Antigravity and Codex setups too (one source in the repo: `shared/hard-rules.md`)."
+SKILL_NOTE = "Always on in the Antigravity and Codex setups too (source: `shared/hard-rules.md`)."
 
 
 def read(path):

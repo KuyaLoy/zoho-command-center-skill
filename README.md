@@ -1,13 +1,18 @@
 # zoho-command-center
 
 A skill (packaged as a Claude Code plugin, in the open Agent Skills format) for running Zoho Projects tasks, and any
-other task, the way a PM or tech lead would. It runs in full in the Claude desktop app and in one chat in other AI
-tools:
+other task, the way a PM or tech lead would. It runs the same way in the Claude desktop app, Claude Code (IDE or
+terminal), Codex, Antigravity and T3 Code:
 
-- **One Command Center chat per project** gives each task (a Zoho link, a client message, BugHerd, Slack, your own
-  idea) its own task chat: the same link or task ID always goes back to the same chat, an archived chat is revived
-  from its report and notes. It keeps a task board and your open requests in `handoff.md`, a daily EOD log in `eod/`,
-  reviews finished work, and owns the Zoho comments and status changes. It answers from files and checks, not memory.
+- **The files remember, the chats work** (3.0.0, Lean Command Center). Each project keeps its memory in files:
+  `ai-handoff-summary.md`, the board (`board.md`: your open requests and one row per task) and one `tasks/<ID>/`
+  folder per task. No chat has to stay open long or hold everything.
+- **One Command Center chat per project** takes each task in (a Zoho link, or the requester's message you paste),
+  decides live or local, notes which access exists (never a password), and gives the task its own chat: in the
+  Claude app it starts the chat itself; everywhere else it gives you one start line to paste. The same link or task
+  ID always goes back to the same chat. It keeps the board, a daily EOD log in `eod/`, reviews finished work, and
+  owns the Zoho comments and Request Review. It answers from files and checks, not memory, so you can clear it any
+  time: it starts again from the summary and the board.
 - **Effort and plans that fit the task:** Command Center always runs at high (it decides; it tells you if it is
   not). Task chats and subagents run at medium, at high for live, Zoho, client-document or hard-to-undo work, an L
   task after your go, QA and review; large tasks, and unclear or risky normal ones, plan at max (and "use max" raises
@@ -16,20 +21,24 @@ tools:
   estimates.
 - **Task chats** do only the task: short plans, sensible defaults and obvious fixes decided themselves and listed in
   the report, questions only for blockers. Until your go on the plan they only read and plan (no download, local
-  copy or install); a site copy goes in the project folder itself (`<folder>.test`). They log in `tasks/<TASK-ID>/`
-  and report every stop to Command Center. One go covers the whole plan.
+  copy or install); a local copy counts as outdated, so the plan pulls a fresh one from live after your go; a site
+  copy goes in the project folder itself (`<folder>.test`). They log in `tasks/<TASK-ID>/`, show their plan in their
+  own chat with numbered options, record every stop on the board, and message Command Center only for DONE, BLOCKED,
+  QA STUCK, a checkpoint, a usage pause or anything that needs Zoho. One go covers the whole plan; at the go the task
+  chat moves the Zoho task to development.
   Unrelated problems are only listed, except a hacked site or malware, which is fixed with the task and reported.
-- **QA before every Zoho post:** a separate, read-only QA chat checks the work and sends its findings straight to the
-  task chat, which fixes them and tells QA; QA checks again until it finds nothing. Command Center only hears that QA
-  started and that it passed. Task and QA chats prove each item with the cheapest reliable check (curl, wp-cli, a
-  script) and use the browser only where it is needed.
+- **QA before every Zoho post:** the task chat starts a separate, read-only QA chat (its scope is Command Center's
+  brief), which sends its findings straight to the task chat; the task chat fixes them and tells QA; QA checks again
+  until it finds nothing. Command Center only hears DONE after QA 0. Task and QA chats prove each item with the
+  cheapest reliable check (curl, wp-cli, a script) and use the browser only where it is needed.
 - **Gates you control:** nothing changes before your go, and no Zoho comment is posted before you OK the exact text,
-  tags and Request Review values. The Zoho status moves to development at your go, so the team sees the work, and to
-  review only after QA finds nothing and the approved comment is posted.
+  tags and Request Review values. The Zoho status moves to development at your go (the task chat does it), so the
+  team sees the work, and to review only after QA finds nothing and the approved comment is posted. No cPanel: the
+  plan works through a Duplicator package, WP-CLI or a snippet, with the backup and rollback named first.
 - **Context watch and pacing:** from 50% context a task chat finishes the page it is on, then checkpoints to disk and
   resets (75% is the hard cap). That is long before auto-compact, so no chat loses track mid-work. Command Center keeps
-  the handoff files current at every stop and, at a milestone when it is about 200K tokens and nothing is pending,
-  moves itself to a fresh chat that takes over with "take over" (it never clears itself). At most 2 chats work at
+  the files current at every stop and tells you when it is safe to clear (about 100K tokens, nothing pending). At
+  most 2 chats work at
   once, and all of them pause at 95% of the 5-hour usage limit and, by default, at 95% of the weekly limit (a project
   you tell "don't stop" runs on to 100%).
 - **Builds** run in one task chat with a conversion skill (figma-to-wordpress or convert-to-wordpress);
@@ -39,20 +48,29 @@ tools:
   with no follow-up questions. You message it when a reviewer or the client comes back, and the same chats are
   revived. The question box only appears for a new decision. Task chats idle for 2 days are archived.
 
-It came out of daily use on more than 20 client projects; the rules carry the lessons learned there.
+It came out of daily use on more than 20 client projects; the rules carry the lessons learned there. Prefer the
+2.13 way (every stop wakes Command Center, the board in `handoff.md`)? Put `Mode: Command Center (classic)` in the
+project's rules.
 
 ## Requirements
 
 - The **Claude desktop app, Code tab**, for the full workflow: Command Center starts and steers chats with the app's
   session tools (start a chat, set its effort, read its context %, clear it).
-- **Antigravity**: Antigravity mode, with the setup below (Use it in Antigravity): Command Center creates each task
-  chat as a conversation and keeps its state in the title.
-- **Codex**: Codex mode, with the setup below (Use it in Codex): task chats are sessions you open with
-  `$zoho-command-center`, and QA runs as its own read-only session.
+- **Antigravity**: Antigravity mode, with the setup below (Use it in Antigravity): you open each task chat as a
+  conversation with the start line.
+- **Codex**: Codex mode, with the setup below (Use it in Codex): task chats are sessions or threads you open with
+  the start line (`$zoho-command-center` in front).
 - **T3 Code**: runs those tools as its providers (Use it in T3 Code below).
-- **Other AI tools** (Claude Code in a terminal, Codex, Cursor, OpenCode, Cline, Devin Desktop and others
-  that read Agent Skills): one-chat mode. Each task keeps its folder, you open task chats with one line, and stops go
-  into the task's notes. `references/tool-map.md` lists each action and what to do there.
+- **Claude Code in an IDE or terminal**, and other AI tools that read Agent Skills (Cursor, OpenCode, Cline and
+  others): start-line mode. Each task keeps its folder, you open task chats with one line, and stops go on the board
+  and into the task's notes. `references/tool-map.md` lists each action and what to do there.
+
+**The start line** Command Center gives you for each task (paste it into a new chat in the project folder; in Codex
+start it with `$zoho-command-center `, in Antigravity with `/zoho-command-center `):
+
+```
+Task <ID>. Load the zoho-command-center skill (Worker rules). Read ai-handoff-summary.md and tasks/<ID>/brief.md. Plan first, show it in the chat, wait for my go.
+```
 - **Claude in Chrome**, for reading Zoho tasks and posting comments.
 - A **Zoho Projects** portal.
 
@@ -90,16 +108,16 @@ Codex and Cursor, `~/.gemini/config/skills/` for Antigravity. Link the
 Then make a new empty folder outside any web root, open it in the tool, start an agent chat and paste this prompt:
 
 ```
-Smoke test of the zoho-command-center skill in one-chat mode. This folder is a new, empty project for a Command
+Smoke test of the zoho-command-center skill in start-line mode. This folder is a new, empty project for a Command
 Center. Load the zoho-command-center skill from your skills folder and follow it for a new main chat in an empty
-folder (its first step), in its one-chat mode, since you have no session tools. Do not open Zoho or any website. Then
+folder (its first step), in its start-line mode, since you have no session tools. Do not open Zoho or any website. Then
 stop. Report in at most 6 lines: the skill files you read (paths), the files you created, and a last line in the
 skill's Next format.
 ```
 
-It passes when the skill's SKILL.md and both reference files were read; handoff.md (with "Mode: Command Center",
-"## Open requests", "## Task chats"), ai-handoff-summary.md, AGENTS.md and eod/<date>.md were created; the summary
-checker says OK; the last line reads "Next: ... — waiting on <the lead>".
+It passes when the skill's SKILL.md and both reference files were read; handoff.md (with "Mode: Command Center"),
+board.md (with "## Open requests", "## Task chats"), ai-handoff-summary.md, AGENTS.md and eod/<date>.md were created;
+the summary checker says OK; the last line reads "Next: ... — waiting on <the lead>".
 
 Tested: Codex CLI 0.146.0 on 2026-11-18 with gpt-5.6-sol: pass. If Codex says a model "is not supported when using
 Codex with a ChatGPT account", run it with `-m` and a model your account supports.
@@ -133,9 +151,9 @@ python <clone>\antigravity\install.py
 ```
 
 `--uninstall` removes only what it installed. Then open the project in Antigravity and start the main conversation
-with `/zoho-command-center`: each task runs as a `task-worker` subagent of that one Command Center (subagent mode,
-below); a separate task conversation only when you ask for one. The Antigravity column of `references/tool-map.md`
-lists every action there.
+with `/zoho-command-center`: for each task it gives you the start line, which you paste into a new conversation
+(`/zoho-command-center ` in front). Subagents only with the project rule `Task chats: subagents` (below). The
+Antigravity column of `references/tool-map.md` lists every action there.
 
 ### Antigravity and your Chrome
 
@@ -170,27 +188,27 @@ python <clone>\codex\install.py
 
 Then run `codex`, open `/hooks` and trust the three "zcc:" hooks: Codex runs a hook only after you trust it, and asks
 again when it changes. `--uninstall` removes only what it installed. Start the main session in the project with
-`$zoho-command-center`: each task runs as a subagent of it (subagent mode, below). A separate task session only when
-you want one (`$zoho-command-center Read tasks/<TASK-ID>/brief.md and follow its Worker rules`); a sandboxed read-only
-QA only on your word (`codex exec -s read-only ... -o tasks/<TASK-ID>/qa/qa-<n>.md`). The Codex columns of
-`references/tool-map.md` list every action there.
+`$zoho-command-center`: for each task it gives you the start line, which you paste into a new session or thread
+(`$zoho-command-center ` in front); subagents only with the project rule `Task chats: subagents` (below). A
+sandboxed read-only QA only on your word (`codex exec -s read-only ... -o tasks/<TASK-ID>/qa/qa-<n>.md`). The Codex
+columns of `references/tool-map.md` list every action there.
 
-In the **Codex desktop app**, Command Center does more itself: the app creates a thread only when you ask, so when the
-briefs are ready it asks you once with choices ("Create the task chats now?"), then creates each task thread with its
-first prompt, titles it ("⏸ WAITING on <you> | ..." until it runs), follows it and sends it follow-ups. It also titles
-its own thread "Command Center - <project>". Each task's plan is shown and approved in its own thread, with choices;
-an "approved" in Command Center approves only the briefs. Pick high for the Command Center thread; task threads run at
-the brief's effort (medium, or high for an L task or live or irreversible work, and the chat says so).
+In the **Codex desktop app**, Command Center can create the task threads for you when you ask: it asks once with
+choices ("Create the task chats now?"), then creates each thread with the start line and titles it ("⏸ WAITING on
+<you> | ..." until it runs). It also titles its own thread "Command Center - <project>". Each task's plan is shown and
+approved in its own thread, with choices; an "approved" in Command Center approves only the briefs. Pick high for the
+Command Center thread; task threads run at the brief's effort (medium, or high for an L task or live or irreversible
+work, and the chat says so).
 
-## Subagent mode: one Command Center (Antigravity and Codex)
+## Subagent option (Antigravity and Codex)
 
-In Antigravity and Codex, separate task chats came out empty, mis-titled or used a small plan's limit fast, so task work
-runs as subagents of the one Command Center: it briefs each task and starts it as a subagent (`task-worker` /
-`zcc-task-worker`); the plan comes back to Command Center, which shows it to you with choices; you type the go in
-Command Center's chat and it quotes your words to the subagent; QA is its own subagent (`wp-qa` / `zcc-reviewer`) that
-runs every check itself. The board lists each subagent and its state. A separate task chat only when you ask for one.
-The 11 hard rules are the same in every tool, from one source (`shared/hard-rules.md`, written into all copies by
-`python shared/hard_rules.py --write`).
+Before 3.0.0, task work in Antigravity and Codex ran as subagents of the one Command Center, so every plan, go and
+result flowed through Command Center's chat, which then re-read them on every turn. 3.0.0 makes task chats the
+default everywhere (you open them with the start line). Subagents stay available with the project rule
+`Task chats: subagents`: Command Center briefs each task and starts it as a subagent (`task-worker` /
+`zcc-task-worker`), shows you its plan with choices, quotes your go to it and does the Zoho start transition; QA is
+its own subagent (`wp-qa` / `zcc-reviewer`). The 11 hard rules are the same in every tool, from one source
+(`shared/hard-rules.md`, written into all copies by `python shared/hard_rules.py --write`).
 
 ## Use it in T3 Code
 
@@ -203,18 +221,27 @@ T3 Code runs Claude, Codex and Antigravity themselves, so each follows its own s
 - **Codex in T3** runs only hooks you already trusted in Codex: after each install or update, open `codex` and trust
   the "zcc:" hooks in `/hooks` before using T3.
 - **Claude in T3** loads your `~/.claude/CLAUDE.md`, skills and plugins as usual.
-- One T3 thread per task, run in the project checkout, never "New worktree" (a T3 worktree has no local handoff files
-  or task folders). Rename the thread for its status prefix. Stay on T3's stable release.
+- One T3 thread per task, opened with the start line (with the provider's prefix), run in the project checkout,
+  never "New worktree" (a T3 worktree has no local handoff files or task folders). Rename the thread for its status
+  prefix. Stay on T3's stable release. T3 shows no buttons or artifacts: plans and the OK message are chat text with
+  numbered options.
+
+## Use it in Claude Code (IDE or terminal)
+
+The same plugin, skills and `~/.claude/CLAUDE.md` as the desktop app, but no session tools, so Command Center gives
+you the start line for each task: open a new chat (VS Code: a new chat tab; terminal: a new `claude` in the project
+folder, or `/clear` first) and paste it. `/context` shows a chat's context, `/usage` the limits.
 
 The "T3 Code" section of `references/tool-map.md` has the per-tool table.
 
-## Keep usage low (Codex and Antigravity)
+## Keep usage low (every tool)
 
 A new chat loads only what it needs: the session-start hook injects the summary's essentials, not the whole file;
-each role opens only its own sections (SKILL.md "Files"); a takeover reads the summary, the board and each open
-task's stops and checkpoint; the always-on rules are about 2.7 KB. Set high for the Command Center chat (in
-Antigravity, Codex and T3 Code you pick it); the Codex subagent files run the task worker at medium and the reviewer
-at high. Long tool output goes to a file in the task folder and the chat shows only the result line and the failures.
+each role opens only its own sections (SKILL.md "Files"); Command Center starts from the summary and the board only,
+and you clear it whenever it gets long; task chats record their stops on the board instead of waking Command Center;
+the always-on rules are about 2.7 KB. Set high for the Command Center chat (in Antigravity, Codex and T3 Code you
+pick it); task chats run at the brief's effort (the Codex subagent files: the task worker at medium, the reviewer at
+high). Long tool output goes to a file in the task folder and the chat shows only the result line and the failures.
 On a small plan keep one task chat at a time, and run heavy visual QA in a tool with a larger plan.
 
 ## The evidence gate and the hook self-test
@@ -244,7 +271,7 @@ short.
 
 | Skill | Repository (README) | Must have, per its README |
 |---|---|---|
-| zoho-command-center | [this repo](https://github.com/KuyaLoy/zoho-command-center-skill) | the Claude desktop app (Code tab) for the full workflow, other AI tools in one-chat mode; Claude in Chrome; a Zoho Projects portal |
+| zoho-command-center | [this repo](https://github.com/KuyaLoy/zoho-command-center-skill) | the Claude desktop app (Code tab), or Claude Code, Codex, Antigravity or T3 Code in start-line mode; Python 3 for the board script; Claude in Chrome; a Zoho Projects portal |
 | handoff | [handoff-skill](https://github.com/KuyaLoy/handoff-skill) | its stop and checker scripts are plain sh and awk ("chats without a shell make the same edits by hand") |
 | convert-to-wordpress | [convert-wordpress-skill](https://github.com/KuyaLoy/convert-wordpress-skill) | Python 3.9+; a local WordPress app (Local, Laragon, Herd, MAMP, XAMPP, WampServer, DDEV, wp-env, or PHP 8.1 to 8.4 with MySQL or MariaDB); Node.js 18+ with Playwright and Chromium; Composer for PHPCS; WP-CLI optional |
 | figma-to-wordpress | [figma-to-wordpress-skill](https://github.com/KuyaLoy/figma-to-wordpress-skill) | a Figma MCP server connected; Python 3 and Node.js 18+; `npm i -D playwright pixelmatch pngjs` and `npx playwright install chromium`; for WordPress builds a local web stack and convert-to-wordpress |
@@ -330,15 +357,20 @@ Then open a new chat.
 
 ## Use
 
-1. Open an empty folder in the Code tab. The main chat sets itself up as "Command Center - <folder>".
-2. Paste a task: a Zoho task link, or any request. Command Center sizes it (S, M or L), gives it its own chat (the
-   same task's chat when it has one), and tells you in one line where it went. Say "send it to X" to override.
-3. Talk to the task chat directly: read its plan, answer its questions, say **go** there.
-4. When it reports DONE, Command Center has a QA chat check the work, and the task chat fixes what QA finds until
-   QA finds nothing. Zoho tasks: Command Center then shows you the short comment draft with the tags and the status
-   steps; say OK, and it posts the comment, moves the status to review, then closes the tabs and archives the task
-   and QA chats without asking. Other tasks: it gives you a reply or report draft to send. Say "EOD" for the day's
-   summary.
+1. Open the project folder in a new chat and say "set this as command center". It looks for handoff.md,
+   ai-handoff-summary.md and board.md first: any of them means it takes over that project; none means it sets up a
+   new one and renames itself "Command Center - <folder>".
+2. Paste a task: a Zoho task link, or the requester's message. Command Center sizes it (S, M or L), decides live or
+   local, asks which access exists (local site, WP admin, cPanel, SSH or WP-CLI; you sign in yourself, so no
+   passwords are needed), writes the brief, adds the board row and gives the task its own chat: in the Claude app it
+   starts it; elsewhere it gives you the start line. Say "send it to X" to override.
+3. Talk to the task chat directly: read its plan (in the chat, with numbered options), answer its questions, say
+   **go** there. At the go it moves the Zoho task to development.
+4. When the work is done, the task chat starts its QA chat and fixes what QA finds until QA finds nothing, then
+   reports DONE to Command Center. Zoho tasks: Command Center shows you the short comment draft with the tags and the
+   status steps; say OK, and it posts the comment, moves the status to review, then closes the tabs and archives the
+   task and QA chats without asking. Other tasks: it gives you a reply or report draft to send. Say "board" for where
+   everything is, "EOD" for the day's summary, and clear Command Center whenever it gets long.
 
 ## Update
 
@@ -376,8 +408,9 @@ Then remove the two blocks from your `~/.claude/CLAUDE.md`.
 ## Safety
 
 The skill never types passwords or creates accounts (you sign in), never changes a live site, CMS, hosting, Zoho or
-client document before your go, never posts in Zoho without your OK on the exact text, and keeps its planning files
-(`handoff.md`, `tasks/`, `eod/`) off the web and out of git.
+client document before your go, never posts in Zoho without your OK on the exact text, never copies a login you
+paste into a file, and keeps its planning files (`handoff.md`, `board.md`, `tasks/`, `eod/`) off the web and out of
+git.
 
 ## Layout
 
@@ -386,7 +419,9 @@ client document before your go, never posts in Zoho without your OK on the exact
 .claude-plugin/marketplace.json    this repo as a one-plugin marketplace
 skills/zoho-command-center/SKILL.md the shared rules and the task chat (Worker) rules
 skills/zoho-command-center/references/command-center.md  Command Center's steps 1 to 7
-skills/zoho-command-center/references/tool-map.md  each action's tool: Claude app, Antigravity, one-chat mode
+skills/zoho-command-center/references/tool-map.md  each action's tool: Claude app, Antigravity, Codex, start-line mode
+skills/zoho-command-center/references/classic.md  Classic mode: the 2.13.0 parts, for projects that keep them
+skills/zoho-command-center/scripts/board.py  the board (board.md): migrate, show, set a row, archive
 skills/zoho-command-center/references/leads-portal.md  the leads portal, only when the settings name one: way, proof
 skills/zoho-command-center/references/helper-skills.md  the helper skills: which one for what
 skills/zoho-command-center/references/builds.md  retired: builds already running with builder and QA chats

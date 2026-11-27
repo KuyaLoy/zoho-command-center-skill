@@ -20,7 +20,19 @@ Moved unchanged from SKILL.md in 2.11.0 to keep the skill light; SKILL.md says w
 - Handoff files at the project root (`handoff.md`, `ai-handoff-summary.md`) follow the user's handoff rules. Without
   such rules: `handoff.md` is the full log (Goal, Current State, Task chats, Changes Made, Failed Attempts, Next Steps;
   dated entries) and `ai-handoff-summary.md` is a short brief of at most 60 lines for the next chat. No secrets in
-  either. Command Center is their only writer once task chats exist; workers log in their own task folder.
+  either. Command Center is their only writer once task chats exist; workers log in their own task folder. The board
+  (`board.md`, 3.0.0) is the one shared root file: each task chat changes only its own row, with `board.py set`.
+
+## No cPanel: careful mode
+
+- **No cPanel** (the lead's intake, 27 Nov 2026; the brief's "Where and access" line says "cPanel: no"): there is no
+  host panel to restore from, so every live step is planned with its own way back. The plan uses a Duplicator
+  package (pull or push), WP-CLI or a code snippet, names the backup before any live change (a Duplicator package,
+  or a WP-CLI database export plus the files it will touch, saved in `tasks/<TASK-ID>/backup/`), names the rollback
+  for each live step, and runs that work at high effort. A snippet is added only by the way the plan names (a
+  snippets plugin or a must-use plugin file), tested locally first, and removed when its job is done.
+- Logins: the lead signs in himself in Chrome; logins he pastes are never typed by the AI and never copied into a
+  file (hard rule 5). SSH or WP-CLI on live only where the lead set up the access himself.
 
 ## A serious finding
 

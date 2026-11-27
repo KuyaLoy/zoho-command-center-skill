@@ -29,7 +29,7 @@ class BriefTemplateTest(unittest.TestCase):
         lines = [l for l in self.block.splitlines() if l.strip() and not l.startswith(">")]
         self.assertLessEqual(len(lines), 10, lines)
         for part in ("Goal and why:", "Quality bar:", "Tools and facts:", "Freedom:", "Checks required:",
-                     "Where it goes:", "Goal in one line:", "follow its Worker rules"):
+                     "Where and access:", "Goal in one line:", "follow its Worker rules"):
             self.assertIn(part, self.block)
         self.assertTrue(self.block.lstrip().startswith("> "), "the lead's words are quoted once at the top")
 
@@ -82,12 +82,14 @@ class ChatChoiceAndMoveTest(unittest.TestCase):
 
     def test_command_center_moves_never_clears_itself(self):
         cc = flat(os.path.join(REF, "command-center.md"))
-        self.assertIn("Move to a fresh chat at milestones; never clear yourself", cc)
+        # 3.0.0: stateless and short-lived; the lead may clear it any time, it never clears itself
+        self.assertIn("Stateless and short-lived", cc)
+        self.assertIn("you never clear yourself", cc)
         self.assertNotIn("Reset yourself only when it is safe", cc)
-        self.assertIn('"Command Center moved: send your stops to <its id>"', cc)
         tool_map = load(os.path.join(REF, "tool-map.md"))
         self.assertFalse(any(l.startswith("| Reset Command Center") for l in tool_map.splitlines()))
-        cells = row(tool_map, "Move Command Center to a fresh chat")
+        self.assertFalse(any(l.startswith("| Move Command Center") for l in tool_map.splitlines()))
+        cells = row(tool_map, "Clear or replace Command Center")
         self.assertEqual(len(cells), 6)
         self.assertIn('never `clear_session` "self"', cells[1])
         for cell in cells[1:]:

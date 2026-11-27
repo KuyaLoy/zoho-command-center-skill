@@ -76,8 +76,9 @@ class ReportStyleTest(unittest.TestCase):
         self.assertIn("**Report once per state change**", tool_map)
         self.assertIn("at most 8 lines (what, where, backup, check, rollback) plus the options as a numbered list",
                       tool_map)
-        cc = " ".join(load(os.path.join(ref, "command-center.md")).split())
-        self.assertIn("Show PLAN READY in at most 8 lines", cc)
+        skill = " ".join(load(os.path.join(REPO, "skills", "zoho-command-center", "SKILL.md")).split())
+        self.assertIn("Report PLAN READY in this chat, in every tool: at most 8 lines (what, where, backup, check, "
+                      "rollback", skill)  # 3.0.0: the task chat shows it in every tool
         self.assertIn("once per state change", " ".join(load(os.path.join(REPO, "shared", "hard-rules.md")).split()))
 
 

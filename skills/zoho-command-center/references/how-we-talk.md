@@ -28,10 +28,14 @@ Moved unchanged from SKILL.md in 2.11.0 to keep the skill light; SKILL.md says w
 
 - **No silent idle** (learned 17 Nov 2026): a turn that stops without the work going on (plan ready, waiting on
   someone, checkpoint, usage pause, blocked, a part done) ends with a short report: what was done, the state,
-  decisions taken (defaults chosen) and the Next line; the recap opens with the stop reason. The stop also goes to
-  Command Center as one message, whoever started the turn (Worker rules), except the turns inside a QA loop
-  (findings, FIXED, QA 0), which go to the other chat of the loop; PAUSED, BLOCKED and CHECKPOINT always go to
-  Command Center. No FYIs or duplicates.
+  decisions taken (defaults chosen) and the Next line; the recap opens with the stop reason. The stop also goes on
+  the board, whoever started the turn, and to Command Center only for the types the Worker rules list (DONE after QA
+  0, BLOCKED, QA STUCK, CHECKPOINT, PAUSED, Zoho); the turns inside a QA loop (findings, FIXED, QA 0) go to the other
+  chat of the loop. No FYIs or duplicates. Classic: every stop goes to Command Center (classic.md).
+- **Record each stop on the board** (3.0.0): `python <this skill's folder>/scripts/board.py set <project> <TASK-ID>
+  --set "Phase=<TYPE>" --set "Waiting on=<who>" --set "Next=<step>"`. It prints one line, OK or FAIL (fix the cause
+  and run it again; "locked": run it again). No shell: edit only your own row by hand. A QA chat sets nothing: its
+  task chat's row carries the phase.
 - **RUNNING, not stopped** (learned 20 Nov 2026: a chat that ended its turn while its check ran looked stopped): a
   turn that ends while the chat's own work keeps running (a background command, a subagent, a check) opens its last
   message, its recap's first sentence (the sidebar status) and the progress page's Now line with "RUNNING, not
@@ -43,6 +47,23 @@ Moved unchanged from SKILL.md in 2.11.0 to keep the skill light; SKILL.md says w
   client); "✋ BLOCKED | <title>"; "✓ DONE | <title>" at done and in review. Never for anything else, once per state
   change (no polling, no extra turns); Command Center's own title stays as it is. A chat created without a running
   first prompt starts as "⏸ WAITING on <lead> | <title>", never RUNNING.
+
+## The start transition
+
+- **At the go, a Zoho task's own chat moves its status** (the lead's decision, 27 Nov 2026, 3.0.0; replaces Command
+  Center doing it at "GO: <TASK-ID>", 19 Nov 2026; Classic keeps that). Right after quoting the go in notes.md,
+  before the first work step: open the task by its own link (hard rule 6; in the lead's Chrome, list the pages
+  first), read it as text and the comments newer than the last check (something that changes the task: re-plan
+  before any work). Then click the start transition the task offers (standing permission, status only): usually
+  "Start Development", sometimes "Start Development Edits" or a tracking one such as "+Start Installing Tracking
+  Codes"; read the real button, they differ by task type. Its dialog may ask for the site or GitHub URL (the site
+  URL), Task Type and Web Task Type: fill them from the task and the project. Read the status back, log "status:
+  <status> at <time>; comments to <time>" in notes.md and set your board row (Source / status, Phase IMPLEMENTING).
+  Already in a development status (a re-plan's go): record only. Other sources: nothing to do.
+- A tool that cannot drive the lead's Chrome (tool map): give the lead the task's link and the button name in one
+  line and start the work; record the status when he says it is done.
+- Comments, Request Review and every other field stay Command Center's (step 6). Blocked after the start: the
+  status stays; Stop Developing only on the lead's word.
 
 ## Gos and messages
 
@@ -99,16 +120,16 @@ Moved unchanged from SKILL.md in 2.11.0 to keep the skill light; SKILL.md says w
 ## Your tool
 
 - **In the Claude desktop app:** `get_usage` ("self") gives your context % and the usage limits; a message to Command
-  Center is `send_message` with session_id "parent", or `SendMessage` to the parent's `local_...` id. In any other tool,
-  read your tool's column of `references/tool-map.md` once at start (Antigravity, Codex or one-chat mode: "message
-  Command Center" means a line under "## Stops" in notes.md, as it does when handoff.md names a Command Center in
-  another tool).
+  Center (only for the stop types the Worker rules list) is `send_message` with session_id "parent", or `SendMessage`
+  to the parent's `local_...` id. In any other tool, read your tool's column of `references/tool-map.md` once at start
+  (every other tool, and when handoff.md names a Command Center in another tool: "message Command Center" means the
+  line under "## Stops" in notes.md and your board row; the lead tells Command Center "check <TASK-ID>").
 
 ## Done and close-out
 
-- Done: send Command Center a handover: "DONE: <task>", path to `tasks/<TASK-ID>/report.md`, files to upload to
-  Zoho, what is verified vs not, open items for the client, and anything that changes how the Zoho comment or
-  status should be posted (e.g. part of the definition of done still waits on the client).
+- Done (after QA 0): send Command Center a handover: "DONE: <task>", path to `tasks/<TASK-ID>/report.md` and the last
+  qa-<pass>.md, files to upload to Zoho, what is verified vs not, open items for the client, and anything that changes
+  how the Zoho comment or status should be posted (e.g. part of the definition of done still waits on the client).
 - Answer Command Center's follow-up questions about the work directly (review, comment draft); never post in Zoho.
 - Told the task is in review: close every browser tab you opened for it, log "tabs closed: <ids>" in notes.md,
   reply in one line (not a stop report), and end your turn.

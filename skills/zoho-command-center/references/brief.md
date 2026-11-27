@@ -18,11 +18,14 @@ Task: <TASK-ID> <title>. Size <S|M|L>, effort <medium|high|max for the plan>. Si
 - Tools and facts: <links, docs, skills; sign-ins the lead does; facts found so far (re-check before relying on them)>.
 - Freedom: change the approach when reality differs; re-plan before acting on it.
 - Checks required: <check>, <check>, <check>
-- Where it goes: <local, staging or live; branch or PR; who reviews>.
+- Where and access: <live, local or both; access: local site, WP admin, cPanel, SSH/WP-CLI each yes/no/unknown>.
+  Goes to: <staging or live; branch or PR; who reviews>. No logins here.
 - Goal in one line: <one sentence>.
 Load the zoho-command-center skill and follow its Worker rules.
 ```
 
+- **Where and access** (the lead's intake, 27 Nov 2026; command-center.md step 2): names what exists, never a
+  password, key or login link. "cPanel: no" puts the plan in careful mode (safety.md > No cPanel).
 - **Never restate rules the worker already loads**: no change before the go, stop messages, the Context watch,
   Recommended additions, the hard rules. The Worker rules carry them; repeating them costs tokens in every turn.
 - **Checks required** is one plain line of check names separated by commas, nothing after the last one (the evidence

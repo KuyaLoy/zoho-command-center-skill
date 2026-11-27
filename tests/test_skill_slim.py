@@ -19,7 +19,15 @@ CHANGED = ("**High by default, max for a plan that needs it**", "**Don't complic
            "**Files** (beside this one)", "**Command Center:** anything else in a Command Center project.",
            "**Leads portal** (optional)", "Quality stays fixed:", "What we can fix on our side for the task",
            "At your page end from 50%", "Phase 1, plan, read-only", "**QA findings** (before any Zoho post;",
-           "**Cheaper checks, with proof**", "Final report `tasks/<TASK-ID>/report.md`")
+           "**Cheaper checks, with proof**", "Final report `tasks/<TASK-ID>/report.md`",
+           # 3.0.0 (Lean Command Center): stops go to the board, the task chat starts QA and does the start
+           # transition, intake and pasted logins; the 2.13.0 wording of what changed is in references/classic.md.
+           "Read the lead's settings from the", "**Always CC** (optional)", "**Usage pacing**",
+           "**Worker (task chat):**", "**Subagent mode** (Antigravity and Codex", "Never type passwords or create",
+           "In `references/command-center.md`: steps 1 to 7", "Also bring `notes.md` up to date",
+           "**In the Claude desktop app:**", "A new task from Command Center: finish or park",
+           "Keep your own log in `tasks/<TASK-ID>/notes.md`", "Never post in Zoho or change task status",
+           "Done: send Command Center a handover", "**A QA chat** (Command Center step 5")
 
 
 def norm(text):
@@ -74,7 +82,7 @@ class SlimSkillTest(unittest.TestCase):
                         "## Worker rules (task chat)"):
             self.assertIn(heading, skill)
         for words in ("Phase 1, plan, read-only", "Phase 2, work", "**Cheaper checks, with proof**",
-                      "**Talk to Command Center directly at each milestone**", "Final report"):
+                      "**Stops go to the board**", "Final report"):
             self.assertIn(words, skill)
 
 

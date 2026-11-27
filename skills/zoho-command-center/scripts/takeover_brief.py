@@ -2,8 +2,9 @@
 
     python <this skill's folder>/scripts/takeover_brief.py <project folder>
 
-Reads handoff.md (title, Mode and holder lines, the "## Task chats" board, "## Changes Made"), the newest files in
-eod/ and ai-handoff-summary.md ("## Next action"). Writes nothing. The brief is a draft: Command Center re-checks each
+Reads handoff.md (title, Mode and holder lines, "## Changes Made"), the "## Task chats" board from board.md (3.0.0;
+handoff.md for an older or Classic layout), the newest files in eod/ and ai-handoff-summary.md ("## Next action").
+Writes nothing. The brief is a draft: Command Center re-checks each
 open task (files, site, Zoho by its link) before it reports, and anything the files do not say is "unverified".
 """
 import glob
@@ -95,7 +96,8 @@ def brief(project):
     name = title.group(1).strip() if title else os.path.basename(os.path.abspath(project))
     mode = re.search(r"Mode:\s*([^\n]+)", handoff)
     holder = re.search(r"Active Command Center:\s*([^\n]+)", handoff)
-    rows = board_rows(handoff)
+    board = read(os.path.join(project, "board.md"))
+    rows = board_rows(board) or board_rows(handoff)
     site = rows[-1][2] if rows else "unverified"
     lines = [short("Project: %s; site %s; mode %s; holder %s" % (
         name, site, mode.group(1).strip() if mode else "unverified",

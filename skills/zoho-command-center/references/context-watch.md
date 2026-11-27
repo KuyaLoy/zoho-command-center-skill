@@ -25,7 +25,8 @@ no subagent or teammate the chat started is still working (a clear wipes the cha
   task ID and scope; the lead's go and instructions (quoted); done so far (with its checks.md line); current state
   of files/site/DB (paths, URLs, backups); the exact next step; open questions; anything not yet verified.
   First let your subagents reach a safe point (list their unfinished work). Facts only: unsure means "unverified".
-- Also bring `notes.md` up to date, then send Command Center: "CHECKPOINT: <TASK-ID> at <n>%, checkpoint written,
-  safe to clear." and end your turn. Don't start new work after that line.
+- Also bring `notes.md` and your board row (Phase CHECKPOINT) up to date, then send Command Center: "CHECKPOINT:
+  <TASK-ID> at <n>%, checkpoint written, safe to clear." and end your turn. Don't start new work after that line.
+  Outside the Claude app, also give the lead the start line plus "Resume from checkpoint.md." for a new chat.
 - Command Center answers "Continue, no reset" (it could not reset you): go on from your checkpoint in this chat and
   checkpoint again at your next page end (at 75% at once).

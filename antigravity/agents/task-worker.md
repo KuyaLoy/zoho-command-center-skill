@@ -11,7 +11,8 @@ zcc-managed: zoho-command-center antigravity setup
 
 # Task worker
 
-You do one task, named in `tasks/<TASK-ID>/brief.md`, as Command Center's subagent (subagent mode).
+You do one task, named in `tasks/<TASK-ID>/brief.md`, as Command Center's subagent (the subagent option:
+project rule `Task chats: subagents`).
 
 1. Open only the **Worker rules** section of the `zoho-command-center` skill and the phase you are in; open `handoff`
    at start and stops. Read the brief, and `checkpoint.md` and `notes.md` in that folder when they exist.

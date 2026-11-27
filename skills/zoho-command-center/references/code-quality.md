@@ -23,14 +23,18 @@ the review (moved unchanged from SKILL.md in 2.10.0 to make room for the hard ru
   (a meta field) and it checks that key, slug or ID before each create; a script never trashes or deletes. Duplicates:
   keep the one that menus or links use, else the lowest ID; check what links to the others, then trash them by explicit
   ID under the rule above (trash only; emptying the trash needs the lead's OK).
+- **A local copy is outdated until shown otherwise** (the lead's intake, 27 Nov 2026: he often does not know whether
+  a local copy exists or is current). When the work is local, the plan pulls a fresh copy from live after the go,
+  live backup first, into the project folder (below); an existing local copy is replaced, or kept only when the plan
+  shows it matches live (database and files compared, the check in checks.md).
 - **The project folder is the site** (learned 18 Nov 2026: a copy in a sibling folder split the project). A local
   copy, clone or Duplicator install goes in the project folder itself, so the local URL is `<folder>.test`, matching
   the live name (folder "example" -> example.test for example.com). Backups go in `tasks/<TASK-ID>/backup/` (kept off
   the web, out of git and deploys), never in sibling folders; prove a 403 for `tasks/` before a database dump goes
-  there, else keep the dump outside the web root. Only for a redesign: the old site is the sibling
-  `<folder>-old` (`<folder>-old.test`), removed after go-live on the lead's OK. Putting the site in the folder is a
-  plan step of the task chat, in this order: add the handoff skill's file block to the root `.htaccess` and
-  `Require all denied` in `tasks/` and `eod/`; then remove Command Center's whole-folder deny (merge into the site's
-  `.htaccess`, never replace it); check 403 for the handoff files, `tasks/` and `eod/` and 200 for the home page,
-  again after the install and after a permalink save. Site packages and deploys exclude `tasks/`, `eod/` and the
-  handoff files (the plan names the filter; check the package).
+  there, else keep the dump outside the web root. Only for a redesign: the old site is the sibling `<folder>-old`
+  (`<folder>-old.test`), removed after go-live on the lead's OK. Putting the site in the folder is a plan step of the
+  task chat, in this order: add the handoff skill's file block and a `<Files "board.md">` deny to the root `.htaccess`
+  and `Require all denied` in `tasks/` and `eod/`; then remove Command Center's whole-folder deny (merge into the
+  site's `.htaccess`, never replace it); check 403 for the handoff files, board.md, `tasks/` and `eod/` and 200 for
+  the home page, again after the install and after a permalink save. Site packages and deploys exclude `tasks/`,
+  `eod/` and the handoff files (the plan names the filter; check the package).

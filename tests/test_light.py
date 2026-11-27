@@ -82,7 +82,7 @@ class QaRunsItsOwnChecksTest(unittest.TestCase):
         text = " ".join(load(os.path.join(REPO, "skills", "zoho-command-center", "references",
                                           "command-center.md")).split())
         for words in ("full-page screenshots", "one scroll has triggered the reveals", "LCP above 2.5 s",
-                      "Command Center never runs QA checks", "you brief and read its report"):
+                      "Command Center never runs QA checks", "you read its result, never run its checks"):
             self.assertIn(words, text)
         qa = " ".join(load(os.path.join(REPO, "antigravity", "agents", "wp-qa.md")).split())
         self.assertIn("You run every check yourself", qa)

@@ -52,8 +52,8 @@ class OneSourceTest(unittest.TestCase):
 
     def test_rule_7_names_both_modes(self):
         text = " ".join(load(hr.SOURCE).split())
-        self.assertIn("in the task chat (Claude), or in the Command Center chat for a subagent (Antigravity, Codex), "
-                      "quoted to the subagent", text)
+        self.assertIn("the go on the plan in the task chat (subagent option: in Command Center's chat, quoted to "
+                      "the subagent)", text)  # 3.0.0: task chats everywhere, subagents an option
 
     def test_codex_qa_says_its_read_only_state_rests_on_the_rule(self):
         self.assertIn("read-only by this rule", " ".join(load(hr.CODEX_FILE).split()))
@@ -71,10 +71,10 @@ class SubagentModeTest(unittest.TestCase):
             self.assertEqual(len(row), 6, action)
             for cell, word in zip(row[2:5], words):
                 self.assertIn(word, cell, (action, word))
-        self.assertIn("## Subagent mode (Antigravity and Codex, the default)", text)
+        self.assertIn("## Subagent mode (option: Antigravity and Codex)", text)  # 3.0.0: no longer the default
         start = table_row(text, "Start a task, QA or review chat")
         for cell in start[2:5]:
-            self.assertTrue(cell.startswith("Default: the task runs as a subagent"), cell[:60])
+            self.assertTrue(cell.startswith("Default (3.0.0): the start line"), cell[:60])
 
     def test_agent_names_match_the_rules(self):
         worker = load(os.path.join(REPO, "codex", "agents", "zcc-task-worker.toml"))
@@ -85,9 +85,11 @@ class SubagentModeTest(unittest.TestCase):
         self.assertIn("PLAN READY", load(os.path.join(REPO, "antigravity", "agents", "task-worker.md")))
 
     def test_command_center_step_2_and_skill_name_subagent_mode(self):
-        self.assertIn("Antigravity and Codex: subagent mode", load(os.path.join(REF, "command-center.md")))
+        cc = load(os.path.join(REF, "command-center.md"))
+        self.assertIn("**Every other tool: one start line**", cc)
+        self.assertIn("Antigravity and Codex: subagent mode", load(os.path.join(REF, "classic.md")))
         skill = " ".join(load(os.path.join(REPO, "skills", "zoho-command-center", "SKILL.md")).split())
-        self.assertIn("**Subagent mode** (Antigravity and Codex", skill)
+        self.assertIn("**Subagent option** (Antigravity and Codex", skill)
 
 
 class MovedRulesTest(unittest.TestCase):

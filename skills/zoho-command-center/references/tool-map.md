@@ -1,32 +1,38 @@
 # Tool map
 
 The skill's steps say what to do in plain words. This table gives each action's tool in the Claude desktop app (Code
-tab, which has the session tools), in Antigravity and in Codex (their modes, below), and in any other AI tool (Claude
-Code in a terminal, Cursor, OpenCode, Cline, Devin Desktop and others), where Command Center runs in one-chat mode
-(below).
+tab, which has the session tools), in Antigravity and in Codex (their modes, below), and in every other tool (Claude
+Code in an IDE or a terminal, T3 Code, Cursor, OpenCode, Cline and others): start-line mode (below).
 
-| Action | Claude desktop app | Antigravity (Antigravity mode, below) | Codex terminal (Codex mode, below) | Codex desktop app (Codex mode, below) | Other AI tools (one-chat mode) |
+**The start line** (3.0.0): outside the Claude app, Command Center writes the brief and the board row and gives the
+lead one line to paste into a new chat in the project folder, named with the task ID:
+`Task <ID>. Load the zoho-command-center skill (Worker rules). Read ai-handoff-summary.md and tasks/<ID>/brief.md. Plan first, show it in the chat, wait for my go.`
+In Codex it starts with `$zoho-command-center `, in Antigravity with `/zoho-command-center `. A QA chat gets
+`QA for <ID>. Load the zoho-command-center skill (QA chat rules). Read tasks/<ID>/qa/brief.md and follow it.` the
+same way (qa-chat.md). After a checkpoint, the same line plus "Resume from checkpoint.md.".
+
+| Action | Claude desktop app | Antigravity (Antigravity mode, below) | Codex terminal (Codex mode, below) | Codex desktop app (Codex mode, below) | Claude Code (IDE, terminal), T3 Code and other tools (start-line mode, below) |
 |---|---|---|---|---|---|
-| Start a task, QA or review chat | `start_session`: initiation "user_asked", context "fresh", use_worktree false, wake_when_done true (false for a QA chat), `name`, `title`, `background` (at least 80 characters; refused without it), `effort` from the brief ("medium", "high", or "max" for a plan that needs it; task-size.md > Effort). A read-only QA chat may set `model` to a Sonnet model id | Default: the task runs as a subagent (rows below, Subagent mode). Only when the lead asks for a separate task chat: CS `CreateConversation` with `title` "▶ RUNNING \| <TASK-ID> <task title>" (with no `prompt`: "⏸ WAITING on <lead> \| ..." until it runs), `tags` ["<TASK-ID>"], `projectId` $ANTIGRAVITY_PROJECT_ID and `prompt` the first prompt (below), no `model` (it keeps the lead's current model; another only when the lead names it); keep its `id` on the board. QA: the `wp-qa` subagent (row below) | Default: the task runs as a subagent (rows below, Subagent mode). Only when the lead asks for a separate task chat: write `tasks/<TASK-ID>/brief.md`; the lead opens a separate Codex session in the project folder (the desktop app, or `codex`) with "$zoho-command-center Read tasks/<TASK-ID>/brief.md and follow its Worker rules". QA: the `zcc-reviewer` subagent (row below); a sandboxed read-only QA session only on the lead's word (a subagent keeps the parent's sandbox): `codex exec -s read-only -C <project> -o tasks/<TASK-ID>/qa/qa-<pass>.md "$zoho-command-center Read tasks/<TASK-ID>/qa/brief.md and follow its QA chat rules"`, only once qa/brief.md exists | Default: the task runs as a subagent (rows below, Subagent mode). Only when the lead asks for a separate task chat: the app creates a thread only on the lead's explicit request, so when the briefs are ready ask once with `request_user_input` ("Create the task chats now?" Create / Not yet; or the lead already said so). Then per task `create_thread` with the first prompt "$zoho-command-center Read tasks/<TASK-ID>/brief.md and follow its Worker rules" and `set_thread_title` "⏸ WAITING on <lead> \| <TASK-ID> <task title>" until its first turn runs (the thread sets RUNNING itself). QA: the `zcc-reviewer` subagent, as in the terminal | Write `tasks/<TASK-ID>/brief.md`; tell the lead to open a new chat with "Read tasks/<TASK-ID>/brief.md and follow zoho-command-center's Worker rules" |
-| Run a task as a subagent (default in Antigravity and Codex; Subagent mode) | not used: task chats (row above) | `invoke_subagent` with the `task-worker` agent and the brief's path | `spawn_agent` with the `zcc-task-worker` agent and the brief's path | the same as the terminal | not used |
-| A subagent's plan and the lead's go | not used | its PLAN READY comes back to Command Center: show the short plan with numbered options; the lead types the go in Command Center's chat; quote it verbatim to the same subagent (`send_message`) and log it in notes.md | the same, with `request_user_input` choices where the session has them; quote the go with `send_message` or `followup_task` | the same as the terminal | not used |
-| Follow-ups, re-plans and QA rounds to a subagent | not used | `send_message` to the same subagent (it keeps its context) | `send_message` or `followup_task`; `wait_agent` to wait, `list_agents` for state, `interrupt_agent` to stop one | the same as the terminal | not used |
-| A subagent's state on the board | not used | the Chat cell names it (`Antigravity: task-worker / <id> (subagent)`), the Phase cell its state: planning, waiting on the lead's go, working, QA, done | the same (`Codex: zcc-task-worker / <id> (subagent)`) | the same as the terminal | not used |
-| The QA subagent (it runs every check itself) | not used: its own QA chat (step 2) | `invoke_subagent` with `wp-qa`, only after qa/brief.md exists; read-only by its tools, the sandbox and the rule | `spawn_agent` with `zcc-reviewer`, only after qa/brief.md exists; read-only by the rule alone (it keeps the parent's sandbox) | the same as the terminal | not used: its own QA chat |
+| Start a task, QA or review chat | `start_session`: initiation "user_asked", context "fresh", use_worktree false, wake_when_done false (3.0.0: stops go to the board; the chat messages Command Center only when needed), `name`, `title`, `background` (at least 80 characters; refused without it), `effort` from the brief ("medium", "high", or "max" for a plan that needs it; task-size.md > Effort). A QA chat: the task chat starts it the same way (qa-chat.md); a read-only QA chat may set `model` to a Sonnet model id | Default (3.0.0): the start line with `/zoho-command-center ` in front; the lead opens a new conversation in the project and pastes it; it titles itself "⏸ WAITING on <lead> \| <TASK-ID> <task title>" until it runs. Only when the lead asks Command Center to create it: CS `CreateConversation` with `title` "▶ RUNNING \| <TASK-ID> <task title>" (with no `prompt`: "⏸ WAITING on <lead> \| ..." until it runs), `tags` ["<TASK-ID>"], `projectId` $ANTIGRAVITY_PROJECT_ID and `prompt` the start line, no `model`; keep its `id` on the board. QA: a QA conversation the same way (QA start line); subagent option: `wp-qa` (row below) | Default (3.0.0): the start line with `$zoho-command-center ` in front; the lead opens a new session in the project folder (`codex`, or a new chat in the IDE) and pastes it. QA: a QA session the same way; a sandboxed read-only QA only on the lead's word: `codex exec -s read-only -C <project> -o tasks/<TASK-ID>/qa/qa-<pass>.md "$zoho-command-center Read tasks/<TASK-ID>/qa/brief.md and follow its QA chat rules"`, only once qa/brief.md exists; subagent option: `zcc-reviewer` (row below) | Default (3.0.0): the start line with `$zoho-command-center ` in front, pasted by the lead into a new thread. When the lead asks Command Center to create the threads: ask once with `request_user_input` ("Create the task chats now?" Create / Not yet; or the lead already said so), then per task `create_thread` with the start line and `set_thread_title` "⏸ WAITING on <lead> \| <TASK-ID> <task title>" until its first turn runs (the thread sets RUNNING itself). QA: the same, with the QA start line | Write `tasks/<TASK-ID>/brief.md` and the board row; give the lead the start line to paste into a new chat in the project folder (Claude Code: a new chat, or `/clear` first; T3: a new thread in the project checkout, never "New worktree"). QA: the same with the QA start line |
+| Run a task as a subagent (subagent option: project rule `Task chats: subagents`; Subagent mode) | not used: task chats (row above) | `invoke_subagent` with the `task-worker` agent and the brief's path | `spawn_agent` with the `zcc-task-worker` agent and the brief's path | the same as the terminal | not used |
+| A subagent's plan and the lead's go (subagent option) | not used | its PLAN READY comes back to Command Center: show the short plan with numbered options; the lead types the go in Command Center's chat; quote it verbatim to the same subagent (`send_message`) and log it in notes.md | the same, with `request_user_input` choices where the session has them; quote the go with `send_message` or `followup_task` | the same as the terminal | not used |
+| Follow-ups, re-plans and QA rounds to a subagent (subagent option) | not used | `send_message` to the same subagent (it keeps its context) | `send_message` or `followup_task`; `wait_agent` to wait, `list_agents` for state, `interrupt_agent` to stop one | the same as the terminal | not used |
+| A subagent's state on the board (subagent option) | not used | the Chat cell names it (`Antigravity: task-worker / <id> (subagent)`), the Phase cell its state: planning, waiting on the lead's go, working, QA, done | the same (`Codex: zcc-task-worker / <id> (subagent)`) | the same as the terminal | not used |
+| The QA subagent (subagent option; it runs every check itself) | not used: its own QA chat (step 2) | `invoke_subagent` with `wp-qa`, only after qa/brief.md exists; read-only by its tools, the sandbox and the rule | `spawn_agent` with `zcc-reviewer`, only after qa/brief.md exists; read-only by the rule alone (it keeps the parent's sandbox) | the same as the terminal | not used: its own QA chat |
 | Send a chat a message | `SendMessage` to its `local_...` id (or `send_message`) | a top-level task conversation has no message call: add a dated "## Follow-up" to its brief.md and tell the lead to say "read your brief's follow-up" in it. A subagent (the QA agent, for its re-check rounds): `send_message` | add a dated "## Follow-up" to its brief.md; tell the lead to say "read your brief's follow-up" in that session | `send_message_to_thread` | Add a dated "## Follow-up" to its brief.md; tell the lead to say "read your brief's follow-up" in that chat |
-| A worker messages Command Center | `send_message` with session_id "parent", or `SendMessage` to the parent's `local_...` id | its stop line under "## Stops" at the top of notes.md, and its title prefix; the lead says "check <TASK-ID>" | its stop line under "## Stops" at the top of notes.md; the lead says "check <TASK-ID>" | its stop line under "## Stops" in notes.md; Command Center follows its threads with `wait_threads` and `read_thread` | Add the stop line under "## Stops" at the top of notes.md; tell the lead "Tell Command Center: check <TASK-ID>" |
-| A chat's stop reaches Command Center | its stop message, and the wake note: task chats keep wake notes on (the 19 Nov test found wake notes with no stop message behind them; step 3), QA chats start without them | the lead says "check <TASK-ID>"; read its notes.md, and its state with CS `GetConversation` (`runState`, title prefix) | the lead says "check <TASK-ID>"; read its notes.md | `wait_threads` returns when a thread ends its turn; read it (`read_thread`) and its notes.md | the lead says "check <TASK-ID>"; read its notes.md |
+| A worker messages Command Center | every stop: its own board row (`board.py set`, Worker rules); a message only for DONE, BLOCKED, QA STUCK, CHECKPOINT, PAUSED, EFFORT and Zoho: `send_message` with session_id "parent", or `SendMessage` to the parent's `local_...` id | every stop: its board row (`board.py set` through `run_command`), its stop line under "## Stops" at the top of notes.md, and its title prefix; for the message types the lead says "check <TASK-ID>" in Command Center | every stop: its board row and its stop line under "## Stops" at the top of notes.md; for the message types the lead says "check <TASK-ID>" | the same as the terminal; Command Center may follow threads it created with `wait_threads` and `read_thread` | every stop: its board row and the stop line under "## Stops" at the top of notes.md; for the message types tell the lead "Tell Command Center: check <TASK-ID>" |
+| A chat's stop reaches Command Center | its message, for the types above only; wake notes off (3.0.0); every other stop is on the board (`board.py show`) when the lead asks | the lead says "check <TASK-ID>" or "board"; read `board.py show` and its notes.md, and the state of a conversation you created with CS `GetConversation` (`runState`, title prefix) | the lead says "check <TASK-ID>" or "board"; read `board.py show` and its notes.md | the same as the terminal; `wait_threads` for a thread you created | the lead says "check <TASK-ID>" or "board"; read `board.py show` and its notes.md |
 | A chat's context % | `get_usage` with its `local_...` id ("self" for your own) | no meter in the App: a checkpoint at every phase end (rule 10); a long phase gets a fresh conversation | each session reads its own context left (Codex shows it) and checkpoints at a page end from 50%, at 75% at once, and at every phase end | as in the terminal: each thread checkpoints from its own context left and at every phase end | each chat reads its own tool's context meter and checkpoints itself |
 | Usage limits (5-hour, weekly), any chat | `get_usage` (its plan part) | the App's quota, or ask the lead at each start; keep the 2-chat limit | `/status` in the session, or ask the lead at each start; keep the 2-chat limit | the app's usage view, or ask the lead at each start; keep the 2-chat limit | the tool's usage page, or ask the lead at each start; keep the 2-chat limit |
-| Keep usage low (small plans) | the 2-chat limit and the size table (SKILL.md) | subagents, not new conversations (each new one pays the full start); a subagent starts light: its agent prompt, the Worker rules section and the brief; the brief names the effort (medium by default; the lead picks the setting); one task chat at a time on a small plan; heavy visual QA in a tool with a larger plan | subagents, not new sessions; the same light start; the session-start hook injects only the summary's essentials; open only the sections you need (SKILL.md, Files) | the same as the terminal | one chat at a time on a small plan |
+| Keep usage low (small plans) | the 2-chat limit, the size table (SKILL.md), wake notes off, and a Command Center the lead clears often | one conversation per task with the start line (it starts light: the Worker rules section and the brief; the brief names the effort, medium by default, the lead picks the setting); Command Center cleared often (it starts from the summary and the board); one task chat at a time on a small plan; heavy visual QA in a tool with a larger plan | one session per task with the start line; the session-start hook injects only the summary's essentials; Command Center cleared often; open only the sections you need (SKILL.md, Files) | the same as the terminal | one chat at a time on a small plan; Command Center cleared often |
 | Long tool output (Worker rules: Lean tool output) | Bash: `<command> > tasks/<TASK-ID>/logs/<name>.log 2>&1`, then only the result line and the failures (`tail -n 5`, `grep -inE "fail\|error"`); `Read` with offset and limit when you need more | `run_command` with the same redirect into `tasks/<TASK-ID>/logs/`, then the result line and the failures (PowerShell: `Select-Object -Last 5`, `Select-String -Pattern fail,error`); `read_file` the log only when needed | the same redirect into `tasks/<TASK-ID>/logs/`, then `tail` and `rg -i "fail\|error"` on it; compact flags first (`--porcelain`, `-q`, `--format=json --fields=...`) | the same as the terminal | the same redirect into `tasks/<TASK-ID>/logs/`; show the result line and the failures only |
 | A chat's state and effort | `get_session` | CS `GetConversation`: `runState` (IDLE, RUNNING) and the title prefix; its notes.md | its notes.md (the stop lines) and the board | `read_thread`, the title prefix and its notes.md | its notes.md and the board |
 | List your own chats | `list_sessions {"linked": true}`; board rows it misses: `get_session` by id | CS `ListConversations` with `projectId` and `tags` ["<TASK-ID>"]; the board | the board (`codex resume` lists the lead's sessions) | `list_threads`; the board | the board |
 | Set a chat's effort | `set_session_effort` (a level above Command Center's needs the lead's approval; down to the work effort at the go needs none) | no effort setting: every conversation and subagent keeps the lead's current model and setting (Command Center's chat: high, the lead picks it); the brief names the level, a plan that needs more depth gets it from the brief (read the source in full, plan at the L length), and a different model only when the lead names it | Command Center's session at high (the lead sets it with `/model`); the agent files set the subagents' `model_reasoning_effort`: `zcc-task-worker` medium, `zcc-reviewer` high; a task that needs high or max says so in its brief and runs as a separate session at that level (`codex -c model_reasoning_effort=high`) | the same agent files as the terminal; Command Center's thread at high (the lead picks it); a task that needs high or max: its own thread at that level, said in one line | the lead sets the tool's reasoning or model setting: high for Command Center, its highest for a max plan or "use max", high for live or hard-to-undo work, else medium |
-| Clear a chat after its checkpoint | `clear_session` on that idle chat (refused because it is open or pinned on the lead's screen: `start_session` a continuation chat "<task>-2" with the resume message instead, no retry, no question, but only in a turn the lead typed; in any other turn `start_session` waits for his click or is refused, so send "Continue, no reset" instead); the lead's "Resume previous session" undoes it | CS `CreateConversation` "<task>-2" (title plus "(cont.)", same tags, no `model`) with the resume message; archive the old one once idle (CS `UpdateConversation` `archived` true) | the lead starts a new session (`/new`, or a new `codex`) with the resume message | ask once with `request_user_input` ("Continue <TASK-ID> in a new thread?"), then `create_thread` "<task>-2" with the resume message; `set_thread_archived` the old one once idle | the lead opens a new chat with the resume message |
-| Move Command Center to a fresh chat (only as command-center.md allows; never clear yourself) | `start_session` (initiation "user_asked", context "fresh", use_worktree false, `name` "command-center", the same effort) with "take over" as its whole prompt, only in a turn the lead typed; never `clear_session` "self" | tell the lead the one line; the lead opens a new conversation and types "take over" | tell the lead the one line; the lead starts a new session and types "take over" | `create_thread` with "take over" as its first message, or tell the lead the one line | tell the lead the one line; the lead opens a new chat and types "take over" |
+| Clear a chat after its checkpoint | `clear_session` on that idle chat (refused because it is open or pinned on the lead's screen: `start_session` a continuation chat "<task>-2" with the resume message instead, no retry, no question, but only in a turn the lead typed; in any other turn `start_session` waits for his click or is refused, so send "Continue, no reset" instead); the lead's "Resume previous session" undoes it | the lead opens a new conversation "<task>-2" with the start line plus "Resume from checkpoint.md." (CS `CreateConversation` only when the lead asks); archive the old one once idle (CS `UpdateConversation` `archived` true) | the lead starts a new session (`/new`, or a new `codex`) with the start line plus "Resume from checkpoint.md." | the lead opens a new thread "<task>-2" with the start line plus "Resume from checkpoint.md." (or `create_thread` after one `request_user_input`); `set_thread_archived` the old one once idle | the lead opens a new chat (Claude Code: `/clear`) with the start line plus "Resume from checkpoint.md." |
+| Clear or replace Command Center (any time, by the lead; never clear yourself) | the lead clears it (`/clear`) or opens a new chat with "take over"; on the lead's word, `start_session` (initiation "user_asked", context "fresh", use_worktree false, `name` "command-center", the same effort) with "take over" as its whole prompt, only in a turn the lead typed; never `clear_session` "self" | the lead opens a new conversation and types "take over" | the lead starts a new session (or `/new`) and types "take over" | the lead opens a new thread and types "take over" (or `create_thread` with "take over" when he asks) | the lead clears the chat or opens a new one and types "take over" |
 | Read-only helper (branch review, QA second read, release check, research, facts) | `Agent` in the background (read-only prompt; only its result comes back) | `invoke_subagent` with a read-only prompt | `spawn_agent` with `zcc-reviewer` | the same as the terminal | do it in this chat |
-| QA and task chat talk directly | `SendMessage` to the other chat's `local_...` id (both are Command Center's chats) | through Command Center: it writes each QA result verbatim to qa/qa-<pass>.md and tells the lead "fix qa/qa-<n>.md" for the task conversation; on its FIXED line, `send_message` "re-check" to the same QA subagent (it keeps its context) | through the files: each QA pass is a new `codex exec -s read-only ... -o qa/qa-<pass>.md` run (the CLI writes the file, the session cannot); the lead tells the task session "fix qa/qa-<n>.md"; on its FIXED line the next pass re-checks the fixed items and the changed code | as in the terminal, through the files; the lead's "fix qa/qa-<n>.md" can go to the task thread with `send_message_to_thread` | the QA chat writes qa-<pass>.md and tells the lead "fix qa/qa-<n>.md" for the task chat; the task chat adds "FIXED" under "## Stops" and the lead tells QA "re-check" |
+| QA and task chat talk directly | `SendMessage` to the other chat's `local_...` id (both are Command Center's chats) | through the files, as in start-line mode: the QA conversation writes qa-<pass>.md and the lead tells the task conversation "fix qa/qa-<n>.md"; on its FIXED line the lead tells QA "re-check". Subagent option: Command Center writes each QA result to qa/qa-<pass>.md and sends `send_message` "re-check" to the same QA subagent | through the files: the QA session writes qa-<pass>.md (a `codex exec ... -o qa/qa-<pass>.md` run writes it itself); the lead tells the task session "fix qa/qa-<n>.md"; on its FIXED line the next pass re-checks the fixed items and the changed code | as in the terminal, through the files; the lead's "fix qa/qa-<n>.md" can go to the task thread with `send_message_to_thread` | the QA chat writes qa-<pass>.md and tells the lead "fix qa/qa-<n>.md" for the task chat; the task chat adds "FIXED" under "## Stops" and the lead tells QA "re-check" |
 | Stop a chat | `stop_session` (only when the lead asks) | the lead stops it | the lead stops it (Esc, or closes the session) | the lead stops it | the lead stops it |
 | Archive or revive a chat | `archive_session`, `unarchive_session` | CS `UpdateConversation` `annotations.archived` true or false | `codex archive <id or name>`; revive: `codex unarchive`, then `codex resume <id or name>` with the revive message | `set_thread_archived` true or false | the lead closes or reopens it; the revive message is the same |
 | Rename your own chat | `set_session_title` ("self") | CS `UpdateConversation` with `conversationId` $ANTIGRAVITY_CONVERSATION_ID and `annotations.title` | skip (no title call; the session name is set when the lead starts it) | `set_thread_title` on your own thread; Command Center sets "Command Center - <project>" at step 1 and at a takeover without being asked | skip |
@@ -38,6 +44,7 @@ Code in a terminal, Cursor, OpenCode, Cline, Devin Desktop and others), where Co
 | Wait for a chat to go idle | `get_session` now; still running: a `CronCreate` one-shot (load it first when deferred) 2 minutes ahead (recurring false) whose prompt names the exact step; never end a turn only "waiting" | CS `GetConversation` `runState` now; never end a turn only waiting: the lead says "check <TASK-ID>" when it stops | the lead says "check <TASK-ID>" when that session has stopped | `wait_threads` | the lead says "check <TASK-ID>" when that chat has stopped |
 | Resume at a set time | `CronCreate` one-shot (load it first with the tool search when the tool list defers it; recurring false; minute, hour, day and month pinned to the reset) with the resume message; this chat must stay open, and idle at that time: a timer fires only between turns, so never leave a turn blocked on a call that waits for the lead | tell the lead the time (or the lead sets `/schedule`); resume on the lead's next message | tell the lead the time; resume on the lead's next message | tell the lead the time; resume on the lead's next message | tell the lead the time; resume on the lead's next message |
 | Record a stop | the handoff skill's stop script, `scripts/record-stop.sh` (needs a shell) | the stop script through `run_command` | the stop script in the shell | the stop script in the shell | the same where the tool runs commands; else by hand |
+| Record a stop on the board (task chats, 3.0.0) | `python <this skill's folder>/scripts/board.py set <project> <TASK-ID> --set "Phase=<TYPE>" --set "Waiting on=<who>" --set "Next=<step>"` (Bash) | the same through `run_command` | the same in the shell | the same in the shell | the same where the tool runs commands; else edit only your own row by hand |
 | Read Zoho, post comments, change status | Claude in Chrome: page text and element search first, steps batched, a screenshot only to confirm something visual | the lead's own Chrome through the `chrome-devtools` MCP (`list_pages`, `select_page`, `navigate_page`, `click`, `fill`, `take_screenshot`), under the Browser rules below, at the task's own link only (rule 6); the built-in browser pane only when that MCP is unavailable; comment text, tags, transition and Request Review only on the lead's OK | Codex's browser control at the task's own link only, with the lead's sign-in; otherwise show the lead the comment, tags, transition and Request Review values, and the lead clicks them | as in the terminal | the tool's browser control with the lead's sign-in; without one, show the lead the comment, tags, transition and Request Review values, and the lead clicks them |
 | Close a task's browser tabs | the browser tools' close-tab action (Chrome, the app's pane, the automation browser) | `close_page` (chrome-devtools) on the tabs the task opened, never others; else name them | the lead closes them; name them | the lead closes them; name them | the lead closes them; name them |
 | Link a chat for the lead | `[title](#local_...)` | its title and task ID | its task ID and folder | its thread title and task ID | its task ID and folder |
@@ -46,22 +53,22 @@ Code in a terminal, Cursor, OpenCode, Cline, Devin Desktop and others), where Co
 | Hand over to another tool | nothing to do: the next Command Center takes over from the files (Switching tools) | the same | the same | the same | the same |
 | Checkpoint before auto-compact | the Context watch (`references/context-watch.md`) | phase-end checkpoints (the App compacts by itself, with no meter) | the Context watch, from Codex's context left | as in the terminal | the same, from the tool's own meter |
 
-## One-chat mode (tools without session tools)
+## Start-line mode (every tool but the Claude app; was one-chat mode)
 - Install: link the skill folder into the tool's skills folder (README); where a tool has no skills, a line in its
   rules file points to SKILL.md.
-- Command Center keeps its own chat and never does the task. It keeps the board, `## Open requests`, the handoff
-  files and the EOD log as usual; when its tool compacts or the lead starts a new Command Center chat, it starts from
-  the handoff files (step 1).
-- Each task gets its own chat, which the lead opens by hand, and its own folder `tasks/<TASK-ID>/` (brief.md,
-  plan.md, notes.md, report.md), with one line: "Read tasks/<TASK-ID>/brief.md and follow zoho-command-center's
-  Worker rules". Briefs keep their wording: "message Command Center" means the "## Stops" line in notes.md.
-- QA chat (step 5): Command Center writes `tasks/<TASK-ID>/qa/brief.md` and the lead opens it like a task chat; the
-  loop then runs between the two chats through the lead (the row above), and Command Center hears only QA 0.
-- Stops go into the task's notes.md ("## Stops" at the top) and the lead tells Command Center "check <TASK-ID>".
+- Command Center keeps its own chat and never does the task. It keeps board.md (`## Open requests` and the task
+  rows), the handoff files and the EOD log as usual; the lead may clear it any time, and it starts again from the
+  summary and the board (step 1).
+- Each task gets its own chat, which the lead opens with the start line (top of this file), and its own folder
+  `tasks/<TASK-ID>/` (brief.md, plan.md, notes.md, checks.md, report.md). "Message Command Center" means the
+  "## Stops" line in notes.md plus the board row, and the lead's "check <TASK-ID>" in Command Center.
+- QA chat (step 5): the task chat writes `tasks/<TASK-ID>/qa/brief.md` and gives the lead the QA start line; the
+  loop then runs between the two chats through the lead (the row above), and Command Center hears only DONE.
+- Every stop goes on the board (`board.py set`) and into the task's notes.md ("## Stops" at the top).
 - Context comes from the tool's own meter, with a checkpoint at each page end from 50% and at 75% at once; on
   "check <TASK-ID>" after a CHECKPOINT, Command Center gives the lead the resume message to paste into a new chat.
-- Close-out: after Request Review, the lead closes the task and QA chats and their tabs; Command Center marks the
-  row ARCHIVED.
+- Close-out: after Request Review, the lead closes the task and QA chats and their tabs; Command Center archives the
+  row (`board.py archive`).
 - Zoho comments are drafted and shown to the lead as usual; the lead posts them when the tool cannot drive a browser.
 - Every gate stays: the plan, the lead's go, the comment OK, backups, the review at done.
 
@@ -80,15 +87,15 @@ conversation did everything. This mode makes those rules mechanical.
   "http://$ANTIGRAVITY_LS_ADDRESS/product.v1.ConversationService/<Method>" -H "Content-Type: application/json"
   -H "Connect-Protocol-Version: 1" -H "x-antigravity-csrf-token: $ANTIGRAVITY_CSRF_TOKEN" -d '<json>'`. When the
   terminal sandbox refuses it, rerun only that call outside the sandbox (the app may ask the lead).
-- **Task work runs as subagents** of Command Center by default (Subagent mode, below). Only when the lead asks for a
-  separate task chat: a top-level conversation Command Center creates, which the lead sees, opens and steers as in
-  the Claude app. First prompt: "/zoho-command-center Open the zoho-command-center skill (Worker rules) and
-  handoff now, then read tasks/<TASK-ID>/brief.md and follow it." The brief names the build skill to open before each
-  phase. Each task conversation keeps its title prefix current, like `set_session_title` in the Claude app.
-- **QA** is the `wp-qa` agent: read-only by its rules plus a sandboxed shell (`commandExecutionPolicy` "sandbox") and
-  no file-editing tools; the tool list alone is not the guard, as `run_command` can still write. Command Center
-  starts it as its subagent only after it wrote `qa/brief.md`, writes its result to qa/qa-<pass>.md verbatim, and runs
-  step 5's loop through the same subagents (`send_message`).
+- **Task chats are conversations** the lead opens with the start line (3.0.0; `/zoho-command-center ` in front),
+  which the lead sees, opens and steers as in the Claude app; Command Center creates one with CS only when the lead
+  asks. The brief names the build skill to open before each phase. Each task conversation keeps its title prefix
+  current, like `set_session_title` in the Claude app. Subagents only with the project rule `Task chats: subagents`
+  (Subagent mode, below).
+- **QA** is a QA conversation the lead opens with the QA start line, after the task chat wrote `qa/brief.md`.
+  Subagent option: the `wp-qa` agent, read-only by its rules plus a sandboxed shell (`commandExecutionPolicy`
+  "sandbox") and no file-editing tools (the tool list alone is not the guard, as `run_command` can still write);
+  Command Center writes its result to qa/qa-<pass>.md verbatim and runs step 5's loop through `send_message`.
 - **Context:** the App shows no context meter, so every phase end is a checkpoint (checkpoint.md, notes.md, the
   handoff files); "<task>-2" resumes from it.
 - **Browser:** the lead's own Chrome through the `chrome-devtools` MCP (setup: README, "Antigravity and your
@@ -104,15 +111,14 @@ conversation did everything. This mode makes those rules mechanical.
   and what a subagent costs against the lead's quota.
 
 ## Codex mode
-Task work runs as subagents of Command Center by default, in the terminal and the desktop app (Subagent mode, below;
-multi-agent tools `spawn_agent`, `send_message`, `followup_task`, `wait_agent`, `list_agents`, `interrupt_agent`).
-Separate task chats only when the lead asks: in a terminal, sessions the lead opens, as in one-chat mode, with the
-skill forced and the rules made mechanical (added 24 Nov 2026). The Codex desktop app has
-thread tools (`create_thread`, `set_thread_title`, `send_message_to_thread`, `wait_threads`, `list_threads`,
-`read_thread`, `set_thread_archived`) and `request_user_input` for choices, but creates a thread only when the lead
-explicitly asks: Command Center asks once with choices when the briefs are ready, then creates, titles and follows the
-task threads itself (learned 24 Nov 2026: the lead had to type every request). It sets its own title at step 1 and at
-a takeover without being asked. The setup, hooks and rules below are the same for both.
+Task chats are sessions (terminal, IDE) or threads (desktop app) the lead opens with the start line (3.0.0;
+`$zoho-command-center ` in front), with the skill forced and the rules made mechanical (added 24 Nov 2026). The Codex
+desktop app has thread tools (`create_thread`, `set_thread_title`, `send_message_to_thread`, `wait_threads`,
+`list_threads`, `read_thread`, `set_thread_archived`) and `request_user_input` for choices; it creates a thread only
+when the lead explicitly asks, so Command Center creates task threads only when the lead asks for that (learned 24 Nov
+2026). Subagents (multi-agent tools `spawn_agent`, `send_message`, `followup_task`, `wait_agent`, `list_agents`,
+`interrupt_agent`) only with the project rule `Task chats: subagents` (Subagent mode). It sets its own title at step 1
+and at a takeover without being asked. The setup, hooks and rules below are the same for both.
 - **Setup, once per machine** (on the lead's OK): `python codex/install.py --dry-run`, then without `--dry-run`, from
   this repo's clone (README, "Use it in Codex"). It adds a marked block with the hard rules and the lead's settings
   block (copied from CLAUDE.md at install) to `~/.codex/AGENTS.md`
@@ -122,11 +128,12 @@ a takeover without being asked. The setup, hooks and rules below are the same fo
   once in `/hooks` (again after it changes).
 - **Force the skill** with `$zoho-command-center` (and `$convert-to-wordpress`, `$figma-to-wordpress`, `$handoff`):
   Codex opens a skill by itself only when it judges it relevant. Skills are read from `~/.agents/skills`.
-- **Task work** runs as `zcc-task-worker` subagents (Subagent mode); a separate session only when the lead asks, the
-  lead opening it in the project folder, with stops through notes.md ("## Stops") and the lead's "check <TASK-ID>".
-- **QA** is the `zcc-reviewer` subagent, read-only by the rule alone: a subagent keeps its parent's sandbox, and an
-  agent file cannot set its own. A sandboxed read-only QA only on the lead's word: `codex exec -s read-only`, with `-o`
-  saving the final report to qa/qa-<pass>.md.
+- **Task work** runs in a session the lead opens with the start line in the project folder, with stops on the board
+  and in notes.md ("## Stops") and the lead's "check <TASK-ID>" for the message types. Subagent option:
+  `zcc-task-worker`.
+- **QA** is a QA session the lead opens with the QA start line. Subagent option: `zcc-reviewer`, read-only by the rule
+  alone (a subagent keeps its parent's sandbox, and an agent file cannot set its own). A sandboxed read-only QA only
+  on the lead's word: `codex exec -s read-only`, with `-o` saving the final report to qa/qa-<pass>.md.
 - **Evidence gate:** the same Stop hook as in Antigravity (it answers "block", and Codex prompts the session again
   with the reason). One push back per turn, so it never loops.
 - **Hooks are a second line** (the rules are the first): before relying on them, run `python shared/hook_selftest.py`
@@ -137,7 +144,8 @@ a takeover without being asked. The setup, hooks and rules below are the same fo
 ## T3 Code
 T3 Code (added 24 Nov 2026) is a desktop app that runs the real tools as its providers: Claude through the Claude Agent
 SDK with the lead's login, Codex through `codex app-server` (its own `~/.codex`), Antigravity through `agy acp` with a
-private profile folder. So each provider follows its own column above, with these limits:
+private profile folder. So each provider follows its own column above (start line with that provider's prefix: none
+for Claude, `$zoho-command-center ` for Codex, `/zoho-command-center ` for Antigravity), with these limits:
 | Provider in T3 | Skills | Always-on rules | Hooks | Custom agents |
 |---|---|---|---|---|
 | Claude | yes (`~/.claude/skills`, plugins) | `~/.claude/CLAUDE.md` | yes | n/a |
@@ -150,19 +158,30 @@ private profile folder. So each provider follows its own column above, with thes
   `/hooks` before using Codex in T3.
 - **T3 adds its own instructions** on top of ours and they cannot be turned off; where they differ, the skill's rules
   and the lead's word win, and a chat that is unsure asks the lead.
-- **Task chats are T3 threads**, one per task, started with the same first prompt as the provider's column; the status
-  prefix goes in the thread's name (T3's rename). Run every thread in the project checkout, never "New worktree": a T3
-  worktree has no local handoff files, `tasks/` or parent-folder CLAUDE.md.
+- **Task chats are T3 threads**, one per task, started with the start line (the provider's prefix); the status prefix
+  goes in the thread's name (T3's rename). No session tools in any provider, so Command Center never starts or
+  messages a T3 thread: stops reach it through the board and the lead's "check <TASK-ID>". T3 shows no artifacts and
+  no buttons: plans and the OK message are chat text (numbered options). Run every thread in the project checkout,
+  never "New worktree": a T3 worktree has no local handoff files, `tasks/` or parent-folder CLAUDE.md.
 - Stay on T3's stable release (not the nightly builds).
 - **The trigger phrases work in T3 too** ("set this as command center", "command center", "take over"): T3 loads the
   same three always-loaded places as the tools themselves, the Claude skill description, the Antigravity
   `~/.gemini/GEMINI.md` block and the Codex `~/.codex/AGENTS.md` block, so the phrase sets up or takes over there the
   same way (command-center.md step 1).
 
-## Subagent mode (Antigravity and Codex, the default)
-The lead's rule, 24 Nov 2026: where a tool makes separate task chats badly or at a high usage cost, task work runs as
-subagents of the one Command Center. In Antigravity, conversations created for task chats came out empty and
-mis-titled; in Codex, a Command Center and two task chats used a small plan's limit in about 20 minutes.
+## Claude Code in an IDE or terminal
+Added in 3.0.0. The same skills, plugins and `~/.claude/CLAUDE.md` as the desktop app, but no session tools: it
+runs in start-line mode. Command Center and each task chat are separate chats (VS Code: a new chat tab; terminal: a
+new `claude` in the project folder, or `/clear` first) opened with the start line; `/context` shows a chat's context
+%, `/usage` the limits, `/model` and the effort setting are the lead's. Hooks, the handoff brief and the evidence gate
+work as in the app. `opusplan` (plan on Opus, build on Sonnet) is the lead's choice per chat.
+
+## Subagent mode (option: Antigravity and Codex)
+Off by default since 3.0.0: subagent plans, gos and results all flow into Command Center's chat, which then re-reads
+them every turn (the cost the lead saw on 27 Nov 2026). On with the project rule `Task chats: subagents`. History:
+the lead's rule of 24 Nov 2026 made it the default, as Antigravity conversations created for task chats came out
+empty and mis-titled and, in Codex, a Command Center and two task chats used a small plan's limit in about 20
+minutes; the start line (the lead opens the chat) avoids the first, and short chats the second.
 - **Brief, then a subagent:** Command Center writes `tasks/<TASK-ID>/brief.md` and starts the task as a subagent
   (Antigravity: `task-worker`; Codex: `zcc-task-worker`) with the brief's path. It starts light: its agent prompt, the
   Worker rules section and the brief, at the brief's effort (Codex: its agent file sets it; Antigravity: the lead's
@@ -175,7 +194,10 @@ mis-titled; in Codex, a Command Center and two task chats used a small plan's li
   way.
 - **QA** is its own subagent (`wp-qa`, `zcc-reviewer`) that runs every check itself (hard rule 11); Command Center
   briefs it and reads its report. In Codex its read-only state rests on the rule.
-- **The board** lists each task's subagent (tool, agent, id) and its state; Command Center keeps its own title prefix.
+- **The board** lists each task's subagent (tool, agent, id) and its state; Command Center writes its rows (a
+  subagent has no board call) and keeps its own title prefix.
+- **The start transition:** the go is typed in Command Center's chat, so Command Center does it there (how-we-talk.md
+  > The start transition), and sets the subagent's effort at the go.
 - **Report once per state change** (learned 25 Nov 2026: a Command Center repeated its RUNNING line on every poll of
   the same subagent): one RUNNING line when a subagent starts working, then nothing until its state changes; never a
   repeat while waiting on the same subagent. Details live in the task files, not in the chat.

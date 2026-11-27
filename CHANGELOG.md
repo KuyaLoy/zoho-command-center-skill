@@ -5,6 +5,110 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-11
+
+Lean Command Center (the lead, 27 Nov 2026: Command Center still used too much when several tasks ran at once; the
+organisation stays, the memory moves into files, and the flow is the same in the Claude app, Claude Code, Codex,
+Antigravity and T3 Code). Built on 27 Nov 2026; released when the lead switches over (11 Dec 2026). Projects keep the
+2.13.0 way with one project rule line: `Mode: Command Center (classic)`.
+
+### Migration (existing projects)
+
+- Nothing to do by hand. On its first 3.0.0 turn in a project, Command Center runs `scripts/board.py migrate
+  <project>`: `## Open requests` and the `## Task chats` table move from handoff.md to a new `board.md` word for
+  word (the table gets two columns, Next and Updated), handoff.md keeps a "Moved to board.md (<date>)" line under each
+  heading, and a copy of the old handoff.md goes to `tasks/_migration/handoff-before-3.0.0.md`. The script checks
+  that every moved line is in board.md before it writes anything, and running it again changes nothing.
+- `board.md` is a new root file: Command Center blocks it from the web (`<Files "board.md">` deny, 403 checked) and
+  adds it to `.git/info/exclude` where the project keeps the handoff files out of git.
+- Task chats already running keep their 2.13.0 rules until their next task (SKILL.md "A running task keeps its
+  rules"): Command Center still answers their stop and GO messages and writes their rows in board.md.
+- Project rules that 3.0.0 replaces (the 27 Nov "move Command Center to a fresh chat at about 200K", subagent mode as
+  the default in Antigravity and Codex, "GO: <TASK-ID>" status by Command Center): Command Center replaces them and
+  says so in one line. A project memory that says Command Center must not be cleared, or resets only at milestones,
+  is out of date: the lead may clear it any time.
+- Antigravity and Codex: re-run `antigravity/install.py` and `codex/install.py` (the always-on blocks changed: hard
+  rules 5, 6, 7, 9 and 11), then trust the changed "zcc:" hooks in Codex `/hooks` if it asks.
+- The handoff skill's `record-stop.sh --task` still writes a board inside handoff.md: in Lean projects Command Center
+  calls it without `--task` and writes the board with `board.py`; Classic projects keep `--task`.
+
+### Added
+
+- `scripts/board.py` (Python 3, no packages): `migrate`, `show` (open requests and every row not ARCHIVED),
+  `set <TASK-ID> --set "Column=value"` or `--row` (a lock file keeps two chats from writing at once; "Updated" from
+  the clock) and `archive` (the row moves to handoff-archive.md "## Task chats (archived)"). One output line, OK or
+  FAIL; on FAIL nothing is written.
+- The start line, the one way to open a task chat outside the Claude app (command-center.md step 2, tool map, README):
+  `Task <ID>. Load the zoho-command-center skill (Worker rules). Read ai-handoff-summary.md and tasks/<ID>/brief.md.
+  Plan first, show it in the chat, wait for my go.` (`$zoho-command-center ` in front in Codex,
+  `/zoho-command-center ` in Antigravity), and the QA start line. Tool map: the last column is now "Claude Code (IDE,
+  terminal), T3 Code and other tools (start-line mode)", a new "Claude Code in an IDE or terminal" section, a row
+  "Record a stop on the board", and the T3 section names each provider's prefix and says T3 threads report through
+  the board.
+- The intake (the lead's flow, 27 Nov 2026): step 1 "Look first" (handoff.md, ai-handoff-summary.md or board.md
+  found: take over; none: set up); step 2 takes a Zoho link or the requester's pasted message (quoted verbatim) and
+  adds "Where and access" (live or local, and which access exists: local site, WP admin, cPanel, SSH or WP-CLI; never
+  a password); the brief template's line "Where and access:" (`references/brief.md`).
+- `references/code-quality.md`: "A local copy is outdated until shown otherwise" (the plan pulls a fresh copy from
+  live after the go, live backup first); board.md joins the 403 checks.
+- `references/safety.md` "No cPanel: careful mode": a Duplicator package, WP-CLI or a snippet, the backup and the
+  rollback named in the plan, high effort; logins the lead pastes are never typed by the AI or copied into a file.
+- `references/how-we-talk.md` "The start transition" (moved from command-center.md step 3 and changed, below) and
+  "Record each stop on the board".
+- `references/qa-chat.md`: "Start QA yourself" and the QA brief template (its scope is Command Center's brief.md).
+- `references/classic.md`: the 2.13.0 passages 3.0.0 replaces, moved unchanged, for Classic projects.
+- `tests/test_lean_cc.py`: board migration (nothing lost, idempotent, backup, pointers), set, lock, archive, show,
+  the stop routing, the start line in every file, the intake lines, Classic and the size cap.
+
+### Changed
+
+- Command Center is stateless and short-lived (command-center.md, first bullets; replaces the 27 Nov "move to a
+  fresh chat at milestones, never clear yourself"): it keeps nothing only in its chat, starts (and restarts after any
+  clear) from `ai-handoff-summary.md` and `board.py show` only, and the lead may clear it any time; it still never
+  clears itself, and says once "safe to clear" at a milestone past about 100K tokens. Tool map row "Clear or replace
+  Command Center" replaces "Move Command Center to a fresh chat".
+- Stops go to the board (SKILL.md Worker rules, replaces "Talk to Command Center directly at each milestone"): every
+  stop sets the chat's title prefix, its "## Stops" line and its own board row; Command Center gets a message only
+  for DONE (after QA 0), BLOCKED, QA STUCK, CHECKPOINT, PAUSED, EFFORT and anything that needs Zoho. PLAN READY,
+  WAITING, PART DONE and questions stay in the task chat. Task chats start with wake notes off (command-center.md
+  step 3 "Wake notes off" replaces "One signal per stop"). How-we-talk "No silent idle", "Your tool", context-watch
+  and the tool map's messaging rows follow.
+- Decision 1 (the lead, 27 Nov 2026): the task chat does the Zoho start transition at the go (status only, the task's
+  own link, comments re-checked first; a tool that cannot drive the lead's Chrome gives the lead the link and the
+  button); Command Center keeps comments and Request Review. Replaces step 3's "GO: <TASK-ID> means status at the go"
+  (Classic and the subagent option keep Command Center doing it). A chat that planned at max sends "EFFORT: <TASK-ID>
+  <level>" at the go (Claude app) so Command Center sets its work effort.
+- PLAN READY in every tool: at most 8 lines (what, where, backup, check, rollback), then numbered options and
+  plan.md's path, in the task chat (SKILL.md Phase 1). The lead's "Plan in the chat" lines in GEMINI.md and Codex
+  AGENTS.md stay outside the zcc blocks; the skill's rule covers them.
+- QA starts from the task chat (qa-chat.md, command-center.md steps 2 and 5): it writes qa/brief.md from the template
+  and starts the QA chat (Claude app) or gives the lead the QA start line; QA 0 and QA STUCK go to the task chat,
+  which sends Command Center DONE or QA STUCK. Command Center's review at DONE reads the QA 0 line, the checks list's
+  Pass|Fail lines and report.md's DONE part, not the whole report. A task chat and its QA chat share one slot of the
+  2-chat limit (task-size.md).
+- The board moves to `board.md` with `## Open requests` (command-center.md steps 1, 6 and 7): two more columns (Next,
+  Updated); task chats change only their own row; close-out archives the row with `board.py archive`.
+  `scripts/takeover_brief.py` reads board.md first, handoff.md for older or Classic layouts.
+- Antigravity and Codex: task chats are conversations, sessions or threads the lead opens with the start line;
+  subagent mode becomes the subagent option (project rule `Task chats: subagents`), as its plans, gos and results all
+  flowed through Command Center's chat. Tool map rows for subagents are marked "(subagent option)"; the agent files
+  say so. "One-chat mode" is now "Start-line mode".
+- Hard rules (`shared/hard-rules.md` and every copy): 5 names pasted logins; 6 gives Request Review and comments to
+  Command Center and the start transition to the task chat (Classic, subagents: Command Center); 7 has the go typed
+  in the task chat (subagent option: in Command Center's chat, quoted); 9 adds the board row; 11 is one rule for all
+  tools (a QA chat, conversation or session; the subagent option names `wp-qa` and `zcc-reviewer`), with qa/brief.md
+  from the template. The Antigravity and Codex effort line: task chats medium, high or max when the brief says so.
+- SKILL.md: Version 3.0.0; the description names every tool and the board; the "Mode" bullet; stays no larger than
+  2.13.0 (213 lines, at most 20,958 bytes). README, plugin and marketplace descriptions follow.
+
+### Removed
+
+- Wake notes on task chats, and per-stop messages for PLAN READY, WAITING, PART DONE and READY FOR QA (Lean).
+- "GO: <TASK-ID>" to Command Center at every go (Lean), and Command Center's context check at PLAN READY (the task
+  chat checks itself).
+- Command Center's 200K move rule; its start no longer reads `## Open requests` and the board inside handoff.md.
+- Subagent mode as the default in Antigravity and Codex.
+
 ## [2.13.0] - 2026-11-27
 
 Effort by need and lean tool output (the lead, 27 Nov 2026: task chats paid for high effort they did not need, and
