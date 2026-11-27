@@ -15,7 +15,7 @@ title); the brief follows them. Write it in this shape:
 Task: <TASK-ID> <title>. Size <S|M|L>, effort <medium|high|max for the plan>. Site or repo: <where>.
 - Goal and why: <what and why, with the real numbers>.
 - Quality bar: <what good looks like: the source doc, an example, the measure>.
-- Tools and facts: <links, docs, skills; sign-ins the lead does; facts found so far (re-check before relying on them)>.
+- Tools and facts: <the build skill to load or none; links, docs; sign-ins the lead does; facts so far (re-check)>.
 - Freedom: change the approach when reality differs; re-plan before acting on it.
 - Checks required: <check>, <check>, <check>
 - Where and access: <live, local or both; access: local site, WP admin, cPanel, SSH/WP-CLI each yes/no/unknown>.
@@ -24,8 +24,12 @@ Task: <TASK-ID> <title>. Size <S|M|L>, effort <medium|high|max for the plan>. Si
 Load the zoho-command-center skill and follow its Worker rules.
 ```
 
-- **Where and access** (the lead's intake, 27 Nov 2026; command-center.md step 2): names what exists, never a
-  password, key or login link. "cPanel: no" puts the plan in careful mode (safety.md > No cPanel).
+- **Where and access** (the lead's intake, 27 Nov 2026; command-center.md step 2, from the lead's answers to the one
+  list of questions): names what exists, never a password, key or login link. "cPanel: no" puts the plan in careful
+  mode (safety.md > No cPanel).
+- **The build skill** (convert-to-wordpress, figma-to-wordpress or none) is named in "Tools and facts"; its
+  checklists (installs, phases, QA, go-live) stay in that skill and the tab opens its phase before each phase (hard
+  rule 1), never copied into the brief.
 - **Never restate rules the worker already loads**: no change before the go, stop messages, the Context watch,
   Recommended additions, the hard rules. The Worker rules carry them; repeating them costs tokens in every turn.
 - **Checks required** is one plain line of check names separated by commas, nothing after the last one (the evidence

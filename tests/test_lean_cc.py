@@ -199,8 +199,10 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
             self.assertIn(words, cc)
         self.assertNotIn("Move to a fresh chat at milestones; never clear yourself", cc)
         start = [l for l in load(os.path.join(REF, "tool-map.md")).splitlines()
-                 if l.startswith("| Start a task, QA or review chat")][0]
-        self.assertIn("wake_when_done false", start)
+                 if l.startswith("| Start a task tab")][0]
+        self.assertIn("no `start_session`, no parent link, no wake notes", start)
+        self.assertIn("**One start line, every tool**", cc)
+        self.assertIn("**Ask once, then the brief**", cc)
 
     def test_close_out_is_the_tabs(self):
         co = flat(os.path.join(REF, "close-out.md"))
@@ -218,6 +220,18 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
                       "QA thread rules", "Checks required: visual", "**Runs every check itself**"):
             self.assertIn(words, qa)
         self.assertIn("fresh reader", flat(os.path.join(REPO, "shared", "hard-rules.md")))
+
+    def test_first_reply_names_the_tab(self):
+        skill = flat(os.path.join(SKILL_DIR, "SKILL.md"))
+        self.assertIn('**First reply** (the lead opens you with the start line): name this chat "<TASK-ID> <short '
+                      'title>"', skill)
+        tm = load(os.path.join(REF, "tool-map.md"))
+        row = [l for l in tm.splitlines() if l.startswith("| Rename your own chat")][0]
+        for words in ('set_session_title', 'UpdateConversation', 'set_thread_title',
+                      '[verified 2026-11-27: the lead saw it in T3', '[unverified]'):
+            self.assertIn(words, row)
+        self.assertIn('"<TASK-ID> (2)"', flat(os.path.join(REF, "context-watch.md")))
+        self.assertIn("the build skill to load", load(os.path.join(REF, "brief.md")))
 
     def test_context_warning_60_80(self):
         cw = flat(os.path.join(REF, "context-watch.md"))
@@ -259,7 +273,8 @@ class StartLineTest(unittest.TestCase):
         if not os.path.exists(playbook):
             self.skipTest("the human guide lives outside the repo")
         text = " ".join(re.sub(r"<[^>]+>", " ", load(playbook)).split()).replace("&lt;", "<").replace("&gt;", ">")
-        self.assertIn(START.split(" Plan first")[0], text)
+        self.assertRegex(text, r"[A-Z0-9]+-T\d+ [^.]+\. Load the zoho-command-center skill \(Worker rules\)\. Read "
+                               r"ai-handoff-summary\.md and tasks/[A-Z0-9-]+/brief\.md\. Plan first")
         self.assertIn("Continue task <ID>: read tasks/<ID>/checkpoint.md and notes.md, then carry on.", text)
 
     def test_tool_map_has_ide_and_t3(self):

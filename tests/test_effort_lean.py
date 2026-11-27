@@ -64,7 +64,7 @@ class EffortByNeedTest(unittest.TestCase):
 
     def test_tool_map_start_and_set_effort(self):
         tool_map = load(os.path.join(REF, "tool-map.md"))
-        self.assertIn('`effort` from the brief ("medium", "high", or "max" for a plan that needs it', tool_map)
+        self.assertIn('the brief\'s level ("medium", "high", or "max" for a plan that needs it', tool_map)
         row = next(l for l in tool_map.splitlines() if l.startswith("| Set a chat's effort"))
         self.assertIn("`zcc-task-worker` medium, `zcc-reviewer` high", row)
         self.assertNotIn("back to high at the go", row)

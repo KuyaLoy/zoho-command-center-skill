@@ -52,9 +52,10 @@ class Polish292Test(unittest.TestCase):
         text = load(os.path.join(REF, "tool-map.md"))
         header = table_row(text, "Action")
         self.assertIn("Codex desktop app", header[4])
-        start = table_row(text, "Start a task, QA or review chat")[4]
-        for word in ("request_user_input", "create_thread", "set_thread_title", "⏸ WAITING on <lead>"):
+        start = table_row(text, "Start a task tab")[4]  # 3.0.0 re-plan 3: the lead opens every task tab
+        for word in ("the lead opens a new thread", "start line", "never calls `create_thread`"):
             self.assertIn(word, start)
+        self.assertIn("set_thread_title", table_row(text, "Rename your own chat")[4])
         self.assertIn("wait_threads", table_row(text, "Wait for a chat to go idle")[4])
         self.assertIn("set_thread_archived", table_row(text, "Archive or revive a chat")[4])
         self.assertIn("Command Center - <project>", table_row(text, "Rename your own chat")[4])
@@ -63,8 +64,8 @@ class Polish292Test(unittest.TestCase):
         skill = " ".join((load(os.path.join(REPO, "skills", "zoho-command-center", "SKILL.md")) +
                           load(os.path.join(REF, "how-we-talk.md"))).split())  # 2.11.0: moved there unchanged
         self.assertIn("created without a running first prompt starts as \"⏸ WAITING on <lead>", skill)
-        start = table_row(load(os.path.join(REF, "tool-map.md")), "Start a task, QA or review chat")[2]
-        self.assertIn("⏸ WAITING on <lead>", start)
+        rename = table_row(load(os.path.join(REF, "tool-map.md")), "Rename your own chat")[2]
+        self.assertIn("UpdateConversation", rename)  # 3.0.0: the tab names itself on its first reply
 
     def test_plan_is_approved_in_its_task_chat(self):
         skill = " ".join((load(os.path.join(REPO, "skills", "zoho-command-center", "SKILL.md")) +

@@ -118,9 +118,10 @@ Moved unchanged from SKILL.md in 2.11.0 to keep the skill light; SKILL.md says w
 
 ## Your tool
 
-- **In the Claude desktop app:** `get_usage` ("self") gives your context % and the usage limits; a task tab sends
-  Command Center nothing (3.0.0; Classic: classic.md). In any other tool, read your tool's column of
-  `references/tool-map.md` once at start (every stop: the line under "## Stops" in notes.md and your board row).
+- **In the Claude desktop app:** `get_usage` ("self") gives your context % and the usage limits; a task tab is not
+  linked to Command Center and sends it nothing (3.0.0; Classic: classic.md). In any other tool, read your tool's
+  column of `references/tool-map.md` once at start (every stop: the line under "## Stops" in notes.md and your board
+  row).
 
 ## Done and close-out
 

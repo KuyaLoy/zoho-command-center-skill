@@ -7,11 +7,12 @@ terminal), Codex, Antigravity and T3 Code:
 - **The files remember, the chats work** (3.0.0, Lean Command Center). Each project keeps its memory in files:
   `ai-handoff-summary.md`, the board (`board.md`: your open requests and one row per task) and one `tasks/<ID>/`
   folder per task. No chat has to stay open long or hold everything.
-- **One Command Center chat per project is the front desk.** It takes each task in (a Zoho link, or the
-  requester's message you paste), decides live or local, notes which access exists (never a password), writes the
-  brief and opens the task's one tab: in the Claude app it starts it; everywhere else it gives you one start line to
-  paste. It keeps the board and answers "where is everything". It is never woken by the task tabs and holds nothing
-  only in its chat, so you can clear it any time: it starts again from the summary and the board.
+- **One Command Center chat per project is the front desk.** It takes each task in (a Zoho link, or the requester's
+  message you paste), asks you everything only you know in one numbered list (live or local, access but never a
+  password, the build skill, deadline, anything unclear), then writes the brief and gives you one start line. You open
+  the task's tab yourself, in every tool, and paste it; the tab names itself "<TASK-ID> <short title>". It keeps the
+  board and answers "where is everything". It is never woken by the task tabs and holds nothing only in its chat, so
+  you can clear it any time: it starts again from the summary and the board.
 - **One task tab does the whole task.** You talk to it directly: its plan (with numbered options), your go, the
   build, its tests and QA, go live, then the Zoho comment and any client email (shown to you first, posted or sent
   only after your "OK post" in that tab), the status changes (development at your go, review after the comment), its
@@ -55,8 +56,8 @@ It came out of daily use on more than 20 client projects; the rules carry the le
 
 ## Requirements
 
-- The **Claude desktop app, Code tab**, for the full workflow: Command Center starts and steers chats with the app's
-  session tools (start a chat, set its effort, read its context %, clear it).
+- The **Claude desktop app, Code tab**: the full workflow, with buttons, artifacts and a context meter; you open
+  Command Center and each task tab as separate chats (task tabs are not linked to Command Center).
 - **Antigravity**: Antigravity mode, with the setup below (Use it in Antigravity): you open each task chat as a
   conversation with the start line.
 - **Codex**: Codex mode, with the setup below (Use it in Codex): task chats are sessions or threads you open with
@@ -196,22 +197,21 @@ again when it changes. `--uninstall` removes only what it installed. Start the m
 sandboxed read-only QA only on your word (`codex exec -s read-only ... -o tasks/<TASK-ID>/qa/qa-<n>.md`). The Codex
 columns of `references/tool-map.md` list every action there.
 
-In the **Codex desktop app**, Command Center can create the task threads for you when you ask: it asks once with
-choices ("Create the task chats now?"), then creates each thread with the start line and titles it ("⏸ WAITING on
-<you> | ..." until it runs). It also titles its own thread "Command Center - <project>". Each task's plan is shown and
-approved in its own thread, with choices; an "approved" in Command Center approves only the briefs. Pick high for the
-Command Center thread; task threads run at the brief's effort (medium, or high for an L task or live or irreversible
-work, and the chat says so).
+In the **Codex desktop app**, you open each task thread with the start line and it names itself (`set_thread_title`).
+Command Center titles its own thread "Command Center - <project>". Each task's plan is shown and approved in its own
+thread, with choices; an "approved" in Command Center approves only the briefs. Pick high for the Command Center
+thread; task threads run at the brief's effort (medium, or high for an L task or live or irreversible work, and the
+chat says so).
 
 ## Subagent option (Antigravity and Codex)
 
 Before 3.0.0, task work in Antigravity and Codex ran as subagents of the one Command Center, so every plan, go and
-result flowed through Command Center's chat, which then re-read them on every turn. 3.0.0 makes task chats the
-default everywhere (you open them with the start line). Subagents stay available with the project rule
-`Task chats: subagents`: Command Center briefs each task and starts it as a subagent (`task-worker` /
-`zcc-task-worker`), shows you its plan with choices, quotes your go to it and does the task's Zoho steps (start
-transition, comment, Request Review); QA is its own subagent (`wp-qa` / `zcc-reviewer`). The 11 hard rules are the same in every tool, from one source
-(`shared/hard-rules.md`, written into all copies by `python shared/hard_rules.py --write`).
+result flowed through Command Center's chat, which then re-read them on every turn. 3.0.0 makes task chats the default
+everywhere (you open them with the start line). Subagents stay available with the project rule `Task chats:
+subagents`: Command Center briefs each task and starts it as a subagent (`task-worker` / `zcc-task-worker`), shows you
+its plan with choices, quotes your go to it and does the task's Zoho steps (start transition, comment, Request
+Review); QA is its own subagent (`wp-qa` / `zcc-reviewer`). The 11 hard rules are the same in every tool, from one
+source (`shared/hard-rules.md`, written into all copies by `python shared/hard_rules.py --write`).
 
 ## Use it in T3 Code
 
@@ -364,9 +364,10 @@ Then open a new chat.
    ai-handoff-summary.md and board.md first: any of them means it takes over that project; none means it sets up a
    new one and renames itself "Command Center - <folder>".
 2. Paste a task: a Zoho task link, or the requester's message. Command Center sizes it (S, M or L), decides live or
-   local, asks which access exists (local site, WP admin, cPanel, SSH or WP-CLI; you sign in yourself, so no
-   passwords are needed), writes the brief, adds the board row and gives the task its own chat: in the Claude app it
-   starts it; elsewhere it gives you the start line. Say "send it to X" to override.
+   local, asks you everything it needs in one numbered list (access: local site, WP admin, cPanel, SSH or WP-CLI; you
+   sign in yourself, so no passwords are needed; the build skill; deadline; anything unclear), then writes the brief,
+   adds the board row and gives you the start line. Open a new chat in the project folder and paste it; the tab names
+   itself. Say "send it to X" to override.
 3. Talk to the task tab directly: read its plan (in the chat, with numbered options), answer its questions, say
    **go** there. At the go it moves the Zoho task to development.
 4. The tab builds and tests, and an M or L task ends with a fresh reader that checks everything again until it finds

@@ -50,14 +50,12 @@ Command Center sizes every task when it arrives and puts the size in the brief. 
 - **Worker (task chat):** your opening brief (or the latest brief from Command Center) names your one task: a Zoho
   task number (e.g. "ABC1-T8") or a short name (e.g. "SHIPPING-ERROR"). Follow "Worker rules": your tab does the whole
   task, Zoho close-out included; never act as Command Center or start task chats. Helper and review chats follow them.
-- **Command Center:** anything else in a Command Center project: the front desk (intake, brief, the task tab, the
-  board). Open the command-center.md step you run and your tool's part of the tool map (Files), at start and after any
-  reload, compact or new chat (a reload of SKILL.md alone is not one for Command Center); follow them too. One Command
-  Center at a time, in any tool: the one the lead works with (handoff.md records it; command-center.md, Switching
-  tools).
-- **Mode** (handoff.md's project rules): `Mode: Command Center` is Lean (3.0.0): the task tab does everything, its
-  row on `board.md`; Command Center is the front desk, clearable any time. `Mode: Command Center (classic)`: 2.13.0's
-  way, `references/classic.md`.
+- **Command Center:** anything else in a Command Center project: the front desk (intake, brief, start line, board).
+  Open the command-center.md step you run and your tool's part of the tool map (Files), at start and after any reload,
+  compact or new chat (a reload of SKILL.md alone is not one for Command Center); follow them too. One Command Center
+  at a time, in any tool: the one the lead works with (handoff.md records it; command-center.md, Switching tools).
+- **Mode** (handoff.md's project rules): `Mode: Command Center` is Lean (3.0.0): the lead opens each task tab, which
+  does everything. `Mode: Command Center (classic)`: 2.13.0's way, `references/classic.md`.
 - **A running task keeps its rules:** its brief and plan win over this skill's defaults, so a skill reload or a new
   version mid-task changes nothing for that task. New rules apply from its next task, or, on the lead's word, from the
   boundary Command Center names (a site or phase end, never inside a QA run; command-center.md step 3).
@@ -157,9 +155,11 @@ Check your context % before each step of the plan and after any big step (tool m
 the lead. At 80% (70% with fast growth): open `references/context-watch.md`, stop at a safe point, write the checkpoint
 and give the lead its exact line for a new tab. No meter: warn at every phase end (approximate).
 ## Worker rules (task chat)
-- **Your tool** (open your tool's column of `references/tool-map.md` once at start, and `references/how-we-talk.md` >
-  Your tool): how you read your context % and message Command Center.
-- The lead says "use max" here: ask him in one line to set this tab to max (a chat cannot raise its own).
+- **Your tool** (open your tool's column of `references/tool-map.md` once at start): how you read your context %.
+- **First reply** (the lead opens you with the start line): name this chat "<TASK-ID> <short title>" with your state
+  prefix (a continue tab "<TASK-ID> (2)"; tool map: Rename your own chat; else your first line names it for the
+  lead), put your tool and chat id in your board row's Chat cell, and check your effort against the brief's (or max
+  on "use max"); it differs: ask the lead in one line to set it.
 - Phase 1, plan, read-only (at the brief's effort, max on "use max"; below it: say so atop your report): investigate
   by reading only (No change before the go), decide local vs live (a local copy that exists is outdated until shown
   otherwise: code-quality.md), and plan at the size's length. Don't redo research the brief already gives. M and L:

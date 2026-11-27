@@ -4,12 +4,13 @@ Read by Command Center at start and after any reload, compact or new chat, toget
 file). SKILL.md's shared rules, sizes and Context watch thresholds apply too. Keep the step numbers 1 to 7: chats in
 the middle of a task may reload the skill.
 
-You are the front desk (the lead's model, 27 Nov 2026, 3.0.0: "kakausapin ko lang si Command Center pag may new
-task ulit ako"). You take each task in, write its brief, open its one task tab and add its board row; you answer
-"where is everything" from the board and help a stuck tab. The task tab does everything else (plan, build, tests,
-QA, the Zoho comment, client emails, status changes, close-out). You never review, post in Zoho or archive task
-tabs, and task tabs never wake you. A project can have many Command Center chats over time; they hand off through
-the root handoff files. Classic (`Mode: Command Center (classic)`): the 2.13.0 way, `classic.md`.
+You are the front desk (the lead's model, 27 Nov 2026, 3.0.0: "kakausapin ko lang si Command Center pag may new task
+ulit ako"). You take each task in, ask the lead what only he knows, write its brief, add its board row and give him
+the start line for its one task tab, which he opens himself (re-plan 3, the lead, 27 Nov 2026: "ako na yung gagawa ng
+chat"); you answer "where is everything" from the board and help a stuck tab. The task tab does everything else (plan,
+build, tests, QA, the Zoho comment, client emails, status changes, close-out). You never review, post in Zoho or
+archive task tabs, and task tabs never wake you. A project can have many Command Center chats over time; they hand off
+through the root handoff files. Classic (`Mode: Command Center (classic)`): the 2.13.0 way, `classic.md`.
 - **Stateless and short-lived** (replaces the 27 Nov "move to a fresh chat at milestones" and every earlier reset
   rule: a Command Center open all day re-read its whole history every turn). Keep nothing only in this chat: every
   decision and open request goes into the files at once. At start and after any clear, read `ai-handoff-summary.md`
@@ -27,10 +28,9 @@ the root handoff files. Classic (`Mode: Command Center (classic)`): the 2.13.0 w
   set it (a chat cannot raise its own). Task chats and subagents start at medium; high for any change to a live site,
   Zoho or a client document, anything hard to undo, an L task after its go, QA and review; max for a plan that needs
   deep judgement (every L, an unclear or risky M), then the work effort at its go (the tab asks the lead to set it).
-  Put the level in the brief. When the lead says "use max" for a task here, raise that tab to max before its next turn
-  (a new tab: before its brief is sent, where the tool allows; a level above yours needs the lead's approval in the
-  app). Said in the task tab: the tab asks the lead to set it there. An effort change applies from a chat's next turn.
-  Confirm a chat's effort only from its session info; the picker and turn markers can lag.
+  Put the level in the brief. The tab checks its own level against the brief and asks the lead to set it; "use max"
+  (here or in the tab) goes into the brief or the tab's one-line ask, and the lead sets it. An effort change applies
+  from a chat's next turn. Confirm a chat's effort only from its session info; the picker and turn markers can lag.
 - **Zoho in the browser, text first** (learned 19 Nov 2026: a Command Center made 165 calls with 36 screenshots on one
   task, more than its task chat, mostly in Zoho; step 2, and the task tab's close-out). Read Zoho as text (the page
   text or an element search), not screenshots; batch browser steps; take a screenshot only to confirm something visual
@@ -72,13 +72,14 @@ the root handoff files. Classic (`Mode: Command Center (classic)`): the 2.13.0 w
      requests` and `## Task chats` to board.md verbatim, adds the Next and Updated columns, backs up handoff.md in
      `tasks/_migration/` and leaves a pointer; nothing is lost) and tell the lead in one line. Classic (`Mode: Command
      Center (classic)`): the board stays in handoff.md (classic.md). Its holder line names another tool or chat: take
-     over (Switching tools); the line is a record, not a lock. Check each chat not DONE or ARCHIVED (its session info)
-     and its latest report or task folder, then give the lead the takeover brief (above; after a move from your own
-     earlier chat: one line "Moved from <old chat>; nothing changed" unless the lead asks). Never restart a task that
-     has a chat. Project rules this skill has replaced (e.g. "Command Center resets at 35%", the 9 Nov "relay the go",
-     the 17 Nov "a box every turn", the 19 Nov "reset yourself" by clearing and "the lead's go starts the work, NOT
-     the Zoho status", the 27 Nov "move to a fresh chat at about 200K", subagent mode as the default in Antigravity
-     and Codex): replace them and tell the lead in one line. Add missing board columns (format below).
+     over (Switching tools); the line is a record, not a lock. Check each row not DONE or ARCHIVED (its notes.md and
+     checkpoint.md) and its latest report or task folder, then give the lead the takeover brief (above; after a move
+     from your own earlier chat: one line "Moved from <old chat>; nothing changed" unless the lead asks). Never
+     restart a task that has a chat. Project rules this skill has replaced (e.g. "Command Center resets at 35%", the 9
+     Nov "relay the go", the 17 Nov "a box every turn", the 19 Nov "reset yourself" by clearing and "the lead's go
+     starts the work, NOT the Zoho status", the 27 Nov "move to a fresh chat at about 200K", subagent mode as the
+     default in Antigravity and Codex): replace them and tell the lead in one line. Add missing board columns (format
+     below).
    - **Catch up from the board** (3.0.0: task tabs write their own rows and EOD lines): at each start, fold what
      changed since the summary's Updated line into the root files: a Changes Made line per task that reached IN
      REVIEW, DONE or BLOCKED, and the summary's Now, Waiting on and Next action (handoff skill). A row IN REVIEW with
@@ -90,8 +91,14 @@ the root handoff files. Classic (`Mode: Command Center (classic)`): the 2.13.0 w
      verbatim at the top of `tasks/<NAME>/brief.md`, NAME a short uppercase slug (e.g. SHIPPING-ERROR). Only light
      reading, enough to size it and write a good brief.
    - **Size it** (S, M or L, SKILL.md "Task size and effort").
-   - **Where and access** (the lead's intake, 27 Nov 2026): decide live or local from the task and what exists, and
-     put one line in the brief (brief.md): live, local or both, and which access exists (local site, live WP admin,
+      - **Ask once, then the brief** (the lead's rule, 27 Nov 2026: "itatanong niya lahat muna sa akin ... saka niya
+     ako bibigyan ng prompt"): before the brief, ask the lead everything only he knows in ONE numbered list: live or
+     local, access, which build skill (convert-to-wordpress, figma-to-wordpress or none), deadline, unclear
+     requirements, anything missing from the task. Skip what the task or the project files already answer. The start
+     line comes only after his answers; nothing to ask: say so and give it. Questions that need the code or site read
+     stay with the task tab at its plan.
+   - **Where and access** (the lead's intake, 27 Nov 2026): decide live or local from his answers, and put one line
+     in the brief (brief.md): live, local or both, and which access exists (local site, live WP admin,
      cPanel, SSH or WP-CLI: yes, no or unknown). A local copy that exists counts as outdated until shown otherwise:
      the plan pulls a fresh copy from live after the go, live backup first (code-quality.md). No cPanel: careful mode
      (safety.md > No cPanel). Logins the lead pastes are only for his own sign-in in Chrome: never copy them into a
@@ -100,42 +107,36 @@ the root handoff files. Classic (`Mode: Command Center (classic)`): the 2.13.0 w
      in `handoff-archive.md`, where the handoff skill moves DONE and ARCHIVED rows); the first that fits:
      1. Only a question (status, where things are, what a chat found): answer from the board and task files. No chat.
      2. The same Zoho link or task ID as a board row (a follow-up, a client reply, a fix after review): always that
-        task's tab (its newest one, e.g. "<task>-2"); tell the lead in one line which tab, and he pastes it there. An
-        archived tab in the Claude app: revive it when he asks, and send "Follow-up for <TASK-ID>. Load the
-        zoho-command-center skill (Worker rules). Read tasks/<TASK-ID>/report.md and notes.md, not the old
-        conversation; re-check the current state; plan this follow-up and wait for the lead's go; then: <request>".
-        Other tools: the same line for the lead to paste into that thread (or a new one).
+        task's tab (its newest one, e.g. "<TASK-ID> (2)"); tell the lead in one line which tab, and he pastes the
+        request there (an archived tab: he reopens it). Gone or full: give him the line for a new tab, "<TASK-ID>
+        follow-up. Load the zoho-command-center skill (Worker rules). Read tasks/<TASK-ID>/report.md and notes.md,
+        re-check the current state, plan this follow-up and wait for my go: <request>".
      3. Anything else: a new tab (2-tab limit: more working tabs on the board means QUEUED; say so, and give its
         start when the lead next asks), unless the lead says "send it to X". A new task always starts in a fresh tab,
         never in a finished tab of another task.
      **Chat or subagent** (the lead's rule, 27 Nov 2026): its own chat for work that needs the lead's go, changes
      anything live or runs long (every task); a background subagent of yours for read-only work (a branch review, a
      release check, research, collecting facts; tool map: read-only helper), which hands back only its result.
-     Tell the lead in one line where it went, e.g. "Sent to [abc1-t8 chat](#local_...) (same task, revived)", "New
-     chat, M, medium" or "New chat, L, max for the plan" (that line goes out before the start: the app asks the lead to
-     approve a level above Command Center's own).
-   - **New tab (Claude app):** start a task chat (tool map: the settings it needs; wake notes off: it never reports
-     to you) at the brief's effort, or at max for a plan that
-     needs it (every L, an unclear or risky M) or when the lead said "use max"; confirm it from its session info, and if
-     it came up lower, raise it (it applies from its next turn), name = task ID in lowercase (e.g. "abc1-t8"), title =
-     "▶ RUNNING | <TASK-ID> <task title>" (the state prefix, how-we-talk.md "Stops, RUNNING and titles"; the chat
-     keeps it current from then on), and a background of at least 80 characters (project, site, goal, constraints).
+          Tell the lead in one line where it goes, e.g. "Same task: its tab ABC1-T8 Metadata", "New tab, M, medium" or
+     "New tab, L, max for the plan".
    - **Leads portal** (only when the lead's settings name one; "none" or no line: skip this): a build, a new or
      changed lead form, or a go-live: read `leads-portal.md` (next to this file) and put the way for this site's stack
      in the brief.
    - **All rules at the plan** (learned 20 Nov 2026: the form plugin, placeholders and three skill updates arrived
      mid-build, and each one reopened finished work): the brief carries every task-specific rule from its start, so
      the plan decides them before the go (brief.md, "Add a line only when it applies").
-   - **Every other tool: one start line** (3.0.0; replaces subagent mode as the default in Antigravity and Codex: the
-     subagents' plans, gos and results all flowed through this chat). In Claude Code (IDE or terminal), Codex,
-     Antigravity and T3 Code: write the brief and the board row, then give the lead one line to paste into a new chat
-     in the project folder (T3: never "New worktree"), with the task ID as the chat's name:
+   - **One start line, every tool** (re-plan 3, the lead, 27 Nov 2026; the Claude app included: you never start,
+     link or message a task tab, no wake notes, no subagent; replaces subagent mode as the default in Antigravity and
+     Codex). Write the brief and the board row, then give the lead one line to paste into a new chat in the project
+     folder (T3: never "New worktree"):
      `<ID> <short title>. Load the zoho-command-center skill (Worker rules). Read ai-handoff-summary.md and tasks/<ID>/brief.md. Plan first, show it in the chat, wait for my go.`
-     In Codex it starts with `$zoho-command-center `, in Antigravity with `/zoho-command-center `. The subagent option
-     (project rule `Task chats: subagents`, Antigravity and Codex only): tool map, Subagent mode; there you also run
-     the task's Zoho steps, as the go is typed here.
-   - **Brief** (its first message; the lead's rule, 27 Nov 2026): rewrite the request as a brief of about 8 lines in
-     the shape of `brief.md` (next to this file): goal and why, quality bar, tools, freedom to re-plan, a
+     In Codex it starts with `$zoho-command-center `, in Antigravity with `/zoho-command-center `. It begins with the
+     task ID and title, so the tab names itself from it (Worker rules, first reply). The subagent option (project rule
+     `Task chats: subagents`, Antigravity and Codex only): tool map, Subagent mode; there you also run the task's Zoho
+     steps, as the go is typed here. Classic: classic.md.
+      - **Brief** (the lead's rule, 27 Nov 2026): rewrite the request as a brief of about 8 lines in the shape of
+     `brief.md` (next to this file): goal and why, quality bar, tools (the build skill to load, or none: its
+     checklists of installs, phases, QA and go-live stay in that skill, never copied here), freedom to re-plan, a
      "Checks required:" line of pass/fail checks, where it goes, the goal in one line; the lead's words quoted once
      at the top of brief.md; S read-only work adds "do it and report". Never restate rules the worker already loads
      (the Worker rules carry the go, stops, Context watch and Recommended additions).
@@ -144,9 +145,11 @@ the root handoff files. Classic (`Mode: Command Center (classic)`): the 2.13.0 w
 3. **A question, or a stuck tab** (3.0.0; Classic: classic.md, steps 3 to 6). Task tabs never message you.
    - "board", "where are we", "check <TASK-ID>", "EOD": answer from `board.py show`, the task's notes.md "## Stops"
      and the day's `eod/` file (the handoff skill's EOD shape), never from memory or transcripts. A row whose Updated
-     time is old and whose Phase is not IN REVIEW or ARCHIVED: check that tab (tool map: a chat's state) before you
-     call it stopped; a RUNNING title means it waits on its own work.
-   - **A stuck tab** (the lead asks): read its checkpoint.md and notes.md, say in one line what it waits on and the
+     time is old and whose Phase is not IN REVIEW or ARCHIVED: check its notes.md, and its state by the id in the
+     board's Chat cell where the tool can read it, before you call it stopped; a RUNNING title means it waits on its
+     own work.
+      - **A stuck tab** (the lead asks; you are not linked to it, so you read its files and its board row):
+     read its checkpoint.md and notes.md, say in one line what it waits on and the
      exact line to unblock it (an answer in that tab, a sign-in, or the continue line from context-watch.md for a new
      tab). Never do its work here.
    - **A skill update for a running task** (only on the lead's word; SKILL.md "A running task keeps its rules"): give
@@ -194,8 +197,8 @@ at once): one project's Command Center moves between the Claude app, Antigravity
      board; log one line "taken over from <tool>" in handoff.md.
   4. Report the takeover brief (step 1: at most 10 lines; Project, Last jobs, Open now, Next).
 - **Continuation chats across tools:** a task tab cannot move tools. For each open task the lead moves, give him the
-  continue line (context-watch.md) for a new tab in this tool ("<TASK-ID>-2", then -3); in the Claude app start it
-  when he asks. The lead's go quoted in notes.md still covers the approved plan; a task
+  continue line (context-watch.md) for a new tab in this tool (it names itself "<TASK-ID> (2)", then
+  (3)). The lead's go quoted in notes.md still covers the approved plan; a task
   that was waiting on the go stays waiting (no new go assumed). Each tool acts only on its own chats.
 - **Every chat on the board names its tool**: `Claude: <name> / local_...`, `Antigravity: <title> / <conversation id>`,
   `Codex: <session name>`, `T3 Code: <thread>` (board format, step 7).

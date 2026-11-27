@@ -30,10 +30,10 @@ clearly long (many big outputs, a long build phase), and say it is approximate: 
   this line, exactly, and end your turn (no new work after it):
   `⚠ Context 80%: checkpoint saved. Open a new tab and paste: Continue task <ID>: read tasks/<ID>/checkpoint.md and notes.md, then carry on.`
   (In Codex the pasted part starts with `$zoho-command-center `, in Antigravity with `/zoho-command-center `.)
-- The new tab (its first message is that line): load the zoho-command-center skill (Worker rules), read
-  checkpoint.md, notes.md and plan.md, re-check the real current state against checkpoint.md and report any
-  difference, then carry on from the next step. The lead's go quoted in notes.md still covers the plan. Name it
-  "<task>-2" (then -3) and put it in the board row's Chat cell.
+- The new tab (its first message is that line): load the zoho-command-center skill (Worker rules), read checkpoint.md,
+  notes.md and plan.md, re-check the real current state against checkpoint.md and report any difference, then carry on
+  from the next step. The lead's go quoted in notes.md still covers the plan. On its first reply it names itself
+  "<TASK-ID> (2)" (then (3); tool map: Rename your own chat) and puts its tool and id in the board row's Chat cell.
 
 ## Usage (5-hour and weekly limits)
 

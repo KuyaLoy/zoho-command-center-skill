@@ -12,7 +12,9 @@ Command Center still used too much when several tasks ran at once; "lahat ng com
 ... kakausapin ko lang si Command Center pag may new task ulit ako"). The organisation stays (board, one task per tab,
 QA before every Zoho post, handoff files); the memory moves into files, and the flow is the same in the Claude app,
 Claude Code, Codex, Antigravity and T3 Code. Built on 27 Nov 2026; released when the lead switches over (11 Dec
-2026). Projects keep the 2.13.0 way with one project rule line: `Mode: Command Center (classic)`.
+2026). Projects keep the 2.13.0 way with one project rule line: `Mode: Command Center (classic)`. One way in every
+tool, the Claude app included (the lead, 27 Nov 2026: "ako na yung gagawa ng chat"): Command Center asks once, writes
+the brief and gives a start line; the lead opens every task tab himself, and the tab names itself.
 
 ### Migration (existing projects)
 
@@ -47,21 +49,32 @@ Claude Code, Codex, Antigravity and T3 Code. Built on 27 Nov 2026; released when
   QA 0 first, the Zoho comments re-checked, one OK message (the comment, the tags, Request Review, any client email),
   then on the lead's "OK post" in the tab: post, read back, save, Request Review, the email (a mail connector, else a
   draft for the lead), browser tabs closed, board row and EOD line, one line to the lead.
-- The start line, the one way to open a task tab outside the Claude app (command-center.md step 2, tool map, README),
-  in the human guide's words: `<ID> <short title>. Load the zoho-command-center skill (Worker rules). Read
-  ai-handoff-summary.md and tasks/<ID>/brief.md. Plan first, show it in the chat, wait for my go.`
-  (`$zoho-command-center ` in front in Codex, `/zoho-command-center ` in Antigravity). Tool map: the last column is
-  "Claude Code (IDE, terminal), T3 Code and other tools (start-line mode)", a "Claude Code in an IDE or terminal"
-  section, rows "Record a stop on the board" and "Send a client email"; the T3 section names each provider's prefix.
-- The intake (the lead's flow, 27 Nov 2026): step 1 "Look first" (handoff.md, ai-handoff-summary.md or board.md
-  found: take over; none: set up); step 2 takes a Zoho link or the requester's pasted message (quoted verbatim) and
-  adds "Where and access" (live or local, and which access exists: local site, WP admin, cPanel, SSH or WP-CLI; never
-  a password); the brief template's line "Where and access:" (`references/brief.md`).
+- The start line, the one way to open a task tab in every tool, the Claude app included (command-center.md step 2 "One
+  start line, every tool", tool map, README), in the human guide's words: `<ID> <short title>. Load the
+  zoho-command-center skill (Worker rules). Read ai-handoff-summary.md and tasks/<ID>/brief.md. Plan first, show it in
+  the chat, wait for my go.` (`$zoho-command-center ` in front in Codex, `/zoho-command-center ` in Antigravity). Tool
+  map: the last column is "Claude Code (IDE, terminal), T3 Code and other tools (start-line mode)", a "Claude Code in
+  an IDE or terminal" section, rows "Record a stop on the board" and "Send a client email"; the T3 section names each
+  provider's prefix.
+- The intake (the lead's flow, 27 Nov 2026): step 1 "Look first" (handoff.md, ai-handoff-summary.md or board.md found:
+  take over; none: set up); step 2 takes a Zoho link or the requester's pasted message (quoted verbatim), then "Ask
+  once, then the brief" (one numbered list of what only the lead knows: live or local, access, the build skill,
+  deadline, unclear requirements, anything missing; the start line only after his answers; code or site questions stay
+  with the tab's plan), and "Where and access" (live or local, and which access exists: local site, WP admin, cPanel,
+  SSH or WP-CLI; never a password); the brief template's line "Where and access:" (`references/brief.md`).
 - `references/code-quality.md`: "A local copy is outdated until shown otherwise" (the plan pulls a fresh copy from
   live after the go, live backup first); board.md joins the 403 checks.
 - `references/safety.md` "No cPanel: careful mode": a Duplicator package, WP-CLI or a snippet, the backup and the
   rollback named in the plan, high effort; logins the lead pastes are never typed by the AI or copied into a file.
 - `references/how-we-talk.md` "The start transition" (the task tab, at the go) and "Record each stop on the board".
+- Worker rule "First reply": the tab names itself "<TASK-ID> <short title>" with its state prefix (a continue tab
+  "<TASK-ID> (2)", a QA thread "<TASK-ID> QA"): Claude app `set_session_title` ("self"), Antigravity CS
+  `UpdateConversation`, Codex desktop `set_thread_title`; T3 renames itself (seen by the lead on 27 Nov 2026; the
+  provider and call are not known); Codex terminal and IDEs (not verified): its first line names the chat for the
+  lead. It puts its tool and chat id in its board row and checks its effort against the brief's, asking the lead to
+  set it when it differs.
+- `references/brief.md`: "Tools and facts" names the build skill to load (convert-to-wordpress, figma-to-wordpress or
+  none); its checklists (installs, phases, QA, go-live) stay in that skill, never copied.
 - `references/classic.md`: the 2.13.0 text 3.0.0 replaces (Command Center's lifetime, steps 3 to 6, the board in
   handoff.md, its Context watch part, the Worker rules on stops and Zoho, qa-chat.md and context-watch.md whole),
   moved unchanged, for Classic projects.
@@ -71,13 +84,15 @@ Claude Code, Codex, Antigravity and T3 Code. Built on 27 Nov 2026; released when
 
 ### Changed
 
-- Command Center is the front desk (command-center.md, replaces "coordinate, report and own Zoho"): intake, brief,
-  one task tab, the board row, "where is everything", help for a stuck tab, takeover. One or two turns per task;
-  never woken by task tabs; no review, no Zoho, no archive sweep. Stateless and short-lived: it starts (and restarts
-  after any clear) from `ai-handoff-summary.md` and `board.py show` only, folds the board's changes into the root
-  files at each start ("Catch up from the board"), and the lead may clear it any time; it never clears itself and
-  says once "safe to clear" past about 100K tokens. Steps 1 to 7 keep their numbers: 3 is "a question, or a stuck
-  tab", 4 to 6 point to the task tab. Tool map row "Clear or replace Command Center" replaces "Move Command Center".
+- Command Center is the front desk (command-center.md, replaces "coordinate, report and own Zoho"): intake (one list
+  of questions), brief, board row and the start line (it never starts, links or messages a task tab: no
+  `start_session`, `create_thread` or `CreateConversation` for task tabs, no wake notes), "where is everything", help
+  for a stuck tab, takeover. One or two turns per task; never woken by task tabs; no review, no Zoho, no archive
+  sweep. Stateless and short-lived: it starts (and restarts after any clear) from `ai-handoff-summary.md` and
+  `board.py show` only, folds the board's changes into the root files at each start ("Catch up from the board"), and
+  the lead may clear it any time; it never clears itself and says once "safe to clear" past about 100K tokens. Steps 1
+  to 7 keep their numbers: 3 is "a question, or a stuck tab", 4 to 6 point to the task tab. Tool map row "Clear or
+  replace Command Center" replaces "Move Command Center".
 - The task tab does the whole task (SKILL.md "Everything about a task happens in its task tab", replaces the 10 Nov
   "Task talk in the task chat; Zoho and reporting in Command Center"): plan, go, build, tests, QA, go live, the Zoho
   comment and any client email on the lead's "OK post" in the tab, the start transition at the go and Request Review
@@ -122,6 +137,7 @@ Claude Code, Codex, Antigravity and T3 Code. Built on 27 Nov 2026; released when
 - Messages from task tabs to Command Center (PLAN READY, GO, EFFORT, DONE, CHECKPOINT and the rest) and wake notes.
 - The separate QA chat by default (Lean; Classic keeps it) and its 2-chat slot.
 - Command Center's context checks and resets of task chats; the 50% and 75% thresholds; its 200K move rule.
+- Command Center starting, linking, messaging, reviving or archiving task chats in any tool (Lean; Classic keeps it).
 - Subagent mode as the default in Antigravity and Codex.
 
 ## [2.13.0] - 2026-11-27

@@ -20,10 +20,10 @@ own work and ends with a fresh reader, a read-only check with no history. Classi
 - An item you dispute, or one that needs more than the plan: re-plan (PLAN READY in this tab, naming it and why); the
   lead decides here. After 3 passes without 0: stop, board row BLOCKED ("QA STUCK"), tell the lead here.
 - **No subagents** (T3, Codex or Antigravity in an IDE): give the lead one line for a short QA thread in the project
-  folder, named "<task>-qa" (Codex: `$zoho-command-center ` in front, Antigravity: `/zoho-command-center `):
-  `QA for <ID>. Load the zoho-command-center skill (QA thread rules). Read tasks/<ID>/qa/brief.md and follow it.`
-  The thread writes qa-<pass>.md; the lead tells this tab "fix qa/qa-<n>.md"; on your FIXED line the lead tells the
-  thread "re-check". It closes at QA 0.
+  folder, which names itself "<TASK-ID> QA" (Codex: `$zoho-command-center ` in front, Antigravity:
+  `/zoho-command-center `): `QA for <ID>. Load the zoho-command-center skill (QA thread rules). Read
+  tasks/<ID>/qa/brief.md and follow it.` The thread writes qa-<pass>.md; the lead tells this tab "fix qa/qa-<n>.md";
+  on your FIXED line the lead tells the thread "re-check". It closes at QA 0.
 - QA 0: go to the close-out (`references/close-out.md`).
 
 ## The QA brief (template)
