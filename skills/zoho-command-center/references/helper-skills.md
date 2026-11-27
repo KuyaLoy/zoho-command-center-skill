@@ -6,7 +6,7 @@ outside the task go to "Findings (not touched)".
 
 | Helper | When |
 |---|---|
-| web-quality-audit | the QA chat's pass on the staging or live pages the task touched, for M and L tasks and every go-live (Lighthouse: performance, accessibility, SEO, best practices); not for S text edits |
+| web-quality-audit | the fresh reader's pass on the staging or live pages the task touched, for M and L tasks and every go-live (Lighthouse: performance, accessibility, SEO, best practices); not for S text edits |
 | performance, core-web-vitals | tasks about speed, a PageSpeed score, LCP, CLS or INP |
 | accessibility | tasks that add or change forms, menus, new pages or interactive parts |
 | seo | tasks on titles, meta, schema, sitemaps or redirects, and every go-live |

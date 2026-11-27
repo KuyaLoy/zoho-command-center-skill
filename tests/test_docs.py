@@ -73,8 +73,9 @@ class Polish292Test(unittest.TestCase):
         self.assertIn("Report PLAN READY in this chat, in every tool", skill)
 
     def test_briefs_carry_checks_required(self):
-        text = load(os.path.join(REF, "command-center.md"))
-        self.assertGreaterEqual(text.count("\"Checks required:\""), 2)
+        text = load(os.path.join(REF, "command-center.md")) + load(os.path.join(REF, "qa-chat.md"))
+        self.assertIn("\"Checks required:\"", text)  # 3.0.0: the QA brief template moved to qa-chat.md
+        self.assertIn("Checks required: visual", load(os.path.join(REF, "qa-chat.md")))
 
 
 if __name__ == "__main__":

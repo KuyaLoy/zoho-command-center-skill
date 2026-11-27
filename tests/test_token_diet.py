@@ -72,8 +72,8 @@ class ChatChoiceAndMoveTest(unittest.TestCase):
         cc = flat(os.path.join(REF, "command-center.md"))
         self.assertIn("**Chat or subagent**", skill)
         self.assertIn("a background subagent for read-only work", skill)
-        for words in ("a background subagent of yours for read-only work", "a QA second read",
-                      "A new task or a release always starts in a fresh chat"):
+        for words in ("a background subagent of yours for read-only work", "a branch review",
+                      "A new task always starts in a fresh tab"):  # 3.0.0: QA is the task tab's fresh reader
             self.assertIn(words, cc)
         self.assertNotIn("never a hidden background subagent", cc)
         cells = row(load(os.path.join(REF, "tool-map.md")), "Read-only helper")

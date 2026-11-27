@@ -65,7 +65,7 @@ class SubagentModeTest(unittest.TestCase):
         for action, words in (
                 ("Run a task as a subagent", ("task-worker", "zcc-task-worker", "the same")),
                 ("A subagent's plan and the lead's go", ("send_message", "request_user_input", "the same")),
-                ("The QA subagent", ("wp-qa", "zcc-reviewer", "the same"))):
+                ("The fresh reader", ("wp-qa", "zcc-reviewer", "the same"))):
             row = table_row(text, action)
             self.assertIsNotNone(row, action)
             self.assertEqual(len(row), 6, action)

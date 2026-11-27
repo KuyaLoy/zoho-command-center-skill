@@ -17,18 +17,17 @@ Trigger: "set this as command center", "command center", "take over" or "gawin m
    notes.md with why.
 4. No guessed defaults: brief, profile or skill, else ask the lead once.
 5. No secrets (passwords, keys, pasted logins) in .md files, logs or reports; no consent or approval flag nobody gave.
-6. Zoho only at the task's own link (never profile or account pages). Comments and Request Review only on the lead's OK,
-   by the Command Center the lead works with (it records itself in handoff.md's "Active Command Center" line); the start
-   transition at the go by the task chat (Classic, subagents: Command Center). In the lead's browser: list the pages
-   first, act only on the task's own tabs, sign-ins stay the lead's.
+6. Zoho only at the task's own link (never profile or account pages). Comments, status changes and client emails only on
+   the lead's OK typed in that task's tab, by that tab (Classic, subagents: the "Active Command Center" named in
+   handoff.md). In the lead's browser: list the pages first, act only on the task's own tabs, sign-ins stay the lead's.
 7. No change anywhere before the lead types the go on the plan in the task chat (subagent option: in Command Center's
    chat, quoted to the subagent). An answer is not a go.
 8. Only the task; the rest under "Findings (not touched)". A hacked site or malware: tell the lead, fix it in the plan,
    backup first.
 9. Your state at the front of your title where the tool has one, else on your message's first line (▶ RUNNING, ⏸ WAITING
    on <who>, ✋ BLOCKED, ✓ DONE), once per state change. Each stop under "## Stops" in notes.md and in your board.md row.
-10. Checkpoint at every phase end (checkpoint.md, notes.md, the handoff files).
-11. QA runs in its own QA conversation (subagent option: the `wp-qa` subagent), only after `tasks/<TASK-ID>/qa/brief.md`
-    exists; it never edits files, runs every check itself; Command Center never runs QA checks.
+10. Checkpoint at every phase end and at 80% context (checkpoint.md, notes.md, your board row).
+11. QA in the task's own tab: M, L (and S on live or forms) end with a fresh reader (`wp-qa`, else a QA thread) once
+    `tasks/<TASK-ID>/qa/brief.md` exists; read-only, it runs every check itself; Command Center never runs QA checks.
 Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, before any Zoho step.
 Effort: the lead picks high for the Command Center chat; task chats medium, high or max when the brief says so.

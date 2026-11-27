@@ -7,50 +7,51 @@ terminal), Codex, Antigravity and T3 Code:
 - **The files remember, the chats work** (3.0.0, Lean Command Center). Each project keeps its memory in files:
   `ai-handoff-summary.md`, the board (`board.md`: your open requests and one row per task) and one `tasks/<ID>/`
   folder per task. No chat has to stay open long or hold everything.
-- **One Command Center chat per project** takes each task in (a Zoho link, or the requester's message you paste),
-  decides live or local, notes which access exists (never a password), and gives the task its own chat: in the
-  Claude app it starts the chat itself; everywhere else it gives you one start line to paste. The same link or task
-  ID always goes back to the same chat. It keeps the board, a daily EOD log in `eod/`, reviews finished work, and
-  owns the Zoho comments and Request Review. It answers from files and checks, not memory, so you can clear it any
-  time: it starts again from the summary and the board.
+- **One Command Center chat per project is the front desk.** It takes each task in (a Zoho link, or the
+  requester's message you paste), decides live or local, notes which access exists (never a password), writes the
+  brief and opens the task's one tab: in the Claude app it starts it; everywhere else it gives you one start line to
+  paste. It keeps the board and answers "where is everything". It is never woken by the task tabs and holds nothing
+  only in its chat, so you can clear it any time: it starts again from the summary and the board.
+- **One task tab does the whole task.** You talk to it directly: its plan (with numbered options), your go, the
+  build, its tests and QA, go live, then the Zoho comment and any client email (shown to you first, posted or sent
+  only after your "OK post" in that tab), the status changes (development at your go, review after the comment), its
+  browser tabs closed and its board line. A client reply on the same task goes back to the same tab.
 - **Effort and plans that fit the task:** Command Center always runs at high (it decides; it tells you if it is
   not). Task chats and subagents run at medium, at high for live, Zoho, client-document or hard-to-undo work, an L
   task after your go, QA and review; large tasks, and unclear or risky normal ones, plan at max (and "use max" raises
   any part you name); small tasks get a 5-line plan,
   normal ones about 20 lines, large or risky ones (go-lives, migrations, database work) about 40 lines, with no hour
   estimates.
-- **Task chats** do only the task: short plans, sensible defaults and obvious fixes decided themselves and listed in
+- **Task tabs** do only the task: short plans, sensible defaults and obvious fixes decided themselves and listed in
   the report, questions only for blockers. Until your go on the plan they only read and plan (no download, local
   copy or install); a local copy counts as outdated, so the plan pulls a fresh one from live after your go; a site
-  copy goes in the project folder itself (`<folder>.test`). They log in `tasks/<TASK-ID>/`, show their plan in their
-  own chat with numbered options, record every stop on the board, and message Command Center only for DONE, BLOCKED,
-  QA STUCK, a checkpoint, a usage pause or anything that needs Zoho. One go covers the whole plan; at the go the task
-  chat moves the Zoho task to development.
+  copy goes in the project folder itself (`<folder>.test`). They log in `tasks/<TASK-ID>/` and record every stop on the
+  board (`board.md`) and their own EOD lines. One go covers the whole plan.
   Unrelated problems are only listed, except a hacked site or malware, which is fixed with the task and reported.
-- **QA before every Zoho post:** the task chat starts a separate, read-only QA chat (its scope is Command Center's
-  brief), which sends its findings straight to the task chat; the task chat fixes them and tells QA; QA checks again
-  until it finds nothing. Command Center only hears DONE after QA 0. Task and QA chats prove each item with the
-  cheapest reliable check (curl, wp-cli, a script) and use the browser only where it is needed.
+- **QA before every Zoho post, inside the tab:** the task tab tests its own work (each check with its command and
+  result in `checks.md`). M and L tasks end with a fresh reader: a read-only subagent with no history that reads only
+  the brief, the plan, the diff and the checks, runs the QA checks itself (full-page screenshots after loaders and
+  reveals; speed against the baseline) and lists what it finds; the tab fixes it and a new fresh reader re-checks
+  until 0. S tasks use their own checks list (a fresh reader too when they touch live or a form). Tools without
+  subagents get a short QA thread you open with one line.
 - **Gates you control:** nothing changes before your go, and no Zoho comment is posted before you OK the exact text,
-  tags and Request Review values. The Zoho status moves to development at your go (the task chat does it), so the
-  team sees the work, and to review only after QA finds nothing and the approved comment is posted. No cPanel: the
+  tags and Request Review values. The Zoho status moves to development at your go, so the team sees the work, and
+  to review only after QA finds nothing and the approved comment is posted. No cPanel: the
   plan works through a Duplicator package, WP-CLI or a snippet, with the backup and rollback named first.
-- **Context watch and pacing:** from 50% context a task chat finishes the page it is on, then checkpoints to disk and
-  resets (75% is the hard cap). That is long before auto-compact, so no chat loses track mid-work. Command Center keeps
-  the files current at every stop and tells you when it is safe to clear (about 100K tokens, nothing pending). At
-  most 2 chats work at
-  once, and all of them pause at 95% of the 5-hour usage limit and, by default, at 95% of the weekly limit (a project
-  you tell "don't stop" runs on to 100%).
+- **Context watch and pacing:** each task tab warns you itself: a heads-up at 60% context, and at 80% it stops at a
+  safe point, saves a checkpoint and gives you the exact line for a new tab ("Continue task <ID>: read
+  tasks/<ID>/checkpoint.md and notes.md, then carry on."), long before auto-compact. Tools without a meter warn at
+  every phase end (approximate). At most 2 tabs work at once; a heads-up at 80% of the 5-hour usage limit, a stop
+  and save at 95% (and at 95% of the weekly limit, unless a project says "don't stop").
 - **Builds** run in one task chat with a conversion skill (figma-to-wordpress or convert-to-wordpress);
   `references/builds.md` is kept only for builds already running with builder and QA chats.
 - **Quiet close-out:** one short Zoho comment (greeting, links, "Done:" one line per item, the CC line), then the
-  status moves to review; Command Center closes the tabs, archives the task and QA chats and tells you in one line,
-  with no follow-up questions. You message it when a reviewer or the client comes back, and the same chats are
-  revived. The question box only appears for a new decision. Task chats idle for 2 days are archived.
+  status moves to review; the tab closes its browser tabs and tells you in one line. You archive the tab (or the app
+  does); a reviewer's or the client's reply later goes back to the same tab.
 
 It came out of daily use on more than 20 client projects; the rules carry the lessons learned there. Prefer the
-2.13 way (every stop wakes Command Center, the board in `handoff.md`)? Put `Mode: Command Center (classic)` in the
-project's rules.
+2.13 way (Command Center reviews and posts in Zoho, a separate QA chat, every stop wakes Command Center, the board in
+`handoff.md`)? Put `Mode: Command Center (classic)` in the project's rules.
 
 ## Requirements
 
@@ -69,7 +70,7 @@ project's rules.
 start it with `$zoho-command-center `, in Antigravity with `/zoho-command-center `):
 
 ```
-Task <ID>. Load the zoho-command-center skill (Worker rules). Read ai-handoff-summary.md and tasks/<ID>/brief.md. Plan first, show it in the chat, wait for my go.
+<ID> <short title>. Load the zoho-command-center skill (Worker rules). Read ai-handoff-summary.md and tasks/<ID>/brief.md. Plan first, show it in the chat, wait for my go.
 ```
 - **Claude in Chrome**, for reading Zoho tasks and posting comments.
 - A **Zoho Projects** portal.
@@ -133,7 +134,8 @@ skills. The `antigravity/` folder makes the rules mechanical:
   (copied from `~/.claude/CLAUDE.md` at install, so chats need not read that file), as one marked block in
   `~/.gemini/GEMINI.md`, which Antigravity and T3 load always. That is the only copy: since 2.11.0 the install removes
   the old `config/rules/zcc-hard-rules.md` it put there. Re-run the install after you change your settings.
-- `agents/task-worker.md` (the task chat, with its skills attached) and `agents/wp-qa.md` (QA). QA is read-only by
+- `agents/task-worker.md` (the task chat in the subagent option, with its skills attached) and `agents/wp-qa.md`
+  (the fresh reader a task conversation starts at the end). QA is read-only by
   its rules plus a sandboxed shell, not by its tool list alone: it has no file-editing tools, but its shell could
   still write. Both keep your current model.
 - Three hooks (from `shared/hooks/`): the essentials of the project's `ai-handoff-summary.md` (Status, Now, Next action,
@@ -178,7 +180,8 @@ Codex also opens a skill by itself only when it judges it relevant. The `codex/`
 - `AGENTS-block.md`: the hard rules, added with your "Zoho Command Center settings" block (copied from
   `~/.claude/CLAUDE.md` at install) as a marked block to `~/.codex/AGENTS.md` (the rest of that file stays).
 - `agents/zcc-task-worker.toml` and `agents/zcc-reviewer.toml`: the `zcc-task-worker` subagent that does each task
-  and the `zcc-reviewer` QA subagent (read-only by its rule: a subagent keeps the parent's sandbox).
+  (subagent option) and the `zcc-reviewer` fresh reader a task session starts at the end (read-only by its rule: a
+  subagent keeps the parent's sandbox).
 - The same three hooks, in `~/.codex/hooks.json`.
 
 ```powershell
@@ -206,8 +209,8 @@ Before 3.0.0, task work in Antigravity and Codex ran as subagents of the one Com
 result flowed through Command Center's chat, which then re-read them on every turn. 3.0.0 makes task chats the
 default everywhere (you open them with the start line). Subagents stay available with the project rule
 `Task chats: subagents`: Command Center briefs each task and starts it as a subagent (`task-worker` /
-`zcc-task-worker`), shows you its plan with choices, quotes your go to it and does the Zoho start transition; QA is
-its own subagent (`wp-qa` / `zcc-reviewer`). The 11 hard rules are the same in every tool, from one source
+`zcc-task-worker`), shows you its plan with choices, quotes your go to it and does the task's Zoho steps (start
+transition, comment, Request Review); QA is its own subagent (`wp-qa` / `zcc-reviewer`). The 11 hard rules are the same in every tool, from one source
 (`shared/hard-rules.md`, written into all copies by `python shared/hard_rules.py --write`).
 
 ## Use it in T3 Code
@@ -364,13 +367,14 @@ Then open a new chat.
    local, asks which access exists (local site, WP admin, cPanel, SSH or WP-CLI; you sign in yourself, so no
    passwords are needed), writes the brief, adds the board row and gives the task its own chat: in the Claude app it
    starts it; elsewhere it gives you the start line. Say "send it to X" to override.
-3. Talk to the task chat directly: read its plan (in the chat, with numbered options), answer its questions, say
+3. Talk to the task tab directly: read its plan (in the chat, with numbered options), answer its questions, say
    **go** there. At the go it moves the Zoho task to development.
-4. When the work is done, the task chat starts its QA chat and fixes what QA finds until QA finds nothing, then
-   reports DONE to Command Center. Zoho tasks: Command Center shows you the short comment draft with the tags and the
-   status steps; say OK, and it posts the comment, moves the status to review, then closes the tabs and archives the
-   task and QA chats without asking. Other tasks: it gives you a reply or report draft to send. Say "board" for where
-   everything is, "EOD" for the day's summary, and clear Command Center whenever it gets long.
+4. The tab builds and tests, and an M or L task ends with a fresh reader that checks everything again until it finds
+   nothing. Then the tab shows you the short Zoho comment draft with the tags, the status steps and any client email;
+   say **OK post** there, and it posts, moves the status to review, closes its browser tabs and updates its board line.
+   Other tasks: it gives you a reply or report draft to send. At 80% context it saves and gives you the line for a new
+   tab. Back in Command Center: "board" for where everything is, "EOD" for the day's summary, a new task for a new tab;
+   clear it whenever it gets long.
 
 ## Update
 

@@ -31,7 +31,7 @@ class EffortByNeedTest(unittest.TestCase):
         for words in ("**Command Center: high, always** (mandatory: it decides)",
                       "**Task chats and subagents: medium by default.**",
                       "any change to a live site, Zoho or a client document, anything hard to undo, an L task after "
-                      "its go, QA and review chats",
+                      "its go, the fresh reader and review chats",
                       "**Max for a plan that needs deep judgement** (unchanged)",
                       "the lead picks high for the Command Center chat"):
             self.assertIn(words, text)

@@ -27,7 +27,11 @@ CHANGED = ("**High by default, max for a plan that needs it**", "**Don't complic
            "In `references/command-center.md`: steps 1 to 7", "Also bring `notes.md` up to date",
            "**In the Claude desktop app:**", "A new task from Command Center: finish or park",
            "Keep your own log in `tasks/<TASK-ID>/notes.md`", "Never post in Zoho or change task status",
-           "Done: send Command Center a handover", "**A QA chat** (Command Center step 5")
+           "Done: send Command Center a handover", "**A QA chat** (Command Center step 5",
+           # 3.0.0 re-plan 2: the task tab does everything; Command Center is the front desk.
+           "A read-only QA or helper chat may use", "**The next-step box only for a new decision**",
+           "**Task talk happens in the task chat;", "Browser tabs: never close a tab",
+           "The lead says \"use max\" here: tell Command Center")
 
 
 def norm(text):

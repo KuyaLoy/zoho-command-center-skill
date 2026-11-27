@@ -12,7 +12,7 @@ board = load_module("board", "skills/zoho-command-center/scripts/board.py")
 tb = load_module("takeover_brief_lean", "skills/zoho-command-center/scripts/takeover_brief.py")
 SKILL_DIR = os.path.join(REPO, "skills", "zoho-command-center")
 REF = os.path.join(SKILL_DIR, "references")
-START = ("Task <ID>. Load the zoho-command-center skill (Worker rules). Read ai-handoff-summary.md and "
+START = ("<ID> <short title>. Load the zoho-command-center skill (Worker rules). Read ai-handoff-summary.md and "
          "tasks/<ID>/brief.md. Plan first, show it in the chat, wait for my go.")
 
 HANDOFF = """# Handoff: example-shop
@@ -179,38 +179,68 @@ class SetArchiveShowTest(unittest.TestCase):
         self.assertTrue(any("ABC1-T7 Shipping: IMPLEMENTING" in l for l in lines), lines)
 
 
-class StopRoutingTest(unittest.TestCase):
-    def test_worker_rules_route_stops_to_the_board(self):
-        skill = flat(os.path.join(SKILL_DIR, "SKILL.md"))
-        self.assertIn("**Stops go to the board**", skill)
-        self.assertIn("Message Command Center (tool map) only for DONE (after QA 0), BLOCKED, QA STUCK, CHECKPOINT, "
-                      "PAUSED and anything that needs Zoho", skill)
-        self.assertIn("PLAN READY, WAITING, PART DONE and questions stay in this chat and on the board", skill)
-        self.assertNotIn("**Talk to Command Center directly at each milestone**", skill)
+class TaskTabDoesEverythingTest(unittest.TestCase):
+    """Re-plan 2 (the lead's model, 27 Nov 2026): the task tab does the whole task; Command Center is the front desk."""
 
-    def test_command_center_is_woken_only_when_needed(self):
+    def test_worker_rules_route_stops_to_the_board_only(self):
+        skill = flat(os.path.join(SKILL_DIR, "SKILL.md"))
+        self.assertIn("**Stops go to the board** (3.0.0; Classic: every stop to Command Center, classic.md), never to "
+                      "Command Center", skill)
+        self.assertIn("**Everything about a task happens in its task tab**", skill)
+        self.assertNotIn("**Talk to Command Center directly at each milestone**", skill)
+        self.assertNotIn("EFFORT: <TASK-ID>", skill)
+
+    def test_command_center_is_the_front_desk(self):
         cc = flat(os.path.join(REF, "command-center.md"))
-        for words in ("**Stateless and short-lived**", "**Woken only when needed**", "**Wake notes off**",
-                      "board.py show", "board.py migrate", "board.py archive", "the lead may clear"):
-            self.assertIn(words.replace("the lead may clear", "The lead may clear"), cc)
+        for words in ("You are the front desk", "**Stateless and short-lived**", "board.py show", "board.py migrate",
+                      "board.py archive", "The lead may clear this chat", "**Catch up from the board**",
+                      "4. **The plan and the go happen in the task tab**", "5. **QA happens in the task tab**",
+                      "6. **The close-out happens in the task tab**", "Task tabs never message you"):
+            self.assertIn(words, cc)
         self.assertNotIn("Move to a fresh chat at milestones; never clear yourself", cc)
         start = [l for l in load(os.path.join(REF, "tool-map.md")).splitlines()
                  if l.startswith("| Start a task, QA or review chat")][0]
         self.assertIn("wake_when_done false", start)
 
-    def test_start_transition_is_the_task_chats(self):
+    def test_close_out_is_the_tabs(self):
+        co = flat(os.path.join(REF, "close-out.md"))
+        for words in ('"OK post"', "Request Review", "A client email", "CC: @<name>", "## Zoho comment posted",
+                      "Close your browser tabs", "`board.py eod`"):
+            self.assertIn(words, co)
         rules = flat(os.path.join(REPO, "shared", "hard-rules.md"))
-        self.assertIn("the start transition at the go by the task chat (Classic, subagents: Command Center)", rules)
-        self.assertIn("Comments and Request Review only on the lead's OK", rules)
-        talk = load(os.path.join(REF, "how-we-talk.md"))
-        self.assertIn("## The start transition", talk)
-        self.assertIn('"EFFORT: <TASK-ID>', flat(os.path.join(SKILL_DIR, "SKILL.md")))
+        self.assertIn("Comments, status changes and client emails only on the lead's OK typed in that task's tab, by "
+                      "that tab", rules)
+        self.assertIn("## The start transition", load(os.path.join(REF, "how-we-talk.md")))
 
-    def test_qa_is_started_by_the_task_chat(self):
+    def test_fresh_reader_qa(self):
         qa = flat(os.path.join(REF, "qa-chat.md"))
-        for words in ("**Start QA yourself**", "**The QA brief** (template; Command Center's brief.md stays the scope",
-                      "Checks required: visual", "QA 0: send Command Center DONE"):
+        for words in ("**M and L: a fresh reader**", "`Agent`", "`zcc-reviewer`", "`wp-qa`", "**No subagents**",
+                      "QA thread rules", "Checks required: visual", "**Runs every check itself**"):
             self.assertIn(words, qa)
+        self.assertIn("fresh reader", flat(os.path.join(REPO, "shared", "hard-rules.md")))
+
+    def test_context_warning_60_80(self):
+        cw = flat(os.path.join(REF, "context-watch.md"))
+        for words in ("**60%:** one heads-up line", "**80%** (the lead's limit)",
+                      "⚠ Context 80%: checkpoint saved. Open a new tab and paste: Continue task <ID>: read "
+                      "tasks/<ID>/checkpoint.md and notes.md, then carry on.", "**No meter**",
+                      "**80% of the 5-hour limit:**", "**95% of the 5-hour or the weekly limit:**"):
+            self.assertIn(words, cw)
+        self.assertIn("at 80% context", flat(os.path.join(REPO, "shared", "hard-rules.md")))
+
+
+class EodTest(unittest.TestCase):
+    def test_eod_line_appended_under_log(self):
+        d = project()
+        self.assertTrue(run("eod", d, "ABC1-T7 Shipping: plan ready, M [verified: plan.md written]").startswith("OK eod"))
+        self.assertTrue(run("eod", d, "ABC1-T7 Shipping: in review [verified: status read back]").startswith("OK"))
+        files = os.listdir(os.path.join(d, "eod"))
+        self.assertEqual(len(files), 1)
+        text = load(os.path.join(d, "eod", files[0]))
+        self.assertIn("## Log", text)
+        self.assertRegex(text, r"\n- \d{2}:\d{2} ABC1-T7 Shipping: plan ready")
+        self.assertEqual(text.count("ABC1-T7 Shipping"), 2)
+        self.assertTrue(run("eod", d, "no tag here").startswith("FAIL"))
 
 
 class StartLineTest(unittest.TestCase):
@@ -228,8 +258,9 @@ class StartLineTest(unittest.TestCase):
         playbook = os.path.join(os.path.dirname(REPO), "tasks", "lean-cc", "task-playbook.html")
         if not os.path.exists(playbook):
             self.skipTest("the human guide lives outside the repo")
-        text = " ".join(re.sub(r"<[^>]+>", " ", load(playbook)).split())
-        self.assertIn(START, text.replace("&lt;", "<").replace("&gt;", ">"))
+        text = " ".join(re.sub(r"<[^>]+>", " ", load(playbook)).split()).replace("&lt;", "<").replace("&gt;", ">")
+        self.assertIn(START.split(" Plan first")[0], text)
+        self.assertIn("Continue task <ID>: read tasks/<ID>/checkpoint.md and notes.md, then carry on.", text)
 
     def test_tool_map_has_ide_and_t3(self):
         tm = load(os.path.join(REF, "tool-map.md"))

@@ -1,32 +1,44 @@
 # Context watch (task chat)
 
-Moved unchanged from SKILL.md in 2.11.0 to keep the skill light; SKILL.md says when to open each part.
+The task tab watches its own context and usage and warns the lead itself (3.0.0, the lead's rule, 27 Nov 2026;
+replaces the 17 Nov thresholds of 50% and 75% with a reset by Command Center, which Classic keeps: `classic.md`).
 
 ## Context watch (task chat)
 
-Why: a task chat that ran to 100% auto-compacted mid-work, lost track and broke a website. So we reset early, at a safe
-point, from a checkpoint on disk: the chat writes a checkpoint, Command Center clears it (an idle task chat it
-started; its own reset has rules of its own) and sends a resume message (other tools: the lead opens a new chat with
-that message).
-Auto-compact starts at about 97%.
+Why: a task chat that ran to 100% auto-compacted mid-work, lost track and broke a website. So the tab stops early, at a
+safe point, from a checkpoint on disk, and the lead carries on in a new tab. Auto-compact starts at about 97%.
 
-Thresholds (context % of the task chat; set 17 Nov 2026: a flat 50% cut work off mid-page, so finish the page first):
-- **Under 50%:** nothing to do: keep working. A chat checkpoints only at the threshold in force (the brief's or plan's,
-  else these) or when Command Center asks, never earlier "to have room for the next step" (learned 17 Nov 2026).
-- **50%:** finish the current page or unit of work (a page, a section, a plan step), then checkpoint and reset there.
-- **75%:** hard cap. Checkpoint and reset at the next safe point, even mid-page. Never continue past 80%.
-- **Fast growth** (10% or more in one turn, e.g. with a team of subagents): from 65%, don't wait for the page end.
+Thresholds (the tab's context %; read it before each step of the plan and after any big step, tool map):
+- **Under 60%:** keep working. Never checkpoint earlier "to have room for the next step" (learned 17 Nov 2026).
+- **60%:** one heads-up line to the lead, then keep working: "Context <n>%: I stop and save at 80%."
+- **80%** (the lead's limit): stop at the next safe point, write the checkpoint (below) and give the lead the exact
+  line. Never work on past 85%.
+- **Fast growth** (10% or more in one turn, e.g. with subagents): from 70%, stop at the next safe point.
 A safe point = no half-done edit, upload, import, migration or deploy; files saved; the site in a working state; and
-no subagent or teammate the chat started is still working (a clear wipes the chat's memory of them).
+no subagent the tab started is still working (a new tab knows nothing of them).
 
-**Worker (task chat):**
-- Check your own context % before starting each step of the plan and after any big step.
-- At your page end from 50% (at 75% at once, or when Command Center asks), write `tasks/<TASK-ID>/checkpoint.md`:
-  task ID and scope; the lead's go and instructions (quoted); done so far (with its checks.md line); current state
-  of files/site/DB (paths, URLs, backups); the exact next step; open questions; anything not yet verified.
-  First let your subagents reach a safe point (list their unfinished work). Facts only: unsure means "unverified".
-- Also bring `notes.md` and your board row (Phase CHECKPOINT) up to date, then send Command Center: "CHECKPOINT:
-  <TASK-ID> at <n>%, checkpoint written, safe to clear." and end your turn. Don't start new work after that line.
-  Outside the Claude app, also give the lead the start line plus "Resume from checkpoint.md." for a new chat.
-- Command Center answers "Continue, no reset" (it could not reset you): go on from your checkpoint in this chat and
-  checkpoint again at your next page end (at 75% at once).
+**No meter** (Antigravity, T3 Code, sometimes Claude Code in an IDE): warn at every phase end and whenever the chat is
+clearly long (many big outputs, a long build phase), and say it is approximate: "Context: no meter here, about <n>%
+(approximate)". A phase end is always a checkpoint there.
+
+**The checkpoint:**
+- Write `tasks/<TASK-ID>/checkpoint.md`: task ID and scope; the lead's go and instructions (quoted); done so far (with
+  its checks.md line); current state of files/site/DB (paths, URLs, backups); the exact next step; open questions;
+  anything not yet verified. First let your subagents reach a safe point (list their unfinished work). Facts only:
+  unsure means "unverified".
+- Bring `notes.md` and your board row (Phase CHECKPOINT, Next "continue in a new tab") up to date, then give the lead
+  this line, exactly, and end your turn (no new work after it):
+  `⚠ Context 80%: checkpoint saved. Open a new tab and paste: Continue task <ID>: read tasks/<ID>/checkpoint.md and notes.md, then carry on.`
+  (In Codex the pasted part starts with `$zoho-command-center `, in Antigravity with `/zoho-command-center `.)
+- The new tab (its first message is that line): load the zoho-command-center skill (Worker rules), read
+  checkpoint.md, notes.md and plan.md, re-check the real current state against checkpoint.md and report any
+  difference, then carry on from the next step. The lead's go quoted in notes.md still covers the plan. Name it
+  "<task>-2" (then -3) and put it in the board row's Chat cell.
+
+## Usage (5-hour and weekly limits)
+
+- **80% of the 5-hour limit:** one heads-up line to the lead ("5-hour usage <n>%: I stop and save at 95%").
+- **95% of the 5-hour or the weekly limit:** stop at the next safe point, save the same way (checkpoint.md, notes.md,
+  the board row PAUSED with the reset time), and tell the lead in one line; carry on when he says so after the reset.
+  A project the lead tells "don't stop" (quoted and dated in its handoff.md rules) runs on to 100%.
+- No usage meter in the tool: ask the lead for the level at the start and before heavy runs (a build, a full check).

@@ -14,14 +14,14 @@ Moved unchanged from SKILL.md in 2.11.0 to keep the skill light; SKILL.md says w
   names it), never one an AI drives (an extension or an MCP): it gets scored as a bot and the form fails at the spam
   check, even for the lead's own clicks (learned 9 Nov 2026). Never get around a CAPTCHA.
 - Browser tabs: never close a tab you opened for a task (Zoho task, WorkDrive, WP admin, cPanel, pages you checked)
-  while the task is open, whatever the browser tools' default. Once the task is in review, Command Center closes its
-  tabs and has the task chat close its own, without asking (step 6; learned 12 and 18 Nov 2026). Task chats close tabs
-  only when told. Tabs out of reach: name them.
+  while the task is open, whatever the browser tools' default. At the close-out the task tab closes the tabs it
+  opened, without asking (close-out.md; learned 12 and 18 Nov 2026). Tabs out of reach: name them.
 - Handoff files at the project root (`handoff.md`, `ai-handoff-summary.md`) follow the user's handoff rules. Without
-  such rules: `handoff.md` is the full log (Goal, Current State, Task chats, Changes Made, Failed Attempts, Next Steps;
-  dated entries) and `ai-handoff-summary.md` is a short brief of at most 60 lines for the next chat. No secrets in
-  either. Command Center is their only writer once task chats exist; workers log in their own task folder. The board
-  (`board.md`, 3.0.0) is the one shared root file: each task chat changes only its own row, with `board.py set`.
+  such rules: `handoff.md` is the full log (Goal, Current State, Task chats, Changes Made, Failed Attempts, Next
+  Steps; dated entries) and `ai-handoff-summary.md` is a short brief of at most 60 lines for the next chat. No secrets
+  in either. Command Center is their only writer once task chats exist; workers log in their own task folder. The
+  board (`board.md`, 3.0.0) is the one shared root file: each task tab changes only its own row (`board.py set`) and
+  adds its own EOD lines (`board.py eod`).
 
 ## No cPanel: careful mode
 

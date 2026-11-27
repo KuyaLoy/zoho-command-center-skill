@@ -79,10 +79,10 @@ class QaRunsItsOwnChecksTest(unittest.TestCase):
             self.assertIn("runs every check itself; Command Center never runs QA checks", rule, rel)
 
     def test_step_5_and_the_qa_brief_say_how(self):
-        text = " ".join(load(os.path.join(REPO, "skills", "zoho-command-center", "references",
-                                          "command-center.md")).split())
+        ref = os.path.join(REPO, "skills", "zoho-command-center", "references")
+        text = " ".join((load(os.path.join(ref, "command-center.md")) + load(os.path.join(ref, "qa-chat.md"))).split())
         for words in ("full-page screenshots", "one scroll has triggered the reveals", "LCP above 2.5 s",
-                      "Command Center never runs QA checks", "you read its result, never run its checks"):
+                      "Command Center never runs QA checks", "**Runs every check itself**"):  # 3.0.0: qa-chat.md
             self.assertIn(words, text)
         qa = " ".join(load(os.path.join(REPO, "antigravity", "agents", "wp-qa.md")).split())
         self.assertIn("You run every check yourself", qa)

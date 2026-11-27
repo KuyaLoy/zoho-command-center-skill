@@ -5,8 +5,9 @@
     python board.py set <project> <TASK-ID> --set "Phase=PLAN READY" --set "Waiting on=lead go" --set "Next=go"
     python board.py set <project> <TASK-ID> --row "| <TASK-ID> ... |"   add the row, or replace it whole
     python board.py archive <project> <TASK-ID>     move the row to handoff-archive.md "## Task chats (archived)"
+    python board.py eod <project> "<TASK-ID> <title>: <what> [verified: how]"   one line in eod/<today>.md
 
-A task chat changes only its own row; Command Center owns the rest of the file. "Updated" is set from the clock on
+A task chat changes only its own row and adds its own EOD lines; Command Center owns the rest of the file. "Updated" is set from the clock on
 every set. A lock file (board.md.lock) keeps two chats from writing at once. Prints one line: "OK ..." or
 "FAIL ..." (exit 1, nothing written).
 """
@@ -285,6 +286,41 @@ def archive(root, task):
     return "OK board %s: %d row(s) moved to handoff-archive.md" % (task, len(rows))
 
 
+def tz_label():
+    off = datetime.datetime.now().astimezone().utcoffset()
+    mins = int(off.total_seconds() // 60) if off else 0
+    sign = "+" if mins >= 0 else "-"
+    h, m = divmod(abs(mins), 60)
+    return "UTC%s%d%s" % (sign, h, (":%02d" % m) if m else "")
+
+
+def eod(root, line):
+    """Append one EOD line (the handoff skill's eod.md format) to eod/<today>.md, under "## Log"."""
+    if not line.strip() or "\n" in line:
+        raise Fail("eod needs one line: \"<TASK-ID> <title>: <what> [verified: how]\"")
+    if "[verified" not in line and "[unverified" not in line:
+        raise Fail("an EOD line ends with [verified: how] or [unverified: why]")
+    stamp = datetime.datetime.now()
+    folder = os.path.join(root, "eod")
+    path = os.path.join(folder, stamp.strftime("%Y-%m-%d") + ".md")
+    entry = "- %s %s" % (stamp.strftime("%H:%M"), line.strip())
+    with Lock(root):
+        os.makedirs(folder, exist_ok=True)
+        text = read(path)
+        if text is None:
+            title = project_title(read(os.path.join(root, HANDOFF)))
+            text = "# EOD %s: %s\nTimezone: %s\n\n## Log\n" % (stamp.strftime("%Y-%m-%d"), title, tz_label())
+        span = find_section(text, "Log")
+        if not span:
+            text = text.rstrip("\n") + "\n\n## Log\n"
+            span = find_section(text, "Log")
+        part = text[span[0]:span[1]].rstrip("\n") + "\n" + entry + "\n"
+        rest = text[span[1]:]
+        text = text[:span[0]] + part + (("\n" + rest.lstrip("\n")) if rest.strip() else "")
+        write(path, text)
+    return "OK eod %s: %s" % (os.path.basename(path), entry)
+
+
 def show(root):
     text, span, lines, h = load_board(root)
     out = []
@@ -304,8 +340,8 @@ def show(root):
 
 
 def main(argv):
-    if len(argv) < 2 or argv[0] not in ("migrate", "show", "set", "archive"):
-        raise Fail("usage: board.py migrate|show|set|archive <project> ... (see the docstring)")
+    if len(argv) < 2 or argv[0] not in ("migrate", "show", "set", "archive", "eod"):
+        raise Fail("usage: board.py migrate|show|set|archive|eod <project> ... (see the docstring)")
     cmd, root, rest = argv[0], argv[1], argv[2:]
     if not os.path.isdir(root):
         raise Fail("no folder %s" % root)
@@ -313,6 +349,10 @@ def main(argv):
         return migrate(root, "--dry-run" in rest)
     if cmd == "show":
         return show(root)
+    if cmd == "eod":
+        if len(rest) != 1:
+            raise Fail("eod needs one quoted line")
+        return eod(root, rest[0])
     if not rest:
         raise Fail("%s needs a TASK-ID" % cmd)
     task, opts = rest[0], rest[1:]
