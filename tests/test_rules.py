@@ -73,7 +73,8 @@ class SubagentModeTest(unittest.TestCase):
                 self.assertIn(word, cell, (action, word))
         self.assertIn("## Subagent mode (option: Antigravity and Codex)", text)  # 3.0.0: no longer the default
         start = table_row(text, "Start a task tab")
-        for cell in start[1:6]:
+        self.assertTrue(start[1].startswith("one button, no paste line"), start[1][:60])  # 3.0.4: Claude app
+        for cell in start[2:6]:
             self.assertTrue(cell.startswith("the lead opens a new"), cell[:60])  # 3.0.0 re-plan 3
 
     def test_agent_names_match_the_rules(self):
@@ -86,7 +87,7 @@ class SubagentModeTest(unittest.TestCase):
 
     def test_command_center_step_2_and_skill_name_subagent_mode(self):
         cc = load(os.path.join(REF, "command-center.md"))
-        self.assertIn("**One start line, every tool**", cc)
+        self.assertIn("**One way to open the tab, never two**", cc)
         self.assertIn("Antigravity and Codex: subagent mode", load(os.path.join(REF, "classic.md")))
         skill = " ".join(load(os.path.join(REPO, "skills", "zoho-command-center", "SKILL.md")).split())
         self.assertIn("**Subagent option** (Antigravity and Codex", skill)

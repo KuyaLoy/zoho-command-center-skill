@@ -64,7 +64,7 @@ class TakeoverWaitsTest(unittest.TestCase):
 
     def test_refused_archive_gives_the_link_once(self):
         sec = flat(taking_over())
-        self.assertIn("Try once; not possible, refused or failed", sec)
+        self.assertIn("Try once. Refused or blocked", sec)
         self.assertIn("one line with the old chat's link so the lead archives it by hand. No retry.", sec)
         self.assertNotIn("nothing, silently", sec)
 

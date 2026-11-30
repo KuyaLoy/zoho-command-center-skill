@@ -30,6 +30,10 @@ clearly long (many big outputs, a long build phase), and say it is approximate: 
   this line, exactly, and end your turn (no new work after it):
   `⚠ Context 80%: checkpoint saved. Open a new tab and paste: Continue task <ID>: read tasks/<ID>/checkpoint.md and notes.md, then carry on.`
   (In Codex the pasted part starts with `$zoho-command-center `, in Antigravity with `/zoho-command-center `.)
+  **Claude desktop app** (3.0.4: one way per reply, never a button and a paste line together): instead of that line,
+  say "⚠ Context 80%: checkpoint saved." and give one button, [Open continuation tab]. On the click, start the new
+  tab with the pasted part ("Continue task <ID>: ...") as its first message and detach it to top level at once (tool
+  map: Continue in a new tab), give one line with its link and stop. Refused: the line above instead.
 - The new tab (its first message is that line): load the zoho-command-center skill (Worker rules), read checkpoint.md,
   notes.md and plan.md, re-check the real current state against checkpoint.md and report any difference, then carry on
   from the next step. The lead's go quoted in notes.md still covers the plan. On its first reply it names itself

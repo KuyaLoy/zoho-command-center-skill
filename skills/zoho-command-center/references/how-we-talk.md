@@ -23,6 +23,9 @@ Moved unchanged from SKILL.md in 2.11.0 to keep the skill light; SKILL.md says w
   Once the lead has confirmed a wait, a schedule or "later", turns end with the recap and the Next line only, no
   buttons, until something new needs a decision in Command Center itself (a new task, a blocker). A task tab asks its
   own decisions (the plan's go, "OK post") in its own box; in tools without one, numbered options.
+- **One way per reply, never both** (3.0.4, the lead, 30 Nov 2026: "basta wag redunt dunt"): a new chat to open (a
+  task tab, a continuation tab, a new Command Center) is offered either as a button or as a line to paste, never a
+  button and a paste line in the same reply. Claude app: the button (command-center.md step 2); other tools: the line.
 
 ## Stops, RUNNING and titles
 

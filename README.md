@@ -9,8 +9,9 @@ terminal), Codex, Antigravity and T3 Code:
   folder per task. No chat has to stay open long or hold everything.
 - **One Command Center chat per project is the front desk.** It takes each task in (a Zoho link, or the requester's
   message you paste), asks you everything only you know in one numbered list (live or local, access but never a
-  password, the build skill, deadline, anything unclear), then writes the brief and gives you one start line. You open
-  the task's tab yourself, in every tool, and paste it; the tab names itself "<TASK-ID> <short title>". It keeps the
+  password, the build skill, deadline, anything unclear), then writes the brief and offers the task's tab one way,
+  never two: in the Claude app one button ([Open it]) that opens it as a normal top-level chat in the project folder;
+  in other tools one start line you paste into a new chat. The tab names itself "<TASK-ID> <short title>". It keeps the
   board and answers "where is everything". It is never woken by the task tabs and holds nothing only in its chat, so
   you can clear it any time: it starts again from the summary and the board.
 - **One task tab does the whole task.** You talk to it directly: its plan (with numbered options), your go, the
@@ -47,7 +48,9 @@ terminal), Codex, Antigravity and T3 Code:
   reads only the summary, the board, the holder line and each open task's Zoho page (status, assignee, new comments),
   gives a short brief (your tasks: what was done last and any new request; tasks now assigned to someone else: closed
   for us) with numbered options (re-check files and site, migrate an old board, web-block the board files), archives
-  the old Command Center once by itself (refused: one line with its link) and waits for your command. At
+  the old Command Center once by itself (refused: one [Archive old Command Center] button in the Claude app, else one
+  line with its link) and waits for your command. "take over and archive old" also works. In the Claude app, the
+  continuation tab and the new Command Center open from one button too, never a button and a paste line together. At
   most 2 tabs work at once; a heads-up at 80% of the 5-hour usage limit, a stop and save at 95% (and at 95% of the
   weekly limit, unless a project says "don't stop").
 - **Builds** run in one task chat with a conversion skill (figma-to-wordpress or convert-to-wordpress);
@@ -63,8 +66,8 @@ It came out of daily use on more than 20 client projects; the rules carry the le
 
 ## Requirements
 
-- The **Claude desktop app, Code tab**: the full workflow, with buttons, artifacts and a context meter; you open
-  Command Center and each task tab as separate chats (task tabs are not linked to Command Center).
+- The **Claude desktop app, Code tab**: the full workflow, with buttons, artifacts and a context meter; each task tab
+  opens from one button as its own top-level chat (not nested under or linked to Command Center).
 - **Antigravity**: Antigravity mode, with the setup below (Use it in Antigravity): you open each task chat as a
   conversation with the start line.
 - **Codex**: Codex mode, with the setup below (Use it in Codex): task chats are sessions or threads you open with
@@ -74,9 +77,10 @@ It came out of daily use on more than 20 client projects; the rules carry the le
   others): start-line mode. Each task keeps its folder, you open task chats with one line, and stops go on the board
   and into the task's notes. `references/tool-map.md` lists each action and what to do there.
 
-**The start line** Command Center gives you for each task comes as "Open a new chat at <medium|high|max> and paste:"
-(a plan at max adds "After the go: set <high|medium>"). Open a new chat in the project folder at that effort and paste
-it (in Codex start it with `$zoho-command-center `, in Antigravity with `/zoho-command-center `):
+**The start line** (every tool but the Claude app, or there when you ask for it) comes as "Open a new chat at
+<medium|high|max> and paste:" (a plan at max adds "After the go: set <high|medium>"). Open a new chat in the project
+folder at that effort and paste it (in Codex start it with `$zoho-command-center `, in Antigravity with
+`/zoho-command-center `):
 
 ```
 <ID> <short title>. Load the zoho-command-center skill (Worker rules). Read ai-handoff-summary.md and tasks/<ID>/brief.md. Plan first, show it in the chat, wait for my go.
@@ -374,8 +378,10 @@ Then open a new chat.
 2. Paste a task: a Zoho task link, or the requester's message. Command Center sizes it (S, M or L), decides live or
    local, asks you everything it needs in one numbered list (access: local site, WP admin, cPanel, SSH or WP-CLI; you
    sign in yourself, so no passwords are needed; the build skill; deadline; anything unclear), then writes the brief,
-   adds the board row and gives you the start line with its effort. Open a new chat in the project folder at that
-   effort and paste it; the tab names itself. Say "send it to X" to override.
+   adds the board row and offers the tab one way: in the Claude app click [Open it] (no paste line); elsewhere it
+   gives you the start line with its effort, and you open a new chat in the project folder at that effort and paste
+   it. The tab names itself.
+   Say "send it to X" to override.
 3. Talk to the task tab directly: read its plan (in the chat, with numbered options), answer its questions, say
    **go** there. At the go it moves the Zoho task to development.
 4. The tab builds and tests, and an M or L task ends with a fresh reader that checks everything again until it finds

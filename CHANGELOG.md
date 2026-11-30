@@ -5,6 +5,43 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [3.0.4] - 2026-11-30
+
+Buttons only in the Claude app, one way per reply (the lead, 30 Nov 2026: in a project, Command Center printed the
+start line AND an "open it" button, and the tab the button opened sat nested under Command Center; "walang masama if
+button or prompt copy paste style basta wag redunt dunt"). Also at that takeover, auto mode blocked the automatic
+archive of the old Command Center until the lead typed it himself. Codex, Antigravity, T3 and Classic are unchanged.
+
+### Changed
+
+- `command-center.md` step 2: "One start line, every tool" becomes "One way to open the tab, never two". Claude app
+  (Lean): the next-step box asks "Open the <ID> tab now?" with [Open it] [Not now], with no start line in the reply.
+  On "Open it" Command Center starts the chat and detaches it to top level at once (a normal chat in the project
+  folder: not nested, not archived with Command Center, no wake notes), then gives one line with its link. The start
+  line only when the lead asks for it, or as the fallback when the start or the detach is refused. A follow-up whose
+  tab is gone or full is offered the same way. Every other tool: the start line with its effort, as before.
+- Command Center full at 80%, Claude app: "Command Center is full: files are current." and one button [Open new
+  Command Center], which starts a chat whose first message is "take over" and detaches it. Other tools: the line.
+- `context-watch.md`: a task tab at 80% in the Claude app gives one button [Open continuation tab] instead of the
+  paste line; it starts the "Continue task <ID>" chat, detaches it, gives its link and stops. Refused: the line.
+- Takeover archive: the call's reason quotes the lead's own takeover words and, when his settings have one, the line
+  that a takeover archives the old chat too (never words he did not type). Refused or blocked: in the Claude app one
+  [Archive old Command Center] button (the click is the lead's word: archive once); that fails too, or another tool:
+  one line with the link, no retry. Whether auto mode needs the click is the app's call. "take over and archive old"
+  is accepted as a takeover phrase that also asks for the archive.
+- `how-we-talk.md`: new rule "One way per reply, never both": a new chat to open is a button or a line to paste,
+  never both in one reply.
+- `tool-map.md`: the start-line note and the Claude-app cells of Start a task tab (`start_session`, then
+  `detach_session` on the new id), Set a chat's effort, Continue in a new tab, Replace Command Center, Archive or
+  revive and Take over.
+- SKILL.md: version 3.0.4; the front desk "opens the tab"; Lean mode "each task gets its own tab"; the Context watch
+  offers the new tab one way; the first reply line. 212 lines, 20912 bytes (3.0.3: 20928).
+- README: the Claude app opens task tabs, continuation tabs and a new Command Center from one button; the start line
+  for the other tools; the archive button and the new takeover phrase.
+- Tests: `tests/test_buttons_only.py` (start = `start_session` + `detach_session` with no paste line; no text allows a
+  button and a paste line together; the refused-archive button; other tools keep the start line); pinned 3.0.3
+  wordings updated in four test files.
+
 ## [3.0.3] - 2026-11-30
 
 Draft first, always (the lead, 30 Nov 2026: in a project, a lead's earlier "if task done comment and close please ok"

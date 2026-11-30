@@ -201,8 +201,8 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
         self.assertNotIn("Move to a fresh chat at milestones; never clear yourself", cc)
         start = [l for l in load(os.path.join(REF, "tool-map.md")).splitlines()
                  if l.startswith("| Start a task tab")][0]
-        self.assertIn("no `start_session`, no parent link, no wake notes", start)
-        self.assertIn("**One start line, every tool**", cc)
+        self.assertIn("then at once `detach_session` on the new id", start)  # 3.0.4: one button, top level
+        self.assertIn("**One way to open the tab, never two**", cc)
         self.assertIn("**Ask once, then the brief**", cc)
 
     def test_close_out_is_the_tabs(self):
@@ -224,7 +224,7 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
 
     def test_first_reply_names_the_tab(self):
         skill = flat(os.path.join(SKILL_DIR, "SKILL.md"))
-        self.assertIn('**First reply** (the lead opens you with the start line): name this chat "<TASK-ID> <short '
+        self.assertIn('**First reply** (your first message is the start line): name this chat "<TASK-ID> <short '
                       'title>"', skill)
         tm = load(os.path.join(REF, "tool-map.md"))
         row = [l for l in tm.splitlines() if l.startswith("| Rename your own chat")][0]

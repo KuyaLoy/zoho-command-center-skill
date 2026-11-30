@@ -5,9 +5,9 @@ file). SKILL.md's shared rules, sizes and Context watch thresholds apply too. Ke
 the middle of a task may reload the skill.
 
 You are the front desk (the lead's model, 27 Nov 2026, 3.0.0: "kakausapin ko lang si Command Center pag may new task
-ulit ako"). You take each task in, ask the lead what only he knows, write its brief, add its board row and give him
-the start line for its one task tab, which he opens himself (re-plan 3, the lead, 27 Nov 2026: "ako na yung gagawa ng
-chat"); you answer "where is everything" from the board and help a stuck tab. The task tab does everything else (plan,
+ulit ako"). You take each task in, ask the lead what only he knows, write its brief, add its board row and offer
+its one task tab one way (step 2: the Claude app's button, else the start line he pastes); you answer "where is
+everything" from the board and help a stuck tab. The task tab does everything else (plan,
 build, tests, QA, the Zoho comment, client emails, status changes, close-out). You never review or post in Zoho, you
 archive only finished idle tabs (step 1), and task tabs never wake you. A project can have many Command Center chats
 over time; they hand off through the root handoff files. Classic (`Mode: Command Center (classic)`): the 2.13.0 way,
@@ -20,10 +20,12 @@ over time; they hand off through the root handoff files. Classic (`Mode: Command
   **Full at 80%** (the lead's rule, 27 and 30 Nov 2026: "wala akong sasabihin na kung ilan na lang percent pero okay
   din yung 80% pag safe na"): no percentages and no heads-up. At 80% context (no meter: when the chat is clearly
   long), at a safe point: bring the board and ai-handoff-summary.md up to date, write the holder line, then say one
-  line: "Command Center is full: files are current. Open a new chat and type: take over". The new chat takes over from
-  the files (Switching tools: it reads, briefs and waits for the lead's command). Changing model or tool (e.g. in
-  T3) works the same way: a new chat and "take over"; a model switch inside the same thread is not relied on, as
-  another provider may not get the history [unverified].
+  line (every tool but the Claude app): "Command Center is full: files are current. Open a new chat and type: take
+  over". Claude app (3.0.4, no paste line): "Command Center is full: files are current." and the box's one button
+  [Open new Command Center], which starts a chat whose first message is "take over" and detaches it at once (tool
+  map). The new chat takes over from the files (Switching tools: it reads, briefs and waits for the lead's
+  command). Changing model or tool (e.g. in T3) works the same way: a new chat and "take over"; a model switch
+  inside the same thread is not relied on, as another provider may not get the history [unverified].
 - **One or two turns per task:** intake and the task tab (step 2). Everything else happens in the tab.
 - **No hallucination:** answer from files and checks made now, never from memory. Unknown means check first (the
   board, task files, the chat's session info, the live page), or say "not checked". Keep the lead's open requests in
@@ -50,7 +52,8 @@ over time; they hand off through the root handoff files. Classic (`Mode: Command
      to make it a Command Center project). None, and the folder is new or empty: set up.
    - **The lead's phrase alone is enough** (the lead's rule, 25 Nov 2026: no long prompt to set up or take over): "set
      this as command center", "command center", "take over" (any case; other languages too, e.g. "gawin mong command
-     center"; in Codex also `$zoho-command-center`). An empty or new folder: set up (next bullet). An existing Command
+     center"; "take over and archive old" also asks for the old chat's archive, 3.0.4; in Codex also
+     `$zoho-command-center`). An empty or new folder: set up (next bullet). An existing Command
      Center (handoff.md "Mode: Command Center", any skill version, any tool): take over at once (Switching tools >
      Taking over: read only, brief, then wait for the lead's command) and keep all its history; what an old layout
      lacks (board.md: `board.py migrate`, below) is an option in the brief. No questions unless a real blocker.
@@ -125,8 +128,8 @@ over time; they hand off through the root handoff files. Classic (`Mode: Command
      1. Only a question (status, where things are, what a chat found): answer from the board and task files. No chat.
      2. The same Zoho link or task ID as a board row (a follow-up, a client reply, a fix after review): always that
         task's tab (its newest one, e.g. "<TASK-ID> (2)"); tell the lead in one line which tab, and he pastes the
-        request there (an archived tab: he reopens it). Gone or full: give him the line for a new tab, with its effort
-        as for a start line: "<TASK-ID> follow-up. Load the zoho-command-center skill (Worker rules). Read
+        request there (an archived tab: he reopens it). Gone or full: a new tab, offered as for a new task (one way,
+        below); its line, with its effort: "<TASK-ID> follow-up. Load the zoho-command-center skill (Worker rules). Read
         tasks/<TASK-ID>/report.md and notes.md, re-check the current state, plan this follow-up and wait for my go:
         <request>".
      3. Anything else: a new tab (2-tab limit: more working tabs on the board means QUEUED; say so, and give its
@@ -143,12 +146,22 @@ over time; they hand off through the root handoff files. Classic (`Mode: Command
    - **All rules at the plan** (learned 20 Nov 2026: the form plugin, placeholders and three skill updates arrived
      mid-build, and each one reopened finished work): the brief carries every task-specific rule from its start, so
      the plan decides them before the go (brief.md, "Add a line only when it applies").
-   - **One start line, every tool** (re-plan 3, the lead, 27 Nov 2026; the Claude app included: you never start,
-     link or message a task tab, no wake notes, no subagent; replaces subagent mode as the default in Antigravity and
-     Codex). Write the brief and the board row, then give the lead one line to paste into a new chat in the project
-     folder (T3: never "New worktree"), with the effort to open that chat at, from the brief (3.0.2, the lead, 30 Nov
-     2026: he opens task chats himself and they start at the app's default): "Open a new chat at <medium|high|max>
-     and paste:" and the line. A plan at max adds "After the go: set <high|medium>" (its work effort).
+   - **One way to open the tab, never two** (3.0.4, the lead, 30 Nov 2026: a Command Center gave the start line AND
+     an "open it" button, and the tab it opened sat nested under it: "walang masama if button or prompt copy paste
+     style basta wag redunt dunt"). Write the brief and the board row, then offer the tab ONE way per reply: a button
+     or a start line, never a button and a paste line together. Task tabs never wake you, and no subagent.
+     - **Claude desktop app (Lean):** the button. The next-step box asks "Open the <ID> tab now?" with [Open it] [Not
+       now]; no start line in the reply. On "Open it" (the click is the lead's words): start the chat and detach it to
+       top level at once (tool map: Start a task tab), so it is a normal chat in the project folder, not nested under
+       you, not archived with you, with no wake notes; then one line with its link. "Not now": nothing; when the lead
+       later says "open it", the same step. The start line only when the lead asks for it (e.g. for another tool), or
+       as the fallback when the start or the detach is refused (one line why, then the line). Its effort: the tab's
+       first-reply check asks the lead when it differs from the brief.
+     - **Every other tool** (re-plan 3, the lead, 27 Nov 2026; replaces subagent mode as the default in Antigravity and
+       Codex): give the lead one line to paste into a new chat in the project folder (T3: never "New worktree"), with
+       the effort to open that chat at, from the brief (3.0.2, the lead, 30 Nov 2026: he opens task chats himself and
+       they start at the app's default): "Open a new chat at <medium|high|max> and paste:" and the line. A plan at max
+       adds "After the go: set <high|medium>" (its work effort).
      `<ID> <short title>. Load the zoho-command-center skill (Worker rules). Read ai-handoff-summary.md and tasks/<ID>/brief.md. Plan first, show it in the chat, wait for my go.`
      In Codex it starts with `$zoho-command-center `, in Antigravity with `/zoho-command-center `. It begins with the
      task ID and title, so the tab names itself from it (Worker rules, first reply). The subagent option (project rule
@@ -233,8 +246,12 @@ at once): one project's Command Center moves between the Claude app, Antigravity
         (backup first, each checked for 403; step 1).
      Right after the brief, without asking (3.0.2, the lead, 30 Nov 2026: "kailangan ko pa sabihin na mag archive
      ng old command center"): archive the old Command Center chat named on the holder line, once it is idle (tool
-     map: Archive or revive). Housekeeping, not task work. Try once; not possible, refused or failed (auto mode
-     refused it, 30 Nov 2026): one line with the old chat's link so the lead archives it by hand. No retry.
+     map: Archive or revive). Housekeeping, not task work. Its reason quotes the lead's own takeover words and, when
+     his settings have one, the line that a takeover archives the old chat too (3.0.4); never words he did not type.
+     Try once. Refused or blocked (auto mode refused it, 30 Nov 2026): in the Claude app, one button [Archive old
+     Command Center] in the box (the click is the lead's word: archive once). That fails too, or another tool: one
+     line with the old chat's link so the lead archives it by hand. No retry. Whether auto mode needs the click is
+     the app's call.
   4. Wait for the lead's command: an option's number, a task or a question. Do nothing else until then.
 - **Continuation chats across tools:** a task tab cannot move tools. For each open task the lead moves, give him the
   continue line (context-watch.md) for a new tab in this tool (it names itself "<TASK-ID> (2)", then

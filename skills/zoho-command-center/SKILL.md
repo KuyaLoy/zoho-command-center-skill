@@ -6,7 +6,7 @@ license: MIT
 
 # Zoho Command Center
 
-Version: 3.0.3
+Version: 3.0.4
 
 The lead runs work by task: Zoho tasks (in the portal named in the settings) and any other task (a client message,
 BugHerd, Slack, the lead's own idea). A Command Center project has two roles: first decide which is yours.
@@ -49,12 +49,12 @@ Command Center sizes every task when it arrives and puts the size in the brief. 
 ## Which role am I?
 - **Worker (task chat):** your opening brief (or the latest brief from Command Center) names your one task: a Zoho
   task number (e.g. "ABC1-T8") or a short name (e.g. "SHIPPING-ERROR"). Follow "Worker rules": your tab does the whole
-  task, Zoho close-out included; never act as Command Center or start task chats. Helper and review chats follow them.
-- **Command Center:** anything else in a Command Center project: the front desk (intake, brief, start line, board).
+  task, Zoho close-out included; never act as Command Center. Helper and review chats follow them.
+- **Command Center:** anything else in a Command Center project: the front desk (intake, brief, open the tab, board).
   Open the command-center.md step you run and your tool's part of the tool map (Files), at start and after any reload,
   compact or new chat (a reload of SKILL.md alone is not one for Command Center); follow them too. One Command Center
   at a time, in any tool: the one the lead works with (handoff.md records it; command-center.md, Switching tools).
-- **Mode** (handoff.md's project rules): `Mode: Command Center` is Lean (3.0.0): the lead opens each task tab, which
+- **Mode** (handoff.md's project rules): `Mode: Command Center` is Lean (3.0.0): each task gets its own tab, which
   does everything. `Mode: Command Center (classic)`: 2.13.0's way, `references/classic.md`.
 - **A running task keeps its rules:** its brief and plan win over this skill's defaults, so a skill reload or a new
   version mid-task changes nothing for that task. New rules apply from its next task, or, on the lead's word, from the
@@ -153,10 +153,10 @@ In `references/command-center.md`: steps 1 to 7 and Command Center's Context wat
 ## Context watch: never let a task chat hit auto-compact (learned 11 Nov 2026)
 Check your context % before each step of the plan and after any big step (tool map). At 60%: one heads-up line to
 the lead. At 80% (70% with fast growth): open `references/context-watch.md`, stop at a safe point, write the checkpoint
-and give the lead its exact line for a new tab. No meter: warn at every phase end (approximate).
+and offer the new tab one way (Claude app: a button). No meter: warn at every phase end (approximate).
 ## Worker rules (task chat)
 - **Your tool** (open your tool's column of `references/tool-map.md` once at start): how you read your context %.
-- **First reply** (the lead opens you with the start line): name this chat "<TASK-ID> <short title>" with your state
+- **First reply** (your first message is the start line): name this chat "<TASK-ID> <short title>" with your state
   prefix (a continue tab "<TASK-ID> (2)"; tool map: Rename your own chat; else your first line names it for the
   lead), put your tool and chat id in your board row's Chat cell, and check your effort against the brief's (or max
   on "use max"); it differs: ask the lead in one line to set it.

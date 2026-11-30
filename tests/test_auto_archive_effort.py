@@ -34,7 +34,7 @@ class AutoArchiveTest(unittest.TestCase):
         self.assertLess(sec.index("3. Report the takeover brief"), auto)
         self.assertLess(auto, sec.index("4. Wait for the lead's command"))
         for words in ("archive the old Command Center chat named on the holder line, once it is idle",
-                      "Housekeeping, not task work", "Try once; not possible, refused or failed",
+                      "Housekeeping, not task work", "Try once. Refused or blocked",
                       "one line with the old chat's link so the lead archives it by hand. No retry."):
             self.assertIn(words, sec[auto:])
         # Everything else at a takeover still waits for the lead.
@@ -56,7 +56,7 @@ class AutoArchiveTest(unittest.TestCase):
 class StartLineEffortTest(unittest.TestCase):
     def test_start_line_message_carries_an_effort(self):
         cc = flat(load(CC))
-        sec = cc[cc.index("**One start line, every tool**"):cc.index("**Brief** (the lead's rule")]
+        sec = cc[cc.index("**Every other tool**"):cc.index("**Brief** (the lead's rule")]
         self.assertIn('"Open a new chat at <medium|high|max> and paste:" and the line', sec)
         self.assertIn("with the effort to open that chat at, from the brief", sec)
         self.assertIn('A plan at max adds "After the go: set <high|medium>" (its work effort)', sec)
@@ -64,8 +64,8 @@ class StartLineEffortTest(unittest.TestCase):
 
     def test_follow_up_line_and_effort_rule(self):
         cc = flat(load(CC))
-        self.assertIn('Gone or full: give him the line for a new tab, with its effort as for a start line: '
-                      '"<TASK-ID> follow-up.', cc)
+        self.assertIn('Gone or full: a new tab, offered as for a new task (one way, below); its line, with its '
+                      'effort: "<TASK-ID> follow-up.', cc)
         self.assertIn("Put the level in the brief and with every start line you give (step 2)", cc)
         # The tab still checks its own effort on its first reply.
         self.assertIn("The tab checks its own level against the brief and asks the lead to set it", cc)
