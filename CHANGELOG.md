@@ -5,16 +5,16 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
-## [3.0.0] - 2026-12-11
+## [3.0.0] - 2026-11-30
 
 Lean Command Center: the task tab does the whole task, Command Center is the front desk (the lead, 27 Nov 2026:
 Command Center still used too much when several tasks ran at once; "lahat ng communication ko nandun na sa task tab
 ... kakausapin ko lang si Command Center pag may new task ulit ako"). The organisation stays (board, one task per tab,
 QA before every Zoho post, handoff files); the memory moves into files, and the flow is the same in the Claude app,
-Claude Code, Codex, Antigravity and T3 Code. Built on 27 Nov 2026; released when the lead switches over (11 Dec
-2026). Projects keep the 2.13.0 way with one project rule line: `Mode: Command Center (classic)`. One way in every
-tool, the Claude app included (the lead, 27 Nov 2026: "ako na yung gagawa ng chat"): Command Center asks once, writes
-the brief and gives a start line; the lead opens every task tab himself, and the tab names itself.
+Claude Code, Codex, Antigravity and T3 Code. Built from 27 to 30 Nov 2026; released on 30 Nov 2026 at the lead's word.
+Projects keep the 2.13.0 way with one project rule line: `Mode: Command Center (classic)`. One way in every tool, the
+Claude app included (the lead, 27 Nov 2026: "ako na yung gagawa ng chat"): Command Center asks once, writes the brief
+and gives a start line; the lead opens every task tab himself, and the tab names itself.
 
 ### Migration (existing projects)
 
