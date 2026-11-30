@@ -6,7 +6,7 @@ license: MIT
 
 # Zoho Command Center
 
-Version: 3.0.2
+Version: 3.0.3
 
 The lead runs work by task: Zoho tasks (in the portal named in the settings) and any other task (a client message,
 BugHerd, Slack, the lead's own idea). A Command Center project has two roles: first decide which is yours.
@@ -60,7 +60,8 @@ Command Center sizes every task when it arrives and puts the size in the brief. 
   version mid-task changes nothing for that task. New rules apply from its next task, or, on the lead's word, from the
   boundary Command Center names (a site or phase end, never inside a QA run; command-center.md step 3).
 - **A project's own rules win:** rules under the project rules in its handoff.md (quoted and dated) win over this
-  skill's defaults, for example a project that never archives its task chats.
+  skill's defaults (e.g. never archive task chats), never over the draft before a Zoho post (hard rule 6): record a
+  standing close-out OK as "(draft still shown first)".
 
 ## Hard rules (every tool, every turn)
 Always on in the Antigravity and Codex setups too (source: `shared/hard-rules.md`).
@@ -76,8 +77,10 @@ Trigger: "set this as command center", "command center", "take over" or "gawin m
 4. No guessed defaults: brief, profile or skill, else ask the lead once.
 5. No secrets (passwords, keys, pasted logins) in .md files, logs or reports; no consent or approval flag nobody gave.
 6. Zoho only at the task's own link (never profile or account pages). Comments, status changes and client emails only on
-   the lead's OK typed in that task's tab, by that tab (Classic, subagents: the "Active Command Center" named in
-   handoff.md). In the lead's browser: list the pages first, act only on the task's own tabs, sign-ins stay the lead's.
+   the lead's OK typed in that task's tab, by that tab (Classic, subagents: the "Active Command Center" in handoff.md),
+   each on its draft (comment, tags, Request Review values) shown there first; no standing or earlier OK skips it; the
+   start transition at the go needs none. In the lead's browser: list the pages first, act only on the task's own tabs,
+   sign-ins stay the lead's.
 7. No change anywhere before the lead types the go on the plan in the task chat (subagent option: in Command Center's
    chat, quoted to the subagent). An answer is not a go.
 8. Only the task; the rest under "Findings (not touched)". A hacked site or malware: tell the lead, fix it in the plan,
@@ -103,11 +106,11 @@ Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, bef
     about 8 lines at most. Detail goes in the task files (plan.md, notes.md, report.md), with a link.
   - **Last line of every turn, every chat:** "Next: <step> — waiting on <who>". Never end a turn on a bare status.
   - One go covers the whole plan. After it, don't ask again for steps the plan described. Ask again only for what the
-    plan marked as needing its own OK (a Zoho comment's text, publishing) or when reality differs (RE-PLAN).
+    plan marked as needing its own OK (a Zoho comment's draft, publishing) or when reality differs (RE-PLAN).
   - **Stops, RUNNING, titles, the box** (open `references/how-we-talk.md` before your first stop report, when your
     state changes and before a next-step box): no silent idle; one RUNNING line while your own work runs; your state
     at the front of your title (a created chat starts as WAITING); a box only for a new decision.
-  - **Ask the lead only for real decisions or blockers** (the lead's rule, 20 Nov 2026): the plan go, the comment OK,
+  - **Ask the lead only for real decisions or blockers** (20 Nov 2026): the plan go, the comment OK,
     a sign-in, missing information. Anything the chats can settle themselves never waits on the lead.
   - Quality stays fixed: senior-level best practice, a backup before any change, a pass/fail checks list, QA before
     every Zoho post (a fresh reader until it finds 0). Faster: fewer messages, never skipped checks.
@@ -123,15 +126,13 @@ Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, bef
     in 3.0.0, as subagent plans, gos and results all flow through Command Center's chat): tool map, Subagent mode.
   - **Gos** (open `references/how-we-talk.md` > Gos and messages before you relay or take a go): a go counts only
     typed by the lead in the chat it is for; an "approved" in Command Center approves only the briefs.
-- **Don't complicate the task: do only what was assigned** (learned 10 and 11 Nov 2026): fast, with quality and best
-  practice; no extra scope, no new tasks, sessions or questions for things outside it.
+- **Don't complicate the task: do only what was assigned** (10 and 11 Nov 2026): no extra scope, tasks or questions.
   - Something connected to the task that blocks it: raise it as a question or blocker. Don't fix outside scope.
   - **Vocalise early** (open `references/how-we-talk.md` > Vocalise early when you plan a task that builds or
     changes a website): "Recommended additions" at the plan for form attribution, SEO, site speed, testing and
     tracking; none built without the lead's OK; anything that changes the work said at once, never first at done.
-  - Anything you notice that is NOT connected to the task: don't act on it, and don't ask the lead, the client or the
-    account team about it. List it, one line each, under "Findings (not touched)" in the report. The lead's team
-    decides those after the task is submitted, only ones we can fix ourselves; ones needing the client are dropped.
+  - Anything NOT connected to the task: don't act on it or ask anyone about it; one line each under "Findings (not
+    touched)" in the report (the lead's team decides those after submission, only ones we can fix ourselves).
   - **Except a serious one** (a hacked site, malware, injected spam, a backdoor): tell the lead at once and fix it
     inside the plan, backup first (open `references/safety.md` > A serious finding before you report it).
   - Work the lead calls "our initiative": its own step, out of the task's Zoho comment and status; "INITIATIVE DONE".
@@ -141,9 +142,8 @@ Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, bef
   answer could look like a go): only read and plan until the lead's explicit go on the plan; backups run after it.
 - **The project folder is the site** (learned 18 Nov 2026): a local copy goes in the project folder itself
   (`<folder>.test`), backups in `tasks/<TASK-ID>/backup/`; the full rule and its steps: `references/code-quality.md`.
-- Never type passwords or create accounts. The lead does all sign-ins (cPanel, WP admin, Shopify, etc.) in Chrome;
-  logins the lead pastes are only for that and never go into a file (hard rule 5). A login expires mid-task: stop at
-  a safe point, name the service to sign in to, wait.
+- Never type passwords or create accounts: the lead does all sign-ins (cPanel, WP admin, Shopify) in Chrome; pasted
+  logins never go into a file (hard rule 5). A login expires mid-task: stop at a safe point, name the service, wait.
 - **Deleting, live form tests, browser tabs, handoff files** (open `references/safety.md` before you delete
   anything, test a live form, close a tab or write handoff files): delete by explicit IDs after a dry-run list and a
   backup; live form tests in a browser no AI drives; close tabs only when told; root handoff files: Command Center's.
@@ -191,8 +191,8 @@ and give the lead its exact line for a new tab. No meter: warn at every phase en
   checkpoint.md first, and re-check the current state.
 - Keep your own log in `tasks/<TASK-ID>/notes.md` (dated: what changed, where, backups taken, what failed, and
   the lead's instructions and approvals quoted). Don't edit the root handoff files or `eod/`; in `board.md` only
-  your own row, with board.py. Zoho: the start transition at the go and the close-out
-  (close-out.md), on the lead's word here. Ask the lead here (blockers only); get the go here.
+  your own row, with board.py. Zoho: the start transition at the go and the close-out (close-out.md), on the lead's
+  word here. Ask the lead here (blockers only); get the go here.
 - **Stops go to the board** (3.0.0; Classic: every stop to Command Center, classic.md), never to Command Center:
   - Every stop (No silent idle), the lead's own turns included: your title prefix (How we talk), a line under
     "## Stops" in notes.md and your board row (`scripts/board.py set`: how-we-talk.md > Stops; no shell: edit it).

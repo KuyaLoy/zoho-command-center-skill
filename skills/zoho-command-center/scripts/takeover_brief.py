@@ -7,6 +7,7 @@ handoff.md for an older or Classic layout), the newest files in eod/ and ai-hand
 Writes nothing. The brief is a draft from the files only, so the open tasks are marked "from the files, not
 re-checked": at a takeover Command Center then reads each open task's Zoho page (read only) and rewrites its line by
 the assigned developer (command-center.md, Taking over, step 3). Anything the files do not say is "unverified".
+A standing close-out OK under the project rules (3.0.3) adds one line: drafts are still shown first (hard rule 6).
 """
 import glob
 import os
@@ -15,6 +16,8 @@ import sys
 
 MAX_LINES = 10
 WIDTH = 118
+STANDING_OK = re.compile(r"\b(standing|blanket)\b.*\bOK\b|\bcomment and close\b|\bclose-?out OK\b", re.I)
+STANDING_LINE = "Standing close-out OK in the project rules: drafts are still shown first (hard rule 6)."
 
 
 def read(path):
@@ -90,6 +93,12 @@ def last_jobs(project, handoff):
     return out
 
 
+def standing_ok(handoff):
+    """True when a rule under the project rules records a standing or blanket close-out OK (3.0.3)."""
+    rules = section(handoff, "Project rules") or section(handoff, "Project Rules")
+    return any(STANDING_OK.search(b) for b in bullets(rules))
+
+
 def brief(project):
     handoff = read(os.path.join(project, "handoff.md"))
     summary = read(os.path.join(project, "ai-handoff-summary.md"))
@@ -103,6 +112,8 @@ def brief(project):
     lines = [short("Project: %s; site %s; mode %s; holder %s" % (
         name, site, mode.group(1).strip() if mode else "unverified",
         holder.group(1).strip() if holder else "none yet (write it)"))]
+    if standing_ok(handoff):
+        lines.append(STANDING_LINE)
     lines.append("Last jobs:")
     jobs = last_jobs(project, handoff)
     lines += [short("- %s %s" % j) for j in jobs] or ["- unverified (no eod/ files or Changes Made)"]

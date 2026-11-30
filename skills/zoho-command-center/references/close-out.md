@@ -19,9 +19,14 @@ step 6 (2.13.0), with the actor changed; Classic keeps it in Command Center (`cl
 
 ## The OK message (one message, in this tab)
 
-Never post, send or change a status without the lead's OK typed in this tab ("OK post"); a relayed or quoted OK is
-not one. Show the lead, in one message, opening with "QA 0 after <n> passes, <m> items fixed" (S: "every check
-Pass, no fresh reader") and what is verified vs not:
+**Draft first, always** (3.0.3; the lead, 30 Nov 2026, after a tab posted its comment and did Request Review with no
+draft, on a standing close-out OK recorded in a project's rules: the lead says what to change before anything is
+posted). Never post, send or change a status without the lead's OK typed in this tab ("OK post") on the draft shown
+here: the comment, the tags, the Request Review values and any email. A relayed or quoted OK is not one, and no
+standing, blanket or earlier OK skips the draft (e.g. "if task done comment and close please ok"): it only lets you
+go straight to the draft at QA 0 without first asking whether to prepare it. Only the start transition at the go
+needs no draft (status only). Show the lead, in one message, opening with "QA 0 after <n> passes, <m> items fixed"
+(S: "every check Pass, no fresh reader") and what is verified vs not:
 
 1. **The comment**, short (learned 18 Nov 2026: the first draft was twice the approved one), in this shape and nothing
    more: the greeting to the task people, who are exactly the tags ("Hi @Alex Example,"); one line on what is ready and
@@ -40,7 +45,8 @@ Pass, no fresh reader") and what is verified vs not:
    body, short, in the comment's shape. Sent through the tool's mail connector only on the OK; without one it is a
    draft for the lead to send.
 
-Ask: OK to post, who to add or remove, anything to add? Wait for the answer. **Any other source** (no Zoho task): the
+Ask: OK to post, who to add or remove, anything to add? Wait for the answer. Changes from the lead: show the new
+draft and wait again; post only the text that was OK'd. **Any other source** (no Zoho task): the
 reply or report for the lead to send (what we found, what we did, what they need to do); nothing in Zoho.
 
 ## After "OK post"
@@ -48,12 +54,12 @@ reply or report for the lead to send (what we found, what we did, what they need
 - **Post** with the agreed tags (type "@" + name in the Zoho editor and pick the person from the list, then check the
   mention rendered), at the task's own link only (hard rule 6). Read the comment back and save its exact text with the
   date and time in `tasks/<TASK-ID>/report.md` ("## Zoho comment posted").
-- **Status follows the work** (learned 9, 18 and 19 Nov 2026): the start transition was done at the go (how-we-talk.md
-  > The start transition); Request Review right after a hand-over comment is posted, from the OK message, without
-  asking again. Its dialog usually pre-fills the task's reviewer; when it doesn't, use the reviewer named in the task
-  or its last review (named in the OK message). Fill any other required field (e.g. Site URL, "Hosted by us"); a
-  mandatory comment field gets the text proposed in the OK message. Click Complete; read the status back (e.g.
-  "Review Implementation"). A task that still shows its waiting status: do the start transition first.
+- **Status follows the work** (learned 9, 18 and 19 Nov 2026): the start transition was done at the go (how-we-talk.md >
+  The start transition); Request Review right after a hand-over comment is posted, with the values in the OK'd draft,
+  without asking again. Its dialog usually pre-fills the task's reviewer; when it doesn't, use the reviewer named in the
+  task or its last review (named in the OK message). Fill any other required field (e.g. Site URL, "Hosted by us"); a
+  mandatory comment field gets the text proposed in the OK message. Click Complete; read the status back (e.g. "Review
+  Implementation"). A task that still shows its waiting status: do the start transition first.
 - **The email** (when the OK covered one): send it through the connector, or leave the draft for the lead; log it in
   notes.md.
 - **Close your browser tabs** for the task (Chrome tabs and any automation browser; tabs out of reach: name them), log

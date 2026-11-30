@@ -63,6 +63,9 @@ over time; they hand off through the root handoff files. Classic (`Mode: Command
      - Open now: each open task, its state and who it waits on (one line each; at a takeover by its assigned
        developer, Switching tools > Taking over, step 3).
      - Next: one line.
+     - A standing close-out OK under the project rules (e.g. "comment and close"): one more line, "Standing
+       close-out OK in the project rules: drafts are still shown first (hard rule 6)." (3.0.3). Record any new one
+       there as "(draft still shown first)".
      A script drafts it from the project's files, any tool: `python <this skill's folder>/scripts/takeover_brief.py
      <project folder>` (Python 3; it writes nothing). Below it, the numbered options (Switching tools, Taking over,
      step 3), then wait for the lead's command.

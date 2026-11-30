@@ -98,9 +98,9 @@ chat. A project can have many Command Center chats over time; they hand off thro
      it (costly, and a summary can mislead); no quote there means no go yet.
    - **"GO: <TASK-ID>" means status at the go** (the lead's rule, 19 Nov 2026: the team only saw the work once it was
      done; replaces "the lead's go starts the work, NOT the Zoho status"). It is not a stop to report. Check the quoted
-     go in its notes.md, then, for a Zoho task, click the start transition the task offers (standing permission):
-     usually "Start Development", sometimes "Start Development Edits" or a tracking one such as "+Start Installing
-     Tracking Codes"; read the real button, they differ by task type. On that page, re-check the task's comments
+     go in its notes.md, then, for a Zoho task, click the start transition the task offers (standing permission,
+     status only): usually "Start Development", sometimes "Start Development Edits" or a tracking one such as
+     "+Start Installing Tracking Codes"; read the real button, they differ by task type. On that page, re-check the task's comments
      (step 4). A chat that planned at max: set it to its work effort now (high for an L or live work, else medium),
      before its first work step (no approval needed), and confirm it from its session info. Its dialog may ask for the
      site or GitHub URL (use the site URL), Task Type and Web Task Type: fill them from the task and the project. Read
@@ -173,9 +173,9 @@ chat. A project can have many Command Center chats over time; they hand off thro
    REVIEW -> handoff.md's Current State and Next Steps -> one line to the lead.
    **Any other source:** QA 0 -> draft the reply or report for the lead to send (what we found, what we did, what
    they need to do), change nothing in Zoho -> close tabs and archive the same way.
-   - **The OK message (never post without the lead's OK; a relayed or quoted OK is not one).** One comment per task
-     hand-over, with everything in it, drafted after re-checking the task's comments (step 4). Show the lead, in one
-     message:
+   - **The OK message (never post without the lead's OK; a relayed or quoted OK is not one).** Draft first, always
+     (3.0.3): no standing, blanket or earlier OK skips the draft (close-out.md). One comment per task hand-over, with
+     everything in it, drafted after re-checking the task's comments (step 4). Show the lead, in one message:
      1. The comment, short (learned 18 Nov 2026: the first draft was twice the approved one), in this shape and
         nothing more: the greeting to the task people, who are exactly the tags ("Hi @Alex Example,"); one line on
         what is ready and where; the links (staging or live, with one line on how to open them, e.g. a magic link

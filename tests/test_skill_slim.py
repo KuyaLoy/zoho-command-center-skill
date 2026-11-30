@@ -14,7 +14,12 @@ SNAPSHOT = os.path.join(REPO, "tests", "data", "skill-2.10.2.md")
 # 2.11.2: the leads portal line says it applies only when the settings name one.
 # 2.12.0 (token diet): self-check wording removed; checks are the pass/fail list in checks.md.
 # 2.13.0 (effort by need): "high by default" replaced; two bullets shortened to keep SKILL.md no larger.
-CHANGED = ("**High by default, max for a plan that needs it**", "**Don't complicate the task: do only what was",
+# 3.0.3 (draft first): project rules never win over the draft, an OK to post answers a draft; three bullets shortened
+# to keep SKILL.md no larger.
+CHANGED = ("**A project's own rules win:**", "One go covers the whole plan.",
+           "**Ask the lead only for real decisions or blockers**", "A go, or an OK to post in Zoho, counts",
+           "Anything you notice that is NOT connected to the task",
+           "**High by default, max for a plan that needs it**", "**Don't complicate the task: do only what was",
            "Phase 2, work (high, also for every follow-up after the go)",
            "**Files** (beside this one)", "**Command Center:** anything else in a Command Center project.",
            "**Leads portal** (optional)", "Quality stays fixed:", "What we can fix on our side for the task",

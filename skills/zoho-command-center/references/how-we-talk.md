@@ -50,15 +50,15 @@ Moved unchanged from SKILL.md in 2.11.0 to keep the skill light; SKILL.md says w
 ## The start transition
 
 - **At the go, a Zoho task's own chat moves its status** (the lead's decision, 27 Nov 2026, 3.0.0; replaces Command
-  Center doing it at "GO: <TASK-ID>", 19 Nov 2026; Classic keeps that). Right after quoting the go in notes.md,
-  before the first work step: open the task by its own link (hard rule 6; in the lead's Chrome, list the pages
-  first), read it as text and the comments newer than the last check (something that changes the task: re-plan
-  before any work). Then click the start transition the task offers (standing permission, status only): usually
-  "Start Development", sometimes "Start Development Edits" or a tracking one such as "+Start Installing Tracking
-  Codes"; read the real button, they differ by task type. Its dialog may ask for the site or GitHub URL (the site
-  URL), Task Type and Web Task Type: fill them from the task and the project. Read the status back, log "status:
-  <status> at <time>; comments to <time>" in notes.md and set your board row (Source / status, Phase IMPLEMENTING).
-  Already in a development status (a re-plan's go): record only. Other sources: nothing to do.
+  Center doing it at "GO: <TASK-ID>", 19 Nov 2026; Classic keeps that). Right after quoting the go in notes.md, before
+  the first work step: open the task by its own link (hard rule 6; in the lead's Chrome, list the pages first), read it
+  as text and the comments newer than the last check (something that changes the task: re-plan before any work). Then
+  click the start transition the task offers (standing permission, status only, the one Zoho step with no draft):
+  usually "Start Development", sometimes "Start Development Edits" or a tracking one such as "+Start Installing Tracking
+  Codes"; read the real button, they differ by task type. Its dialog may ask for the site or GitHub URL (the site URL),
+  Task Type and Web Task Type: fill them from the task and the project. Read the status back, log "status: <status> at
+  <time>; comments to <time>" in notes.md and set your board row (Source / status, Phase IMPLEMENTING). Already in a
+  development status (a re-plan's go): record only. Other sources: nothing to do.
 - A tool that cannot drive the lead's Chrome (tool map): give the lead the task's link and the button name in one
   line and start the work; record the status when he says it is done.
 - Comments, Request Review and client emails: `references/close-out.md`. Blocked after the start: the status stays;
@@ -66,7 +66,8 @@ Moved unchanged from SKILL.md in 2.11.0 to keep the skill light; SKILL.md says w
 
 ## Gos and messages
 
-- A go, or an OK to post in Zoho, counts when the lead says it in that chat. A relayed or quoted go may be refused
+- A go, or an OK to post in Zoho, counts when the lead says it in that chat; an OK to post answers a draft shown
+  there (close-out.md: draft first, always; no standing or earlier OK skips it). A relayed or quoted go may be refused
   by the receiving chat's safety checks (learned 10 Nov 2026): then ask the lead in one line to say it there.
 - A button reply or "gave go" in Command Center is never a go for a task or a phase; an "approved" typed there
   approves only the briefs, never a task's plan (learned 24 Nov 2026).
@@ -125,6 +126,6 @@ Moved unchanged from SKILL.md in 2.11.0 to keep the skill light; SKILL.md says w
 
 ## Done and close-out
 
-- At QA 0, open `references/close-out.md` and follow it: the OK message in this tab, then on the lead's "OK post" the
-  Zoho comment, any client email, Request Review, your browser tabs closed, your board row and EOD line. The task is
-  done in this tab; a reviewer's or the client's reply later comes back here. Classic: classic.md.
+- At QA 0, open `references/close-out.md` and follow it: the OK message (the drafts) in this tab, then on the lead's "OK
+  post" the Zoho comment, any client email, Request Review, your browser tabs closed, your board row and EOD line. The
+  task is done in this tab; a reviewer's or the client's reply later comes back here. Classic: classic.md.

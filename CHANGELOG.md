@@ -5,6 +5,35 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [3.0.3] - 2026-11-30
+
+Draft first, always (the lead, 30 Nov 2026: in a project, a lead's earlier "if task done comment and close please ok"
+was recorded as a standing close-out OK, and a task tab later posted its Zoho comment and did Request Review at QA 0
+with no draft shown; he wants to say what to change before anything is posted). Nothing else changes.
+
+### Changed
+
+- Hard rule 6 (`shared/hard-rules.md`, regenerated into SKILL.md, the Antigravity rules and the Codex block): every
+  comment, status change and client email is done on its draft (comment, tags, Request Review values) shown first in
+  the task's tab; no standing or earlier OK skips it; the start transition at the go needs none (status only).
+- `close-out.md` The OK message: "Draft first, always". The lead's OK ("OK post") answers the draft shown in the tab
+  (comment, tags, Request Review values, any email). No standing, blanket or earlier OK skips the draft; a standing
+  close-out OK only lets the tab go straight to the draft at QA 0 without first asking whether to prepare it.
+  Changes from the lead: a new draft and wait again; post only the OK'd text. Request Review uses the OK'd values.
+- `how-we-talk.md`: an OK to post answers a draft shown in that chat; the start transition is the one Zoho step with
+  no draft; Done and close-out names the drafts. `classic.md` step 6 says the same for Classic Command Centers, and
+  its start transition is "status only" too.
+- `tool-map.md`: the client email row and the non-browser notes say the task tab always shows the draft and waits for
+  the lead's OK on it, whatever standing OK a project records.
+- SKILL.md "A project's own rules win": never over the draft before a Zoho post; a standing close-out OK is recorded
+  as "(draft still shown first)". Three bullets shortened so SKILL.md stays at 212 lines and no larger in bytes.
+- Takeover: a standing close-out OK under the project rules adds one line to the takeover brief, "Standing close-out
+  OK in the project rules: drafts are still shown first (hard rule 6)." (`command-center.md` step 1 and
+  `scripts/takeover_brief.py`).
+- Tests: `tests/test_draft_first.py` (rule 6 in every copy, the close-out draft, every post path names the draft, no
+  "standing" in the skill without "status only" or the draft, the takeover brief line). The hard-rules budget for the
+  Antigravity and Codex files goes from 2,700 to 2,800 bytes; the 2.10.2 snapshot test lists the reworded bullets.
+
 ## [3.0.2] - 2026-11-30
 
 Two small changes on top of 3.0.1 (the lead, 30 Nov 2026: "kailangan ko pa sabihin na mag archive ng old command
