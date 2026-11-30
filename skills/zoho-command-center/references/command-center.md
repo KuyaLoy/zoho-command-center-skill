@@ -107,9 +107,13 @@ over time; they hand off through the root handoff files. Classic (`Mode: Command
      [unverified]: try once; not possible (T3), refused or failed: do nothing and say nothing.
 2. **When a new task arrives** (a Zoho link, or anything else; no need for the lead to ask for a session):
    - **Read it.** Zoho: read the task in Chrome as text (ID, title, description, linked docs, status, owner, due date,
-     comments, attachments). Any other source (a client message, the requester's chat the lead pastes): quote it
-     verbatim at the top of `tasks/<NAME>/brief.md`, NAME a short uppercase slug (e.g. SHIPPING-ERROR). Only light
-     reading, enough to size it and write a good brief.
+     attachments) and then **every comment, oldest to newest** (the lead's rule, 30 Nov 2026: often the real details
+     are only in the comments). Open collapsed comments, "show more", older or paged comments and replies until none
+     is left, and note each file or link attached to a comment. Never stop at the description. Any other source (a
+     client message, the requester's chat the lead pastes): quote it verbatim at the top of `tasks/<NAME>/brief.md`,
+     NAME a short uppercase slug (e.g. SHIPPING-ERROR). Only light reading, enough to size it and write a good brief:
+     light means no site or code checks, never skipped comments. The brief's "From the comments" line (brief.md)
+     records what they add.
    - **Size it** (S, M or L, SKILL.md "Task size and effort").
       - **Ask once, then the brief** (the lead's rule, 27 Nov 2026: "itatanong niya lahat muna sa akin ... saka niya
      ako bibigyan ng prompt"): before the brief, ask the lead everything only he knows in ONE numbered list: live or

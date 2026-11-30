@@ -6,7 +6,7 @@ license: MIT
 
 # Zoho Command Center
 
-Version: 3.0.4
+Version: 3.0.5
 
 The lead runs work by task: Zoho tasks (in the portal named in the settings) and any other task (a client message,
 BugHerd, Slack, the lead's own idea). A Command Center project has two roles: first decide which is yours.
@@ -160,16 +160,16 @@ and offer the new tab one way (Claude app: a button). No meter: warn at every ph
   prefix (a continue tab "<TASK-ID> (2)"; tool map: Rename your own chat; else your first line names it for the
   lead), put your tool and chat id in your board row's Chat cell, and check your effort against the brief's (or max
   on "use max"); it differs: ask the lead in one line to set it.
-- Phase 1, plan, read-only (at the brief's effort, max on "use max"; below it: say so atop your report): investigate
-  by reading only (No change before the go), decide local vs live (a local copy that exists is outdated until shown
-  otherwise: code-quality.md), and plan at the size's length. Don't redo research the brief already gives. M and L:
-  `tasks/<TASK-ID>/plan.md` with approach, method, where the site goes (code-quality.md: the project folder is the
-  site), backup and rollback, the checks (the brief's pass/fail lines plus one per plan item), decisions taken
-  (defaults chosen), Recommended additions (Vocalise early) and real blockers only; L adds dry run and risks. S: about
-  5 lines, in your reply and in plan.md. Default to implementing the source doc verbatim. Report PLAN READY in this
-  chat, in every tool: at most 8 lines (what, where, backup, check, rollback; Recommended additions, blockers), then
-  the options as a numbered list and plan.md's path (the file is the record); ask for the go here; end your turn. S
-  work that only reads or checks: do it, DONE.
+- Phase 1, plan, read-only (at the brief's effort, max on "use max"; below it: say so atop your report): a Zoho task
+  first: read it again in full, the description and every comment oldest to newest (new ones follow the brief), and
+  the plan names what came from comments. Investigate by reading only (No change before the go), decide local vs live
+  (a local copy is outdated until shown otherwise: code-quality.md), plan at the size's length; don't redo the brief's
+  research. M and L: `tasks/<TASK-ID>/plan.md` with approach, method, where the site goes (code-quality.md: the
+  project folder is the site), backup and rollback, the checks (the brief's pass/fail lines plus one per plan item),
+  defaults chosen, Recommended additions (Vocalise early), real blockers only; L adds dry run and risks. S: about 5
+  lines, in your reply and plan.md. Default to the source doc verbatim. Report PLAN READY in this chat, in every tool:
+  at most 8 lines (what, where, backup, check, rollback; Recommended additions, blockers), the numbered options and
+  plan.md's path (the record); ask for the go here; end your turn. S work that only reads or checks: do it, DONE.
 - Phase 2, work (at the brief's effort, follow-ups too): every change, local or live, only after the lead's go on the
   plan in this chat (relayed: only in the subagent option). Quote the go verbatim in notes.md at once. Then, before
   your first step: a Zoho task's start transition (open `references/how-we-talk.md` > The start transition; Classic:
@@ -179,16 +179,14 @@ and offer the new tab one way (Claude app: a button). No meter: warn at every ph
 - **QA** (open `references/qa-chat.md` > The task chat's part when your work is done): S: its checks list; M and L end
   with a fresh reader (qa/brief.md from its template), fix every finding in one pass, re-check, until QA 0.
 - **Cheaper checks, with proof** (learned 19 and 24 Nov 2026: 80 to 200 calls per task chat; checks never run). The
-  pass/fail list in `tasks/<TASK-ID>/checks.md` (`references/brief.md`) is the check; no extra self-review. Use the
-  cheapest reliable check: curl, wp-cli, a script or a DOM query first; a browser only for what needs one (logged-in
-  screens, visual checks, forms), steps batched; screenshots only as visual proof. Evidence: hard rule 2, enforced by
-  the evidence gate (tool map).
+  pass/fail list in `tasks/<TASK-ID>/checks.md` (`references/brief.md`) is the check; no extra self-review. Cheapest
+  reliable check first (curl, wp-cli, a script, a DOM query); a browser only for what needs one (logged-in screens,
+  visual checks, forms), steps batched; screenshots only as visual proof. Evidence: hard rule 2 (evidence gate).
 - **Lean tool output** (27 Nov 2026): output over about 50 lines goes to a file in `tasks/<TASK-ID>/logs/`; the chat
   shows the result line and failures only. Compact flags first (`--porcelain`, `-q`, `--format=json --fields=...`);
   injected text: stable first, changing last.
-- A second task in this chat: finish or park the first (DONE, or only waiting on the lead), then Phase 1 in
-  `tasks/<NEW-ID>/`; the task ID in every milestone message. After a revive or a reset: read report.md, notes.md and
-  checkpoint.md first, and re-check the current state.
+- A second task here: finish or park the first (DONE, or only waiting on the lead), then Phase 1 in `tasks/<NEW-ID>/`;
+  the task ID in every milestone message. After a revive or reset: read report.md, notes.md, checkpoint.md, re-check.
 - Keep your own log in `tasks/<TASK-ID>/notes.md` (dated: what changed, where, backups taken, what failed, and
   the lead's instructions and approvals quoted). Don't edit the root handoff files or `eod/`; in `board.md` only
   your own row, with board.py. Zoho: the start transition at the go and the close-out (close-out.md), on the lead's

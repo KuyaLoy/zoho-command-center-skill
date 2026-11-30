@@ -14,19 +14,25 @@ title); the brief follows them. Write it in this shape:
 
 Task: <TASK-ID> <title>. Size <S|M|L>, effort <medium|high|max for the plan>. Site or repo: <where>.
 - Goal and why: <what and why, with the real numbers>.
+- From the comments: <date, author, "short quote"> each; the newest word wins. Or: Comments: none (read <time>).
 - Quality bar: <what good looks like: the source doc, an example, the measure>.
 - Tools and facts: <the build skill to load or none; links, docs; sign-ins the lead does; facts so far (re-check)>.
 - Freedom: change the approach when reality differs; re-plan before acting on it.
 - Checks required: <check>, <check>, <check>
 - Where and access: <live, local or both; access: local site, WP admin, cPanel, SSH/WP-CLI each yes/no/unknown>.
   Goes to: <staging or live; branch or PR; who reviews>. No logins here.
-- Goal in one line: <one sentence>.
-Load the zoho-command-center skill and follow its Worker rules.
+- Goal in one line: <one sentence>. Load the zoho-command-center skill and follow its Worker rules.
 ```
 
 - **Where and access** (the lead's intake, 27 Nov 2026; command-center.md step 2, from the lead's answers to the one
   list of questions): names what exists, never a password, key or login link. "cPanel: no" puts the plan in careful
   mode (safety.md > No cPanel).
+- **From the comments** (3.0.5, the lead, 30 Nov 2026: often the real details are only in the Zoho comments): a
+  Zoho task's brief always has this line, from reading the description and every comment, oldest to newest
+  (command-center.md step 2). One short item per requirement or change found: its date, its author and a short quote,
+  plus any file or link attached to it. A comment that changes or contradicts the description: the newest word wins,
+  and the line says so ("replaces the description's ..."). No comments: "Comments: none (read <time>)". Other sources:
+  leave it out.
 - **The build skill** (convert-to-wordpress, figma-to-wordpress or none) is named in "Tools and facts"; its
   checklists (installs, phases, QA, go-live) stay in that skill and the tab opens its phase before each phase (hard
   rule 1), never copied into the brief.

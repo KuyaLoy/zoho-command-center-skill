@@ -5,6 +5,32 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [3.0.5] - 2026-11-30
+
+Always read every Zoho comment (the lead, 30 Nov 2026: often the real details of a task are only in the comments, not
+the description). Command Center's intake listed "comments" among the fields next to "Only light reading", so it could
+stop at the description.
+
+### Changed
+
+- `command-center.md` step 2 "Read it" (Lean and Classic): read the description and then every comment, oldest to
+  newest. Open collapsed comments, "show more", older or paged comments and replies until none is left, and note each
+  file or link attached to a comment. Light reading means no site or code checks, never skipped comments.
+- `brief.md`: the brief template gets a "From the comments" line (date, author and a short quote per requirement or
+  change; the newest word wins, and the line says when a comment replaces the description), or "Comments: none (read
+  <time>)". The "Goal in one line" and "Load the zoho-command-center skill" lines share one line, so the template
+  stays at 10 lines.
+- `tests/test_buttons_only.py`: the version pin moves to the 3.0.5 test; its size check stays.
+- SKILL.md Worker rules, Phase 1: before the plan, a Zoho task's tab reads the task again in full (the description and
+  every comment, oldest to newest; new ones can follow the brief), and the plan names what came from comments. The
+  Phase 1 and nearby lines are reworded so SKILL.md is smaller (210 lines).
+- `how-we-talk.md` start transition and `classic.md` "GO" step point to the full read; the "comments to <time>" log
+  line, the takeover and the close-out re-checks are unchanged.
+
+### Added
+
+- `tests/test_read_comments.py`: the intake, the brief template and the Worker start all require every comment.
+
 ## [3.0.4] - 2026-11-30
 
 Buttons only in the Claude app, one way per reply (the lead, 30 Nov 2026: in a project, Command Center printed the

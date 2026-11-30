@@ -100,8 +100,9 @@ chat. A project can have many Command Center chats over time; they hand off thro
      done; replaces "the lead's go starts the work, NOT the Zoho status"). It is not a stop to report. Check the quoted
      go in its notes.md, then, for a Zoho task, click the start transition the task offers (standing permission,
      status only): usually "Start Development", sometimes "Start Development Edits" or a tracking one such as
-     "+Start Installing Tracking Codes"; read the real button, they differ by task type. On that page, re-check the task's comments
-     (step 4). A chat that planned at max: set it to its work effort now (high for an L or live work, else medium),
+     "+Start Installing Tracking Codes"; read the real button, they differ by task type. On that page, re-check the
+     task's comments (step 4; the intake and the plan read every comment, command-center.md step 2 and Worker rules >
+     Phase 1). A chat that planned at max: set it to its work effort now (high for an L or live work, else medium),
      before its first work step (no approval needed), and confirm it from its session info. Its dialog may ask for the
      site or GitHub URL (use the site URL), Task Type and Web Task Type: fill them from the task and the project. Read
      the status back, update its board row (Source / status, Phase IMPLEMENTING; no EOD line), and tell the lead in one

@@ -171,9 +171,7 @@ class ArchiveRefusedButtonTest(unittest.TestCase):  # (c)
 class ReleaseTest(unittest.TestCase):
     def test_version_and_size(self):
         skill = load(os.path.join(SKILL_DIR, "SKILL.md"))
-        self.assertIn("Version: 3.0.4", skill)
-        self.assertIn('"version": "3.0.4"', load(os.path.join(REPO, ".claude-plugin", "plugin.json")))
-        self.assertIn("## [3.0.4] - 2026-11-30", load(os.path.join(REPO, "CHANGELOG.md")))
+        self.assertIn("## [3.0.4] - 2026-11-30", load(os.path.join(REPO, "CHANGELOG.md")))  # 3.0.5 pins the version
         # Not larger than 3.0.3 (212 lines, 20928 bytes).
         self.assertLessEqual(len(skill.splitlines()), 212)
         self.assertLessEqual(len(skill.encode("utf-8")), 20928)

@@ -55,7 +55,8 @@ Moved unchanged from SKILL.md in 2.11.0 to keep the skill light; SKILL.md says w
 - **At the go, a Zoho task's own chat moves its status** (the lead's decision, 27 Nov 2026, 3.0.0; replaces Command
   Center doing it at "GO: <TASK-ID>", 19 Nov 2026; Classic keeps that). Right after quoting the go in notes.md, before
   the first work step: open the task by its own link (hard rule 6; in the lead's Chrome, list the pages first), read it
-  as text and the comments newer than the last check (something that changes the task: re-plan before any work). Then
+  as text and the comments newer than the last check, opening collapsed or paged ones (the plan already read every
+  comment: Worker rules > Phase 1; something that changes the task: re-plan before any work). Then
   click the start transition the task offers (standing permission, status only, the one Zoho step with no draft):
   usually "Start Development", sometimes "Start Development Edits" or a tracking one such as "+Start Installing Tracking
   Codes"; read the real button, they differ by task type. Its dialog may ask for the site or GitHub URL (the site URL),
