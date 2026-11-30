@@ -3,7 +3,9 @@
 Open this file only in a project whose handoff.md says `Mode: Command Center (classic)` (added in 3.0.0: the lead
 keeps the 2.13.0 behaviour by one project rule line). In Classic, Command Center coordinates, reviews and owns Zoho
 (comments, status changes, Request Review), every task-chat stop goes to it, QA is a separate QA chat it starts, and
-it resets task chats at 50% and 75% context. The parts below are 2.13.0's text, moved unchanged; each replaces the
+it resets task chats from their checkpoints (at 80% context, with a heads-up at 60%: the one change to 2.13.0's
+text below, the lead's choice for every project on 30 Nov 2026). The parts below are 2.13.0's text, moved unchanged
+otherwise; each replaces the
 3.0.0 text of the same place.
 
 - Still from 3.0.0 in Classic: the intake (command-center.md step 1 "Look first", step 2 "Where and access",
@@ -122,7 +124,7 @@ chat. A project can have many Command Center chats over time; they hand off thro
      (tool map: resume at a set time; if it did not fire, resume at the lead's next message). No box while waiting,
      unless the lead's input is needed. At the resume: check usage, then send the paused chats (then QUEUED ones, at
      most 2 working) "Usage reset: re-check your context %, then continue from your next step." 
-4. **At PLAN READY:** check the task chat's context %; past 50% it checkpoints and resets before the go (Context
+4. **At PLAN READY:** check the task chat's context %; at 80% or more it checkpoints and resets before the go (Context
    watch). A chat that planned at max stays at max for a re-plan before the go, and goes to its work effort at its go
    (step 3).
    - **Re-check the task's Zoho comments** (the lead's rule, 19 Nov 2026: comments can change a task while it is
@@ -232,9 +234,10 @@ chat. A project can have many Command Center chats over time; they hand off thro
 
 SKILL.md has the thresholds, the safe point and the Worker part.
 - Check a working task chat's context % at PLAN READY and at each of its stops only (step 3).
-- At 50% or more and the chat is still working: send it "Context at <n>%: at your next page end write
-  tasks/<TASK-ID>/checkpoint.md, send CHECKPOINT, and end your turn." (At 75%+ say "now, at the first safe point".)
-  Don't stop a chat mid-step unless the lead asks; a hard stop mid-edit is what breaks sites.
+- At 80% or more (70% after a jump of 10% or more in one turn) and the chat is still working: send it "Context at
+  <n>%: at the next safe point write tasks/<TASK-ID>/checkpoint.md, send CHECKPOINT, and end your turn." (At 85%+ say
+  "now, at the first safe point".) Don't stop a chat mid-step unless the lead asks; a hard stop mid-edit is what
+  breaks sites.
 - **Never end a turn waiting on another chat to go idle** (learned 19 Nov 2026: a CHECKPOINT came while the chat was
   still ending its turn, Command Center ended its own turn "waiting for it to go idle", and nothing woke either chat).
   This holds for every step that needs a chat idle (a clear, an archive, a revive, the close-out). Check its state
@@ -259,9 +262,9 @@ SKILL.md has the thresholds, the safe point and the Worker part.
   - **Start it only in a turn the lead typed** (learned 20 Nov 2026: at 01:25 a refused clear in a turn started by a
     chat's CHECKPOINT; the start waited 7 hours for the lead's click, the whole turn was blocked and its timers never
     fired). The app starts a chat at once only in a turn the lead typed; in any other turn (a chat's message, a wake
-    note, a timer) it waits for his click or refuses. In any other turn, don't start it: a chat under 75% gets
+    note, a timer) it waits for his click or refuses. In any other turn, don't start it: a chat under 80% gets
     "Continue, no reset" (it goes on from its checkpoint and checkpoints again at its next page end), and its next
-    CHECKPOINT tries the clear again; at 75% it stays at its checkpoint and the continuation chat starts first thing
+    CHECKPOINT tries the clear again; at 80% it stays at its checkpoint and the continuation chat starts first thing
     in the lead's next turn. A usage stop still wins: then the resume time is set and kept (step 3).
   - **When the lead leaves with work running** (he says he stops for the night or the day): in that same turn, do any
     reset that is due (a CHECKPOINT sent: clear it, or start the continuation chat now, while it is his turn), check
@@ -335,25 +338,26 @@ started; its own reset has rules of its own) and sends a resume message (other t
 that message).
 Auto-compact starts at about 97%.
 
-Thresholds (context % of the task chat; set 17 Nov 2026: a flat 50% cut work off mid-page, so finish the page first):
-- **Under 50%:** nothing to do: keep working. A chat checkpoints only at the threshold in force (the brief's or plan's,
-  else these) or when Command Center asks, never earlier "to have room for the next step" (learned 17 Nov 2026).
-- **50%:** finish the current page or unit of work (a page, a section, a plan step), then checkpoint and reset there.
-- **75%:** hard cap. Checkpoint and reset at the next safe point, even mid-page. Never continue past 80%.
-- **Fast growth** (10% or more in one turn, e.g. with a team of subagents): from 65%, don't wait for the page end.
+Thresholds (context % of the task chat; the lead's choice for every project, 30 Nov 2026, replacing 50% and 75% of
+17 Nov: "iniisip ko if50% palang eh change chat na parang lagi putol ang development"):
+- **Under 60%:** keep working. Never checkpoint earlier "to have room for the next step" (learned 17 Nov 2026).
+- **60%:** one heads-up line to the lead, then keep working: "Context <n>%: I stop and save at 80%."
+- **80%:** checkpoint and reset at the next safe point. Never work on past 85%.
+- **Fast growth** (10% or more in one turn, e.g. with a team of subagents): from 70%, checkpoint at the next safe point.
 A safe point = no half-done edit, upload, import, migration or deploy; files saved; the site in a working state; and
 no subagent or teammate the chat started is still working (a clear wipes the chat's memory of them).
 
 **Worker (task chat):**
 - Check your own context % before starting each step of the plan and after any big step.
-- At your page end from 50% (at 75% at once, or when Command Center asks), write `tasks/<TASK-ID>/checkpoint.md`:
-  task ID and scope; the lead's go and instructions (quoted); done so far (with its checks.md line); current state
-  of files/site/DB (paths, URLs, backups); the exact next step; open questions; anything not yet verified.
-  First let your subagents reach a safe point (list their unfinished work). Facts only: unsure means "unverified".
+- At 80% (70% after fast growth), at the next safe point, or when Command Center asks, write
+  `tasks/<TASK-ID>/checkpoint.md`: task ID and scope; the lead's go and instructions (quoted); done so far (with its
+  checks.md line); current state of files/site/DB (paths, URLs, backups); the exact next step; open questions;
+  anything not yet verified. First let your subagents reach a safe point (list their unfinished work). Facts only:
+  unsure means "unverified".
 - Also bring `notes.md` up to date, then send Command Center: "CHECKPOINT: <TASK-ID> at <n>%, checkpoint written,
   safe to clear." and end your turn. Don't start new work after that line.
 - Command Center answers "Continue, no reset" (it could not reset you): go on from your checkpoint in this chat and
-  checkpoint again at your next page end (at 75% at once).
+  checkpoint again at the next safe point once you reach 80% again.
 
 ## Stops and done (how-we-talk.md)
 

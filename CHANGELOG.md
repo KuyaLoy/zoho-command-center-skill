@@ -85,6 +85,10 @@ the brief and gives a start line; the lead opens every task tab himself, and the
   working or waiting on the lead.
 - `references/brief.md`: "Tools and facts" names the build skill to load (convert-to-wordpress, figma-to-wordpress or
   none); its checklists (installs, phases, QA, go-live) stay in that skill, never copied.
+- Classic context watch (`references/classic.md`) uses the same 60%/80% as Lean (the lead's choice for every project,
+  30 Nov 2026, as in convert-to-wordpress 0.14.0 and figma-to-wordpress 0.6.0): a heads-up at 60%, a checkpoint at the
+  next safe point at 80% (70% after a jump of 10% or more in one turn), never past 85%; Command Center's Classic
+  prompts and "Continue, no reset" follow. The rest of Classic stays 2.13.0's text.
 - `references/classic.md`: the 2.13.0 text 3.0.0 replaces (Command Center's lifetime, steps 3 to 6, the board in
   handoff.md, its Context watch part, the Worker rules on stops and Zoho, qa-chat.md and context-watch.md whole),
   moved unchanged, for Classic projects.

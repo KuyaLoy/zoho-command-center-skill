@@ -325,6 +325,14 @@ class ClassicAndSizeTest(unittest.TestCase):
                       "One signal per stop"):
             self.assertIn(words, classic)
 
+    def test_classic_uses_60_80_too(self):  # the lead's choice for every project, 30 Nov 2026
+        classic = flat(os.path.join(REF, "classic.md"))
+        for words in ("**60%:** one heads-up line to the lead", "**80%:** checkpoint and reset at the next safe point",
+                      "Never work on past 85%", "from 70%, checkpoint at the next safe point"):
+            self.assertIn(words, classic)
+        self.assertNotIn("**50%:**", classic)
+        self.assertNotIn("**75%:** hard cap", classic)
+
     def test_skill_no_larger_than_2_13_0(self):
         path = os.path.join(SKILL_DIR, "SKILL.md")
         self.assertLessEqual(len(load(path).encode("utf-8")), 20958)

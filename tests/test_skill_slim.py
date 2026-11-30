@@ -31,7 +31,10 @@ CHANGED = ("**High by default, max for a plan that needs it**", "**Don't complic
            # 3.0.0 re-plan 2: the task tab does everything; Command Center is the front desk.
            "A read-only QA or helper chat may use", "**The next-step box only for a new decision**",
            "**Task talk happens in the task chat;", "Browser tabs: never close a tab",
-           "The lead says \"use max\" here: tell Command Center")
+           "The lead says \"use max\" here: tell Command Center",
+           # 30 Nov 2026: 60%/80% context for every project, Classic included (references/classic.md).
+           "Thresholds (context % of the task chat;", "**Under 50%:**", "**50%:**", "**75%:**", "**Fast growth**",
+           "Command Center answers \"Continue, no reset\"")
 
 
 def norm(text):
