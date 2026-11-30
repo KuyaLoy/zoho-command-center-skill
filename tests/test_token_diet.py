@@ -89,7 +89,7 @@ class ChatChoiceAndMoveTest(unittest.TestCase):
         tool_map = load(os.path.join(REF, "tool-map.md"))
         self.assertFalse(any(l.startswith("| Reset Command Center") for l in tool_map.splitlines()))
         self.assertFalse(any(l.startswith("| Move Command Center") for l in tool_map.splitlines()))
-        cells = row(tool_map, "Clear or replace Command Center")
+        cells = row(tool_map, "Replace Command Center when it is full")  # 3.0.0 re-plan 3b
         self.assertEqual(len(cells), 6)
         self.assertIn('never `clear_session` "self"', cells[1])
         for cell in cells[1:]:

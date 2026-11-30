@@ -233,6 +233,19 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
         self.assertIn('"<TASK-ID> (2)"', flat(os.path.join(REF, "context-watch.md")))
         self.assertIn("the build skill to load", load(os.path.join(REF, "brief.md")))
 
+    def test_command_center_full_line_and_quiet_archiving(self):  # re-plan 3b
+        cc = flat(os.path.join(REF, "command-center.md"))
+        for words in ("**Full at 80%**", "no percentages and no heads-up",
+                      '"Command Center is full: files are current. Open a new chat and type: take over"',
+                      "**Archive finished tabs quietly**", "Never a tab that is working or waiting on the lead",
+                      "5. Archive the old Command Center chat", "do nothing and say nothing"):
+            self.assertIn(words, cc)
+        self.assertNotIn("safe to clear now", cc)
+        tm = load(os.path.join(REF, "tool-map.md"))
+        row = [l for l in tm.splitlines() if l.startswith("| Archive or revive a chat")][0]
+        for words in ("archive_session", "set_thread_archived", "UpdateConversation", "nothing, silently"):
+            self.assertIn(words, row)
+
     def test_context_warning_60_80(self):
         cw = flat(os.path.join(REF, "context-watch.md"))
         for words in ("**60%:** one heads-up line", "**80%** (the lead's limit)",

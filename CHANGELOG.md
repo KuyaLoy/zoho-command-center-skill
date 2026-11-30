@@ -73,6 +73,16 @@ the brief and gives a start line; the lead opens every task tab himself, and the
   provider and call are not known); Codex terminal and IDEs (not verified): its first line names the chat for the
   lead. It puts its tool and chat id in its board row and checks its effort against the brief's, asking the lead to
   set it when it differs.
+- Command Center "Full at 80%" (the lead, 27 and 30 Nov 2026): no percentages or heads-up for Command Center; at 80%,
+  at a safe point, it brings the board and the summary up to date, writes the holder line and says "Command Center is
+  full: files are current. Open a new chat and type: take over". Changing model or tool works the same way (a new chat
+  and "take over"); a model switch inside one thread is not relied on (not verified). Replaces its "safe to clear at
+  about 100K" line. Tool map row "Replace Command Center when it is full".
+- Quiet archiving (the lead: "kung hindi, ignore mo na lang"): Command Center archives task tabs that are idle and
+  DONE or IN REVIEW on the board, at its start and when it takes a task in, and after a takeover the old Command Center
+  chat once it is idle and the holder line has moved; Claude `archive_session`, Codex app `set_thread_archived`,
+  Antigravity CS `UpdateConversation`; not possible (T3), refused or failed: nothing, silently. Never a tab that is
+  working or waiting on the lead.
 - `references/brief.md`: "Tools and facts" names the build skill to load (convert-to-wordpress, figma-to-wordpress or
   none); its checklists (installs, phases, QA, go-live) stay in that skill, never copied.
 - `references/classic.md`: the 2.13.0 text 3.0.0 replaces (Command Center's lifetime, steps 3 to 6, the board in
@@ -133,11 +143,12 @@ the brief and gives a start line; the lead opens every task tab himself, and the
 
 ### Removed
 
-- Command Center's review at DONE, its Zoho comments, status changes and archive sweep (Lean; Classic keeps them).
+- Command Center's review at DONE, its Zoho comments and status changes (Lean; Classic keeps them); its archive sweep
+  becomes the narrow quiet archiving above.
 - Messages from task tabs to Command Center (PLAN READY, GO, EFFORT, DONE, CHECKPOINT and the rest) and wake notes.
 - The separate QA chat by default (Lean; Classic keeps it) and its 2-chat slot.
 - Command Center's context checks and resets of task chats; the 50% and 75% thresholds; its 200K move rule.
-- Command Center starting, linking, messaging, reviving or archiving task chats in any tool (Lean; Classic keeps it).
+- Command Center starting, linking, messaging or reviving task chats in any tool (Lean; Classic keeps it).
 - Subagent mode as the default in Antigravity and Codex.
 
 ## [2.13.0] - 2026-11-27

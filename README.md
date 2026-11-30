@@ -42,13 +42,16 @@ terminal), Codex, Antigravity and T3 Code:
 - **Context watch and pacing:** each task tab warns you itself: a heads-up at 60% context, and at 80% it stops at a
   safe point, saves a checkpoint and gives you the exact line for a new tab ("Continue task <ID>: read
   tasks/<ID>/checkpoint.md and notes.md, then carry on."), long before auto-compact. Tools without a meter warn at
-  every phase end (approximate). At most 2 tabs work at once; a heads-up at 80% of the 5-hour usage limit, a stop
-  and save at 95% (and at 95% of the weekly limit, unless a project says "don't stop").
+  every phase end (approximate). Command Center gives one line when it is full ("Command Center is full: files are
+  current. Open a new chat and type: take over"), and the new chat takes over from the files, in any tool or model. At
+  most 2 tabs work at once; a heads-up at 80% of the 5-hour usage limit, a stop and save at 95% (and at 95% of the
+  weekly limit, unless a project says "don't stop").
 - **Builds** run in one task chat with a conversion skill (figma-to-wordpress or convert-to-wordpress);
   `references/builds.md` is kept only for builds already running with builder and QA chats.
 - **Quiet close-out:** one short Zoho comment (greeting, links, "Done:" one line per item, the CC line), then the
-  status moves to review; the tab closes its browser tabs and tells you in one line. You archive the tab (or the app
-  does); a reviewer's or the client's reply later goes back to the same tab.
+  status moves to review; the tab closes its browser tabs and tells you in one line. Command Center later archives
+  finished, idle tabs (and an old Command Center after a takeover) where the tool allows, and says nothing when it
+  can't; a reviewer's or the client's reply later goes back to the same tab.
 
 It came out of daily use on more than 20 client projects; the rules carry the lessons learned there. Prefer the
 2.13 way (Command Center reviews and posts in Zoho, a separate QA chat, every stop wakes Command Center, the board in
@@ -239,13 +242,13 @@ The "T3 Code" section of `references/tool-map.md` has the per-tool table.
 
 ## Keep usage low (every tool)
 
-A new chat loads only what it needs: the session-start hook injects the summary's essentials, not the whole file;
-each role opens only its own sections (SKILL.md "Files"); Command Center starts from the summary and the board only,
-and you clear it whenever it gets long; task chats record their stops on the board instead of waking Command Center;
-the always-on rules are about 2.7 KB. Set high for the Command Center chat (in Antigravity, Codex and T3 Code you
-pick it); task chats run at the brief's effort (the Codex subagent files: the task worker at medium, the reviewer at
-high). Long tool output goes to a file in the task folder and the chat shows only the result line and the failures.
-On a small plan keep one task chat at a time, and run heavy visual QA in a tool with a larger plan.
+A new chat loads only what it needs: the session-start hook injects the summary's essentials, not the whole file; each
+role opens only its own sections (SKILL.md "Files"); Command Center starts from the summary and the board only, and
+when it is full it says so and a new chat takes over; task chats record their stops on the board instead of waking
+Command Center; the always-on rules are about 2.7 KB. Set high for the Command Center chat (in Antigravity, Codex and
+T3 Code you pick it); task chats run at the brief's effort (the Codex subagent files: the task worker at medium, the
+reviewer at high). Long tool output goes to a file in the task folder and the chat shows only the result line and the
+failures. On a small plan keep one task chat at a time, and run heavy visual QA in a tool with a larger plan.
 
 ## The evidence gate and the hook self-test
 
@@ -375,7 +378,7 @@ Then open a new chat.
    say **OK post** there, and it posts, moves the status to review, closes its browser tabs and updates its board line.
    Other tasks: it gives you a reply or report draft to send. At 80% context it saves and gives you the line for a new
    tab. Back in Command Center: "board" for where everything is, "EOD" for the day's summary, a new task for a new tab;
-   clear it whenever it gets long.
+   when it says it is full, open a new chat and type "take over".
 
 ## Update
 

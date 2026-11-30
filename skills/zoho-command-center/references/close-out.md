@@ -58,8 +58,9 @@ reply or report for the lead to send (what we found, what we did, what they need
   notes.md.
 - **Close your browser tabs** for the task (Chrome tabs and any automation browser; tabs out of reach: name them), log
   "tabs closed: <ids>" in notes.md.
-- **Record it:** your board row (Phase IN REVIEW, Waiting on the reviewer or the client, Next "follow-up in this tab"),
-  your EOD line with IN REVIEW (`board.py eod`), report.md's top line "IN REVIEW (<status>)". Then one line to the
-  lead: "<TASK-ID> in review (<status>), comment posted, tabs closed." This tab is done; the lead archives it (or the
-  app does). A reviewer's or the client's reply later comes back to this same tab.
+- **Record it:** your board row (Phase IN REVIEW, Waiting on the reviewer or the client, Next "follow-up in this
+  tab"), your EOD line with IN REVIEW (`board.py eod`), report.md's top line "IN REVIEW (<status>)". Then one line to
+  the lead: "<TASK-ID> in review (<status>), comment posted, tabs closed." This tab is done; Command Center archives
+  it once it is idle, where the tool allows (else the lead or the app). A reviewer's or the client's reply later comes
+  back to this same tab.
 - Ask the lead first for anything unusual: Stop Developing, reassigning, or editing task fields.
