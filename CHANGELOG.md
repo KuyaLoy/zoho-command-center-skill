@@ -38,8 +38,9 @@ developers. Everything else in 3.0.0 stays as it is.
   chat", the README and `scripts/takeover_brief.py` (its "Open now" heading says "from the files, not re-checked") say
   the same.
 - Tests: `tests/test_takeover_waits.py` (only reads, Zoho included, and no edit, site check or subagent before the
-  lead's command; each open task by its assigned developer; options in order; a refused archive gives the link once); the 3.0.0 wording in three tests updated; the SKILL.md size test
-  reads the version from plugin.json. SKILL.md is unchanged but for its version line.
+  lead's command; each open task by its assigned developer; options in order; a refused archive gives the link
+  once); the 3.0.0 wording in three tests updated; the SKILL.md size test reads the version from plugin.json.
+  SKILL.md is unchanged but for its version line.
 
 ## [3.0.0] - 2026-11-30
 
