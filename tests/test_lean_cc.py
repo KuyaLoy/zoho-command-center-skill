@@ -1,5 +1,6 @@
 """3.0.0 (Lean Command Center): the board file and its script, the stop routing, the start line, the intake and Classic.
 """
+import json
 import os
 import re
 import tempfile
@@ -238,7 +239,7 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
         for words in ("**Full at 80%**", "no percentages and no heads-up",
                       '"Command Center is full: files are current. Open a new chat and type: take over"',
                       "**Archive finished tabs quietly**", "Never a tab that is working or waiting on the lead",
-                      "5. Archive the old Command Center chat", "do nothing and say nothing"):
+                      "4. Archive the old Command Center chat", "do nothing and say nothing"):
             self.assertIn(words, cc)
         self.assertNotIn("safe to clear now", cc)
         tm = load(os.path.join(REF, "tool-map.md"))
@@ -337,7 +338,8 @@ class ClassicAndSizeTest(unittest.TestCase):
         path = os.path.join(SKILL_DIR, "SKILL.md")
         self.assertLessEqual(len(load(path).encode("utf-8")), 20958)
         self.assertLessEqual(len(load(path).splitlines()), 213)
-        self.assertIn("Version: 3.0.0", load(path))
+        version = json.loads(load(os.path.join(REPO, ".claude-plugin", "plugin.json")))["version"]
+        self.assertIn("Version: " + version, load(path))  # 3.0.1: follows plugin.json
 
 
 if __name__ == "__main__":

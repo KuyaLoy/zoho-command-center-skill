@@ -49,7 +49,7 @@ class TakeoverBriefTest(unittest.TestCase):
                                                  "- Open now: each open task", "- Next: one line")]
         self.assertEqual(order, sorted(order))
         self.assertIn("the newest `eod/` files and handoff.md's Changes Made", text)
-        self.assertIn("4. Report the takeover brief (step 1", text)
+        self.assertIn("3. Report the takeover brief (step 1", text)  # 3.0.1: after read only and the holder line
 
 
 if __name__ == "__main__":

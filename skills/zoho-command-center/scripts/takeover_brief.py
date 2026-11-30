@@ -4,8 +4,8 @@
 
 Reads handoff.md (title, Mode and holder lines, "## Changes Made"), the "## Task chats" board from board.md (3.0.0;
 handoff.md for an older or Classic layout), the newest files in eod/ and ai-handoff-summary.md ("## Next action").
-Writes nothing. The brief is a draft: Command Center re-checks each
-open task (files, site, Zoho by its link) before it reports, and anything the files do not say is "unverified".
+Writes nothing. The brief comes from the files only (3.0.1: a takeover reads and waits for the lead's command), so the
+open tasks are marked "from the files, not re-checked", and anything the files do not say is "unverified".
 """
 import glob
 import os
@@ -106,7 +106,7 @@ def brief(project):
     jobs = last_jobs(project, handoff)
     lines += [short("- %s %s" % j) for j in jobs] or ["- unverified (no eod/ files or Changes Made)"]
     open_rows = [r for r in rows if not re.search(r"\b(DONE|ARCHIVED)\b", r[5] + " " + r[1], re.I)]
-    lines.append("Open now:")
+    lines.append("Open now (from the files, not re-checked):")
     room = MAX_LINES - len(lines) - 1
     shown = open_rows[:room - 1] if len(open_rows) > room else open_rows
     lines += [short("- %s: %s; waiting on %s" % (r[0], r[5] or "unverified", r[6] or "unverified")) for r in shown]

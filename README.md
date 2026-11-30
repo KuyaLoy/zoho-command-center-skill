@@ -43,15 +43,18 @@ terminal), Codex, Antigravity and T3 Code:
   safe point, saves a checkpoint and gives you the exact line for a new tab ("Continue task <ID>: read
   tasks/<ID>/checkpoint.md and notes.md, then carry on."), long before auto-compact. Tools without a meter warn at
   every phase end (approximate). Command Center gives one line when it is full ("Command Center is full: files are
-  current. Open a new chat and type: take over"), and the new chat takes over from the files, in any tool or model. At
+  current. Open a new chat and type: take over"), and the new chat takes over from the files, in any tool or model: it
+  reads only the summary, the board and the holder line, gives a short brief with numbered options (re-check the open
+  tasks, migrate an old board, web-block the board files, archive the old Command Center) and waits for your
+  command. At
   most 2 tabs work at once; a heads-up at 80% of the 5-hour usage limit, a stop and save at 95% (and at 95% of the
   weekly limit, unless a project says "don't stop").
 - **Builds** run in one task chat with a conversion skill (figma-to-wordpress or convert-to-wordpress);
   `references/builds.md` is kept only for builds already running with builder and QA chats.
 - **Quiet close-out:** one short Zoho comment (greeting, links, "Done:" one line per item, the CC line), then the
   status moves to review; the tab closes its browser tabs and tells you in one line. Command Center later archives
-  finished, idle tabs (and an old Command Center after a takeover) where the tool allows, and says nothing when it
-  can't; a reviewer's or the client's reply later goes back to the same tab.
+  finished, idle tabs where the tool allows, and says nothing when it can't (an old Command Center only when you pick
+  that option; refused: one line with its link); a reviewer's or the client's reply later goes back to the same tab.
 
 It came out of daily use on more than 20 client projects; the rules carry the lessons learned there. Prefer the
 2.13 way (Command Center reviews and posts in Zoho, a separate QA chat, every stop wakes Command Center, the board in

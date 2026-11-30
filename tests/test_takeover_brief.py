@@ -52,7 +52,7 @@ class TakeoverBriefTest(unittest.TestCase):
         self.assertEqual(lines[1], "Last jobs:")
         self.assertTrue(lines[2].startswith("- 2026-11-21 16:10 ABC1-T7 PART DONE"), lines[2])
         self.assertTrue(lines[3].startswith("- 2026-11-21 14:30 ABC1-T9 plan ready"), lines[3])
-        self.assertEqual(lines[4], "Open now:")
+        self.assertEqual(lines[4], "Open now (from the files, not re-checked):")  # 3.0.1
         self.assertIn("- ABC1-T7 Shipping: IMPLEMENTING; waiting on the client's OK", lines)
         self.assertIn("- ABC1-T9 Speed: PLAN READY; waiting on lead go", lines)
         self.assertFalse(any("ABC1-T5 Footer" in l for l in lines))  # archived
