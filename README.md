@@ -44,9 +44,10 @@ terminal), Codex, Antigravity and T3 Code:
   tasks/<ID>/checkpoint.md and notes.md, then carry on."), long before auto-compact. Tools without a meter warn at
   every phase end (approximate). Command Center gives one line when it is full ("Command Center is full: files are
   current. Open a new chat and type: take over"), and the new chat takes over from the files, in any tool or model: it
-  reads only the summary, the board and the holder line, gives a short brief with numbered options (re-check the open
-  tasks, migrate an old board, web-block the board files, archive the old Command Center) and waits for your
-  command. At
+  reads only the summary, the board, the holder line and each open task's Zoho page (status, assignee, new comments),
+  gives a short brief (your tasks: what was done last and any new request; tasks now assigned to someone else: closed
+  for us) with numbered options (re-check files and site, migrate an old board, web-block the board files, archive the
+  old Command Center) and waits for your command. At
   most 2 tabs work at once; a heads-up at 80% of the 5-hour usage limit, a stop and save at 95% (and at 95% of the
   weekly limit, unless a project says "don't stop").
 - **Builds** run in one task chat with a conversion skill (figma-to-wordpress or convert-to-wordpress);

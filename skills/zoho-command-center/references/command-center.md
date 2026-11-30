@@ -54,12 +54,13 @@ over time; they hand off through the root handoff files. Classic (`Mode: Command
      Taking over: read only, brief, then wait for the lead's command) and keep all its history; what an old layout
      lacks (board.md: `board.py migrate`, below) is an option in the brief. No questions unless a real blocker.
    - **The takeover brief** (after a takeover, or a first turn in an existing project): at most 10 lines, always in this
-     order, facts only from the files you read (what you have not re-checked: "from the files, not re-checked";
-     unsure: "unverified"):
+     order, facts only from what you read (the files, and at a takeover each open task's Zoho page; what you have
+     not re-checked: "from the files, not re-checked"; unsure: "unverified"):
      - Project: name, site, mode, the holder now (one line).
      - Last jobs: the last 1 or 2 finished or stopped jobs, from the newest `eod/` files and handoff.md's Changes Made:
        task ID, what was done, state, date (one line each).
-     - Open now: each open task, its state and who it waits on (one line each).
+     - Open now: each open task, its state and who it waits on (one line each; at a takeover by its assigned
+       developer, Switching tools > Taking over, step 3).
      - Next: one line.
      A script drafts it from the project's files, any tool: `python <this skill's folder>/scripts/takeover_brief.py
      <project folder>` (Python 3; it writes nothing). Below it, the numbered options (Switching tools, Taking over,
@@ -75,7 +76,7 @@ over time; they hand off through the root handoff files. Classic (`Mode: Command
      checked for 403. In a git repo, keep `tasks/`, `eod/`, board.md and the handoff files out of commits
      (`.git/info/exclude`) unless the lead says otherwise.
    - Existing Command Center project: read `ai-handoff-summary.md` and the board (`board.py show <project>`; an old
-     layout: the board in handoff.md) only, and take over (Switching tools > Taking over); the holder line is a record,
+     layout: the board in handoff.md), and take over (Switching tools > Taking over); the holder line is a record,
      not a lock. An old layout (the board still in handoff.md; not Classic): migrating is an option in the brief;
      `board.py migrate <project>`, only once the lead picks it, moves `## Open requests` and `## Task chats` to
      board.md verbatim, adds the Next and Updated columns (and any missing board column, format below), backs up
@@ -201,19 +202,25 @@ at once): one project's Command Center moves between the Claude app, Antigravity
 - **Taking over** (the lead's phrase, step 1; the "Command Center is full" handover; a first turn in an existing
   project; or the lead simply works with this chat in another tool): no questions, no handover from the old chat, no
   waiting on it. **Read only, then wait for the lead's command** (3.0.1, the lead, 30 Nov 2026, after a takeover
-  re-checked Zoho, migrated the board and edited a site file before he said anything: "gusto ko wait siya ng command
-  ko"):
+  re-checked the tasks, migrated the board and edited a site file before he said anything: "gusto ko wait siya ng
+  command ko"; and on Zoho: "walang masama na icheck at sabihin niya ... pero check niya developer"):
   1. Read light and read only (learned 24 Nov 2026: reading everything at a takeover cost a quarter of a small plan's
-     usage): ai-handoff-summary.md, board.md (an old layout: the board in handoff.md) and the holder line. Nothing
-     else before the lead's command: no Zoho, no browser, no site or file checks, no task files, no subagents.
+     usage): ai-handoff-summary.md, board.md (an old layout: the board in handoff.md) and the holder line; for each
+     open task, its Zoho page by its own link as text (status, assigned developer or owner, comments newer than its
+     board row's Updated time) and its report.md or notes.md "## Stops" for the last thing done. Nothing else before
+     the lead's command: no other site or file checks, no edits, no subagents. Close the browser tabs you opened.
   2. Overwrite the holder line with this tool and chat, without asking: the takeover itself and the only write. The
      board's "moved to <tool>" marks and the handoff.md line "taken over from <tool>" wait for the lead's first
      command.
-  3. Report the takeover brief (step 1: at most 10 lines; Project, Last jobs, Open now, Next), each fact you have not
-     re-checked marked "from the files, not re-checked". Below it, the numbered options that apply, each done only
-     when the lead picks it:
-     1. Re-check the open tasks: each one's notes.md "## Stops" and checkpoint.md, the site, the Zoho task page by
-        its own link (read only).
+  3. Report the takeover brief (step 1: at most 10 lines; Project, Last jobs, Open now, Next). Open now, one line per
+     open task, by its assigned developer against the lead's name (settings, `Lead:`):
+     - The lead's: "<TASK-ID>: Last we did: <from report.md or notes.md>. New request: <newest comment, short, or
+       none>".
+     - Someone else's: "<TASK-ID>: Last done: <...>. Now assigned to <name>: closed for us." Never act on it and
+       never give a start line for it; mark its board row "handed to <name>" only on the lead's OK.
+     - A Zoho page you could not read, or a task with no Zoho link: "from the files, not re-checked".
+     Below it, the numbered options that apply, each done only when the lead picks it:
+     1. Re-check the open tasks' files and site (checkpoint.md, the live or local page; read only).
      2. Migrate the old board to board.md (`board.py migrate`, its backup included; step 1).
      3. Block board.md and handoff-archive.md from the web, when the folder is a web root and they are served
         (backup first, each checked for 403; step 1).

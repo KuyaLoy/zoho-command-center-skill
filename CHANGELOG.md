@@ -10,18 +10,25 @@ follows [Keep a Changelog](https://keepachangelog.com).
 A takeover reads and waits (the lead, 30 Nov 2026, after his first 3.0.0 takeover in a project: on "take over" the new
 Command Center re-checked each task in Zoho in the browser, migrated the board, edited the site's `.htaccess` and wrote
 a file before he gave any command, and its archive of the old Command Center was refused by auto mode; "gusto ko wait
-siya ng command ko ... masyadong delikado yun"). Everything else in 3.0.0 stays as it is.
+siya ng command ko ... masyadong delikado yun"). Reading Zoho stays (the lead, the same day: "ok lang iopen niya yung
+mga zoho pero ... wait siya sakin ng command ... check niya developer"), as some tasks are later assigned to other
+developers. Everything else in 3.0.0 stays as it is.
 
 ### Changed
 
 - `command-center.md` Switching tools > Taking over: a takeover, a first turn in an existing project and the "Command
-  Center is full" handover read only ai-handoff-summary.md, board.md (an old layout: the board in handoff.md) and the
-  holder line. No Zoho, browser, site or file checks, no task files, no subagents, and no write but the holder line.
-  The board's "moved to" marks and the "taken over from" line wait for the lead's first command.
-- The takeover brief (step 1) marks what it has not re-checked "from the files, not re-checked" and ends with numbered
-  options, each done only when the lead picks it: re-check the open tasks (files, site, Zoho by its link), migrate an
-  old board to board.md (`board.py migrate`, with its backup), block board.md and handoff-archive.md from the web
-  (when the folder is a web root and they are served), archive the old Command Center. Then it waits.
+  Center is full" handover read only ai-handoff-summary.md, board.md (an old layout: the board in handoff.md), the
+  holder line and, for each open task, its Zoho page as text (status, assigned developer, comments newer than its
+  board row) and its report.md or notes.md for the last thing done; it closes the browser tabs it opened. No other
+  site or file checks, no subagents, and no write but the holder line. The board's "moved to" marks and the "taken
+  over from" line wait for the lead's first command.
+- The takeover brief (step 1) gives each open task by its assigned developer against the lead's name (settings):
+  the lead's task "Last we did: ... New request: ..."; someone else's "Last done: ... Now assigned to <name>: closed
+  for us", never acted on and never given a start line, marked "handed to <name>" on the board only on the lead's OK;
+  a page it could not read "from the files, not re-checked". It ends with numbered options, each done only when the
+  lead picks it: re-check the open tasks' files and site, migrate an old board to board.md (`board.py migrate`, with
+  its backup), block board.md and handoff-archive.md from the web (when the folder is a web root and they are served),
+  archive the old Command Center. Then it waits.
 - Archiving the old Command Center: only on the lead's pick, tried once; refused or failed: one line with the old
   chat's link so the lead archives it by hand, no retry (it used to fail silently).
 - Step 1: an old layout's board migration and the replaced project rules are options in the brief, no longer done at
@@ -30,8 +37,8 @@ siya ng command ko ... masyadong delikado yun"). Everything else in 3.0.0 stays 
 - `tool-map.md` rows "Take over as Command Center", "Replace Command Center when it is full" and "Archive or revive a
   chat", the README and `scripts/takeover_brief.py` (its "Open now" heading says "from the files, not re-checked") say
   the same.
-- Tests: `tests/test_takeover_waits.py` (no re-check, edit or subagent step before the lead's command; options in
-  order; a refused archive gives the link once); the 3.0.0 wording in three tests updated; the SKILL.md size test
+- Tests: `tests/test_takeover_waits.py` (only reads, Zoho included, and no edit, site check or subagent before the
+  lead's command; each open task by its assigned developer; options in order; a refused archive gives the link once); the 3.0.0 wording in three tests updated; the SKILL.md size test
   reads the version from plugin.json. SKILL.md is unchanged but for its version line.
 
 ## [3.0.0] - 2026-11-30

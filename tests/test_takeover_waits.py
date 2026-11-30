@@ -1,5 +1,6 @@
-"""3.0.1: a takeover (the phrase, a first turn, the "Command Center is full" handover) reads only and waits for the
-lead's command; re-checks, the board migration, the web block and archiving the old Command Center are options."""
+"""3.0.1: a takeover (the phrase, a first turn, the "Command Center is full" handover) reads only (the three files and
+each open task's Zoho page), checks each task's assigned developer against the lead and waits for the lead's command;
+file and site re-checks, the board migration, the web block and archiving the old Command Center are options."""
 import os
 import re
 import unittest
@@ -8,7 +9,7 @@ from zcc_testlib import REPO, load
 
 REF = os.path.join(REPO, "skills", "zoho-command-center", "references")
 CC = os.path.join(REF, "command-center.md")
-ACTIONS = re.compile(r"re-check|migrate|block|archive|edit|subagent|zoho|browser", re.I)
+ACTIONS = re.compile(r"migrate|block|archive|edit|subagent|site|write|mark", re.I)
 
 
 def flat(text):
@@ -26,7 +27,8 @@ class TakeoverWaitsTest(unittest.TestCase):
         sec = flat(taking_over())
         for words in ("the lead's phrase, step 1", 'the "Command Center is full" handover',
                       "a first turn in an existing project", "**Read only, then wait for the lead's command**",
-                      "no Zoho, no browser, no site or file checks, no task files, no subagents",
+                      "its Zoho page by its own link as text",
+                      "no other site or file checks, no edits, no subagents. Close the browser tabs you opened",
                       "the takeover itself and the only write",
                       "4. Wait for the lead's command: an option's number, a task or a question. Do nothing else"):
             self.assertIn(words, sec)
@@ -36,15 +38,29 @@ class TakeoverWaitsTest(unittest.TestCase):
         sec = taking_over()
         before_brief = flat(sec[:sec.index("3. Report the takeover brief")])
         for sentence in re.split(r"(?<=[.:])\s", before_brief):
-            if ACTIONS.search(sentence) and not re.search(r"\bno\b|Nothing else|wait for|reading everything", sentence):
+            allowed = (r"\bno\b|Nothing else|wait for|reading everything|edited a site file|"
+                       r"the holder line with this|the only write")
+            if ACTIONS.search(sentence) and not re.search(allowed, sentence):
                 self.fail("action before the lead's command: " + sentence)
         brief = flat(sec[sec.index("3. Report the takeover brief"):])
         self.assertIn("each done only when the lead picks it", brief)
-        options = [brief.index(o) for o in ("1. Re-check the open tasks", "2. Migrate the old board to board.md",
+        options = [brief.index(o) for o in ("1. Re-check the open tasks' files and site", "2. Migrate the old board to board.md",
                                             "3. Block board.md and handoff-archive.md from the web",
                                             "4. Archive the old Command Center chat")]
         self.assertEqual(options, sorted(options))
         self.assertLess(options[-1], brief.index("4. Wait for the lead's command"))
+
+    def test_each_open_task_by_its_assigned_developer(self):
+        brief = flat(taking_over())
+        brief = brief[brief.index("3. Report the takeover brief"):]
+        for words in ("by its assigned developer against the lead's name (settings, `Lead:`)",
+                      "The lead's: \"<TASK-ID>: Last we did: <from report.md or notes.md>. New request:",
+                      "Someone else's: \"<TASK-ID>: Last done: <...>. Now assigned to <name>: closed for us.\"",
+                      "Never act on it and never give a start line for it",
+                      "mark its board row \"handed to <name>\" only on the lead's OK",
+                      "A Zoho page you could not read, or a task with no Zoho link: \"from the files, not re-checked\""):
+            self.assertIn(words, brief)
+        self.assertLess(brief.index("closed for us"), brief.index("Below it, the numbered options"))
 
     def test_refused_archive_gives_the_link_once(self):
         sec = flat(taking_over())
@@ -66,6 +82,8 @@ class TakeoverWaitsTest(unittest.TestCase):
         tm = load(os.path.join(REF, "tool-map.md"))
         row = next(l for l in tm.splitlines() if l.startswith("| Take over as Command Center"))
         self.assertIn("read only", row)
+        self.assertIn("each open task's Zoho page as text: status, assignee, newer comments", row)
+        self.assertIn("someone else's: closed for us", row)
         self.assertIn("wait for the lead's command", row)
         self.assertNotIn("re-check each task", row)
         arch = next(l for l in tm.splitlines() if l.startswith("| Archive or revive a chat"))
