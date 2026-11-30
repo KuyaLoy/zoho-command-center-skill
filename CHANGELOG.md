@@ -5,6 +5,30 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [3.0.2] - 2026-11-30
+
+Two small changes on top of 3.0.1 (the lead, 30 Nov 2026: "kailangan ko pa sabihin na mag archive ng old command
+center ... si command center mag sabi sakin anong thinking gagamitin ko?"): he no longer asks for the old Command
+Center to be archived, and he now opens every task chat himself, so it starts at the app's default effort. Nothing
+else changes.
+
+### Changed
+
+- `command-center.md` Switching tools > Taking over: archiving the old Command Center is no longer numbered option 4.
+  Right after the takeover brief, without asking, the new Command Center archives the old chat named on the holder
+  line once it is idle: housekeeping, not task work. Tried once; not possible, refused (auto mode) or failed: one line
+  with the old chat's link so the lead archives it by hand, no retry. Everything else at a takeover still reads and
+  waits for the lead's command.
+- Every start line Command Center gives comes with the effort to open that chat at, from the brief: "Open a new chat
+  at <medium|high|max> and paste:" and the line; a plan at max adds "After the go: set <high|medium>". The follow-up
+  line for a new tab (step 2) carries its effort the same way, and the Effort bullet says so. The task tab's own
+  first-reply effort check stays; the "Continue task" line stays the tab's own.
+- `tool-map.md` rows "Archive or revive a chat" and "Take over as Command Center", the start-line paragraph and the
+  README say the same.
+- Tests: `tests/test_auto_archive_effort.py` (no archive option left and the automatic try after the brief; the
+  start-line and follow-up messages carry an effort); the option-4 wording in two tests updated. SKILL.md is
+  unchanged but for its version line.
+
 ## [3.0.1] - 2026-11-30
 
 A takeover reads and waits (the lead, 30 Nov 2026, after his first 3.0.0 takeover in a project: on "take over" the new

@@ -1,6 +1,7 @@
 """3.0.1: a takeover (the phrase, a first turn, the "Command Center is full" handover) reads only (the three files and
 each open task's Zoho page), checks each task's assigned developer against the lead and waits for the lead's command;
-file and site re-checks, the board migration, the web block and archiving the old Command Center are options."""
+file and site re-checks, the board migration and the web block are options (3.0.2: archiving the old Command
+Center is automatic, test_auto_archive_effort.py)."""
 import os
 import re
 import unittest
@@ -45,8 +46,7 @@ class TakeoverWaitsTest(unittest.TestCase):
         brief = flat(sec[sec.index("3. Report the takeover brief"):])
         self.assertIn("each done only when the lead picks it", brief)
         options = [brief.index(o) for o in ("1. Re-check the open tasks' files and site", "2. Migrate the old board to board.md",
-                                            "3. Block board.md and handoff-archive.md from the web",
-                                            "4. Archive the old Command Center chat")]
+                                            "3. Block board.md and handoff-archive.md from the web")]
         self.assertEqual(options, sorted(options))
         self.assertLess(options[-1], brief.index("4. Wait for the lead's command"))
 
@@ -87,7 +87,7 @@ class TakeoverWaitsTest(unittest.TestCase):
         self.assertIn("wait for the lead's command", row)
         self.assertNotIn("re-check each task", row)
         arch = next(l for l in tm.splitlines() if l.startswith("| Archive or revive a chat"))
-        self.assertIn("only when the lead picks that option", arch)
+        self.assertIn("automatically, once, right after the takeover brief", arch)
         full = next(l for l in tm.splitlines() if l.startswith("| Replace Command Center when it is full"))
         self.assertIn("the new chat reads, briefs and waits", full)
         readme = flat(load(os.path.join(REPO, "README.md")))

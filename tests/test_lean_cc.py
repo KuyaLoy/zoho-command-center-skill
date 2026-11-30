@@ -239,7 +239,7 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
         for words in ("**Full at 80%**", "no percentages and no heads-up",
                       '"Command Center is full: files are current. Open a new chat and type: take over"',
                       "**Archive finished tabs quietly**", "Never a tab that is working or waiting on the lead",
-                      "4. Archive the old Command Center chat", "do nothing and say nothing"):
+                      "archive the old Command Center chat named on the holder line", "do nothing and say nothing"):
             self.assertIn(words, cc)
         self.assertNotIn("safe to clear now", cc)
         tm = load(os.path.join(REF, "tool-map.md"))

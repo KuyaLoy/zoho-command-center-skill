@@ -34,9 +34,10 @@ over time; they hand off through the root handoff files. Classic (`Mode: Command
   set it (a chat cannot raise its own). Task chats and subagents start at medium; high for any change to a live site,
   Zoho or a client document, anything hard to undo, an L task after its go, QA and review; max for a plan that needs
   deep judgement (every L, an unclear or risky M), then the work effort at its go (the tab asks the lead to set it).
-  Put the level in the brief. The tab checks its own level against the brief and asks the lead to set it; "use max"
-  (here or in the tab) goes into the brief or the tab's one-line ask, and the lead sets it. An effort change applies
-  from a chat's next turn. Confirm a chat's effort only from its session info; the picker and turn markers can lag.
+  Put the level in the brief and with every start line you give (step 2). The tab checks its own level against the
+  brief and asks the lead to set it; "use max" (here or in the tab) goes into the brief or the tab's one-line ask, and
+  the lead sets it. An effort change applies from a chat's next turn. Confirm a chat's effort only from its session
+  info; the picker and turn markers can lag.
 - **Zoho in the browser, text first** (learned 19 Nov 2026: a Command Center made 165 calls with 36 screenshots on one
   task, more than its task chat, mostly in Zoho; step 2, and the task tab's close-out). Read Zoho as text (the page
   text or an element search), not screenshots; batch browser steps; take a screenshot only to confirm something visual
@@ -121,9 +122,10 @@ over time; they hand off through the root handoff files. Classic (`Mode: Command
      1. Only a question (status, where things are, what a chat found): answer from the board and task files. No chat.
      2. The same Zoho link or task ID as a board row (a follow-up, a client reply, a fix after review): always that
         task's tab (its newest one, e.g. "<TASK-ID> (2)"); tell the lead in one line which tab, and he pastes the
-        request there (an archived tab: he reopens it). Gone or full: give him the line for a new tab, "<TASK-ID>
-        follow-up. Load the zoho-command-center skill (Worker rules). Read tasks/<TASK-ID>/report.md and notes.md,
-        re-check the current state, plan this follow-up and wait for my go: <request>".
+        request there (an archived tab: he reopens it). Gone or full: give him the line for a new tab, with its effort
+        as for a start line: "<TASK-ID> follow-up. Load the zoho-command-center skill (Worker rules). Read
+        tasks/<TASK-ID>/report.md and notes.md, re-check the current state, plan this follow-up and wait for my go:
+        <request>".
      3. Anything else: a new tab (2-tab limit: more working tabs on the board means QUEUED; say so, and give its
         start when the lead next asks), unless the lead says "send it to X". A new task always starts in a fresh tab,
         never in a finished tab of another task.
@@ -141,7 +143,9 @@ over time; they hand off through the root handoff files. Classic (`Mode: Command
    - **One start line, every tool** (re-plan 3, the lead, 27 Nov 2026; the Claude app included: you never start,
      link or message a task tab, no wake notes, no subagent; replaces subagent mode as the default in Antigravity and
      Codex). Write the brief and the board row, then give the lead one line to paste into a new chat in the project
-     folder (T3: never "New worktree"):
+     folder (T3: never "New worktree"), with the effort to open that chat at, from the brief (3.0.2, the lead, 30 Nov
+     2026: he opens task chats himself and they start at the app's default): "Open a new chat at <medium|high|max>
+     and paste:" and the line. A plan at max adds "After the go: set <high|medium>" (its work effort).
      `<ID> <short title>. Load the zoho-command-center skill (Worker rules). Read ai-handoff-summary.md and tasks/<ID>/brief.md. Plan first, show it in the chat, wait for my go.`
      In Codex it starts with `$zoho-command-center `, in Antigravity with `/zoho-command-center `. It begins with the
      task ID and title, so the tab names itself from it (Worker rules, first reply). The subagent option (project rule
@@ -224,9 +228,10 @@ at once): one project's Command Center moves between the Claude app, Antigravity
      2. Migrate the old board to board.md (`board.py migrate`, its backup included; step 1).
      3. Block board.md and handoff-archive.md from the web, when the folder is a web root and they are served
         (backup first, each checked for 403; step 1).
-     4. Archive the old Command Center chat (tool map: Archive or revive), once it is idle. Try once; not possible,
-        refused or failed (auto mode refused it, 30 Nov 2026): one line with the old chat's link so the lead
-        archives it by hand. No retry.
+     Right after the brief, without asking (3.0.2, the lead, 30 Nov 2026: "kailangan ko pa sabihin na mag archive
+     ng old command center"): archive the old Command Center chat named on the holder line, once it is idle (tool
+     map: Archive or revive). Housekeeping, not task work. Try once; not possible, refused or failed (auto mode
+     refused it, 30 Nov 2026): one line with the old chat's link so the lead archives it by hand. No retry.
   4. Wait for the lead's command: an option's number, a task or a question. Do nothing else until then.
 - **Continuation chats across tools:** a task tab cannot move tools. For each open task the lead moves, give him the
   continue line (context-watch.md) for a new tab in this tool (it names itself "<TASK-ID> (2)", then

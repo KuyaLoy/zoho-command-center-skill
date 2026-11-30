@@ -46,16 +46,16 @@ terminal), Codex, Antigravity and T3 Code:
   current. Open a new chat and type: take over"), and the new chat takes over from the files, in any tool or model: it
   reads only the summary, the board, the holder line and each open task's Zoho page (status, assignee, new comments),
   gives a short brief (your tasks: what was done last and any new request; tasks now assigned to someone else: closed
-  for us) with numbered options (re-check files and site, migrate an old board, web-block the board files, archive the
-  old Command Center) and waits for your command. At
+  for us) with numbered options (re-check files and site, migrate an old board, web-block the board files), archives
+  the old Command Center once by itself (refused: one line with its link) and waits for your command. At
   most 2 tabs work at once; a heads-up at 80% of the 5-hour usage limit, a stop and save at 95% (and at 95% of the
   weekly limit, unless a project says "don't stop").
 - **Builds** run in one task chat with a conversion skill (figma-to-wordpress or convert-to-wordpress);
   `references/builds.md` is kept only for builds already running with builder and QA chats.
 - **Quiet close-out:** one short Zoho comment (greeting, links, "Done:" one line per item, the CC line), then the
   status moves to review; the tab closes its browser tabs and tells you in one line. Command Center later archives
-  finished, idle tabs where the tool allows, and says nothing when it can't (an old Command Center only when you pick
-  that option; refused: one line with its link); a reviewer's or the client's reply later goes back to the same tab.
+  finished, idle tabs where the tool allows, and says nothing when it can't (an old Command Center right after a
+  takeover; refused: one line with its link); a reviewer's or the client's reply later goes back to the same tab.
 
 It came out of daily use on more than 20 client projects; the rules carry the lessons learned there. Prefer the
 2.13 way (Command Center reviews and posts in Zoho, a separate QA chat, every stop wakes Command Center, the board in
@@ -74,8 +74,9 @@ It came out of daily use on more than 20 client projects; the rules carry the le
   others): start-line mode. Each task keeps its folder, you open task chats with one line, and stops go on the board
   and into the task's notes. `references/tool-map.md` lists each action and what to do there.
 
-**The start line** Command Center gives you for each task (paste it into a new chat in the project folder; in Codex
-start it with `$zoho-command-center `, in Antigravity with `/zoho-command-center `):
+**The start line** Command Center gives you for each task comes as "Open a new chat at <medium|high|max> and paste:"
+(a plan at max adds "After the go: set <high|medium>"). Open a new chat in the project folder at that effort and paste
+it (in Codex start it with `$zoho-command-center `, in Antigravity with `/zoho-command-center `):
 
 ```
 <ID> <short title>. Load the zoho-command-center skill (Worker rules). Read ai-handoff-summary.md and tasks/<ID>/brief.md. Plan first, show it in the chat, wait for my go.
@@ -373,8 +374,8 @@ Then open a new chat.
 2. Paste a task: a Zoho task link, or the requester's message. Command Center sizes it (S, M or L), decides live or
    local, asks you everything it needs in one numbered list (access: local site, WP admin, cPanel, SSH or WP-CLI; you
    sign in yourself, so no passwords are needed; the build skill; deadline; anything unclear), then writes the brief,
-   adds the board row and gives you the start line. Open a new chat in the project folder and paste it; the tab names
-   itself. Say "send it to X" to override.
+   adds the board row and gives you the start line with its effort. Open a new chat in the project folder at that
+   effort and paste it; the tab names itself. Say "send it to X" to override.
 3. Talk to the task tab directly: read its plan (in the chat, with numbered options), answer its questions, say
    **go** there. At the go it moves the Zoho task to development.
 4. The tab builds and tests, and an M or L task ends with a fresh reader that checks everything again until it finds
