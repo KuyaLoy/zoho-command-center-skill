@@ -5,6 +5,26 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [3.0.6] - 2026-12-03
+
+Six helper skills for the lead's own apps, and a 1:1 guard (the lead, 3 Dec 2026: apps built without a design need
+design, anti-slop and security help). impeccable and unslop-anything trigger on "landing page", "audit" and "polish",
+so on a 1:1 build they could restyle the design the build must copy.
+
+### Changed
+
+- `references/helper-skills.md`: six rows: impeccable (apps or pages with no design: design, polish, critique),
+  unslop-anything (UI review before an app's go-live, own apps only), security-and-hardening (any form, login, user
+  input, upload or API work, and every app's go-live), diagnosing-bugs (hard bugs and regressions),
+  vercel-react-best-practices (Next.js work), shadcn (apps on shadcn/ui).
+- `references/helper-skills.md`: the 1:1 guard: impeccable and unslop-anything never run on a 1:1 build (Figma,
+  designer code, an existing site's look); there the design is the spec.
+- `tests/test_read_comments.py`: the version pin moves to the 3.0.6 test; its size check stays.
+
+### Added
+
+- `tests/test_helpers_guard.py`: the six rows, the old rows kept, the guard line and the 3.0.6 version.
+
 ## [3.0.5] - 2026-11-30
 
 Always read every Zoho comment (the lead, 30 Nov 2026: often the real details of a task are only in the comments, not

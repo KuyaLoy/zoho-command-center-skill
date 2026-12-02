@@ -16,3 +16,12 @@ outside the task go to "Findings (not touched)".
 | wp-performance | backend slowness: slow admin, slow queries, autoloaded options, cron |
 | wp-phpstan | L tasks with new custom PHP, when PHPStan is available |
 | Chrome DevTools MCP | performance traces, LCP or layout-shift debugging, computed CSS; Playwright stays for clicks, forms and screenshots |
+| impeccable | apps or pages with NO design (the lead's own apps): design, polish, critique |
+| unslop-anything | UI review before an app's go-live (own apps only) |
+| security-and-hardening | any form, login, user input, upload or API work, and every app's go-live |
+| diagnosing-bugs | hard bugs and regressions |
+| vercel-react-best-practices | Next.js work |
+| shadcn | apps on shadcn/ui |
+
+**1:1 guard** (added 3 Dec 2026): impeccable and unslop-anything never run on a 1:1 build (Figma, designer code, an
+existing site's look); there the design is the spec.

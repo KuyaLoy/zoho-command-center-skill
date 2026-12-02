@@ -88,9 +88,7 @@ class ReChecksUnchangedTest(unittest.TestCase):
 
 
 class ReleaseTest(unittest.TestCase):
-    def test_version(self):
-        self.assertIn("Version: 3.0.5", load(os.path.join(SKILL_DIR, "SKILL.md")))
-        self.assertIn('"version": "3.0.5"', load(os.path.join(REPO, ".claude-plugin", "plugin.json")))
+    def test_changelog_keeps_3_0_5(self):
         self.assertIn("## [3.0.5] - 2026-11-30", load(os.path.join(REPO, "CHANGELOG.md")))
 
     def test_skill_md_not_larger_than_3_0_4(self):
