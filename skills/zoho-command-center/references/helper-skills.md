@@ -22,6 +22,8 @@ outside the task go to "Findings (not touched)".
 | diagnosing-bugs | hard bugs and regressions |
 | vercel-react-best-practices | Next.js work |
 | shadcn | apps on shadcn/ui |
+| hallmark | new pages or apps with NO design (the lead's own apps): themes, credited photos, sloplint checks |
+| security-audit | only on "security audit this codebase": a full audit with a verifier per finding; security-and-hardening stays for building |
 
-**1:1 guard** (added 3 Dec 2026): impeccable and unslop-anything never run on a 1:1 build (Figma, designer code, an
+**1:1 guard** (added 3 Dec 2026): impeccable, unslop-anything and hallmark never run on a 1:1 build (Figma, designer code, an
 existing site's look); there the design is the spec.

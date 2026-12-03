@@ -5,6 +5,25 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [3.0.7] - 2026-12-03
+
+Two more helper skills, and hallmark under the 1:1 guard (the lead, 3 Dec 2026: "add what you think will"). hallmark
+designs new pages and triggers on "build or design something new", so on a 1:1 build it could restyle the design the
+build must copy, like impeccable and unslop-anything.
+
+### Changed
+
+- `references/helper-skills.md`: two rows: hallmark (new pages or apps with no design, the lead's own apps: themes,
+  credited photos, sloplint checks), security-audit (only on "security audit this codebase": a full audit with a
+  verifier per finding; security-and-hardening stays for building).
+- `references/helper-skills.md`: the 1:1 guard names hallmark too: impeccable, unslop-anything and hallmark never run
+  on a 1:1 build.
+- `tests/test_helpers_guard.py`: the guard line names hallmark; the version pin moves to the 3.0.7 test.
+
+### Added
+
+- `tests/test_hallmark_guard.py`: the two rows, hallmark in the guard line and the 3.0.7 version.
+
 ## [3.0.6] - 2026-12-03
 
 Six helper skills for the lead's own apps, and a 1:1 guard (the lead, 3 Dec 2026: apps built without a design need

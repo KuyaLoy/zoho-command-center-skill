@@ -36,19 +36,12 @@ class HelperRowsTest(unittest.TestCase):
 
 class GuardTest(unittest.TestCase):
     def test_guard_line(self):
-        self.assertIn("impeccable and unslop-anything never run on a 1:1 build (Figma, designer code, an existing "
+        self.assertIn("impeccable, unslop-anything and hallmark never run on a 1:1 build (Figma, designer code, an existing "
                       "site's look); there the design is the spec.", flat(load(HELPERS)))
 
     def test_skill_md_still_points_to_the_file(self):
         self.assertIn("`references/helper-skills.md` says which one for what",
                       flat(load(os.path.join(SKILL_DIR, "SKILL.md"))))
-
-
-class ReleaseTest(unittest.TestCase):
-    def test_version(self):
-        self.assertIn("Version: 3.0.6", load(os.path.join(SKILL_DIR, "SKILL.md")))
-        self.assertIn('"version": "3.0.6"', load(os.path.join(REPO, ".claude-plugin", "plugin.json")))
-        self.assertIn("## [3.0.6] - 2026-12-03", load(os.path.join(REPO, "CHANGELOG.md")))
 
 
 if __name__ == "__main__":
