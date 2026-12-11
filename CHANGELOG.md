@@ -62,9 +62,10 @@ chat under a chat), a tool map read per tool, and a lean Command Center.
   most 10 lines; a brief comes from the lead's words and the few files they name; board hygiene with
   `board.py archive <project> --done` after the lead's first command at a takeover and at each milestone. The first
   turn checks the window. Pointers to the tool map name the tool's own file.
-- `scripts/board.py`: `show <project> --open` (requests not DONE, DROPPED or ANSWERED; rows not DONE or ARCHIVED) and
-  `archive <project> --done [--dry-run]` (closed open requests to "## Open requests (archived)" and DONE rows to
-  "## Task chats (archived)" in handoff-archive.md, under the board lock, nothing lost); the other commands unchanged.
+- `scripts/board.py`: `show <project> --open` (requests not DONE, DROPPED or ANSWERED; rows not DONE or ARCHIVED;
+  each line cut at 200 characters) and `archive <project> --done [--dry-run]` (closed open requests to
+  "## Open requests (archived)" and DONE rows to "## Task chats (archived)" in handoff-archive.md, under the board
+  lock, nothing lost); the other commands unchanged.
 - `SKILL.md`: version 3.1.0; Files, Effort, Context watch, Worker rules (your tool's file, "Design skill:" in the
   plan, the scope-locked QA brief) point to the new parts; no larger than 3.0.7.
 - `references/how-we-talk.md`, `references/classic.md`: pointers to the tool map name the tool's own file.

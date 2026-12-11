@@ -3,7 +3,7 @@
     python board.py migrate <project> [--dry-run]   move "## Open requests" and "## Task chats" out of handoff.md
     python board.py show <project>                  open requests and every row not ARCHIVED, compact
     python board.py show <project> --open           only what is open: requests not DONE, DROPPED or ANSWERED, and
-                                                    rows not DONE or ARCHIVED (3.1.0: Command Center reads this one)
+                                                    rows not DONE or ARCHIVED (3.1.0: Command Center reads this one; lines cut at 200)
     python board.py set <project> <TASK-ID> --set "Phase=PLAN READY" --set "Waiting on=lead go" --set "Next=go"
     python board.py set <project> <TASK-ID> --row "| <TASK-ID> ... |"   add the row, or replace it whole
     python board.py archive <project> <TASK-ID>     move the row to handoff-archive.md "## Task chats (archived)"
@@ -393,6 +393,9 @@ def eod(root, line):
     return "OK eod %s: %s" % (os.path.basename(path), entry)
 
 
+OPEN_WIDTH = 200
+
+
 def show(root, only_open=False):
     text, span, lines, h = load_board(root)
     out = []
@@ -412,6 +415,8 @@ def show(root, only_open=False):
     out.append("Board: %d open of %d rows" % (len(open_rows), len(rows)))
     out.append(lines[h])
     out += open_rows
+    if only_open:  # a filter for reading: one short line each; the full text stays in board.md
+        out = [ln if len(ln) <= OPEN_WIDTH else ln[:OPEN_WIDTH - 15] + " ... (board.md)" for ln in out]
     return "\n".join(out)
 
 

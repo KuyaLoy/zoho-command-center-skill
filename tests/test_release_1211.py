@@ -214,6 +214,13 @@ class BoardOpenAndDoneTest(unittest.TestCase):
         self.assertEqual(call("show", "--open", self.d), out)  # either order
         self.assertEqual(load(os.path.join(self.d, "board.md")), BOARD)  # read only
 
+    def test_show_open_cuts_long_lines(self):
+        long = BOARD.replace("on phones only. Status: OPEN.", "on phones only. " + "x" * 400 + " Status: OPEN.")
+        save(os.path.join(self.d, "board.md"), long)
+        out = call("show", self.d, "--open")
+        self.assertTrue(all(len(ln) <= 200 for ln in out.splitlines()), out)
+        self.assertIn("... (board.md)", out)
+
     def test_plain_show_is_unchanged(self):
         out = call("show", self.d)
         self.assertIn("| ABC1-T5 Footer", out)
