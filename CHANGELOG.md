@@ -22,8 +22,9 @@ paste prompt muna"). A tab at 80% gave the line after the click, so the clear wi
 - The board row's Next cell at a checkpoint holds the continue line itself (was "continue from checkpoint.md").
 - The checkpoint's times come from `date` when it is written, never estimated or marked "~" (a checkpoint said
   "~17:58" for a file saved at 17:45).
-- Mirrors: the tool-map rows "Continue after an 80% checkpoint" (Claude, Codex, Antigravity, T3), `how-we-talk.md`
-  "One way per reply" (the 80% line before its button is not a second way), README.
+- Mirrors: the tool-map rows "Continue after an 80% checkpoint" (Claude, Codex, Antigravity, T3) and
+  `tool-map/shared.md`, `how-we-talk.md` "One way per reply" (the 80% line before its button is not a second way),
+  README (Context watch and Use step 4).
 - `SKILL.md` stays within its 20972-byte cap: two sentences shortened (the 400k window now points to
   context-watch.md; pasted logins: "go in no file").
 - Tests: `tests/test_continue_line.py`; `test_buttons_only.py` and `test_release_1211.py` follow the new 80% wording;

@@ -394,9 +394,10 @@ Then open a new chat.
 4. The tab builds and tests, and an M or L task ends with a fresh reader that checks everything again until it finds
    nothing. Then the tab shows you the short Zoho comment draft with the tags, the status steps and any client email;
    say **OK post** there, and it posts, moves the status to review, closes its browser tabs and updates its board line.
-   Other tasks: it gives you a reply or report draft to send. At 80% context it saves and gives you the line for a new
-   tab. Back in Command Center: "board" for where everything is, "EOD" for the day's summary, a new task for a new tab;
-   when it says it is full, open a new chat and type "take over".
+   Other tasks: it gives you a reply or report draft to send. At 80% context it saves and shows the continue line to
+   copy first (Claude app: then one [Clear and continue here] button for the same tab, no new-tab paste line; elsewhere
+   the line opens a new tab). Back in Command Center: "board" for where everything is, "EOD" for the day's summary, a
+   new task for a new tab; when it says it is full, open a new chat and type "take over".
 
 ## Update
 

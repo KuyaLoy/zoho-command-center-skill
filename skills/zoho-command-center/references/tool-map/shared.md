@@ -12,7 +12,8 @@ effort and pastes it (Command Center never starts, links or messages a task tab)
 In Codex it starts with `$zoho-command-center `, in Antigravity with `/zoho-command-center `. Where a tool
 has no subagents, a QA thread gets
 `QA for <ID>. Load the zoho-command-center skill (QA thread rules). Read tasks/<ID>/qa/brief.md and follow it.`
-(qa-chat.md). After an 80% checkpoint the tab gives the continue line itself (Claude app: its button; context-watch.md).
+(qa-chat.md). After an 80% checkpoint the tab gives the continue line itself, in a code block (Claude app: before its
+[Clear and continue here] button, with no new-tab paste line; the click only clears; context-watch.md).
 
 ## Start-line mode (every tool but the Claude app; was one-chat mode)
 - Install: link the skill folder into the tool's skills folder (README); where a tool has no skills, a line in its
