@@ -43,7 +43,7 @@ terminal), Codex, Antigravity and T3 Code:
 - **Context watch and pacing:** each task tab warns you itself: a heads-up at 60% context, and at 80% it stops at a
   safe point, saves a checkpoint and carries on in the same tab, long before auto-compact (Claude app: one [Clear and
   continue here] button, no paste line, clears the tab, then you type the line it gives; tools without a clear: the
-  exact line for one new tab, "Continue task <ID>: read tasks/<ID>/checkpoint.md and notes.md, then carry on."; never a
+  exact line for one new tab, "Continue task <ID>: read tasks/<ID>/checkpoint.md, then carry on."; never a
   chat under a chat). Heavy reading, research and QA run as the tab's own subagents, so it rarely gets there. Tools
   without a meter warn at every phase end (approximate). Command Center gives one line when it is full ("Command Center
   is full: files are current. Open a new chat and type: take over"), and the new chat takes over from the files, in any

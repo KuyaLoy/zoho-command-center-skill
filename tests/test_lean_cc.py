@@ -251,7 +251,7 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
         cw = flat(os.path.join(REF, "context-watch.md"))
         for words in ("**60%:** one heads-up line", "**80%** (the lead's limit)",
                       "⚠ Context 80%: checkpoint saved. Open a new tab and paste: Continue task <ID>: read "
-                      "tasks/<ID>/checkpoint.md and notes.md, then carry on.", "**No meter**",
+                      "tasks/<ID>/checkpoint.md, then carry on.", "**No meter**",
                       "**80% of the 5-hour limit:**", "**95% of the 5-hour or the weekly limit:**"):
             self.assertIn(words, cw)
         self.assertIn("at 80% context", flat(os.path.join(REPO, "shared", "hard-rules.md")))
@@ -289,7 +289,7 @@ class StartLineTest(unittest.TestCase):
         text = " ".join(re.sub(r"<[^>]+>", " ", load(playbook)).split()).replace("&lt;", "<").replace("&gt;", ">")
         self.assertRegex(text, r"[A-Z0-9]+-T\d+ [^.]+\. Load the zoho-command-center skill \(Worker rules\)\. Read "
                                r"ai-handoff-summary\.md and tasks/[A-Z0-9-]+/brief\.md\. Plan first")
-        self.assertIn("Continue task <ID>: read tasks/<ID>/checkpoint.md and notes.md, then carry on.", text)
+        self.assertIn("Continue task <ID>: read tasks/<ID>/checkpoint.md, then carry on.", text)
 
     def test_tool_map_has_ide_and_t3(self):
         tm = tool_map_text()

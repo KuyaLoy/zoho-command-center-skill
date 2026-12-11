@@ -57,7 +57,7 @@ clearly long (many big outputs, a long build phase), and say it is approximate: 
   only: unsure means "unverified".
 - Bring `notes.md` and your board row (Phase CHECKPOINT, Next "continue from checkpoint.md") up to date, then
   continue as "One task, one tab" says (no new work after it). The paste line, where step 3 needs it:
-  `⚠ Context 80%: checkpoint saved. Open a new tab and paste: Continue task <ID>: read tasks/<ID>/checkpoint.md and notes.md, then carry on.`
+  `⚠ Context 80%: checkpoint saved. Open a new tab and paste: Continue task <ID>: read tasks/<ID>/checkpoint.md, then carry on.`
   (In Codex the pasted part starts with `$zoho-command-center `, in Antigravity with `/zoho-command-center `.)
 - **The continuing chat** (its first message is a continue line, after a clear or in a new tab): load the
   zoho-command-center skill (Worker rules), read checkpoint.md and only the skill and task-file sections it names
