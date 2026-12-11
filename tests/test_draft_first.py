@@ -1,12 +1,13 @@
 """3.0.3: draft first, always. Every Zoho comment, client email and Request Review is shown to the lead as a draft
 (comment, tags, Request Review values) and done only on the lead's OK to that draft, in that tab. No standing, blanket
 or earlier OK skips the draft; only the start transition at the go needs none (status only)."""
+import glob
 import os
 import re
 import tempfile
 import unittest
 
-from zcc_testlib import REPO, load, load_module, save
+from zcc_testlib import REPO, load, load_module, save, tool_map_text
 
 hr = load_module("hard_rules_draft", "shared/hard_rules.py")
 tb = load_module("takeover_brief_draft", "skills/zoho-command-center/scripts/takeover_brief.py")
@@ -60,7 +61,7 @@ class CloseOutTest(unittest.TestCase):
         self.assertIn("the OK message (the drafts) in this tab", ref("how-we-talk.md"))
         self.assertIn("Draft first, always (3.0.3): no standing, blanket or earlier OK skips the draft",
                       ref("classic.md"))
-        tool_map = ref("tool-map.md")
+        tool_map = flat(tool_map_text())
         self.assertIn('only on the lead\'s "OK post" to its draft in the tab', tool_map)
         self.assertIn("The task tab always shows the draft (comment, tags, Request Review values, any email) and waits "
                       "for the lead's OK on it, whatever standing OK a project records", tool_map)
@@ -68,7 +69,8 @@ class CloseOutTest(unittest.TestCase):
 
     def test_no_standing_path_posts_without_a_draft(self):
         """Every "standing" in the skill is either the status-only start transition or says the draft still comes."""
-        files = [os.path.join(SKILL_DIR, "SKILL.md")] + [os.path.join(REF, n) for n in sorted(os.listdir(REF))]
+        files = [os.path.join(SKILL_DIR, "SKILL.md")]
+        files += sorted(glob.glob(os.path.join(REF, "**", "*.md"), recursive=True))
         for path in files:
             text = flat(load(path))
             for m in re.finditer(r"\bstanding\b(?! alone)", text, re.I):

@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-from zcc_testlib import HOOKS, PY, REPO, load, load_module, run_main, save
+from zcc_testlib import HOOKS, PY, REPO, load, load_module, run_main, save, tool_map_text
 
 ag = load_module("ag_install_hotfix", "antigravity/install.py")
 
@@ -72,7 +72,7 @@ class GateSendsBackOnceTest(unittest.TestCase):
 class ReportStyleTest(unittest.TestCase):
     def test_once_per_state_change_and_short_plan_ready(self):
         ref = os.path.join(REPO, "skills", "zoho-command-center", "references")
-        tool_map = " ".join(load(os.path.join(ref, "tool-map.md")).split())
+        tool_map = " ".join(tool_map_text().split())
         self.assertIn("**Report once per state change**", tool_map)
         self.assertIn("at most 8 lines (what, where, backup, check, rollback) plus the options as a numbered list",
                       tool_map)

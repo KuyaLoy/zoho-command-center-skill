@@ -3,7 +3,7 @@ import os
 import tempfile
 import unittest
 
-from zcc_testlib import PY, REPO, load, load_module, run_main, save
+from zcc_testlib import PY, REPO, load, load_module, run_main, save, tool_map_text
 
 ag = load_module("ag_install_t3", "antigravity/install.py")
 POINTER = "# My global rules\n\nRead my CLAUDE.md first.\n"
@@ -66,7 +66,7 @@ class GeminiBlockTest(unittest.TestCase):
 
 class ToolMapTest(unittest.TestCase):
     def test_t3_code_section(self):
-        text = load(os.path.join(REPO, "skills", "zoho-command-center", "references", "tool-map.md"))
+        text = tool_map_text()
         self.assertIn("## T3 Code", text)
         for word in ("GEMINI.md", "New worktree", "/hooks", "stable"):
             self.assertIn(word, text.split("## T3 Code", 1)[1])

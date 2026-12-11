@@ -13,10 +13,11 @@ title); the brief follows them. Write it in this shape:
 > <the lead's words, verbatim, once>
 
 Task: <TASK-ID> <title>. Size <S|M|L>, effort <medium|high|max for the plan>. Site or repo: <where>.
-- Goal and why: <what and why, with the real numbers>.
+- Goal and why: <what and why, with the real numbers>. Scope: <exactly in, and out>. Read first: <files, pages>.
 - From the comments: <date, author, "short quote"> each; the newest word wins. Or: Comments: none (read <time>).
-- Quality bar: <what good looks like: the source doc, an example, the measure>.
+- Quality bar: <what good looks like: the source doc, an example, the measure>. Pitfalls: <known traps, or none>.
 - Tools and facts: <the build skill to load or none; links, docs; sign-ins the lead does; facts so far (re-check)>.
+- Design skill: <hallmark | impeccable | unslop-anything | shadcn | one to install | none (the design is the spec)>
 - Freedom: change the approach when reality differs; re-plan before acting on it.
 - Checks required: <check>, <check>, <check>
 - Where and access: <live, local or both; access: local site, WP admin, cPanel, SSH/WP-CLI each yes/no/unknown>.
@@ -33,6 +34,11 @@ Task: <TASK-ID> <title>. Size <S|M|L>, effort <medium|high|max for the plan>. Si
   plus any file or link attached to it. A comment that changes or contradicts the description: the newest word wins,
   and the line says so ("replaces the description's ..."). No comments: "Comments: none (read <time>)". Other sources:
   leave it out.
+- **Scope, read first, pitfalls** (3.1.0: medium effort does well when the work is well specified): the exact pages,
+  files or posts in scope and what is out, the files to read before the plan, and the traps already known (a cache, a
+  page builder, a staging difference). Short facts, never a copy of the source.
+- **Design skill** (3.1.0, the lead, 11 Dec 2026: design work always uses a design skill): only for a task that
+  designs or restyles a page; leave the line out otherwise. Which one: `helper-skills.md` > Design skill.
 - **The build skill** (convert-to-wordpress, figma-to-wordpress or none) is named in "Tools and facts"; its
   checklists (installs, phases, QA, go-live) stay in that skill and the tab opens its phase before each phase (hard
   rule 1), never copied into the brief.

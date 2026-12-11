@@ -41,18 +41,20 @@ terminal), Codex, Antigravity and T3 Code:
   to review only after QA finds nothing and the approved comment is posted. No cPanel: the
   plan works through a Duplicator package, WP-CLI or a snippet, with the backup and rollback named first.
 - **Context watch and pacing:** each task tab warns you itself: a heads-up at 60% context, and at 80% it stops at a
-  safe point, saves a checkpoint and gives you the exact line for a new tab ("Continue task <ID>: read
-  tasks/<ID>/checkpoint.md and notes.md, then carry on."), long before auto-compact. Tools without a meter warn at
-  every phase end (approximate). Command Center gives one line when it is full ("Command Center is full: files are
-  current. Open a new chat and type: take over"), and the new chat takes over from the files, in any tool or model: it
-  reads only the summary, the board, the holder line and each open task's Zoho page (status, assignee, new comments),
-  gives a short brief (your tasks: what was done last and any new request; tasks now assigned to someone else: closed
-  for us) with numbered options (re-check files and site, migrate an old board, web-block the board files), archives
-  the old Command Center once by itself (refused: one [Archive old Command Center] button in the Claude app, else one
-  line with its link) and waits for your command. "take over and archive old" also works. In the Claude app, the
-  continuation tab and the new Command Center open from one button too, never a button and a paste line together. At
-  most 2 tabs work at once; a heads-up at 80% of the 5-hour usage limit, a stop and save at 95% (and at 95% of the
-  weekly limit, unless a project says "don't stop").
+  safe point, saves a checkpoint and carries on in the same tab, long before auto-compact (Claude app: one [Clear and
+  continue here] button, no paste line, clears the tab, then you type the line it gives; tools without a clear: the
+  exact line for one new tab, "Continue task <ID>: read tasks/<ID>/checkpoint.md and notes.md, then carry on."; never a
+  chat under a chat). Heavy reading, research and QA run as the tab's own subagents, so it rarely gets there. Tools
+  without a meter warn at every phase end (approximate). Command Center gives one line when it is full ("Command Center
+  is full: files are current. Open a new chat and type: take over"), and the new chat takes over from the files, in any
+  tool or model: it reads only the summary, the board, the holder line and each open task's Zoho page (status,
+  assignee, new comments), gives a short brief (your tasks: what was done last and any new request; tasks now assigned
+  to someone else: closed for us) with numbered options (re-check files and site, migrate an old board, web-block the
+  board files), archives the old Command Center once by itself (refused: one [Archive old Command Center] button in the
+  Claude app, else one line with its link) and waits for your command. "take over and archive old" also works. In the
+  Claude app, the new Command Center opens from one button too, never a button and a paste line together. At most 2
+  tabs work at once; a heads-up at 80% of the 5-hour usage limit, a stop and save at 95% (and at 95% of the weekly
+  limit, unless a project says "don't stop").
 - **Builds** run in one task chat with a conversion skill (figma-to-wordpress or convert-to-wordpress);
   `references/builds.md` is kept only for builds already running with builder and QA chats.
 - **Quiet close-out:** one short Zoho comment (greeting, links, "Done:" one line per item, the CC line), then the
@@ -75,7 +77,8 @@ It came out of daily use on more than 20 client projects; the rules carry the le
 - **T3 Code**: runs those tools as its providers (Use it in T3 Code below).
 - **Claude Code in an IDE or terminal**, and other AI tools that read Agent Skills (Cursor, OpenCode, Cline and
   others): start-line mode. Each task keeps its folder, you open task chats with one line, and stops go on the board
-  and into the task's notes. `references/tool-map.md` lists each action and what to do there.
+  and into the task's notes. The tool map (`references/tool-map.md`, one file per tool) lists each action and what
+  to do there.
 
 **The start line** (every tool but the Claude app, or there when you ask for it) comes as "Open a new chat at
 <medium|high|max> and paste:" (a plan at max adds "After the go: set <high|medium>"). Open a new chat in the project
@@ -108,6 +111,8 @@ this to `~/.claude/settings.json`:
   }
 }
 ```
+
+Then set the context window once in Claude (the skill runs Claude chats at 400k, 500k at most): `/autocompact 400000`
 
 Without the plugin system, or for another AI tool: clone this repository once and link (or copy)
 `skills/zoho-command-center/` into the tool's skills folder (`~/.claude/skills/`, `~/.agents/skills/`, or the folder
@@ -168,7 +173,7 @@ python <clone>\antigravity\install.py
 `--uninstall` removes only what it installed. Then open the project in Antigravity and start the main conversation
 with `/zoho-command-center`: for each task it gives you the start line, which you paste into a new conversation
 (`/zoho-command-center ` in front). Subagents only with the project rule `Task chats: subagents` (below). The
-Antigravity column of `references/tool-map.md` lists every action there.
+`references/tool-map/antigravity.md` lists every action there.
 
 ### Antigravity and your Chrome
 
@@ -182,9 +187,9 @@ python <clone>\antigravity\install.py --with-chrome
 
 Then in Chrome (version 144 or later) open `chrome://inspect/#remote-debugging`, turn on "Allow remote debugging for
 this browser instance", and start a new Antigravity conversation. The agent can see every tab of that Chrome, so use a
-work-only Chrome profile for it. It follows the Browser rules in `references/tool-map.md`: it lists the pages first,
-works only in the task's own tabs, and leaves every sign-in and password to you. `--uninstall --with-chrome` removes
-the entry again.
+work-only Chrome profile for it. It follows the Browser rules in `references/tool-map/shared.md`: it lists the
+pages first, works only in the task's own tabs, and leaves every sign-in and password to you. `--uninstall
+--with-chrome` removes the entry again.
 
 ## Use it in Codex
 
@@ -207,7 +212,7 @@ again when it changes. `--uninstall` removes only what it installed. Start the m
 `$zoho-command-center`: for each task it gives you the start line, which you paste into a new session or thread
 (`$zoho-command-center ` in front); subagents only with the project rule `Task chats: subagents` (below). A
 sandboxed read-only QA only on your word (`codex exec -s read-only ... -o tasks/<TASK-ID>/qa/qa-<n>.md`). The Codex
-columns of `references/tool-map.md` list every action there.
+tool map file `references/tool-map/codex.md` lists every action there.
 
 In the **Codex desktop app**, you open each task thread with the start line and it names itself (`set_thread_title`).
 Command Center titles its own thread "Command Center - <project>". Each task's plan is shown and approved in its own
@@ -247,7 +252,8 @@ The same plugin, skills and `~/.claude/CLAUDE.md` as the desktop app, but no ses
 you the start line for each task: open a new chat (VS Code: a new chat tab; terminal: a new `claude` in the project
 folder, or `/clear` first) and paste it. `/context` shows a chat's context, `/usage` the limits.
 
-The "T3 Code" section of `references/tool-map.md` has the per-tool table.
+Its actions are in `references/tool-map/claude.md`; T3 Code's, with the per-provider table, in
+`references/tool-map/t3.md`.
 
 ## Keep usage low (every tool)
 
@@ -438,9 +444,10 @@ git.
 .claude-plugin/marketplace.json    this repo as a one-plugin marketplace
 skills/zoho-command-center/SKILL.md the shared rules and the task chat (Worker) rules
 skills/zoho-command-center/references/command-center.md  Command Center's steps 1 to 7
-skills/zoho-command-center/references/tool-map.md  each action's tool: Claude app, Antigravity, Codex, start-line mode
+skills/zoho-command-center/references/tool-map.md  the index: each tool reads only its own file in tool-map/
+skills/zoho-command-center/references/tool-map/   claude.md, codex.md, antigravity.md, t3.md, shared.md
 skills/zoho-command-center/references/classic.md  Classic mode: the 2.13.0 parts, for projects that keep them
-skills/zoho-command-center/scripts/board.py  the board (board.md): migrate, show, set a row, archive
+skills/zoho-command-center/scripts/board.py  the board (board.md): migrate, show (--open), set a row, archive (--done)
 skills/zoho-command-center/references/leads-portal.md  the leads portal, only when the settings name one: way, proof
 skills/zoho-command-center/references/helper-skills.md  the helper skills: which one for what
 skills/zoho-command-center/references/builds.md  retired: builds already running with builder and QA chats

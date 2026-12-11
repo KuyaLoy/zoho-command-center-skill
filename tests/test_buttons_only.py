@@ -6,15 +6,14 @@ import os
 import re
 import unittest
 
-from zcc_testlib import REPO, load
+from zcc_testlib import REPO, load, tool_map_text
 
 SKILL_DIR = os.path.join(REPO, "skills", "zoho-command-center")
 REF = os.path.join(SKILL_DIR, "references")
 CC = os.path.join(REF, "command-center.md")
-TM = os.path.join(REF, "tool-map.md")
 CW = os.path.join(REF, "context-watch.md")
 HWT = os.path.join(REF, "how-we-talk.md")
-BUTTONS = ("[Open it]", "[Open continuation tab]", "[Open new Command Center]")
+BUTTONS = ("[Open it]", "[Clear and continue here]", "[Open new Command Center]")  # 3.1.0: the same-tab clear
 
 
 def flat(text):
@@ -22,7 +21,7 @@ def flat(text):
 
 
 def claude_cell(action):
-    for line in load(TM).splitlines():
+    for line in tool_map_text().splitlines():
         if line.startswith("| " + action):
             return [c.strip() for c in re.split(r"(?<!\\)\|", line)[1:-1]][1]
     raise AssertionError(action)
@@ -64,17 +63,20 @@ class ClaudeAppStartTest(unittest.TestCase):  # (a)
         self.assertNotIn("<ID> <short title>. Load the zoho-command-center", sec)
 
     def test_continuation_and_new_command_center_buttons(self):
-        cont = claude_cell("Continue in a new tab after an 80% checkpoint")
+        # 3.1.0: the continuation clears the same tab (one task, one tab); the new Command Center keeps its button.
+        cont = claude_cell("Continue after an 80% checkpoint (one task, one tab)")
+        for words in ("[Clear and continue here]", "no paste line", '`clear_session` ("self")', "Refused:",
+                      "Never `start_session`, a side session or a nested chat for a continuation"):
+            self.assertIn(words, cont)
+        self.assertNotIn("detach_session", cont)
         full = claude_cell("Replace Command Center when it is full")
-        for cell, button, prompt in ((cont, "[Open continuation tab]", "`prompt` the continue line"),
-                                     (full, "[Open new Command Center]", '`prompt` "take over"')):
-            for words in (button, "no paste line", "`start_session`", "`detach_session` at once", prompt):
-                self.assertIn(words, cell)
-            self.assertIn("refused:", cell)
+        for words in ("[Open new Command Center]", "no paste line", "`start_session`", "`detach_session` at once",
+                      '`prompt` "take over"', "refused:"):
+            self.assertIn(words, full)
         cw = flat(load(CW))
-        self.assertIn("instead of that line, say \"⚠ Context 80%: checkpoint saved.\" and give one button, "
-                      "[Open continuation tab]", cw)
-        self.assertIn("detach it to top level at once", cw)
+        self.assertIn('with no paste line, say "⚠ Context 80%: checkpoint saved." and give one button, [Clear and '
+                      "continue here]", cw)
+        self.assertNotIn("[Open continuation tab]", cw)
         cc = flat(load(CC))
         self.assertIn('"Command Center is full: files are current." and the box\'s one button [Open new Command '
                       'Center], which starts a chat whose first message is "take over" and detaches it at once', cc)
@@ -114,7 +116,7 @@ class NeverBothTest(unittest.TestCase):  # (b)
 
     def test_other_tools_keep_the_start_line(self):
         start = [c.strip() for c in re.split(r"(?<!\\)\|", next(
-            l for l in load(TM).splitlines() if l.startswith("| Start a task tab")))[1:-1]]
+            l for l in tool_map_text().splitlines() if l.startswith("| Start a task tab")))[1:-1]]
         for cell in start[2:6]:
             self.assertTrue(cell.startswith("the lead opens a new"), cell[:60])
             self.assertNotIn("detach_session", cell)

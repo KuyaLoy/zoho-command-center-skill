@@ -3,7 +3,7 @@ import os
 import re
 import unittest
 
-from zcc_testlib import REPO, load
+from zcc_testlib import REPO, load, tool_map_text
 
 REF = os.path.join(REPO, "skills", "zoho-command-center", "references")
 HOLDER = re.compile(r"Active Command Center: <Claude\|Antigravity\|Codex\|T3 Code>\s+since <YYYY-MM-DD HH:MM> "
@@ -32,7 +32,7 @@ class SwitchingToolsTest(unittest.TestCase):
         self.assertIn("moved to Codex", text)
 
     def test_takeover_is_in_every_tools_column(self):
-        text = load(os.path.join(REF, "tool-map.md"))
+        text = tool_map_text()
         for action in ("Take over as Command Center", "Hand over to another tool"):
             row = table_row(text, action)
             self.assertIsNotNone(row, action)
@@ -49,7 +49,7 @@ class SwitchingToolsTest(unittest.TestCase):
 
 class Polish292Test(unittest.TestCase):
     def test_codex_desktop_column(self):
-        text = load(os.path.join(REF, "tool-map.md"))
+        text = tool_map_text()
         header = table_row(text, "Action")
         self.assertIn("Codex desktop app", header[4])
         start = table_row(text, "Start a task tab")[4]  # 3.0.0 re-plan 3: the lead opens every task tab
@@ -64,7 +64,7 @@ class Polish292Test(unittest.TestCase):
         skill = " ".join((load(os.path.join(REPO, "skills", "zoho-command-center", "SKILL.md")) +
                           load(os.path.join(REF, "how-we-talk.md"))).split())  # 2.11.0: moved there unchanged
         self.assertIn("created without a running first prompt starts as \"⏸ WAITING on <lead>", skill)
-        rename = table_row(load(os.path.join(REF, "tool-map.md")), "Rename your own chat")[2]
+        rename = table_row(tool_map_text(), "Rename your own chat")[2]
         self.assertIn("UpdateConversation", rename)  # 3.0.0: the tab names itself on its first reply
 
     def test_plan_is_approved_in_its_task_chat(self):

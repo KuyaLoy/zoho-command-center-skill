@@ -5,7 +5,7 @@ import os
 import re
 import unittest
 
-from zcc_testlib import REPO, load, load_module
+from zcc_testlib import REPO, load, load_module, tool_map_text
 
 hr = load_module("hard_rules", "shared/hard_rules.py")
 ag = load_module("ag_install_rules", "antigravity/install.py")
@@ -61,7 +61,7 @@ class OneSourceTest(unittest.TestCase):
 
 class SubagentModeTest(unittest.TestCase):
     def test_subagent_rows_for_antigravity_and_both_codex_columns(self):
-        text = load(os.path.join(REF, "tool-map.md"))
+        text = tool_map_text()
         for action, words in (
                 ("Run a task as a subagent", ("task-worker", "zcc-task-worker", "the same")),
                 ("A subagent's plan and the lead's go", ("send_message", "request_user_input", "the same")),

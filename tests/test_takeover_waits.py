@@ -6,7 +6,7 @@ import os
 import re
 import unittest
 
-from zcc_testlib import REPO, load
+from zcc_testlib import REPO, load, tool_map_text
 
 REF = os.path.join(REPO, "skills", "zoho-command-center", "references")
 CC = os.path.join(REF, "command-center.md")
@@ -79,7 +79,7 @@ class TakeoverWaitsTest(unittest.TestCase):
         self.assertIn("after the lead's first command at a start, and when you take a task in", cc)
 
     def test_tool_map_and_readme_say_the_same(self):
-        tm = load(os.path.join(REF, "tool-map.md"))
+        tm = tool_map_text()
         row = next(l for l in tm.splitlines() if l.startswith("| Take over as Command Center"))
         self.assertIn("read only", row)
         self.assertIn("each open task's Zoho page as text: status, assignee, newer comments", row)

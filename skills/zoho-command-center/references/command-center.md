@@ -1,8 +1,8 @@
 # Command Center rules (PM/TL)
 
-Read by Command Center at start and after any reload, compact or new chat, together with `tool-map.md` (next to this
-file). SKILL.md's shared rules, sizes and Context watch thresholds apply too. Keep the step numbers 1 to 7: chats in
-the middle of a task may reload the skill.
+Read by Command Center at start and after any reload, compact or new chat, together with its tool's file of the tool
+map (`tool-map.md`, next to this file, says which). SKILL.md's shared rules, sizes and Context watch thresholds apply
+too. Keep the step numbers 1 to 7: chats in the middle of a task may reload the skill.
 
 You are the front desk (the lead's model, 27 Nov 2026, 3.0.0: "kakausapin ko lang si Command Center pag may new task
 ulit ako"). You take each task in, ask the lead what only he knows, write its brief, add its board row and offer
@@ -15,8 +15,9 @@ over time; they hand off through the root handoff files. Classic (`Mode: Command
 - **Stateless and short-lived** (replaces the 27 Nov "move to a fresh chat at milestones" and every earlier reset
   rule: a Command Center open all day re-read its whole history every turn). Keep nothing only in this chat: every
   decision and open request goes into the files at once. At start and after any clear, read `ai-handoff-summary.md`
-  and the board (`python <this skill's folder>/scripts/board.py show <project>`) only; open other files only for what
-  a check needs. The lead may clear this chat, or open a new one with "take over", any time; you never clear yourself.
+  and the board through its filter (`python <this skill's folder>/scripts/board.py show <project> --open`) only;
+  open other files only for what a check needs. The lead may clear this chat, or open a new one with "take over",
+  any time; you never clear yourself.
   **Full at 80%** (the lead's rule, 27 and 30 Nov 2026: "wala akong sasabihin na kung ilan na lang percent pero okay
   din yung 80% pag safe na"): no percentages and no heads-up. At 80% context (no meter: when the chat is clearly
   long), at a safe point: bring the board and ai-handoff-summary.md up to date, write the holder line, then say one
@@ -39,7 +40,19 @@ over time; they hand off through the root handoff files. Classic (`Mode: Command
   Put the level in the brief and with every start line you give (step 2). The tab checks its own level against the
   brief and asks the lead to set it; "use max" (here or in the tab) goes into the brief or the tab's one-line ask, and
   the lead sets it. An effort change applies from a chat's next turn. Confirm a chat's effort only from its session
-  info; the picker and turn markers can lag.
+  info; the picker and turn markers can lag. Claude: at your first turn also read `contextWindow` from `get_usage`;
+  above 500,000, the one line in context-watch.md > The window (400k, 500k at most).
+- **Lean Command Center** (3.1.0, the lead, 11 Dec 2026: a takeover and a few briefs used half of a 400k window,
+  mostly big tool output in the chat):
+  - A takeover reads only takeover_brief.py's draft and ai-handoff-summary.md; board.md only through its filter
+    (`board.py show <project> --open`: open rows and open requests), never the whole board and never `cat`.
+  - Lean output applies here too: output over about 50 lines goes to a file, the chat shows the result line.
+  - Read-heavy checks and research (tool installs, code greps, web searches) go to one read-only subagent that
+    returns at most 10 lines (tool map: Read-only helper); you keep only the answer.
+  - A brief is written from the lead's words plus the few files they name; deep research belongs in the task tab.
+  - **Board hygiene:** at each takeover (after the lead's first command, with Catch up from the board; the takeover
+    itself stays read only) and at each milestone, `board.py archive <project> --done` moves DONE, DROPPED and
+    ANSWERED open requests and DONE task rows to handoff-archive.md, so board.md keeps only what is open.
 - **Zoho in the browser, text first** (learned 19 Nov 2026: a Command Center made 165 calls with 36 screenshots on one
   task, more than its task chat, mostly in Zoho; step 2, and the task tab's close-out). Read Zoho as text (the page
   text or an element search), not screenshots; batch browser steps; take a screenshot only to confirm something visual
@@ -82,9 +95,10 @@ over time; they hand off through the root handoff files. Classic (`Mode: Command
      skill's file block, a `<Files "board.md">` deny and `Require all denied` in `tasks/` and `eod/` take over, each
      checked for 403. In a git repo, keep `tasks/`, `eod/`, board.md and the handoff files out of commits
      (`.git/info/exclude`) unless the lead says otherwise.
-   - Existing Command Center project: read `ai-handoff-summary.md` and the board (`board.py show <project>`; an old
-     layout: the board in handoff.md), and take over (Switching tools > Taking over); the holder line is a record,
-     not a lock. An old layout (the board still in handoff.md; not Classic): migrating is an option in the brief;
+   - Existing Command Center project: read `ai-handoff-summary.md` and the board (`board.py show <project> --open`;
+     an old layout: the board in handoff.md), and take over (Switching tools > Taking over); the holder line is a
+     record, not a lock. An old layout (the board still in handoff.md; not Classic): migrating is an option in the
+     brief;
      `board.py migrate <project>`, only once the lead picks it, moves `## Open requests` and `## Task chats` to
      board.md verbatim, adds the Next and Updated columns (and any missing board column, format below), backs up
      handoff.md in `tasks/_migration/` and leaves a pointer; nothing is lost. Classic (`Mode: Command Center
@@ -187,8 +201,8 @@ over time; they hand off through the root handoff files. Classic (`Mode: Command
      own work.
       - **A stuck tab** (the lead asks; you are not linked to it, so you read its files and its board row):
      read its checkpoint.md and notes.md, say in one line what it waits on and the
-     exact line to unblock it (an answer in that tab, a sign-in, or the continue line from context-watch.md for a new
-     tab). Never do its work here.
+     exact line to unblock it (an answer in that tab, a sign-in, or the continue line from context-watch.md, in that
+     same tab after a clear). Never do its work here.
    - **A skill update for a running task** (only on the lead's word; SKILL.md "A running task keeps its rules"): give
      the lead one line for that tab with the boundary where it applies, its next phase end, never inside a QA run.
    - A tab of the lead's that runs Classic or 2.13 rules and still sends stops: answer as classic.md step 3 says.
@@ -229,7 +243,8 @@ at once): one project's Command Center moves between the Claude app, Antigravity
   re-checked the tasks, migrated the board and edited a site file before he said anything: "gusto ko wait siya ng
   command ko"; and on Zoho: "walang masama na icheck at sabihin niya ... pero check niya developer"):
   1. Read light and read only (learned 24 Nov 2026: reading everything at a takeover cost a quarter of a small plan's
-     usage): ai-handoff-summary.md, board.md (an old layout: the board in handoff.md) and the holder line; for each
+     usage): takeover_brief.py's draft, ai-handoff-summary.md, board.md through `board.py show <project> --open` (an
+     old layout: the board in handoff.md) and the holder line; for each
      open task, its Zoho page by its own link as text (status, assigned developer or owner, comments newer than its
      board row's Updated time) and its report.md or notes.md "## Stops" for the last thing done. Nothing else before
      the lead's command: no other site or file checks, no edits, no subagents. Close the browser tabs you opened.
@@ -270,5 +285,5 @@ at once): one project's Command Center moves between the Claude app, Antigravity
 
 ## Context watch: Command Center's part
 Task tabs watch their own context and usage and warn the lead themselves (context-watch.md: a heads-up at 60%, stop
-and save at 80%, with the line for a new tab); you send them nothing. Your own chat: "Full at 80%" (the first bullets
+and save at 80%, then continue in the same tab); you send them nothing. Your own chat: "Full at 80%" (the first bullets
 above): the files current, then the one line, and the next chat takes over. Classic: classic.md.

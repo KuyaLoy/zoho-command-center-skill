@@ -4,7 +4,7 @@ import os
 import tempfile
 import unittest
 
-from zcc_testlib import PY, REPO, load, load_module, run_main, save
+from zcc_testlib import PY, REPO, load, load_module, run_main, save, tool_map_text
 
 ag = load_module("ag_install_chrome", "antigravity/install.py")
 OTHER = {"command": "npx", "args": ["-y", "some-server"], "env": {"SOME_TOKEN": "tok-secret-123456"}}
@@ -73,8 +73,7 @@ class WithChromeTest(unittest.TestCase):
 
 class BrowserRulesTest(unittest.TestCase):
     def test_tool_map_and_hard_rules(self):
-        tool_map = " ".join(load(os.path.join(REPO, "skills", "zoho-command-center", "references",
-                                              "tool-map.md")).split())
+        tool_map = " ".join(tool_map_text().split())
         for words in ("## Browser rules", "List the open pages first", "act only on the task's own tabs",
                       "Never read or type a password", "`chrome-devtools` MCP (`list_pages`",
                       "the built-in browser pane only when that MCP is unavailable"):

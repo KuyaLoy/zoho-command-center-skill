@@ -4,7 +4,7 @@ that chat at (from the brief; a plan at max also names the work effort after the
 import os
 import unittest
 
-from zcc_testlib import REPO, load
+from zcc_testlib import REPO, load, tool_map_text
 
 REF = os.path.join(REPO, "skills", "zoho-command-center", "references")
 CC = os.path.join(REF, "command-center.md")
@@ -42,7 +42,7 @@ class AutoArchiveTest(unittest.TestCase):
         self.assertIn("Do nothing else until then", sec)
 
     def test_tool_map_and_readme(self):
-        tm = load(os.path.join(REF, "tool-map.md"))
+        tm = tool_map_text()
         arch = next(l for l in tm.splitlines() if l.startswith("| Archive or revive a chat"))
         self.assertEqual(arch.count("automatically, once, right after the takeover brief"), 3)
         self.assertNotIn("picks that option", arch)
@@ -71,7 +71,7 @@ class StartLineEffortTest(unittest.TestCase):
         self.assertIn("The tab checks its own level against the brief and asks the lead to set it", cc)
 
     def test_tool_map_and_readme(self):
-        tm = flat(load(os.path.join(REF, "tool-map.md")))
+        tm = flat(tool_map_text())
         self.assertIn('gives the lead one line with the brief\'s effort ("Open a new chat at <medium|high|max> and '
                       'paste:"', tm)
         readme = flat(load(os.path.join(REPO, "README.md")))

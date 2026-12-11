@@ -5,7 +5,7 @@ import re
 import tomllib
 import unittest
 
-from zcc_testlib import REPO, load
+from zcc_testlib import REPO, load, tool_map_text
 
 SKILL_DIR = os.path.join(REPO, "skills", "zoho-command-center")
 REF = os.path.join(SKILL_DIR, "references")
@@ -63,7 +63,7 @@ class EffortByNeedTest(unittest.TestCase):
             self.assertEqual(data["model_reasoning_effort"], level, name)
 
     def test_tool_map_start_and_set_effort(self):
-        tool_map = load(os.path.join(REF, "tool-map.md"))
+        tool_map = tool_map_text()
         self.assertIn('the brief\'s level ("medium", "high", or "max" for a plan that needs it', tool_map)
         row = next(l for l in tool_map.splitlines() if l.startswith("| Set a chat's effort"))
         self.assertIn("`zcc-task-worker` medium, `zcc-reviewer` high", row)
@@ -80,7 +80,7 @@ class LeanToolOutputTest(unittest.TestCase):
             self.assertIn(words, text)
 
     def test_tool_map_row_has_every_column(self):
-        line = next(l for l in load(os.path.join(REF, "tool-map.md")).splitlines()
+        line = next(l for l in tool_map_text().splitlines()
                     if l.startswith("| Long tool output"))
         cells = [c.strip() for c in re.split(r"(?<!\\)\|", line)[1:-1]]
         self.assertEqual(len(cells), 6)

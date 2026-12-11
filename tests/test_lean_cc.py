@@ -7,7 +7,7 @@ import tempfile
 import threading
 import unittest
 
-from zcc_testlib import REPO, load, load_module, save
+from zcc_testlib import REPO, load, load_module, save, tool_map_text
 
 board = load_module("board", "skills/zoho-command-center/scripts/board.py")
 tb = load_module("takeover_brief_lean", "skills/zoho-command-center/scripts/takeover_brief.py")
@@ -199,7 +199,7 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
                       "6. **The close-out happens in the task tab**", "Task tabs never message you"):
             self.assertIn(words, cc)
         self.assertNotIn("Move to a fresh chat at milestones; never clear yourself", cc)
-        start = [l for l in load(os.path.join(REF, "tool-map.md")).splitlines()
+        start = [l for l in tool_map_text().splitlines()
                  if l.startswith("| Start a task tab")][0]
         self.assertIn("then at once `detach_session` on the new id", start)  # 3.0.4: one button, top level
         self.assertIn("**One way to open the tab, never two**", cc)
@@ -226,7 +226,7 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
         skill = flat(os.path.join(SKILL_DIR, "SKILL.md"))
         self.assertIn('**First reply** (your first message is the start line): name this chat "<TASK-ID> <short '
                       'title>"', skill)
-        tm = load(os.path.join(REF, "tool-map.md"))
+        tm = tool_map_text()
         row = [l for l in tm.splitlines() if l.startswith("| Rename your own chat")][0]
         for words in ('set_session_title', 'UpdateConversation', 'set_thread_title',
                       '[verified 2026-11-27: the lead saw it in T3', '[unverified]'):
@@ -242,7 +242,7 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
                       "archive the old Command Center chat named on the holder line", "do nothing and say nothing"):
             self.assertIn(words, cc)
         self.assertNotIn("safe to clear now", cc)
-        tm = load(os.path.join(REF, "tool-map.md"))
+        tm = tool_map_text()
         row = [l for l in tm.splitlines() if l.startswith("| Archive or revive a chat")][0]
         for words in ("archive_session", "set_thread_archived", "UpdateConversation", "nothing, silently"):
             self.assertIn(words, row)
@@ -274,10 +274,10 @@ class EodTest(unittest.TestCase):
 class StartLineTest(unittest.TestCase):
     def test_same_start_line_everywhere(self):
         for rel in ("skills/zoho-command-center/references/command-center.md",
-                    "skills/zoho-command-center/references/tool-map.md", "README.md"):
+                    "skills/zoho-command-center/references/tool-map/shared.md", "README.md"):
             self.assertIn(START, flat(os.path.join(REPO, rel)), rel)
         for rel in ("skills/zoho-command-center/references/command-center.md",
-                    "skills/zoho-command-center/references/tool-map.md"):
+                    "skills/zoho-command-center/references/tool-map/shared.md"):
             text = flat(os.path.join(REPO, rel))
             self.assertIn("`$zoho-command-center `", text, rel)
             self.assertIn("`/zoho-command-center `", text, rel)
@@ -292,7 +292,7 @@ class StartLineTest(unittest.TestCase):
         self.assertIn("Continue task <ID>: read tasks/<ID>/checkpoint.md and notes.md, then carry on.", text)
 
     def test_tool_map_has_ide_and_t3(self):
-        tm = load(os.path.join(REF, "tool-map.md"))
+        tm = tool_map_text()
         self.assertIn("## Claude Code in an IDE or terminal", tm)
         self.assertIn("## Start-line mode", tm)
         header = [l for l in tm.splitlines() if l.startswith("| Action |")][0]

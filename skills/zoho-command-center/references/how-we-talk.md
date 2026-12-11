@@ -8,8 +8,9 @@ Moved unchanged from SKILL.md in 2.11.0 to keep the skill light; SKILL.md says w
   of the 5-hour window). Command Center on its first turn after a lead's message and after any reset, and a task chat at
   a new task or a revive: read the "Version:" line of the installed SKILL.md (the file at the skill's path on disk) and
   compare it with the one loaded in this chat. Installed newer: load the zoho-command-center and handoff skills again
-  before the work (Command Center also reads `references/command-center.md` and `references/tool-map.md` again), and
-  tell the lead in one line "Skills updated to <version>". A running task keeps its rules ("Which role am I?").
+  before the work (Command Center also reads `references/command-center.md` and its tool's file of
+  `references/tool-map/` again), and tell the lead in one line "Skills updated to <version>". A running task keeps its
+  rules ("Which role am I?").
 - **Never end a turn waiting for another chat to go idle** (learned 19 Nov 2026: two chats stalled, each waiting on
   the other). Check its state now; idle: do the step in this turn; still running: schedule a one-shot check in 2
   minutes that names the exact step (load the scheduling tool first if the tool list defers it), then one more, then
@@ -24,7 +25,7 @@ Moved unchanged from SKILL.md in 2.11.0 to keep the skill light; SKILL.md says w
   buttons, until something new needs a decision in Command Center itself (a new task, a blocker). A task tab asks its
   own decisions (the plan's go, "OK post") in its own box; in tools without one, numbered options.
 - **One way per reply, never both** (3.0.4, the lead, 30 Nov 2026: "basta wag redunt dunt"): a new chat to open (a
-  task tab, a continuation tab, a new Command Center) is offered either as a button or as a line to paste, never a
+  task tab, a new Command Center) is offered either as a button or as a line to paste, never a
   button and a paste line in the same reply. Claude app: the button (command-center.md step 2); other tools: the line.
 
 ## Stops, RUNNING and titles
@@ -125,7 +126,7 @@ Moved unchanged from SKILL.md in 2.11.0 to keep the skill light; SKILL.md says w
 
 - **In the Claude desktop app:** `get_usage` ("self") gives your context % and the usage limits; a task tab is not
   linked to Command Center and sends it nothing (3.0.0; Classic: classic.md). In any other tool, read your tool's
-  column of `references/tool-map.md` once at start (every stop: the line under "## Stops" in notes.md and your board
+  file of `references/tool-map/` once at start (every stop: the line under "## Stops" in notes.md and your board
   row).
 
 ## Done and close-out

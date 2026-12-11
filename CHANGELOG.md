@@ -5,6 +5,83 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-11
+
+Speed without losing quality (the lead, 11 Dec 2026: no hallucination, speed, deep thinking at the hard points,
+quality kept): a 400k window for Claude chats, effort that jumps to max at a hard point, a design skill for design
+work, QA that stays inside the task and costs less, one task in one tab (the tab clears and continues itself, never a
+chat under a chat), a tool map read per tool, and a lean Command Center.
+
+### Changed
+
+- `references/context-watch.md`: "The window (Claude)": Claude chats run with an auto-compact window of 400k (500k at
+  most; an L task may use 500k when its plan expects a long build); Command Center's first turn and a task tab's
+  first reply read `contextWindow` from `get_usage`, and above 500,000 give one line asking the lead to run
+  `/autocompact 400000`. Auto-compact is the tool's own point (`autoCompactsAtPercent`; 92% at 400k) instead of
+  "about 97%"; the 60%, 80% and 70% thresholds are unchanged. The same wording in `references/classic.md`.
+- `references/context-watch.md`: "One task, one tab": (1) heavy reading, research, long build steps and every QA pass
+  run as the tab's own subagents; (2) at 80% in the Claude app and Claude Code the tab writes checkpoint.md and gives
+  one button [Clear and continue here]: on the click it gives the continue line, then clears itself
+  (`clear_session` "self"; same sidebar row, title, folder and settings), and the lead types the line in the same tab;
+  Claude Code in an IDE or terminal: `/clear` in the same chat, then the line; (3) only when the clear is refused or
+  the tool has none: the paste line for one new top-level tab "<TASK-ID> (2)". The 3.0.4 [Open continuation tab]
+  flow (a session the chat started and detached) is removed: never a side session, nested tab or chat a chat starts
+  for a continuation, and never a "(3)" under a "(2)".
+- `references/context-watch.md`: checkpoint.md is the one start file: self-contained, at most about 60 lines, with a
+  "Read next:" line naming the exact skill and task-file sections; updated at every phase end and at 80%. The
+  continuing chat reads only those sections, re-runs only the last finished step's check and logs its context percent
+  in notes.md on its first reply (target under 20%).
+- `references/tool-map.md`: now a short index; the table and the mode sections moved verbatim into one file per tool,
+  `references/tool-map/claude.md` (the Claude app and Claude Code in an IDE or terminal), `codex.md`,
+  `antigravity.md`, `t3.md` (T3 Code and other tools), plus `shared.md` (the start line, Start-line mode, Subagent
+  mode, Browser rules). A chat reads only its own tool's file. Cross-file references updated ("the row above" names
+  the row). Claude's file: a row for the context window; the continuation row is "Continue after an 80% checkpoint
+  (one task, one tab)" with the same-tab clear; "Set a chat's effort" adds [Raise to max]; the takeover row reads the
+  board through its filter.
+- `references/task-size.md` > Effort: medium is named for SEO tasks, blog posts, content and text edits, checks and
+  investigations; escalation in one jump from medium to max at a hard point (a step that failed twice, a bug that
+  survived a fix, a plan that turned risky): Claude app one line and a button [Raise to max], whose click lets the tab
+  call `set_session_effort` "self"; other tools one line asking the lead; back to the work effort the same way.
+- `references/brief.md`: the template carries the exact scope, the files to read first and known pitfalls (what
+  medium needs to do well), and a "Design skill:" line for design work.
+- `references/helper-skills.md`: "Design skill": hallmark (a new page or app with no design), impeccable (polish an
+  existing design we own), unslop-anything (AI-looking UI), shadcn (shadcn projects); none fits: the plan names one to
+  install (source, licence, what it adds), installed after the go under the skills audit's check; the 1:1 guard wins
+  ("Design skill: none (the design is the spec)").
+- `references/qa-chat.md`: scope lock (qa/brief.md lists the pages, files or posts the task changed or named, plus the
+  shared parts they touch, before pass 1; finds outside it go to "Findings (not touched)"; no "A or B" option that
+  adds scope; a fix pass adds no pages); risk tiers (verify checks.md's evidence, re-run the risky lines plus a
+  sample; L or live: the full run; an L reader may be split into 2 or 3 parallel readers); a budget of about 40 tool
+  calls per pass for M and 80 for L, then "not checked"; cheapest proof first; responsive at three widths (1440, 768,
+  390): one DOM script per page and width, then one scaled-down screenshot each, re-checks only on changed pages, no
+  pixel diff unless pixel-perfect is asked for; a finding a script could catch becomes a check line and is listed as
+  "add to the skill's checks". The QA brief template's visual check matches.
+- `references/command-center.md`: "Lean Command Center": a takeover reads only takeover_brief.py's draft and
+  ai-handoff-summary.md, board.md only through `board.py show <project> --open` (never the whole board or `cat`);
+  lean output applies to Command Center; read-heavy checks and research go to one read-only subagent returning at
+  most 10 lines; a brief comes from the lead's words and the few files they name; board hygiene with
+  `board.py archive <project> --done` after the lead's first command at a takeover and at each milestone. The first
+  turn checks the window. Pointers to the tool map name the tool's own file.
+- `scripts/board.py`: `show <project> --open` (requests not DONE, DROPPED or ANSWERED; rows not DONE or ARCHIVED) and
+  `archive <project> --done [--dry-run]` (closed open requests to "## Open requests (archived)" and DONE rows to
+  "## Task chats (archived)" in handoff-archive.md, under the board lock, nothing lost); the other commands unchanged.
+- `SKILL.md`: version 3.1.0; Files, Effort, Context watch, Worker rules (your tool's file, "Design skill:" in the
+  plan, the scope-locked QA brief) point to the new parts; no larger than 3.0.7.
+- `references/how-we-talk.md`, `references/classic.md`: pointers to the tool map name the tool's own file.
+- `.claude-plugin/plugin.json`: version 3.1.0.
+- README: `/autocompact 400000` as a setup line for Claude; the context watch text describes the same-tab clear;
+  pointers name the per-tool files. AGENTS.md: the tool map pointer.
+- Tests: `tests/zcc_testlib.py` rebuilds the old six-column table from the per-tool files for the older tests
+  (`tool_map_text()`); tests quoting changed text follow it (the continuation button, the QA visual wording, the brief
+  template's length, the reference file walk).
+
+### Added
+
+- `references/tool-map/claude.md`, `codex.md`, `antigravity.md`, `t3.md`, `shared.md`.
+- `tests/test_release_1211.py`: the window rule, escalation, the design skill line, scope lock, budget, three widths,
+  clear and continue, no side-session continuation, the tool map split, `show --open` and `archive --done` on temp
+  boards.
+
 ## [3.0.7] - 2026-12-03
 
 Two more helper skills, and hallmark under the 1:1 guard (the lead, 3 Dec 2026: "add what you think will"). hallmark

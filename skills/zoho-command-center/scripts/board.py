@@ -2,14 +2,19 @@
 
     python board.py migrate <project> [--dry-run]   move "## Open requests" and "## Task chats" out of handoff.md
     python board.py show <project>                  open requests and every row not ARCHIVED, compact
+    python board.py show <project> --open           only what is open: requests not DONE, DROPPED or ANSWERED, and
+                                                    rows not DONE or ARCHIVED (3.1.0: Command Center reads this one)
     python board.py set <project> <TASK-ID> --set "Phase=PLAN READY" --set "Waiting on=lead go" --set "Next=go"
     python board.py set <project> <TASK-ID> --row "| <TASK-ID> ... |"   add the row, or replace it whole
     python board.py archive <project> <TASK-ID>     move the row to handoff-archive.md "## Task chats (archived)"
+    python board.py archive <project> --done [--dry-run]   move every DONE, DROPPED or ANSWERED open request to
+                                                    "## Open requests (archived)" and every DONE row as above
     python board.py eod <project> "<TASK-ID> <title>: <what> [verified: how]"   one line in eod/<today>.md
 
-A task chat changes only its own row and adds its own EOD lines; Command Center owns the rest of the file. "Updated" is set from the clock on
-every set. A lock file (board.md.lock) keeps two chats from writing at once. Prints one line: "OK ..." or
-"FAIL ..." (exit 1, nothing written).
+A task chat changes only its own row and adds its own EOD lines; Command Center owns the rest of the file. "Updated"
+is set from the clock on every set. An open request is a "- " line in "## Open requests" with its indented lines; its
+state is the first word after its last "Status:". A lock file (board.md.lock) keeps two chats from writing at once.
+Prints one line: "OK ..." or "FAIL ..." (exit 1, nothing written); show prints the board part.
 """
 import datetime
 import os
@@ -286,6 +291,73 @@ def archive(root, task):
     return "OK board %s: %d row(s) moved to handoff-archive.md" % (task, len(rows))
 
 
+CLOSED_REQUESTS = ("DONE", "DROPPED", "ANSWERED")
+
+
+def requests(text):
+    """(section start, section lines, items) for "## Open requests"; an item is (line indexes, closed)."""
+    span = find_section(text, "Open requests")
+    if not span:
+        return None
+    lines = text[span[0]:span[1]].split("\n")
+    items = []
+    for i, ln in enumerate(lines[1:], 1):
+        if ln.startswith("- "):
+            items.append([i])
+        elif items and items[-1][-1] == i - 1 and ln[:1] in (" ", "\t") and ln.strip():
+            items[-1].append(i)
+    out = []
+    for idx in items:
+        states = re.findall(r"Status:\W*([A-Za-z]+)", " ".join(lines[i] for i in idx))
+        out.append((idx, bool(states) and states[-1].upper() in CLOSED_REQUESTS))
+    return span, lines, out
+
+
+def phase_of(names, line):
+    c = cells(line)
+    i = names.index("Phase") if "Phase" in names else None
+    return c[i] if i is not None and i < len(c) else ""
+
+
+def archive_done(root, dry):
+    """Move closed open requests and DONE rows to handoff-archive.md; board.md keeps only what is open."""
+    with Lock(root):
+        text, span, lines, h = load_board(root)
+        names = cells(lines[h])
+        done = [i for i, ln in enumerate(lines) if task_of(ln) and re.match(r"DONE\b", phase_of(names, ln))]
+        keep = [ln for i, ln in enumerate(lines) if i not in done]
+        board = text[:span[0]] + "\n".join(keep) + text[span[1]:]
+        req = requests(board)
+        closed = [idx for idx, c in (req[2] if req else []) if c]
+        what = "%d open request(s) and %d row(s)" % (len(closed), len(done))
+        if dry or not (closed or done):
+            return "OK board: %s to move%s" % (what, " (dry run, nothing written)" if dry else "")
+        apath = os.path.join(root, ARCHIVE)
+        arch = read(apath) or "# Handoff archive\n"
+        moves = []
+        if done:
+            moves.append(("Task chats (archived)", "%s\n%s\n" % (lines[h], row_line(["---"] * len(names))),
+                          [lines[i] for i in done]))
+        if closed:
+            moves.append(("Open requests (archived)", "", [req[1][i] for idx in closed for i in idx]))
+            gone = {i for idx in closed for i in idx}
+            sec = "\n".join(ln for i, ln in enumerate(req[1]) if i not in gone)
+            board = board[:req[0][0]] + sec + board[req[0][1]:]
+        for name, head, add in moves:
+            sp = find_section(arch, name)
+            if not sp:
+                arch = arch.rstrip("\n") + "\n\n## %s\n%s" % (name, head)
+                sp = find_section(arch, name)
+            arch = arch[:sp[0]] + arch[sp[0]:sp[1]].rstrip("\n") + "\n" + "\n".join(add) + "\n\n" + \
+                arch[sp[1]:].lstrip("\n")
+            for ln in add:  # nothing lost: every moved line is in the archive
+                if ln not in arch:
+                    raise Fail("check failed, nothing written: a line would be lost: %s" % ln[:80])
+        write(apath, arch.rstrip("\n") + "\n")
+        write(os.path.join(root, BOARD), board)
+    return "OK board: %s moved to handoff-archive.md" % what
+
+
 def tz_label():
     off = datetime.datetime.now().astimezone().utcoffset()
     mins = int(off.total_seconds() // 60) if off else 0
@@ -321,18 +393,22 @@ def eod(root, line):
     return "OK eod %s: %s" % (os.path.basename(path), entry)
 
 
-def show(root):
+def show(root, only_open=False):
     text, span, lines, h = load_board(root)
     out = []
-    req = find_section(text, "Open requests")
-    if req:
-        body = [ln for ln in text[req[0]:req[1]].split("\n")[1:] if ln.strip()]
+    names = cells(lines[h])
+    req = requests(text)
+    if req and only_open:
+        items = [idx for idx, c in req[2] if not c]
+        out.append("Open requests: %d open of %d" % (len(items), len(req[2])))
+        out += [req[1][i] for idx in items for i in idx]
+    elif req:
+        body = [ln for ln in req[1][1:] if ln.strip()]
         out.append("Open requests: %d" % len(body))
         out += body
-    names = cells(lines[h])
     rows = [ln for ln in lines if task_of(ln)]
-    phase = names.index("Phase") if "Phase" in names else None
-    open_rows = [ln for ln in rows if phase is None or "ARCHIVED" not in (cells(ln)[phase:phase + 1] or [""])[0]]
+    shut = r"(DONE|ARCHIVED)\b" if only_open else r".*ARCHIVED"
+    open_rows = [ln for ln in rows if not re.match(shut, phase_of(names, ln))]
     out.append("Board: %d open of %d rows" % (len(open_rows), len(rows)))
     out.append(lines[h])
     out += open_rows
@@ -342,13 +418,17 @@ def show(root):
 def main(argv):
     if len(argv) < 2 or argv[0] not in ("migrate", "show", "set", "archive", "eod"):
         raise Fail("usage: board.py migrate|show|set|archive|eod <project> ... (see the docstring)")
+    if argv[0] in ("show", "archive") and argv[1] in ("--open", "--done") and len(argv) > 2:
+        argv = [argv[0], argv[2], argv[1]] + argv[3:]  # "show --open <project>" works too
     cmd, root, rest = argv[0], argv[1], argv[2:]
     if not os.path.isdir(root):
         raise Fail("no folder %s" % root)
     if cmd == "migrate":
         return migrate(root, "--dry-run" in rest)
     if cmd == "show":
-        return show(root)
+        if [r for r in rest if r != "--open"]:
+            raise Fail("show takes only --open")
+        return show(root, "--open" in rest)
     if cmd == "eod":
         if len(rest) != 1:
             raise Fail("eod needs one quoted line")
@@ -356,6 +436,10 @@ def main(argv):
     if not rest:
         raise Fail("%s needs a TASK-ID" % cmd)
     task, opts = rest[0], rest[1:]
+    if cmd == "archive" and task == "--done":
+        if [o for o in opts if o != "--dry-run"]:
+            raise Fail("archive --done takes only --dry-run")
+        return archive_done(root, "--dry-run" in opts)
     if cmd == "archive":
         return archive(root, task)
     sets, row, i = [], None, 0

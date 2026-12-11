@@ -13,7 +13,7 @@ otherwise; each replaces the
   task chat in at most 8 lines with numbered options, and the hard rules (rules 6 and 11 name Classic's way).
 - Not used in Classic: `board.md` and `scripts/board.py` (the board stays in handoff.md's `## Task chats`, written by
   the handoff skill's stop script with `--task`), `references/close-out.md`, the fresh reader, the task tab's own
-  context warning and the start line for task chats (each tool's column of the tool map as in 2.13.0).
+  context warning and the start line for task chats (each tool's file of the tool map, as in 2.13.0).
 - Switching a Classic project to Lean: remove "(classic)" from the Mode line; Command Center's next turn runs
   `board.py migrate` (command-center.md step 1).
 
@@ -337,7 +337,7 @@ Why: a task chat that ran to 100% auto-compacted mid-work, lost track and broke 
 point, from a checkpoint on disk: the chat writes a checkpoint, Command Center clears it (an idle task chat it
 started; its own reset has rules of its own) and sends a resume message (other tools: the lead opens a new chat with
 that message).
-Auto-compact starts at about 97%.
+Auto-compact starts at the tool's auto-compact point (`get_usage`'s `autoCompactsAtPercent`; 92% at 400k).
 
 Thresholds (context % of the task chat; the lead's choice for every project, 30 Nov 2026, replacing 50% and 75% of
 17 Nov: "iniisip ko if50% palang eh change chat na parang lagi putol ang development"):
@@ -376,6 +376,6 @@ no subagent or teammate the chat started is still working (a clear wipes the cha
 - Told the task is in review: close every browser tab you opened for it, log "tabs closed: <ids>" in notes.md,
   reply in one line (not a stop report), and end your turn.
 
-## Starting a task chat in the Claude app (tool map, first row, Claude column)
+## Starting a task chat in the Claude app (tool map, first row of tool-map/claude.md)
 
 | Start a task, QA or review chat | `start_session`: initiation "user_asked", context "fresh", use_worktree false, wake_when_done true (false for a QA chat), `name`, `title`, `background` (at least 80 characters; refused without it), `effort` from the brief ("medium", "high", or "max" for a plan that needs it; task-size.md > Effort). A read-only QA chat may set `model` to a Sonnet model id |

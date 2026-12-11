@@ -4,7 +4,7 @@ import re
 import tempfile
 import unittest
 
-from zcc_testlib import REPO, hook, load, save
+from zcc_testlib import REPO, hook, load, save, tool_map_text
 
 SUMMARY = """# AI handoff summary: example
 Updated: 2026-11-24 10:00 | By: Command Center - example
@@ -81,7 +81,7 @@ class QaRunsItsOwnChecksTest(unittest.TestCase):
     def test_step_5_and_the_qa_brief_say_how(self):
         ref = os.path.join(REPO, "skills", "zoho-command-center", "references")
         text = " ".join((load(os.path.join(ref, "command-center.md")) + load(os.path.join(ref, "qa-chat.md"))).split())
-        for words in ("full-page screenshots", "one scroll has triggered the reveals", "LCP above 2.5 s",
+        for words in ("one scaled-down screenshot per page",  # 3.1.0: three widths, not full-page sets "one scroll has triggered the reveals", "LCP above 2.5 s",
                       "Command Center never runs QA checks", "**Runs every check itself**"):  # 3.0.0: qa-chat.md
             self.assertIn(words, text)
         qa = " ".join(load(os.path.join(REPO, "antigravity", "agents", "wp-qa.md")).split())
@@ -93,14 +93,14 @@ class LoadOnDemandTest(unittest.TestCase):
         skill = " ".join(load(os.path.join(REPO, "skills", "zoho-command-center", "SKILL.md")).split())
         self.assertIn("open only the section you need", skill)
         self.assertIn("task chats never need it", skill)
-        self.assertIn("your tool's column and mode section only", skill)
+        self.assertIn("names your tool's file in `tool-map/`: read only that one", skill)  # 3.1.0: one file per tool
 
     def test_takeover_reads_light(self):
         text = load(os.path.join(REPO, "skills", "zoho-command-center", "references", "command-center.md"))
         self.assertIn("Read light", text)
 
     def test_usage_row_for_every_tool(self):
-        text = load(os.path.join(REPO, "skills", "zoho-command-center", "references", "tool-map.md"))
+        text = tool_map_text()
         row = next(l for l in text.splitlines() if l.startswith("| Keep usage low"))
         cells = [c.strip() for c in re.split(r"(?<!\\)\|", row)[1:-1]]
         self.assertEqual(len(cells), 6)

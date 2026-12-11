@@ -39,7 +39,9 @@ CHANGED = ("**A project's own rules win:**", "One go covers the whole plan.",
            "The lead says \"use max\" here: tell Command Center",
            # 30 Nov 2026: 60%/80% context for every project, Classic included (references/classic.md).
            "Thresholds (context % of the task chat;", "**Under 50%:**", "**50%:**", "**75%:**", "**Fast growth**",
-           "Command Center answers \"Continue, no reset\"")
+           "Command Center answers \"Continue, no reset\"",
+           # 3.1.0: the tool map is one file per tool; auto-compact starts at the tool's own point (92% at 400k).
+           "**Use the newest skill version**", "Why: a task chat that ran to 100% auto-compacted mid-work")
 
 
 def norm(text):

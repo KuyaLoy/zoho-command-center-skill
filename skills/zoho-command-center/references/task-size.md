@@ -9,8 +9,17 @@ Moved unchanged from SKILL.md in 2.11.0 to keep the skill light; SKILL.md says w
   - **Command Center: high, always** (mandatory: it decides). At step 1 and at a takeover it confirms its own effort
     from its session info; not high: it tells the lead in one line to set it (a chat cannot raise its own). In
     Antigravity, Codex and T3 Code the lead picks high for the Command Center chat.
-  - **Task chats and subagents: medium by default.** High for: any change to a live site, Zoho or a client document,
-    anything hard to undo, an L task after its go, the fresh reader and review chats (judgement).
+  - **Task chats and subagents: medium by default.** Medium is the work for SEO tasks, blog posts, content and
+    text edits, checks and investigations (3.1.0). High for: any change to a live site, Zoho or a client document,
+    anything hard to undo, an L task after its go, the fresh reader and review chats (judgement). Medium does well
+    when the brief is exact (brief.md: exact scope, the files to read, known pitfalls), never by prompting it to
+    "think hard".
+  - **Escalate at a hard point, in one jump to max** (3.1.0, the lead, 11 Dec 2026: "we can still use high until max
+    if needed"): a step that failed twice, a bug that survived a fix, or a plan that turned risky. One jump from
+    medium to max, never one level at a time. Claude app: one line plus a button [Raise to max]; the click is the
+    lead's ask, so the tab calls `set_session_effort` ("self", max; the tool allows a self change only on the
+    user's ask, and it applies from its next request; tool map: Set a chat's effort). Other tools: one line asking
+    the lead to set it. Once the hard point is solved, back to the work effort the same way.
   - **Max for a plan that needs deep judgement** (unchanged): every L plan, and an M plan that is unclear or risky (a
     new approach, several systems, data or SEO at scale, a conversion or build plan). At the go the chat goes to its
     work effort (high for an L task or live work, else medium) before the first work step; a re-plan after the go stays

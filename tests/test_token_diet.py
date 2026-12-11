@@ -1,10 +1,11 @@
 """2.12.0 (token diet): Command Center briefs in about 8 lines, checks are one pass/fail list, no self-check lines,
 read-only helper work runs as a background subagent, and Command Center moves to a fresh chat instead of clearing."""
+import glob
 import os
 import re
 import unittest
 
-from zcc_testlib import REPO, load, load_module
+from zcc_testlib import REPO, load, load_module, tool_map_text
 
 SKILL_DIR = os.path.join(REPO, "skills", "zoho-command-center")
 REF = os.path.join(SKILL_DIR, "references")
@@ -27,7 +28,7 @@ class BriefTemplateTest(unittest.TestCase):
 
     def test_about_eight_lines_and_every_part(self):
         lines = [l for l in self.block.splitlines() if l.strip() and not l.startswith(">")]
-        self.assertLessEqual(len(lines), 10, lines)
+        self.assertLessEqual(len(lines), 11, lines)  # 3.1.0: the Design skill line
         for part in ("Goal and why:", "Quality bar:", "Tools and facts:", "Freedom:", "Checks required:",
                      "Where and access:", "Goal in one line:", "follow its Worker rules"):
             self.assertIn(part, self.block)
@@ -56,7 +57,8 @@ class NoSelfCheckLinesTest(unittest.TestCase):
                "make one spot check yourself")
 
     def test_gone_from_skill_and_references(self):
-        for name in ["SKILL.md"] + ["references/" + f for f in os.listdir(REF)]:
+        refs = glob.glob(os.path.join(REF, "**", "*.md"), recursive=True)
+        for name in ["SKILL.md"] + [os.path.relpath(f, SKILL_DIR) for f in refs]:
             text = flat(os.path.join(SKILL_DIR, name)).lower()
             for phrase in self.PHRASES:
                 self.assertNotIn(phrase, text, (name, phrase))
@@ -76,7 +78,7 @@ class ChatChoiceAndMoveTest(unittest.TestCase):
                       "A new task always starts in a fresh tab"):  # 3.0.0: QA is the task tab's fresh reader
             self.assertIn(words, cc)
         self.assertNotIn("never a hidden background subagent", cc)
-        cells = row(load(os.path.join(REF, "tool-map.md")), "Read-only helper")
+        cells = row(tool_map_text(), "Read-only helper")
         self.assertEqual(len(cells), 6)
         self.assertTrue(all(cells))
 
@@ -86,7 +88,7 @@ class ChatChoiceAndMoveTest(unittest.TestCase):
         self.assertIn("Stateless and short-lived", cc)
         self.assertIn("you never clear yourself", cc)
         self.assertNotIn("Reset yourself only when it is safe", cc)
-        tool_map = load(os.path.join(REF, "tool-map.md"))
+        tool_map = tool_map_text()
         self.assertFalse(any(l.startswith("| Reset Command Center") for l in tool_map.splitlines()))
         self.assertFalse(any(l.startswith("| Move Command Center") for l in tool_map.splitlines()))
         cells = row(tool_map, "Replace Command Center when it is full")  # 3.0.0 re-plan 3b
