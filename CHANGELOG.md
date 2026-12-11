@@ -24,8 +24,8 @@ paste prompt muna"). A tab at 80% gave the line after the click, so the clear wi
   "~17:58" for a file saved at 17:45).
 - Mirrors: the tool-map rows "Continue after an 80% checkpoint" (Claude, Codex, Antigravity, T3), `how-we-talk.md`
   "One way per reply" (the 80% line before its button is not a second way), README.
-- `SKILL.md` stays within its 20972-byte cap: two sentences shortened (the 400k window and pasted logins now point to
-  context-watch.md and hard rule 5).
+- `SKILL.md` stays within its 20972-byte cap: two sentences shortened (the 400k window now points to
+  context-watch.md; pasted logins: "go in no file").
 - Tests: `tests/test_continue_line.py`; `test_buttons_only.py` and `test_release_1211.py` follow the new 80% wording;
   `test_release_2_1211.py` no longer pins the version.
 

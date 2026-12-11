@@ -109,9 +109,10 @@ class BoardAndTimesTest(unittest.TestCase):
             self.assertIn(words, part)
 
     def test_no_client_task_ids(self):
-        # Public repo: no client task IDs in the new text.
+        # Public repo: no real task IDs in the new text; only the documented example "ABC1-T8".
         for path in (os.path.join(REF, "context-watch.md"), os.path.join(REPO, "CHANGELOG.md")):
-            self.assertIsNone(re.search(r"\bPB--T\d+", load(path)), path)
+            ids = set(re.findall(r"\b[A-Z][A-Z0-9]{1,5}-{1,2}T\d+\b", load(path)))
+            self.assertLessEqual(ids, {"ABC1-T8"}, path)
 
 
 if __name__ == "__main__":
