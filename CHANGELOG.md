@@ -5,6 +5,24 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [3.2.0] - 2026-12-11
+
+Effort by difficulty, the Nova line at a WordPress go-live, and four leftovers from 3.1.0 (the lead, 11 Dec 2026).
+
+### Changed
+
+- Effort goes by difficulty, not by task type (`SKILL.md` Effort line under the size table, `references/task-size.md`
+  > Effort): easy or minor work is medium (a minor SEO fix, one blog post, a text edit, a check); complicated work is
+  high, max when really needed, whatever the type (blog + service pages, several pages, several systems). Command
+  Center stays high. The brief's task line names the level and why (`references/brief.md`).
+- `references/close-out.md`: a WordPress go-live has convert-to-wordpress's Nova readiness check in checks.md and the
+  report line "Nova: <lead> connects and confirms."; never "Nova connected" (only the lead can tell).
+- `references/command-center.md` step 3: the lead's "board" is answered from `board.py show <project> --open`; the
+  whole board only on "full board".
+- `codex/agents/zcc-task-worker.toml`: a worker reads checkpoint.md first; notes.md only the parts it names.
+- `references/classic.md`: the tool-map row names "A chat's state and effort" and "What is on the lead's screen".
+- Tests: `tests/test_release_2_1211.py`; `test_release_1211.py` follows the new effort wording.
+
 ## [3.1.0] - 2026-12-11
 
 Speed without losing quality (the lead, 11 Dec 2026: no hallucination, speed, deep thinking at the hard points,

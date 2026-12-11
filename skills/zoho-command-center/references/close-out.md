@@ -16,6 +16,9 @@ step 6 (2.13.0), with the actor changed; Classic keeps it in Command Center (`cl
   the report; anything that changed the work and came up first at done is named in the OK message.
 - A go-live with the leads portal (only when the lead's settings name one): its proof (`leads-portal.md`: the GET check
   and one TEST lead per form in the portal) is in checks.md.
+- A WordPress go-live (3.2.0): convert-to-wordpress's Nova readiness check (`scripts/report/nova-ready.py`: REST API,
+  application passwords, the user's role) is in checks.md, and the report says "Nova: <lead> connects and confirms."
+  Never "Nova connected": only the lead can tell (the lead, 11 Dec 2026).
 
 ## The OK message (one message, in this tab)
 

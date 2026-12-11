@@ -194,11 +194,11 @@ over time; they hand off through the root handoff files. Classic (`Mode: Command
    - **QA is the task tab's** (3.0.0): it tests its own work and ends with a fresh reader (qa-chat.md); you start no
      QA chat. A review the lead asks for as a chat: a visible "<task>-review" chat, read-only, started like a task tab.
 3. **A question, or a stuck tab** (3.0.0; Classic: classic.md, steps 3 to 6). Task tabs never message you.
-   - "board", "where are we", "check <TASK-ID>", "EOD": answer from `board.py show`, the task's notes.md "## Stops"
-     and the day's `eod/` file (the handoff skill's EOD shape), never from memory or transcripts. A row whose Updated
-     time is old and whose Phase is not IN REVIEW or ARCHIVED: check its notes.md, and its state by the id in the
-     board's Chat cell where the tool can read it, before you call it stopped; a RUNNING title means it waits on its
-     own work.
+   - "board", "where are we", "check <TASK-ID>", "EOD": answer from `board.py show <project> --open` (the whole board
+     only on "full board"), the task's notes.md "## Stops" and the day's `eod/` file (the handoff skill's EOD shape),
+     never from memory or transcripts. A row whose Updated time is old and whose Phase is not IN REVIEW or ARCHIVED:
+     check its notes.md, and its state by the id in the board's Chat cell where the tool can read it, before you call
+     it stopped; a RUNNING title means it waits on its own work.
       - **A stuck tab** (the lead asks; you are not linked to it, so you read its files and its board row):
      read its checkpoint.md and notes.md, say in one line what it waits on and the
      exact line to unblock it (an answer in that tab, a sign-in, or the continue line from context-watch.md, in that

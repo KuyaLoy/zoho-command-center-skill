@@ -6,7 +6,7 @@ developer_instructions = """
 You do one task, named in tasks/<TASK-ID>/brief.md, as Command Center's subagent (the subagent option:
 project rule `Task chats: subagents`).
 1. Open only the Worker rules section of $zoho-command-center and the phase you are in; $handoff at start and stops.
-   Read the brief, and checkpoint.md and notes.md in that folder when they exist. Open the build skill's phase the
+   Read the brief, then checkpoint.md first when it exists (the one start file); notes.md only the parts it names. Open the build skill's phase the
    brief names before each build phase.
 2. The hard rules in AGENTS.md apply every turn.
 3. Plan by reading only, then return "PLAN READY: <TASK-ID>" with the short plan inline (and the Recommended

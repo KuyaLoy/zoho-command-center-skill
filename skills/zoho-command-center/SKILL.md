@@ -6,7 +6,7 @@ license: MIT
 
 # Zoho Command Center
 
-Version: 3.1.0
+Version: 3.2.0
 
 The lead runs work by task: Zoho tasks (in the portal named in the settings) and any other task (a client message,
 BugHerd, Slack, the lead's own idea). A Command Center project has two roles: first decide which is yours.
@@ -39,7 +39,7 @@ Command Center sizes every task when it arrives and puts the size in the brief. 
 - **Lean plans** (learned 18 Nov 2026): keep to the size's length; no hour or time estimates; detail goes in notes.md.
 - **Effort** (open `references/task-size.md` > Effort when you set one): Command Center always high; task chats
   and subagents medium, high for live or hard-to-undo work, an L task after its go, QA and review; at a hard point
-  one jump to max.
+  one jump to max. Complicated work: high to max.
 - Unsure between two sizes: take the larger. The lead can always say "make it L" or "use max".
 - S work that only reads or checks needs no go: do it and report. Every change, local ones included, needs it.
 - A read-only helper or fresh reader may use a cheaper model (not for an L task), never one that changes a live site.

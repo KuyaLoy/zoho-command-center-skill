@@ -9,11 +9,14 @@ Moved unchanged from SKILL.md in 2.11.0 to keep the skill light; SKILL.md says w
   - **Command Center: high, always** (mandatory: it decides). At step 1 and at a takeover it confirms its own effort
     from its session info; not high: it tells the lead in one line to set it (a chat cannot raise its own). In
     Antigravity, Codex and T3 Code the lead picks high for the Command Center chat.
-  - **Task chats and subagents: medium by default.** Medium is the work for SEO tasks, blog posts, content and
-    text edits, checks and investigations (3.1.0). High for: any change to a live site, Zoho or a client document,
-    anything hard to undo, an L task after its go, the fresh reader and review chats (judgement). Medium does well
-    when the brief is exact (brief.md: exact scope, the files to read, known pitfalls), never by prompting it to
-    "think hard".
+  - **Task chats and subagents: medium by default.** By difficulty, not by task type (3.2.0, the lead, 11 Dec 2026:
+    "pag blog services or etc na complicated high to max is ok sabi ko nga if yung madali medium is ok"; replaces
+    3.1.0's list of task types). Easy or minor = medium: a minor SEO fix, one blog post, a text edit, a check, an
+    investigation. Complicated = high, max when really needed, whatever the type: blog + service pages, several pages,
+    several systems. The brief and the plan name the level and why (easy or minor, or complicated) in one line. High
+    also for: any change to a live site, Zoho or a client document, anything hard to undo, an L task after its go, the
+    fresh reader and review chats (judgement). Medium does well when the brief is exact (brief.md: exact scope, the
+    files to read, known pitfalls), never by prompting it to "think hard".
   - **Escalate at a hard point, in one jump to max** (3.1.0, the lead, 11 Dec 2026: "we can still use high until max
     if needed"): a step that failed twice, a bug that survived a fix, or a plan that turned risky. One jump from
     medium to max, never one level at a time. Claude app: one line plus a button [Raise to max]; the click is the

@@ -12,7 +12,7 @@ title); the brief follows them. Write it in this shape:
 ```markdown
 > <the lead's words, verbatim, once>
 
-Task: <TASK-ID> <title>. Size <S|M|L>, effort <medium|high|max for the plan>. Site or repo: <where>.
+Task: <TASK-ID> <title>. Size <S|M|L>, effort <medium|high|max for the plan> (<why>). Site or repo: <where>.
 - Goal and why: <what and why, with the real numbers>. Scope: <exactly in, and out>. Read first: <files, pages>.
 - From the comments: <date, author, "short quote"> each; the newest word wins. Or: Comments: none (read <time>).
 - Quality bar: <what good looks like: the source doc, an example, the measure>. Pitfalls: <known traps, or none>.

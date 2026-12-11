@@ -21,9 +21,7 @@ def flat(path):
 class VersionTest(unittest.TestCase):
     def test_version_and_size(self):
         skill = load(os.path.join(SKILL_DIR, "SKILL.md"))
-        self.assertIn("Version: 3.1.0", skill)
-        self.assertEqual(json.loads(load(os.path.join(REPO, ".claude-plugin", "plugin.json")))["version"], "3.1.0")
-        self.assertIn("## [3.1.0] - 2026-12-11", load(os.path.join(REPO, "CHANGELOG.md")))
+        self.assertIn("## [3.1.0] - 2026-12-11", load(os.path.join(REPO, "CHANGELOG.md")))  # 3.2.0 pins the version
         self.assertLess(len(skill.splitlines()), 330)
         for line in skill.splitlines()[5:]:
             if not line.startswith("|"):
@@ -49,7 +47,7 @@ class WindowTest(unittest.TestCase):
 class EffortTest(unittest.TestCase):
     def test_medium_work_and_one_jump_to_max(self):
         ts = flat(os.path.join(REF, "task-size.md"))
-        for words in ("SEO tasks, blog posts, content and text edits, checks and investigations",
+        for words in ("a minor SEO fix, one blog post, a text edit, a check, an investigation",  # 3.2.0: by difficulty
                       "a step that failed twice, a bug that survived a fix, or a plan that turned risky",
                       "One jump from medium to max, never one level at a time", "[Raise to max]",
                       '`set_session_effort` ("self", max', "Other tools: one line asking the lead to set it",

@@ -242,7 +242,7 @@ SKILL.md has the thresholds, the safe point and the Worker part.
 - **Never end a turn waiting on another chat to go idle** (learned 19 Nov 2026: a CHECKPOINT came while the chat was
   still ending its turn, Command Center ended its own turn "waiting for it to go idle", and nothing woke either chat).
   This holds for every step that needs a chat idle (a clear, an archive, a revive, the close-out). Check its state
-  now (tool map: a chat's state): idle, do the step in this turn; still running, set a check in 2 minutes (tool map:
+  now (tool map: A chat's state and effort): idle, do the step in this turn; still running, set a check in 2 minutes (tool map:
   wait for a chat to go idle) that names the exact step, and say so in one line. At the check: idle, do it; still
   running, one more 2-minute check, then tell the lead in one line.
 - When it reports CHECKPOINT and is idle: read checkpoint.md (it must name the next step and current state; if not, ask
@@ -269,7 +269,7 @@ SKILL.md has the thresholds, the safe point and the Worker part.
     in the lead's next turn. A usage stop still wins: then the resume time is set and kept (step 3).
   - **When the lead leaves with work running** (he says he stops for the night or the day): in that same turn, do any
     reset that is due (a CHECKPOINT sent: clear it, or start the continuation chat now, while it is his turn), check
-    his screen (tool map: the window layout), and ask him in one line to leave this chat on screen with no task chat
+    his screen (tool map: What is on the lead's screen), and ask him in one line to leave this chat on screen with no task chat
     open beside it or in its own window, so the clears work while he is away.
   - An archive: leave it for step 1's sweep or the close-out, and say "archive pending" in that one line.
   Never leave a checkpointed chat idle without telling the lead.
