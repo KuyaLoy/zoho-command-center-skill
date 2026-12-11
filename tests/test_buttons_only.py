@@ -113,7 +113,8 @@ class NeverBothTest(unittest.TestCase):  # (b)
             for path, text in hits:
                 for m in re.finditer(re.escape(button), text):
                     window = text[max(0, m.start() - 500):m.end() + 500]
-                    self.assertRegex(window, r"no (new-tab )?paste line|no start line in the reply|instead of that line|"
+                    self.assertRegex(window, r"no (new-tab )?paste line|no start line in the reply|"
+                                             r"instead of that line|"
                                              r"never a button and a paste line|never two", (path, button))
 
     def test_other_tools_keep_the_start_line(self):

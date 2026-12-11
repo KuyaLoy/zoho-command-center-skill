@@ -145,7 +145,7 @@ Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, bef
 - **The project folder is the site** (learned 18 Nov 2026): a local copy goes in the project folder itself
   (`<folder>.test`), backups in `tasks/<TASK-ID>/backup/`; the full rule and its steps: `references/code-quality.md`.
 - Never type passwords or create accounts: the lead does all sign-ins (cPanel, WP admin, Shopify) in Chrome (pasted
-  logins: hard rule 5). A login expires mid-task: stop at a safe point, name the service, wait.
+  logins go in no file). A login expires mid-task: stop at a safe point, name the service, wait.
 - **Deleting, live form tests, browser tabs, handoff files** (open `references/safety.md` before you delete
   anything, test a live form, close a tab or write handoff files): delete by explicit IDs after a dry-run list and a
   backup; live form tests in a browser no AI drives; close tabs only when told; root handoff files: Command Center's.

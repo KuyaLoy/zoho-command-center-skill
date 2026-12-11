@@ -37,7 +37,8 @@ class LineBeforeButtonTest(unittest.TestCase):
     def test_line_then_button(self):
         msg = '"⚠ Context 80%: checkpoint saved. Copy this first, then click Clear and continue here."'
         for words in (msg, "the continue line in its own code block", '"%s"' % LINE,
-                      "and only after it one button, [Clear and continue here]", "**The line comes before the button**"):
+                      "and only after it one button, [Clear and continue here]",
+                      "**The line comes before the button**"):
             self.assertIn(words, self.cw)
         step = self.cw[self.cw.index("**At 80%, clear and continue"):self.cw.index("**Only if the clear")]
         self.assertLess(step.index(msg), step.index(LINE))
