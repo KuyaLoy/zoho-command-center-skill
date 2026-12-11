@@ -336,7 +336,7 @@ class ClassicAndSizeTest(unittest.TestCase):
 
     def test_skill_no_larger_than_2_13_0(self):
         path = os.path.join(SKILL_DIR, "SKILL.md")
-        self.assertLessEqual(len(load(path).encode("utf-8")), 20958)
+        self.assertLessEqual(len(load(path).encode("utf-8")), 20972)  # 3.2.0: +62 bytes, the lead's effort-by-difficulty line (item 13)
         self.assertLessEqual(len(load(path).splitlines()), 213)
         version = json.loads(load(os.path.join(REPO, ".claude-plugin", "plugin.json")))["version"]
         self.assertIn("Version: " + version, load(path))  # 3.0.1: follows plugin.json

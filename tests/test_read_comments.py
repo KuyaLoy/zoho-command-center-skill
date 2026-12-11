@@ -96,7 +96,7 @@ class ReleaseTest(unittest.TestCase):
         with open(path, encoding="utf-8") as f:
             lines = f.read().count("\n")
         self.assertLessEqual(lines, 212)
-        self.assertLessEqual(os.path.getsize(path), 20912)
+        self.assertLessEqual(os.path.getsize(path), 20972)  # 3.2.0: +62 bytes, the lead's effort-by-difficulty line (item 13)
 
 
 if __name__ == "__main__":

@@ -21,7 +21,8 @@ Effort by difficulty, the Nova line at a WordPress go-live, and four leftovers f
   whole board only on "full board".
 - `codex/agents/zcc-task-worker.toml`: a worker reads checkpoint.md first; notes.md only the parts it names.
 - `references/classic.md`: the tool-map row names "A chat's state and effort" and "What is on the lead's screen".
-- Tests: `tests/test_release_2_1211.py`; `test_release_1211.py` follows the new effort wording.
+- Tests: `tests/test_release_2_1211.py`; `test_release_1211.py` and `test_effort_lean.py` follow the new effort
+  wording; the SKILL.md byte caps in four older tests are raised by 62 bytes (20972) for the Effort line.
 
 ## [3.1.0] - 2026-12-11
 

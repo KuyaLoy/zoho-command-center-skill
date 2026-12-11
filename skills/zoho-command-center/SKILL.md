@@ -38,8 +38,8 @@ Command Center sizes every task when it arrives and puts the size in the brief. 
 | L | a go-live or launch, migration, DNS, database change or restore, bulk changes over many pages, live checkout, payments or tracking, anything hard to undo | max for the plan, high from the go | plan.md of about 40 lines; its fresh reader runs at high on the main model |
 - **Lean plans** (learned 18 Nov 2026): keep to the size's length; no hour or time estimates; detail goes in notes.md.
 - **Effort** (open `references/task-size.md` > Effort when you set one): Command Center always high; task chats
-  and subagents medium, high for live or hard-to-undo work, an L task after its go, QA and review; at a hard point
-  one jump to max. Complicated work: high to max.
+  and subagents by difficulty: easy or minor (one blog post) medium, complicated (blog + service pages) high to
+  max; high for live or hard-to-undo work, an L task after its go, QA and review; at a hard point one jump to max.
 - Unsure between two sizes: take the larger. The lead can always say "make it L" or "use max".
 - S work that only reads or checks needs no go: do it and report. Every change, local ones included, needs it.
 - A read-only helper or fresh reader may use a cheaper model (not for an L task), never one that changes a live site.

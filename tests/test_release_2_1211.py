@@ -26,7 +26,8 @@ class VersionTest(unittest.TestCase):
 class EffortByDifficultyTest(unittest.TestCase):
     def test_easy_medium_complicated_high_to_max(self):
         skill = flat(os.path.join(SKILL_DIR, "SKILL.md"))
-        for words in ("one jump to max. Complicated work: high to max.", "Command Center always high"):
+        for words in ("by difficulty: easy or minor (one blog post) medium, complicated (blog + service pages) high to max",
+                      "Command Center always high"):
             self.assertIn(words, skill)
         ts = flat(os.path.join(REF, "task-size.md"))
         for words in ("By difficulty, not by task type", "Easy or minor = medium: a minor SEO fix, one blog post",

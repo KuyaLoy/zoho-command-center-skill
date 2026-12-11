@@ -176,7 +176,7 @@ class ReleaseTest(unittest.TestCase):
         self.assertIn("## [3.0.4] - 2026-11-30", load(os.path.join(REPO, "CHANGELOG.md")))  # 3.0.5 pins the version
         # Not larger than 3.0.3 (212 lines, 20928 bytes).
         self.assertLessEqual(len(skill.splitlines()), 212)
-        self.assertLessEqual(len(skill.encode("utf-8")), 20928)
+        self.assertLessEqual(len(skill.encode("utf-8")), 20972)  # 3.2.0: +62 bytes, the lead's effort-by-difficulty line (item 13)
 
 
 if __name__ == "__main__":

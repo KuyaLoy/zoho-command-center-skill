@@ -22,7 +22,8 @@ class EffortByNeedTest(unittest.TestCase):
         self.assertIn("| M | everything else: the usual task | medium (high for live work); max for the plan", skill)
         self.assertIn("| max for the plan, high from the go |", skill)
         text = flat(os.path.join(SKILL_DIR, "SKILL.md"))
-        self.assertIn("Command Center always high; task chats and subagents medium, high for live or hard-to-undo "
+        self.assertIn("Command Center always high; task chats and subagents by difficulty: easy or minor (one blog post) "
+                      "medium, complicated (blog + service pages) high to max; high for live or hard-to-undo "
                       "work, an L task after its go, QA and review", text)
         self.assertNotIn("high by default", text)
 
@@ -97,7 +98,7 @@ class SkillNotLargerTest(unittest.TestCase):
     def test_not_larger_than_2_12_1(self):
         path = os.path.join(SKILL_DIR, "SKILL.md")
         self.assertLessEqual(len(load(path).splitlines()), 214)
-        self.assertLessEqual(os.path.getsize(path), 20959)
+        self.assertLessEqual(os.path.getsize(path), 20972)  # 3.2.0: +62 bytes, the lead's effort-by-difficulty line (item 13)
 
 
 if __name__ == "__main__":
