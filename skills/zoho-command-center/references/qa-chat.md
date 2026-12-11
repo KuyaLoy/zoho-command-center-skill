@@ -61,9 +61,9 @@ Load the zoho-command-center skill and follow its fresh reader rules.
   touches them, with the cheapest reliable check (SKILL.md "Cheaper checks"). A full run also reads every file the task
   added or changed (`build/`, snippets, theme files) against Clean code and security (escaping, sanitising, nonces,
   capabilities), each finding listed like any other.
-- **Runs every check itself** (learned 24 Nov 2026: screenshots of the top of each page and a preloader, and an LCP of 4
-  to 5 s, went in as "0 defects"): visual, after the loading state has finished and one scroll has triggered the
-  reveals (Responsive, below); speed, the same measure on the source or preview as the baseline, and an LCP above
+- **Runs every check itself** (the checks of its risk tier, below; never a claim taken on trust; learned 24 Nov
+  2026: screenshots of the top of each page and a preloader, and an LCP of 4 to 5 s, went in as "0 defects"):
+  visual, after the loading state has finished and one scroll has triggered the reveals (Responsive, below); speed, the same measure on the source or preview as the baseline, and an LCP above
   2.5 s, or clearly worse than the baseline, is a finding. Command Center never runs QA checks.
 - **Only the scope list** (3.1.0): the pages, files or posts in qa/brief.md's scope list, nothing else. Outside it:
   "Findings (not touched)", one line each, never a fix item.

@@ -273,8 +273,8 @@ at once): one project's Command Center moves between the Claude app, Antigravity
      the app's call.
   4. Wait for the lead's command: an option's number, a task or a question. Do nothing else until then.
 - **Continuation chats across tools:** a task tab cannot move tools. For each open task the lead moves, give him the
-  continue line (context-watch.md) for a new tab in this tool (it names itself "<TASK-ID> (2)", then
-  (3)). The lead's go quoted in notes.md still covers the approved plan; a task
+  continue line (context-watch.md) for a new tab in this tool (it names itself "<TASK-ID> (2)"; any later
+  continuation stays in that tab, never a "(3)"). The lead's go quoted in notes.md still covers the approved plan; a task
   that was waiting on the go stays waiting (no new go assumed). Each tool acts only on its own chats.
 - **Every chat on the board names its tool**: `Claude: <name> / local_...`, `Antigravity: <title> / <conversation id>`,
   `Codex: <session name>`, `T3 Code: <thread>` (board format, step 7).
