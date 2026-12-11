@@ -6,7 +6,7 @@ license: MIT
 
 # Zoho Command Center
 
-Version: 3.2.0
+Version: 3.2.1
 
 The lead runs work by task: Zoho tasks (in the portal named in the settings) and any other task (a client message,
 BugHerd, Slack, the lead's own idea). A Command Center project has two roles: first decide which is yours.
@@ -50,7 +50,8 @@ Command Center sizes every task when it arrives and puts the size in the brief. 
 ## Which role am I?
 - **Worker (task chat):** your opening brief (or the latest brief from Command Center) names your one task: a Zoho
   task number (e.g. "ABC1-T8") or a short name (e.g. "SHIPPING-ERROR"). Follow "Worker rules": your tab does the whole
-  task, Zoho close-out included; never act as Command Center. Helper and review chats follow them.
+  task, Zoho close-out included; never act as Command Center. Helper and review chats follow them. A bare `continue`
+  after a clear: you are the task in your title (context-watch.md).
 - **Command Center:** anything else in a Command Center project: the front desk (intake, brief, open the tab, board).
   Open the command-center.md step you run and your tool's part of the tool map (Files), at start and after any reload,
   compact or new chat (a reload of SKILL.md alone is not one for Command Center); follow them too. One Command Center
@@ -143,18 +144,17 @@ Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, bef
   answer could look like a go): only read and plan until the lead's explicit go on the plan; backups run after it.
 - **The project folder is the site** (learned 18 Nov 2026): a local copy goes in the project folder itself
   (`<folder>.test`), backups in `tasks/<TASK-ID>/backup/`; the full rule and its steps: `references/code-quality.md`.
-- Never type passwords or create accounts: the lead does all sign-ins (cPanel, WP admin, Shopify) in Chrome; pasted
-  logins never go into a file (hard rule 5). A login expires mid-task: stop at a safe point, name the service, wait.
+- Never type passwords or create accounts: the lead does all sign-ins (cPanel, WP admin, Shopify) in Chrome (pasted
+  logins: hard rule 5). A login expires mid-task: stop at a safe point, name the service, wait.
 - **Deleting, live form tests, browser tabs, handoff files** (open `references/safety.md` before you delete
   anything, test a live form, close a tab or write handoff files): delete by explicit IDs after a dry-run list and a
   backup; live form tests in a browser no AI drives; close tabs only when told; root handoff files: Command Center's.
 ## Command Center rules (PM/TL)
 In `references/command-center.md`: steps 1 to 7 and Command Center's Context watch part (task chats don't need it).
 ## Context watch: never let a task chat hit auto-compact (learned 11 Nov 2026)
-Check your context % before each step of the plan and after any big step (tool map). At 60%: one heads-up line to
-the lead. At 80% (70% with fast growth): open `references/context-watch.md`, stop at a safe point, write the checkpoint
-and continue in this same tab, never a chat under a chat. No meter: warn at every phase end. Claude: a 400k window,
-checked at your first reply (context-watch.md > The window).
+Check your context % before each plan step and after any big step (tool map). At 60%: one heads-up line to the lead.
+At 80% (70% with fast growth): open `references/context-watch.md`, stop at a safe point, checkpoint, go on in this
+same tab, never a chat under a chat. No meter: warn at every phase end. Claude: 400k window (context-watch.md).
 ## Worker rules (task chat)
 - **Your tool** (open your tool's file of `references/tool-map/` once at start): how you read your context %.
 - **First reply** (your first message is the start line): name this chat "<TASK-ID> <short title>" with your state

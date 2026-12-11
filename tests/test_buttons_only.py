@@ -65,7 +65,8 @@ class ClaudeAppStartTest(unittest.TestCase):  # (a)
     def test_continuation_and_new_command_center_buttons(self):
         # 3.1.0: the continuation clears the same tab (one task, one tab); the new Command Center keeps its button.
         cont = claude_cell("Continue after an 80% checkpoint (one task, one tab)")
-        for words in ("[Clear and continue here]", "no paste line", '`clear_session` ("self")', "Refused:",
+        # 3.2.1: the continue line comes before the button (no new-tab paste line); the click only clears.
+        for words in ("[Clear and continue here]", "no new-tab paste line", '`clear_session` ("self")', "Refused:",
                       "Never `start_session`, a side session or a nested chat for a continuation"):
             self.assertIn(words, cont)
         self.assertNotIn("detach_session", cont)
@@ -74,8 +75,9 @@ class ClaudeAppStartTest(unittest.TestCase):  # (a)
                       '`prompt` "take over"', "refused:"):
             self.assertIn(words, full)
         cw = flat(load(CW))
-        self.assertIn('with no paste line, say "⚠ Context 80%: checkpoint saved." and give one button, [Clear and '
-                      "continue here]", cw)
+        self.assertIn('with no new-tab paste line, say "⚠ Context 80%: checkpoint saved. Copy this first, then click '
+                      'Clear and continue here."', cw)
+        self.assertIn("and only after it one button, [Clear and continue here]", cw)
         self.assertNotIn("[Open continuation tab]", cw)
         cc = flat(load(CC))
         self.assertIn('"Command Center is full: files are current." and the box\'s one button [Open new Command '
@@ -111,7 +113,7 @@ class NeverBothTest(unittest.TestCase):  # (b)
             for path, text in hits:
                 for m in re.finditer(re.escape(button), text):
                     window = text[max(0, m.start() - 500):m.end() + 500]
-                    self.assertRegex(window, r"no paste line|no start line in the reply|instead of that line|"
+                    self.assertRegex(window, r"no (new-tab )?paste line|no start line in the reply|instead of that line|"
                                              r"never a button and a paste line|never two", (path, button))
 
     def test_other_tools_keep_the_start_line(self):

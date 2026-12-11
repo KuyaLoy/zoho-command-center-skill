@@ -5,6 +5,30 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [3.2.1] - 2026-12-11
+
+The continue line comes before the clear button (the lead, 11 Dec 2026: "before may clear and contonue dapat may copy
+paste prompt muna"). A tab at 80% gave the line after the click, so the clear wiped it before he could copy it.
+
+### Changed
+
+- `references/context-watch.md` "At 80%": the Claude app says "⚠ Context 80%: checkpoint saved. Copy this first, then
+  click Clear and continue here.", then the continue line in its own code block, and only after it the [Clear and
+  continue here] button; the click only calls `clear_session` ("self"). In every tool the part to paste stands alone
+  in a code block (Codex and Antigravity keep their `$zoho-command-center ` and `/zoho-command-center ` prefixes).
+- A bare `continue` in a cleared tab works (Claude app): the tab reads its own title with `get_session` ("self"),
+  takes the task ID and opens `tasks/<ID>/checkpoint.md`; no ID found: it asks for it in one line. `SKILL.md` "Which
+  role am I?" points to it, so a cleared tab acts as its task's worker, not as Command Center.
+- The board row's Next cell at a checkpoint holds the continue line itself (was "continue from checkpoint.md").
+- The checkpoint's times come from `date` when it is written, never estimated or marked "~" (a checkpoint said
+  "~17:58" for a file saved at 17:45).
+- Mirrors: the tool-map rows "Continue after an 80% checkpoint" (Claude, Codex, Antigravity, T3), `how-we-talk.md`
+  "One way per reply" (the 80% line before its button is not a second way), README.
+- `SKILL.md` stays within its 20972-byte cap: two sentences shortened (the 400k window and pasted logins now point to
+  context-watch.md and hard rule 5).
+- Tests: `tests/test_continue_line.py`; `test_buttons_only.py` and `test_release_1211.py` follow the new 80% wording;
+  `test_release_2_1211.py` no longer pins the version.
+
 ## [3.2.0] - 2026-12-11
 
 Effort by difficulty, the Nova line at a WordPress go-live, and four leftovers from 3.1.0 (the lead, 11 Dec 2026).

@@ -108,7 +108,7 @@ class OneTaskOneTabTest(unittest.TestCase):
         for words in ("**Stay under 80%:**", "run as this tab's own subagents (inside the tab, no sidebar row)",
                       "**At 80%, clear and continue in the same tab**", "[Clear and continue here]",
                       '"Continue task <ID>: read tasks/<ID>/checkpoint.md, then carry on."',
-                      'then call `clear_session` ("self")', '"Resume previous session"',
+                      'call `clear_session` ("self")', '"Resume previous session"',
                       "**Only if the clear is refused or the tool has none:**"):
             self.assertIn(words, self.cw)
         self.assertLess(self.cw.index("**Stay under 80%:**"), self.cw.index("**At 80%, clear and continue"))

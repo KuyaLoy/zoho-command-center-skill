@@ -17,8 +17,7 @@ def flat(path):
 class VersionTest(unittest.TestCase):
     def test_version(self):
         skill = load(os.path.join(SKILL_DIR, "SKILL.md"))
-        self.assertIn("Version: 3.2.0", skill)
-        self.assertEqual(json.loads(load(os.path.join(REPO, ".claude-plugin", "plugin.json")))["version"], "3.2.0")
+        # 3.2.1 pins the version (tests/test_continue_line.py); 3.2.0 stays in the CHANGELOG.
         self.assertIn("## [3.2.0] - 2026-12-11", load(os.path.join(REPO, "CHANGELOG.md")))
         self.assertLess(len(skill.splitlines()), 330)
 

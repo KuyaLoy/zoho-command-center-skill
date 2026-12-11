@@ -40,21 +40,22 @@ terminal), Codex, Antigravity and T3 Code:
   tags and Request Review values. The Zoho status moves to development at your go, so the team sees the work, and
   to review only after QA finds nothing and the approved comment is posted. No cPanel: the
   plan works through a Duplicator package, WP-CLI or a snippet, with the backup and rollback named first.
-- **Context watch and pacing:** each task tab warns you itself: a heads-up at 60% context, and at 80% it stops at a
-  safe point, saves a checkpoint and carries on in the same tab, long before auto-compact (Claude app: one [Clear and
-  continue here] button, no paste line, clears the tab, then you type the line it gives; tools without a clear: the
-  exact line for one new tab, "Continue task <ID>: read tasks/<ID>/checkpoint.md, then carry on."; never a
-  chat under a chat). Heavy reading, research and QA run as the tab's own subagents, so it rarely gets there. Tools
-  without a meter warn at every phase end (approximate). Command Center gives one line when it is full ("Command Center
-  is full: files are current. Open a new chat and type: take over"), and the new chat takes over from the files, in any
-  tool or model: it reads only the summary, the board, the holder line and each open task's Zoho page (status,
-  assignee, new comments), gives a short brief (your tasks: what was done last and any new request; tasks now assigned
-  to someone else: closed for us) with numbered options (re-check files and site, migrate an old board, web-block the
-  board files), archives the old Command Center once by itself (refused: one [Archive old Command Center] button in the
-  Claude app, else one line with its link) and waits for your command. "take over and archive old" also works. In the
-  Claude app, the new Command Center opens from one button too, never a button and a paste line together. At most 2
-  tabs work at once; a heads-up at 80% of the 5-hour usage limit, a stop and save at 95% (and at 95% of the weekly
-  limit, unless a project says "don't stop").
+- **Context watch and pacing:** each task tab warns you itself: a heads-up at 60% context, and at 80% it stops at a safe
+  point, saves a checkpoint and carries on in the same tab, long before auto-compact (Claude app: no new-tab paste line;
+  first the continue line in a code block, "Copy this first, then click Clear and continue here.", then one [Clear and
+  continue here] button that clears the tab; paste the line, or type just `continue`, and it resumes; tools without a
+  clear: the exact line for one new tab, "Continue task <ID>: read tasks/<ID>/checkpoint.md, then carry on."; the board
+  row's Next cell holds the same line; never a chat under a chat). Heavy reading, research and QA run as the tab's own
+  subagents, so it rarely gets there. Tools without a meter warn at every phase end (approximate). Command Center gives
+  one line when it is full ("Command Center is full: files are current. Open a new chat and type: take over"), and the
+  new chat takes over from the files, in any tool or model: it reads only the summary, the board, the holder line and
+  each open task's Zoho page (status, assignee, new comments), gives a short brief (your tasks: what was done last and
+  any new request; tasks now assigned to someone else: closed for us) with numbered options (re-check files and site,
+  migrate an old board, web-block the board files), archives the old Command Center once by itself (refused: one
+  [Archive old Command Center] button in the Claude app, else one line with its link) and waits for your command. "take
+  over and archive old" also works. In the Claude app, the new Command Center opens from one button too, never a button
+  and a paste line together. At most 2 tabs work at once; a heads-up at 80% of the 5-hour usage limit, a stop and save
+  at 95% (and at 95% of the weekly limit, unless a project says "don't stop").
 - **Builds** run in one task chat with a conversion skill (figma-to-wordpress or convert-to-wordpress);
   `references/builds.md` is kept only for builds already running with builder and QA chats.
 - **Quiet close-out:** one short Zoho comment (greeting, links, "Done:" one line per item, the CC line), then the
