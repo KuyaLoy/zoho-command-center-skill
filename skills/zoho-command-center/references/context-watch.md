@@ -63,7 +63,8 @@ clearly long (many big outputs, a long build phase), and say it is approximate: 
   zoho-command-center skill (Worker rules), read checkpoint.md and only the skill and task-file sections it names
   (notes.md and report.md never whole), re-run only the last finished step's check (output to `logs/`) and report any
   difference, then carry on from the next step. The lead's go quoted in notes.md still covers the plan. On its first
-  reply it logs `get_usage`'s percent in notes.md (target: under 20% of the window). A new tab also names itself
+  reply it logs `get_usage`'s percent in notes.md (its own reads stay small: on 11 Dec 2026 a new Claude chat's
+  base was about 25% of 400k before its reads, and the light start about 30%). A new tab also names itself
   "<TASK-ID> (2)" (tool map: Rename your own chat) and puts its tool and id in the board row's Chat cell.
 
 ## Usage (5-hour and weekly limits)

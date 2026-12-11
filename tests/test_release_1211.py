@@ -128,7 +128,7 @@ class OneTaskOneTabTest(unittest.TestCase):
     def test_checkpoint_is_the_one_start_file(self):
         for words in ("checkpoint.md is the one start file", "at most about 60 lines", '"Read next:"',
                       "Update it at every phase end and at 80%", "notes.md and report.md never whole",
-                      "re-run only the last finished step's check", "target: under 20% of the window"):
+                      "re-run only the last finished step's check", "its own reads stay small"):
             self.assertIn(words, self.cw)
 
 

@@ -30,7 +30,9 @@ chat under a chat), a tool map read per tool, and a lean Command Center.
 - `references/context-watch.md`: checkpoint.md is the one start file: self-contained, at most about 60 lines, with a
   "Read next:" line naming the exact skill and task-file sections; updated at every phase end and at 80%. The
   continuing chat reads only those sections, re-runs only the last finished step's check and logs its context percent
-  in notes.md on its first reply (target under 20%).
+  in notes.md on its first reply. No percent target: on a sample (11 Dec 2026) a new Claude chat's base was about
+  25% of 400k before its reads (tools and connectors), and the light start about 30%; the same-tab clear kept the
+  title and row and resumed from checkpoint.md.
 - `references/tool-map.md`: now a short index; the table and the mode sections moved verbatim into one file per tool,
   `references/tool-map/claude.md` (the Claude app and Claude Code in an IDE or terminal), `codex.md`,
   `antigravity.md`, `t3.md` (T3 Code and other tools), plus `shared.md` (the start line, Start-line mode, Subagent
