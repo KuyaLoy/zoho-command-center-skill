@@ -9,6 +9,12 @@
     python board.py archive <project> <TASK-ID>     move the row to handoff-archive.md "## Task chats (archived)"
     python board.py archive <project> --done [--dry-run]   move every DONE, DROPPED or ANSWERED open request to
                                                     "## Open requests (archived)" and every DONE row as above
+    python board.py archive <project> --done --review   also every IN REVIEW row (3.5.0; a task back from review
+                                                    is picked up again from the archive line)
+    python board.py stop <project> <TASK-ID> <TYPE> "<why>" --next "<step>" --waiting "<who>" [--decisions "<..>"]
+                                                    one call per stop (3.5.0): sets Phase, Waiting on and Next on the
+                                                    row, appends "- <clock time> <TYPE>: <why>" under "## Stops" in
+                                                    tasks/<TASK-ID>/notes.md, prints the stop report line
     python board.py eod <project> "<TASK-ID> <title>: <what> [verified: how]"   one line in eod/<today>.md
 
 A task chat changes only its own row and adds its own EOD lines; Command Center owns the rest of the file. "Updated"
@@ -319,12 +325,20 @@ def phase_of(names, line):
     return c[i] if i is not None and i < len(c) else ""
 
 
-def archive_done(root, dry):
-    """Move closed open requests and DONE rows to handoff-archive.md; board.md keeps only what is open."""
+def is_phase(phase, *words):
+    """A phase is closed when one of the words stands anywhere in it ("DONE", "\u2713 DONE", "DONE 12 Dec"), the
+    same match takeover_brief.py uses."""
+    return bool(re.search(r"\b(%s)\b" % "|".join(words), phase, re.I))
+
+
+def archive_done(root, dry, review=False):
+    """Move closed open requests and DONE rows (and IN REVIEW rows with review) to handoff-archive.md; board.md keeps
+    only what is open."""
+    words = ("DONE", "IN REVIEW") if review else ("DONE",)
     with Lock(root):
         text, span, lines, h = load_board(root)
         names = cells(lines[h])
-        done = [i for i, ln in enumerate(lines) if task_of(ln) and re.match(r"DONE\b", phase_of(names, ln))]
+        done = [i for i, ln in enumerate(lines) if task_of(ln) and is_phase(phase_of(names, ln), *words)]
         keep = [ln for i, ln in enumerate(lines) if i not in done]
         board = text[:span[0]] + "\n".join(keep) + text[span[1]:]
         req = requests(board)
@@ -410,8 +424,8 @@ def show(root, only_open=False):
         out.append("Open requests: %d" % len(body))
         out += body
     rows = [ln for ln in lines if task_of(ln)]
-    shut = r"(DONE|ARCHIVED)\b" if only_open else r".*ARCHIVED"
-    open_rows = [ln for ln in rows if not re.match(shut, phase_of(names, ln))]
+    shut = ("DONE", "ARCHIVED") if only_open else ("ARCHIVED",)
+    open_rows = [ln for ln in rows if not is_phase(phase_of(names, ln), *shut)]
     out.append("Board: %d open of %d rows" % (len(open_rows), len(rows)))
     out.append(lines[h])
     out += open_rows
@@ -420,9 +434,40 @@ def show(root, only_open=False):
     return "\n".join(out)
 
 
+def stop(root, task, kind, why, opts):
+    """One call per stop: the board row, the notes.md Stops line with the clock time, and the report line."""
+    known = {"--next": "Next", "--waiting": "Waiting on", "--decisions": "Decisions"}
+    vals, i = {}, 0
+    while i < len(opts):
+        if opts[i] in known and i + 1 < len(opts):
+            vals[known[opts[i]]] = opts[i + 1].strip()
+        else:
+            raise Fail("unknown option %s" % opts[i])
+        i += 2
+    if not vals.get("Next") or not vals.get("Waiting on"):
+        raise Fail("stop needs --next and --waiting")
+    kind, why = kind.strip().upper(), " ".join(why.split()).rstrip(".")
+    ok = set_row(root, task, ["Phase=%s" % kind, "Waiting on=%s" % vals["Waiting on"], "Next=%s" % vals["Next"]],
+                 None)
+    notes = os.path.join(root, "tasks", task, "notes.md")
+    text = read(notes) or "# %s notes\n" % task
+    line = "- %s %s: %s. Next: %s \u2014 waiting on %s" % (now(), kind, why, vals["Next"], vals["Waiting on"])
+    sp = find_section(text, "Stops")
+    if sp:
+        body = text[:sp[1]].rstrip("\n") + "\n" + line + "\n"
+        text = body + ("\n" + text[sp[1]:].lstrip("\n") if text[sp[1]:].strip() else "")
+    else:
+        text = text.rstrip("\n") + "\n\n## Stops\n" + line + "\n"
+    os.makedirs(os.path.dirname(notes), exist_ok=True)
+    write(notes, text)
+    report = "%s: %s %s. Decisions: %s. Next: %s \u2014 waiting on %s" % (
+        kind, task, why, vals.get("Decisions") or "none", vals["Next"], vals["Waiting on"])
+    return ok + "; notes.md Stops line added\n" + report
+
+
 def main(argv):
-    if len(argv) < 2 or argv[0] not in ("migrate", "show", "set", "archive", "eod"):
-        raise Fail("usage: board.py migrate|show|set|archive|eod <project> ... (see the docstring)")
+    if len(argv) < 2 or argv[0] not in ("migrate", "show", "set", "archive", "eod", "stop"):
+        raise Fail("usage: board.py migrate|show|set|archive|eod|stop <project> ... (see the docstring)")
     if argv[0] in ("show", "archive") and argv[1] in ("--open", "--done") and len(argv) > 2:
         argv = [argv[0], argv[2], argv[1]] + argv[3:]  # "show --open <project>" works too
     cmd, root, rest = argv[0], argv[1], argv[2:]
@@ -442,9 +487,13 @@ def main(argv):
         raise Fail("%s needs a TASK-ID" % cmd)
     task, opts = rest[0], rest[1:]
     if cmd == "archive" and task == "--done":
-        if [o for o in opts if o != "--dry-run"]:
-            raise Fail("archive --done takes only --dry-run")
-        return archive_done(root, "--dry-run" in opts)
+        if [o for o in opts if o not in ("--dry-run", "--review")]:
+            raise Fail("archive --done takes only --dry-run and --review")
+        return archive_done(root, "--dry-run" in opts, "--review" in opts)
+    if cmd == "stop":
+        if len(opts) < 2:
+            raise Fail('stop needs <TYPE> "<why>" --next "<step>" --waiting "<who>"')
+        return stop(root, task, opts[0], opts[1], opts[2:])
     if cmd == "archive":
         return archive(root, task)
     sets, row, i = [], None, 0

@@ -12,7 +12,7 @@ fills a line the source lacks, and one that differs from the source's line is an
 Only whitespace, NBSP, curly quotes and dashes are normalised (reported); never case, never words.
 Exit 0 only with no FAIL; 1 on any FAIL; 2 on a usage or read error. No option skips or forces a check.
 """
-import argparse, difflib, json, os, re, sys, tempfile, unicodedata, zipfile  # noqa: E401
+import argparse, difflib, json, os, re, ssl, sys, tempfile, unicodedata, zipfile  # noqa: E401
 import urllib.error, urllib.parse, urllib.request  # noqa: E401
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
@@ -301,11 +301,21 @@ def read_source(path):
     return src
 
 
+def local_context(page):
+    """A local site (.test, .localhost, localhost, 127.0.0.1) often has a self-signed HTTPS certificate: accept it
+    there only; every other host keeps full certificate checks."""
+    host = (urllib.parse.urlsplit(page).hostname or "").lower()
+    if host in ("localhost", "127.0.0.1", "::1") or host.endswith((".test", ".localhost")):
+        return ssl._create_unverified_context()
+    return None
+
+
 def read_page(page):
     url = headers = None
     if re.match(r"(?i)https?://", page):
         try:
-            with urllib.request.urlopen(urllib.request.Request(page, headers=UA), timeout=20) as r:
+            with urllib.request.urlopen(urllib.request.Request(page, headers=UA), timeout=20,
+                                        context=local_context(page)) as r:
                 html = r.read().decode(r.headers.get_content_charset() or "utf-8", "replace")
                 url, headers = r.geturl(), {k.lower(): v for k, v in r.headers.items()}
         except urllib.error.HTTPError as e:

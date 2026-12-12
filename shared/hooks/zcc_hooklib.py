@@ -163,7 +163,11 @@ def md_writes(tool, payload):
                 out.append((path, "\n".join(added)))
             return out
         # a shell command that writes into a .md file (redirect, tee, Out-File, Set-Content, Add-Content)
-        if re.search(r">>?|\btee\b|Out-File|Set-Content|Add-Content", cmd, re.I):
+        # 3.5.0: only a redirect whose target is a .md file counts ("2>&1", "->" or "a > b" in a test do not)
+        m = re.search(r"(?<![-=<>])>>?\s*['\"]?([^\s'\"<>|;&]+\.(?:md|markdown))\b", cmd, re.I)
+        if m:
+            return [(m.group(1), cmd)]
+        if re.search(r"\btee\b|Out-File|Set-Content|Add-Content", cmd, re.I):
             paths = MD_PATH.findall(cmd)
             return [(paths[0], cmd)] if paths else []
         return []
