@@ -57,6 +57,17 @@ class BoardTest(unittest.TestCase):
         self.assertTrue(notes.startswith("# T10 notes\n\n## Stops\n- "), notes)
         self.assertLess(notes.index("## Stops"), notes.index("## 2026-12-12 start"))
 
+    def test_later_stops_stay_under_the_heading_with_a_preamble(self):
+        save(os.path.join(self.root, "tasks", "ABC1-T10", "notes.md"),
+             "# T10 notes\nTask: x\n- 2026-12-04 18:47 Tab started.\n- 2026-12-04 19:10 Plan written.\n")
+        for why in ("first", "second", "third"):
+            board.main(["stop", self.root, "ABC1-T10", "BLOCKED", why, "--next", "n", "--waiting", "lead"])
+        notes = load(os.path.join(self.root, "tasks", "ABC1-T10", "notes.md"))
+        stops = re.findall(r"^- \d{4}-\d\d-\d\d \d\d:\d\d BLOCKED: (\w+)\.", notes, re.M)
+        self.assertEqual(stops, ["first", "second", "third"])
+        self.assertLess(notes.index("third"), notes.index("Task: x"))
+        self.assertTrue(notes.rstrip().endswith("Plan written."), notes)
+
     def test_part_done_stays_open(self):
         save(os.path.join(self.root, "board.md"), board.board_template("Test") + "\n".join(
             [row("ABC1-T1", "PART DONE"), row("ABC1-T2", "NOT DONE YET"), row("ABC1-T3", "DONE 12 Dec")]) + "\n")

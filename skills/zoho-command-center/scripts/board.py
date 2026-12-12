@@ -454,8 +454,10 @@ def stop(root, task, kind, why, opts):
     line = "- %s %s: %s. Next: %s \u2014 waiting on %s" % (now(), kind, why, vals["Next"], vals["Waiting on"])
     sp = find_section(text, "Stops")
     if sp:
-        body = text[:sp[1]].rstrip("\n") + "\n" + line + "\n"
-        text = body + ("\n" + text[sp[1]:].lstrip("\n") if text[sp[1]:].strip() else "")
+        # right after the stop lines that follow the heading, never after other text the section runs into
+        m = re.compile(r"^## +Stops *\n(?:- .*\n)*", re.M).search(text, sp[0])
+        end = m.end() if m else len(text)
+        text = text[:end] + ("" if text[:end].endswith("\n") else "\n") + line + "\n" + text[end:]
     else:
         # no Stops section yet: it goes at the top, under the title line when there is one
         head, sep, rest = text.partition("\n") if text.startswith("# ") else ("", "", text)

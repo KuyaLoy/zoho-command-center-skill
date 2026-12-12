@@ -117,7 +117,9 @@ def brief(project):
     lines.append("Last jobs:")
     jobs = last_jobs(project, handoff)
     lines += [short("- %s %s" % j) for j in jobs] or ["- unverified (no eod/ files or Changes Made)"]
-    open_rows = [r for r in rows if not re.search(r"\b(DONE|ARCHIVED)\b", r[5] + " " + r[1], re.I)]
+    # the phase closes a row only when it starts with DONE or ARCHIVED (board.py's match: "PART DONE" stays open)
+    open_rows = [r for r in rows if not (re.match(r"[^\w]*(DONE|ARCHIVED)\b", r[5].strip(), re.I)
+                                         or re.search(r"\b(DONE|ARCHIVED)\b", r[1], re.I))]
     lines.append("Open now (from the files, not re-checked):")
     room = MAX_LINES - len(lines) - 1
     shown = open_rows[:room - 1] if len(open_rows) > room else open_rows

@@ -59,6 +59,11 @@ class TakeoverBriefTest(unittest.TestCase):
         self.assertEqual(lines[-1], "Next: Lead's go on ABC1-T9's plan.")
         self.assertTrue(all(len(l) <= 120 for l in lines))
 
+    def test_part_done_stays_open_as_board_py_says(self):
+        row = "| ABC1-T8 Menu | Zoho: Development | example.com | Claude: t / x | S | PART DONE | lead | p |\n"
+        save(os.path.join(self.p, "handoff.md"), HANDOFF.replace("\n## Next Steps", row + "\n## Next Steps"))
+        self.assertIn("- ABC1-T8 Menu: PART DONE; waiting on lead", tb.brief(self.p))
+
     def test_changes_made_count_when_eod_is_older(self):
         os.remove(os.path.join(self.p, "eod", "2026-11-21.md"))
         lines = tb.brief(self.p)
