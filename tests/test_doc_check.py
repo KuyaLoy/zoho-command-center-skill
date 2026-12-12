@@ -168,6 +168,9 @@ class DocCheckTest(unittest.TestCase):
             self.assertIn("differs from the source", res["error"])
         code, out, res = self.run_check(SOURCE_MD, PAGE, "--title", "Gas Fitting Services in Brisbane | Example Plumbing")
         self.assertEqual(code, 0, out)
+        for slug in ("/gas-fitting/", "gas-fitting"):  # QA pass 2: the source's own form is accepted
+            code, out, res = self.run_check(SOURCE_MD, PAGE, "--expect-slug", slug)
+            self.assertEqual(code, 0, slug)
 
     def test_unreadable_source_or_missing_page_is_an_error_never_a_pass(self):
         broken = os.path.join(self.t, "broken.docx")

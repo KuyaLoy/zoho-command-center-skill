@@ -114,10 +114,6 @@ class WindowTest(unittest.TestCase):  # item 24
         self.assertNotIn("400-500k", row + cw)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class QaPass1FixesTest(unittest.TestCase):  # QA pass 1 findings 3-10
     def test_fixes(self):
         cc = ref("command-center.md")
@@ -130,3 +126,7 @@ class QaPass1FixesTest(unittest.TestCase):  # QA pass 1 findings 3-10
         self.assertIn("doc_check.py", ref(os.path.join("tool-map", "shared.md")))
         for path in (("codex", "agents", "zcc-task-worker.toml"), ("antigravity", "agents", "task-worker.md")):
             self.assertIn("Every task is urgent: the S-path discipline is the default", flat(load(ROOT, *path)), path)
+
+
+if __name__ == "__main__":
+    unittest.main()

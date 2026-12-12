@@ -6,8 +6,9 @@
 source: .md, .docx, .html/.htm (e.g. a Google Doc export) or .txt. page: an http(s) URL or a local .html file.
 Rows (PASS / FAIL / NOT IN SOURCE / INFO): title, meta description, H1, every source heading as a page heading,
 every paragraph, list item, table cell and FAQ question/answer verbatim in the page's visible text, slug, cache
-headers (URLs), internal links 200 (--links). Title, meta, slug and H1 come from the options or from label lines at
-the top of the source ("Meta title:", "Meta description:", "Slug:", "H1:"); the H1 is otherwise the first heading.
+headers (URLs), internal links 200 (--links). Title, meta, slug and H1 come from label lines at the top of the
+source ("Meta title:", "Meta description:", "Slug:", "H1:"; the H1 is otherwise the first heading); an option only
+fills a line the source lacks, and one that differs from the source's line is an error (exit 2).
 Only whitespace, NBSP, curly quotes and dashes are normalised (reported); never case, never words.
 Exit 0 only with no FAIL; 1 on any FAIL; 2 on a usage or read error. No option skips or forces a check.
 """
@@ -376,8 +377,8 @@ def check(source, page, expect_slug=None, title=None, meta=None, links=False):
     def expected(flag, value, label):
         # A flag fills a value the source lacks; it never replaces the source's own line (no way to pass a wrong page).
         if flag is not None and value is not None and norm(flag) != norm(value):
-            raise Err('--%s "%s" differs from the source\'s own %s line "%s": fix the source or drop the flag'
-                      % (label, flag, label, value))
+            raise Err('the flag "%s" differs from the source\'s own %s line "%s": fix the source or drop the flag'
+                      % (flag, label, value))
         return flag if flag is not None else value
 
     single("title", expected(title, src["title"], "title"), p.title, "page has no <title>")
@@ -406,7 +407,9 @@ def check(source, page, expect_slug=None, title=None, meta=None, links=False):
         bad = sum(i["status"] == FAIL for i in group)
         row(name, FAIL if bad else PASS if group else NIS,
             "%d of %d found" % (len(group) - bad, len(group)) if group else "", group)
-    single("slug", expected(expect_slug, src["slug"], "expect-slug"), pg["slug"], "no slug")
+    if expect_slug is not None and "/" in expect_slug:  # read like the source's "Slug: /x/" line
+        expect_slug = last_segment(expect_slug)
+    single("slug", expected(expect_slug, src["slug"], "Slug:"), pg["slug"], "no slug")
     cache = ("cache-control", "x-litespeed-cache", "cf-cache-status")
     row("cache headers", INFO, "local file: no headers" if pg["headers"] is None else
         "; ".join("%s=%s" % (h, pg["headers"].get(h, "(none)")) for h in cache))
