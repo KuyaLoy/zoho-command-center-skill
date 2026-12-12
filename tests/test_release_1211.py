@@ -31,9 +31,9 @@ class VersionTest(unittest.TestCase):
 class WindowTest(unittest.TestCase):
     def test_window_rule(self):
         cw = flat(os.path.join(REF, "context-watch.md"))
-        for words in ("auto-compact window of 400k", "an L task may use 500k when its plan expects a long build",
+        for words in ("auto-compact window of 400k", "500k for an L task or a long build",
                       "read `contextWindow` from `get_usage`",
-                      '"Context window is <n>k: run /autocompact 400000 (skill rule: 400-500k)"',
+                      '"Context window is <n>k: run /autocompact 400000 (skill rule: 400k default)"', "set it back with /autocompact 400000",  # 3.4.0 item 24
                       "A chat cannot set it itself", "(`get_usage`'s `autoCompactsAtPercent`; 92% at 400k)",
                       "**60%:**", "**80%** (the lead's limit)", "from 70%"):
             self.assertIn(words, cw)

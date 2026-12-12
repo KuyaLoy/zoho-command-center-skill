@@ -49,7 +49,7 @@ KEEP = (
     ("SKILL.md", "**Deleting, live form tests, browser tabs, handoff files**: open `references/safety.md` before you delete anything, test a live form, close a tab or write handoff files, and follow it."),
     ("SKILL.md", "In `references/command-center.md`: steps 1 to 7, \"Switching tools\" and Command Center's Context watch part"),
     ("SKILL.md", "## Context watch: never let a task chat hit auto-compact"),
-    ("SKILL.md", "No meter: warn at every phase end. Claude: 400k window."),
+    ("SKILL.md", "No meter: warn at every phase end. Claude: 400k window; 500k or 1M as the plan names."),
     ("SKILL.md", "Investigate by reading only (hard rule 7)"),
     ("SKILL.md", "where the site goes (The project folder is the site)"),
     ("SKILL.md", "end your turn (S read-only work: Task size and effort)."),
@@ -107,7 +107,7 @@ KEEP = (
     ("references/code-quality.md", "**A local copy is outdated until shown otherwise** (the lead often"),  # A local copy is outdated until shown otherwise
     ("references/code-quality.md", "**The project folder is the site** (a copy in a sibling folder splits"),  # The project folder is the site
     ("references/context-watch.md", "warns the lead itself (Classic: `classic.md`). Never a chat under a"),  # intro
-    ("references/context-watch.md", "**400k, 500k at most**: Claude chats (the app and Claude Code) run"),  # 400k, 500k at most
+    ("references/context-watch.md", "**400k by default, 500k or 1M when the task needs it**: Claude chats (the app and Claude Code) run"),  # 400k, 500k at most
     ("references/context-watch.md", "\"to have room for the next step\". - **60%:** one heads-up line to the"),  # Under 60%
     ("references/context-watch.md", "**One task, one tab** (no continuation tab the chat starts and"),  # One task, one tab
     ("references/context-watch.md", "**The line comes before the button** (a line said after the click is"),  # The line comes before the button

@@ -24,8 +24,8 @@ def row(tool, name="| Continue after an 80% checkpoint"):
 class VersionTest(unittest.TestCase):
     def test_version(self):
         skill = load(os.path.join(SKILL_DIR, "SKILL.md"))
-        self.assertIn("Version: 3.3.0", skill)
-        self.assertEqual(json.loads(load(os.path.join(REPO, ".claude-plugin", "plugin.json")))["version"], "3.3.0")  # 3.3.0 follows
+        self.assertIn("Version: 3.4.0", skill)
+        self.assertEqual(json.loads(load(os.path.join(REPO, ".claude-plugin", "plugin.json")))["version"], "3.4.0")  # 3.3.0 follows
         self.assertIn("## [3.2.1] - 2026-12-11", load(os.path.join(REPO, "CHANGELOG.md")))
         self.assertLessEqual(len(skill.encode("utf-8")), SKILL_MAX_BYTES)  # 3.4.0: one shared cap (zcc_testlib)
 

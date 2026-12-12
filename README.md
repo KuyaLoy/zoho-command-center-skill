@@ -50,10 +50,10 @@ terminal), Codex, Antigravity and T3 Code:
   board row's Next cell holds the same line; never a chat under a chat). Heavy reading, research and QA run as the tab's
   own subagents, so it rarely gets there. Tools without a meter warn at every phase end (approximate). Command Center
   gives one line when it is full ("Command Center is full: files are current. Open a new chat and type: take over"), and
-  the new chat takes over from the files, in any tool or model: it reads only the summary, the board, the holder line
-  and each open task's Zoho page (status, assignee, new comments), gives a short brief (your tasks: what was done last
-  and any new request; tasks now assigned to someone else: closed for us) with numbered options (re-check files and
-  site, migrate an old board, web-block the board files), archives the old Command Center once by itself (refused: one
+  the new chat takes over from the files, in any tool or model: it reads only the summary, the board, the holder line,
+  each open task's notes and the Taking over section of its rules (no Zoho page reads; each task tab re-reads its task),
+  gives a short brief (your tasks: what was done last; tasks now assigned to someone else: closed for us) with numbered
+  options (re-check Zoho, files and site, migrate an old board, web-block the board files), archives the old Command Center once by itself (refused: one
   [Archive old Command Center] button in the Claude app, else one line with its link) and waits for your command. "take
   over and archive old" also works. In the Claude app, the new Command Center opens from one button too, never a button
   and a paste line together. At most 2 tabs work at once; a heads-up at 80% of the 5-hour usage limit, a stop and save
@@ -115,7 +115,7 @@ this to `~/.claude/settings.json`:
 }
 ```
 
-Then set the context window once in Claude (the skill runs Claude chats at 400k, 500k at most): `/autocompact 400000`
+Then set the context window once in Claude (the skill runs Claude chats at 400k by default; a task's plan may ask for 500k or 1M and to set it back): `/autocompact 400000`
 
 Without the plugin system, or for another AI tool: clone this repository once and link (or copy)
 `skills/zoho-command-center/` into the tool's skills folder (`~/.claude/skills/`, `~/.agents/skills/`, or the folder

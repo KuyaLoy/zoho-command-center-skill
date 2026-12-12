@@ -198,6 +198,40 @@ themselves are unchanged.
 
 ## [Unreleased]
 
+## [3.4.0] - 2026-12-12
+
+The lean release (the lead, 12 Dec 2026: "sabay mo na lahat"; every task is urgent, speed > quality > less edits).
+Additive in behaviour: no file renamed, no command or script option removed; a running task keeps its brief and plan.
+
+### Changed
+- Slimmer skill text (item 18): dated history tags and origin stories left SKILL.md and the Lean references (186 lines,
+  now under "Rule history" above); duplicate rules merged into one full text and a pointer (hard rules 6 to 9 and 11
+  carry the full text in SKILL.md). SKILL.md 21,691 (with items 20-22) -> 19,878 bytes, command-center.md 29,513 -> 26,537; caps
+  lowered to one constant each (tests/zcc_testlib.py). classic.md unchanged.
+- A lighter takeover (item 20): a takeover opens only command-center.md > "Switching tools > Taking over" and step 1;
+  it reads no Zoho page (Open now lines are "from the files, not re-checked"; option 1 re-checks Zoho; each task tab
+  re-reads its Zoho task when it starts). After the lead's first command, with Board hygiene: a handoff.md over 30 KB
+  is archived once, a project with no board.md gets `board.py migrate`.
+- Every task stays inside the task (item 21): hard rule 8 (all copies): "Findings (not touched)" holds only what was
+  seen while doing the task, never searched for. The fresh reader (qa-chat.md, zcc-reviewer, wp-qa) reports nothing
+  outside its scope list but at most 3 one-liners it happened to see. "Every task is urgent": the S-path discipline
+  is the default (plan at the size's length, the task's own checks, QA sized to the task, no extras). Recommended
+  additions: one line from what the tab already knows, never a review of the five areas.
+- The context window (item 24): 400k by default; 500k for an L task or a long build; 1M only when badly needed (a
+  read-heavy research or review that cannot split its reading into subagents). The plan names the window and why; the
+  tab asks the lead to run `/autocompact <n>` and to set it back to 400k when the task ends (the setting is per model,
+  for every chat on it). The warning fires above what the plan named (was: above 500k).
+
+### Added
+- Right the first time (item 22): build to the checklist (checks.md's lines run after each section or page, a failing
+  one fixed on the spot); each deliberate difference from the source written as a decision when made; pass-1 finding
+  types go to the project's `tasks/qa-lessons.md`, and the next plan copies the fitting lines into checks.md; report.md
+  and the EOD line carry "QA pass 1: <n> findings".
+- `scripts/doc_check.py`: the shared doc-to-page checker (md, docx, html export vs a URL or .html: title, meta, H1,
+  every heading, paragraph, list and FAQ verbatim, slug, cache header, internal links 200; exit 1 on any miss; no pass
+  or skip option; `--selftest` plants 10 faults and must catch each). Tests: test_doc_check.py, test_items_20_22.py,
+  test_lean_release.py.
+
 ## [3.3.0] - 2026-12-12
 
 Faster QA without lowering quality (the lead, 11 Dec 2026: "nauubos oras ko sa QA hahaha ang tagal pansin ko tlg";

@@ -119,8 +119,8 @@ class DecisionsAndLoopTest(unittest.TestCase):
 
 class VersionTest(unittest.TestCase):
     def test_version(self):
-        self.assertIn("Version: 3.3.0", flat(SKILL, "SKILL.md"))
-        self.assertIn('"version": "3.3.0"', flat(REPO, ".claude-plugin", "plugin.json"))
+        self.assertIn("Version: 3.4.0", flat(SKILL, "SKILL.md"))
+        self.assertIn('"version": "3.4.0"', flat(REPO, ".claude-plugin", "plugin.json"))
         self.assertIn("## [3.3.0] - 2026-12-12", flat(REPO, "CHANGELOG.md"))
         self.assertLessEqual(os.path.getsize(os.path.join(SKILL, "SKILL.md")), SKILL_MAX_BYTES)  # 3.4.0: one shared cap (zcc_testlib)
 

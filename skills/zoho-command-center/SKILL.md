@@ -6,7 +6,7 @@ license: MIT
 
 # Zoho Command Center
 
-Version: 3.3.0
+Version: 3.4.0
 
 The lead runs work by task: Zoho tasks (in the portal named in the settings) and any other task (a client message,
 BugHerd, Slack, the lead's own idea). A Command Center project has two roles: first decide which is yours.
@@ -152,7 +152,7 @@ never need it).
 ## Context watch: never let a task chat hit auto-compact
 Check your context % before each plan step and after any big step (tool map). At 60%: one heads-up line to the lead. At
 80% (70% with fast growth): open `references/context-watch.md`, stop at a safe point, checkpoint, go on in this same
-tab, never a chat under a chat. No meter: warn at every phase end. Claude: 400k window.
+tab, never a chat under a chat. No meter: warn at every phase end. Claude: 400k window; 500k or 1M as the plan names.
 ## Worker rules (task chat)
 - **Your tool** (open your tool's file of `references/tool-map/` once at start): how you read your context %.
 - **First reply** (your first message is the start line): name this chat "<TASK-ID> <short title>" with your state

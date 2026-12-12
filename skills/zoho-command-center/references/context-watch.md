@@ -5,12 +5,16 @@ chat: one task, one tab; the tab continues in itself.
 
 ## The window (Claude)
 
-- **400k, 500k at most**: Claude chats (the app and Claude Code) run with an auto-compact window of 400k; an L task may
-  use 500k when its plan expects a long build. Every turn re-reads the whole chat, so a lighter chat costs less per
-  turn.
+- **400k by default, 500k or 1M when the task needs it**: Claude chats (the app and Claude Code) run with an
+  auto-compact window of 400k, the cheapest (every turn re-reads the whole chat). 500k for an L task or a long build.
+  1M only when badly needed: a read-heavy research or review that cannot split its reading into subagents, or one
+  huge source. A window other than 400k is named in the plan with why.
 - Command Center's first turn and a task tab's first reply read `contextWindow` from `get_usage` (tool map: The
-  context window). Above 500,000: one line to the lead, "Context window is <n>k: run /autocompact 400000 (skill rule:
-  400-500k)". A chat cannot set it itself. Other tools: their own setting, unchanged.
+  context window). A chat cannot set it itself. The plan names another window: one line to the lead with the go ask,
+  "Context window: run /autocompact <n> (<why>); set it back with /autocompact 400000 when this task ends". The
+  setting is per model for every chat on it, not per chat, so the done report repeats the set-back line. Above what
+  the plan named (no plan, or none named: above 400k): one line, "Context window is <n>k: run /autocompact 400000
+  (skill rule: 400k default)". Other tools: their own setting, unchanged.
 
 ## Context watch (task chat)
 
