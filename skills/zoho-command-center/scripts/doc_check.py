@@ -373,8 +373,15 @@ def check(source, page, expect_slug=None, title=None, meta=None, links=False):
         row(name, PASS if ok else FAIL, "" if ok else 'expected "%s", page "%s" (%s)' % (
             expected, found, hint(norm(expected), norm(found))), expected=expected, found=found)
 
-    single("title", title if title is not None else src["title"], p.title, "page has no <title>")
-    single("meta description", meta if meta is not None else src["meta"], p.meta, "page has no meta description")
+    def expected(flag, value, label):
+        # A flag fills a value the source lacks; it never replaces the source's own line (no way to pass a wrong page).
+        if flag is not None and value is not None and norm(flag) != norm(value):
+            raise Err('--%s "%s" differs from the source\'s own %s line "%s": fix the source or drop the flag'
+                      % (label, flag, label, value))
+        return flag if flag is not None else value
+
+    single("title", expected(title, src["title"], "title"), p.title, "page has no <title>")
+    single("meta description", expected(meta, src["meta"], "meta"), p.meta, "page has no meta description")
     h1s = [t for lvl, t in p.headings if lvl == 1]
     single("h1", src["h1"], h1s[0] if h1s else None, "page has no <h1>")
     if len(h1s) > 1:
@@ -399,7 +406,7 @@ def check(source, page, expect_slug=None, title=None, meta=None, links=False):
         bad = sum(i["status"] == FAIL for i in group)
         row(name, FAIL if bad else PASS if group else NIS,
             "%d of %d found" % (len(group) - bad, len(group)) if group else "", group)
-    single("slug", expect_slug if expect_slug is not None else src["slug"], pg["slug"], "no slug")
+    single("slug", expected(expect_slug, src["slug"], "expect-slug"), pg["slug"], "no slug")
     cache = ("cache-control", "x-litespeed-cache", "cf-cache-status")
     row("cache headers", INFO, "local file: no headers" if pg["headers"] is None else
         "; ".join("%s=%s" % (h, pg["headers"].get(h, "(none)")) for h in cache))
@@ -503,9 +510,9 @@ def main(argv=None):
     ap.add_argument("source", nargs="?", help=".md, .docx, .html/.htm (Google Doc export) or .txt")
     ap.add_argument("page", nargs="?", help="http(s) URL or local .html file")
     ap.add_argument("--json", metavar="FILE", help="write the full result here")
-    ap.add_argument("--expect-slug", help='expected slug (default: the source\'s "Slug:" line)')
-    ap.add_argument("--title", help='expected title (default: the source\'s "Meta title:" line)')
-    ap.add_argument("--meta", help='expected meta description (default: the source\'s "Meta description:" line)')
+    ap.add_argument("--expect-slug", help='expected slug when the source has no "Slug:" line (never replaces it)')
+    ap.add_argument("--title", help='expected title when the source has no "Meta title:" line (never replaces it)')
+    ap.add_argument("--meta", help='expected meta when the source has none (never replaces it)')
     ap.add_argument("--links", action="store_true", help="check the page's same-host links return 200")
     ap.add_argument("--selftest", action="store_true", help="prove planted faults fail, then exit")
     args = ap.parse_args(argv)

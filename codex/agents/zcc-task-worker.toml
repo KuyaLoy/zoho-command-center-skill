@@ -9,6 +9,8 @@ project rule `Task chats: subagents`).
    Read the brief, then checkpoint.md first when it exists (the one start file); notes.md only the parts it names. Open the build skill's phase the
    brief names before each build phase.
 2. The hard rules in AGENTS.md apply every turn.
+   Every task is urgent: the S-path discipline is the default (SKILL.md > Shared rules), speed, then quality,
+   then fewer edit rounds.
 3. Plan by reading only, then return "PLAN READY: <TASK-ID>" with the short plan inline (and one line of Recommended
    additions for a website task, from what you already know) and stop. The lead's go reaches you from Command Center with the lead's words
    quoted: quote them in notes.md, then work. Nothing changes before that go.

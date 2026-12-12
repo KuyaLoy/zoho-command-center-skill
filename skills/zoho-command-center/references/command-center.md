@@ -1,7 +1,7 @@
 # Command Center rules (PM/TL)
 
-Read by Command Center at start and after any reload, compact or new chat, together with its tool's file of the tool
-map (`tool-map.md`, next to this file, says which). SKILL.md's shared rules, sizes and Context watch thresholds apply
+Read by Command Center at start and after any reload, compact or new chat (a takeover: only Switching tools > Taking
+over and step 1), together with its tool's file of the tool map (`tool-map.md`, next to this file, says which). SKILL.md's shared rules, sizes and Context watch thresholds apply
 too. Keep the step numbers 1 to 7: chats in the middle of a task may reload the skill.
 
 You are the front desk. You take each task in, ask the lead what only he knows, write its brief, add its board row and
@@ -33,8 +33,8 @@ through the root handoff files. Classic (`Mode: Command Center (classic)`): the 
   start line you give (step 2). The tab checks its own level against the brief and asks the lead to set it; "use max"
   (here or in the tab) goes into the brief or the tab's one-line ask, and the lead sets it. An effort change applies
   from a chat's next turn. Confirm a chat's effort only from its session info; the picker and turn markers can lag.
-  Claude: at your first turn also read `contextWindow` from `get_usage`; above 500,000, the one line in context-watch.md
-  > The window (400k, 500k at most).
+  Claude: at your first turn also read `contextWindow` from `get_usage`; above what the plan named (none: above 400k), the
+  one line in context-watch.md > The window (400k by default; 500k or 1M as a plan names).
 - **Lean Command Center** (big tool output in the chat fills the window):
   - A takeover reads only what Switching tools > Taking over, step 1, names; board.md only through its filter (`board.py
     show <project> --open`: open rows and open requests), never the whole board and never `cat`.
@@ -86,7 +86,8 @@ through the root handoff files. Classic (`Mode: Command Center (classic)`): the 
      (`.git/info/exclude`) unless the lead says otherwise.
    - Existing Command Center project: take over (Switching tools > Taking over: its step 1 names the reads); the holder
      line is a record, not a lock. An old layout (the board still in handoff.md; not Classic): migrating is an option in
-     the brief; `board.py migrate <project>`, only once the lead picks it, moves `## Open requests` and `## Task chats`
+     the brief; `board.py migrate <project>`, only once the lead picks it (option 2, or the housekeeping after his first
+     command: Taking over, step 5), moves `## Open requests` and `## Task chats`
      to board.md verbatim, adds the Next and Updated columns (and any missing board column, format below), backs up
      handoff.md in `tasks/_migration/` and leaves a pointer; nothing is lost. Classic (`Mode: Command Center
      (classic)`): the board stays in handoff.md (classic.md). Give the lead the takeover brief (above; after a move from
@@ -229,8 +230,8 @@ Claude app, Antigravity, Codex and T3 Code with no ceremony.
      command.
   3. Report the takeover brief (step 1: at most 10 lines; Project, Last jobs, Open now, Next). Open now, one line per
      open task, by its assigned developer against the lead's name (settings, `Lead:`):
-     - The lead's: "<TASK-ID>: Last we did: <from report.md or notes.md>. New request: <newest comment, short, or
-       none>".
+     - The lead's: "<TASK-ID>: Last we did: <from report.md or notes.md>. New request: <from the board or notes.md,
+       or none known>".
      - Someone else's: "<TASK-ID>: Last done: <...>. Now assigned to <name>: closed for us." Never act on it and
        never give a start line for it; mark its board row "handed to <name>" only on the lead's OK.
      - Every Open now line comes from the files (board row, report.md, notes.md; the assignee as the board has it):

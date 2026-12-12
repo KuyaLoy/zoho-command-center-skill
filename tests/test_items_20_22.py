@@ -116,3 +116,17 @@ class WindowTest(unittest.TestCase):  # item 24
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class QaPass1FixesTest(unittest.TestCase):  # QA pass 1 findings 3-10
+    def test_fixes(self):
+        cc = ref("command-center.md")
+        self.assertNotIn("400k, 500k at most", cc)
+        self.assertNotIn("<newest comment", cc)
+        self.assertIn("or the housekeeping after his first command: Taking over, step 5", cc)
+        self.assertIn("(a takeover: only Switching tools > Taking over and step 1)", cc)
+        self.assertIn("returned: <why> (<TASK-ID>)", ref("qa-chat.md"))
+        self.assertIn("doc_check.py", ref("helper-skills.md"))
+        self.assertIn("doc_check.py", ref(os.path.join("tool-map", "shared.md")))
+        for path in (("codex", "agents", "zcc-task-worker.toml"), ("antigravity", "agents", "task-worker.md")):
+            self.assertIn("Every task is urgent: the S-path discipline is the default", flat(load(ROOT, *path)), path)

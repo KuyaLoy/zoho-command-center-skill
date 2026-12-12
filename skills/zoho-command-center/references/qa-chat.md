@@ -52,7 +52,8 @@ post stays (close-out.md).
   "add to the skill's checks", so the next release adds it.
 - **Lessons for the next task:** at the close-out, add one line per pass-1 finding type to the project's
   `tasks/qa-lessons.md` (`<type>: <the check that catches it> (<TASK-ID>)`; a type already there gets the task ID
-  added); the next task's plan copies the fitting lines into its checks.md (brief.md > The checks list).
+  added); a task returned from review adds `returned: <why> (<TASK-ID>)` there too. The next task's plan copies the
+  fitting lines into its checks.md (brief.md > The checks list).
 - **No subagents** (T3, Codex or Antigravity in an IDE): give the lead one line for a short QA thread in the project
   folder, which names itself "<TASK-ID> QA" (Codex: `$zoho-command-center ` in front, Antigravity:
   `/zoho-command-center `): `QA for <ID>. Load the zoho-command-center skill (QA thread rules). Read

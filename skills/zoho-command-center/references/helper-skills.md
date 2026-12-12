@@ -5,6 +5,7 @@ steps or approval flow of their own; findings outside the task go to "Findings (
 
 | Helper | When |
 |---|---|
+| doc_check.py (this skill's `scripts/`, not a skill) | content from a source doc (doc -> page, copy edits): the checks.md line for title, meta, H1, headings and text verbatim (brief.md > The checks list) |
 | web-quality-audit | the fresh reader's pass on the staging or live pages the task touched, for M and L tasks and every go-live (Lighthouse: performance, accessibility, SEO, best practices); not for S text edits |
 | performance, core-web-vitals | tasks about speed, a PageSpeed score, LCP, CLS or INP |
 | accessibility | tasks that add or change forms, menus, new pages or interactive parts |

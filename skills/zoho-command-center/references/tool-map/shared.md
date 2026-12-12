@@ -1,5 +1,8 @@
 # Tool map: shared (every tool)
 
+**Shared scripts** (any tool that runs commands): `python <this skill's folder>/scripts/<name>.py`: board.py,
+takeover_brief.py, doc_check.py (a source doc vs a page; brief.md > The checks list).
+
 Part of the tool map (`../tool-map.md`): what every tool needs. Your tool's own table is in its file next to
 this one.
 

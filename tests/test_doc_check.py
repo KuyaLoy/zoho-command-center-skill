@@ -161,6 +161,14 @@ class DocCheckTest(unittest.TestCase):
         self.assertEqual(self.rows(res)["title"]["status"], "FAIL")
         self.assertEqual(self.rows(res)["slug"]["status"], "FAIL")
 
+    def test_a_flag_never_replaces_the_source_line(self):  # QA pass 1 finding 2
+        for flag, value in (("--title", "Wrong title"), ("--meta", "Wrong meta"), ("--expect-slug", "wrong")):
+            code, out, res = self.run_check(SOURCE_MD, PAGE, flag, value)
+            self.assertEqual(code, 2, flag)
+            self.assertIn("differs from the source", res["error"])
+        code, out, res = self.run_check(SOURCE_MD, PAGE, "--title", "Gas Fitting Services in Brisbane | Example Plumbing")
+        self.assertEqual(code, 0, out)
+
     def test_unreadable_source_or_missing_page_is_an_error_never_a_pass(self):
         broken = os.path.join(self.t, "broken.docx")
         save(broken, "not a zip file")
@@ -184,7 +192,7 @@ class DocCheckTest(unittest.TestCase):
     def test_links_without_a_reachable_host_fail(self):
         page = os.path.join(self.t, "page.html")
         save(page, load(PAGE).replace('<link rel="canonical" href="https://example.test/gas-fitting/">', ""))
-        code, out, res = self.run_check(SOURCE_MD, page, "--links", "--expect-slug", "page")
+        code, out, res = self.run_check(SOURCE_MD, page, "--links")
         self.assertEqual(code, 1)
         self.assertIn("no host to check links against", self.rows(res)["internal links"]["detail"])
 
