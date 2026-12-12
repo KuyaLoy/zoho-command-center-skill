@@ -15,8 +15,8 @@ Trigger: "set this as command center", "command center", "take over" or "gawin m
 8. Only the task; the rest under "Findings (not touched)". A hacked site or malware: tell the lead, fix it in the plan, backup first.
 9. Your state at the front of your title where the tool has one, else on your message's first line (▶ RUNNING, ⏸ WAITING on <who>, ✋ BLOCKED, ✓ DONE), once per state change. Each stop under "## Stops" in notes.md and in your board.md row.
 10. Checkpoint at every phase end and at 80% context (checkpoint.md, notes.md, your board row).
-[claude] 11. QA in the task's own tab: M, L (and S on live or forms) end with a fresh reader (a read-only subagent, no history) once `tasks/<TASK-ID>/qa/brief.md` exists; it runs every check itself; Command Center never runs QA checks.
-[antigravity] 11. QA in the task's own tab: M, L (and S on live or forms) end with a fresh reader (`wp-qa`, else a QA thread) once `tasks/<TASK-ID>/qa/brief.md` exists; read-only, it runs every check itself; Command Center never runs QA checks.
-[codex] 11. QA in the task's own tab: M, L (and S on live or forms) end with a fresh reader (`zcc-reviewer`, read-only by this rule; else a QA thread) once `tasks/<TASK-ID>/qa/brief.md` exists; it runs every check itself; Command Center never runs QA checks.
+[claude] 11. QA in the task's own tab: M, L (and S on live or forms) end with a fresh reader (a read-only subagent) once `qa/brief.md` exists; it proves every check, re-running risky and weak ones; Command Center never runs QA checks.
+[antigravity] 11. QA in the task's own tab: M, L (and S on live or forms) end with a fresh reader (`wp-qa`, else a QA thread) once `qa/brief.md` exists; read-only, it proves every check, re-running risky and weak ones; Command Center never runs QA checks.
+[codex] 11. QA in the task's own tab: M, L (and S on live or forms) end with a fresh reader (`zcc-reviewer`, read-only by this rule; else a QA thread) once `qa/brief.md` exists; it proves every check, re-running risky and weak ones; Command Center never runs QA checks.
 Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, before any Zoho step.
 [antigravity,codex] Effort: the lead picks high for the Command Center chat; task chats medium, high or max when the brief says so.

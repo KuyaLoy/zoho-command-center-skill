@@ -51,8 +51,8 @@ Task: <TASK-ID> <title>. Size <S|M|L>, effort <medium|high|max for the plan> (<w
   build or site change, the forms (plugin and where leads go), placeholders for missing content and the build
   skill's live checklist; several chats on the same site or repo: their own local ports and temp folders, the files
   they share, no whole-database restores, live uploads announced to each other.
-- A follow-up or a QA brief uses the same shape; the QA brief's "Checks required:" line always names the visual check
-  and the speed check (step 2).
+- A follow-up or a QA brief uses the same shape; the QA brief's "Checks required:" line always names the visual check and the speed check (step 2); its
+  widths and budget follow the QA size (qa-chat.md > QA size).
 
 ## The checks list (checks.md)
 
@@ -71,3 +71,6 @@ Fail | LCP under 2.5 s | ## speed (3.1 s on mobile)
   gate reads that block as the check's output.
 - A Fail is fixed and run again, or reported as Fail. Not run: "not checked". The report's "Checks:" line names them.
 - These lines replace "verify your work" steps: the list is the check, and QA (a fresh reader) reads it.
+- **Evidence that can fail** (3.3.0, item 17: a real task's cache check was hard-coded to pass): the output shows the
+  value it compares (the header, the count, the text), so the fresh reader can trust it without re-running it; a check
+  that cannot fail, or strips what it compares, is weak evidence and gets re-run (qa-chat.md > The fresh reader).

@@ -2,13 +2,15 @@
 
 Added in 3.0.0 (the lead's model, 27 Nov 2026: "siya na yung magkocomment ng Zoho siya rin yung mag-email sa client if
 needed siya na rin yung maglalagay ng status changes"): the task tab closes its own task. Moved from Command Center's
-step 6 (2.13.0), with the actor changed; Classic keeps it in Command Center (`classic.md`). Open this file at QA 0.
+step 6 (2.13.0), with the actor changed; Classic keeps it in Command Center (`classic.md`). Open this file at QA 0
+(3.3.0: draft from it while the fresh reader runs; nothing is shown or posted before QA 0).
 
 ## Before the OK message
 
 - **QA 0 first, every size** (the lead's rule, 18 Nov 2026: QA found 3 issues after a comment was already posted): M
-  and L after the fresh reader's 0 (qa-chat.md), S when every check in checks.md is Pass. No comment, email or status
-  change before that.
+  and L after the fresh reader's 0 (qa-chat.md), or after pass 2 on the lead's word on its list (3.3.0: two passes,
+  then stop); S when every check in checks.md is Pass. No comment, email or status change before that. The fresh
+  reader's "Decisions for the lead" go in the OK message, one line each, for the lead to confirm or overrule.
 - **Re-check the task's Zoho comments** (the lead's rule, 19 Nov 2026) as text, only those newer than your last check
   (also a new attachment or a changed description); log "comments to <date time>" in notes.md. Something new: the
   comment answers it; a new request outside the plan becomes a re-plan or a follow-up, never silently skipped.

@@ -5,6 +5,43 @@ follows [Keep a Changelog](https://keepachangelog.com).
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-12
+
+Faster QA without lowering quality (the lead, 11 Dec 2026: "nauubos oras ko sa QA hahaha ang tagal pansin ko tlg";
+12 Dec 2026, with more evidence). Two passes took 15 to 26 minutes per task because the fresh reader re-ran every
+check the tab had already proved, counted decisions already in notes.md as findings, ran three widths on a page built
+on an existing template, and, on another task, widened its search on every pass (about 9 passes in 3 tabs).
+
+### Changed
+
+- Hard rule 11 (`shared/hard-rules.md`, `SKILL.md`, the Antigravity and Codex copies): the fresh reader "proves every
+  check, re-running the risky and weak ones" (was "runs every check itself"); Command Center still never runs QA.
+- `references/qa-chat.md` > The fresh reader: it first proves each checks.md line (the output exists and says what the
+  line claims), then re-runs the risky lines (live status, forms, payments, tracking, SEO tags), every weak line (no
+  output, a check that cannot fail, output that does not match), visual, speed and a sample of one or two strong
+  lines; a sample that does not reproduce is a finding and the reader re-runs every line. The rest is listed as
+  "Verified from checks.md". The 24 Nov protection (no claim taken on trust) stays.
+- QA size: S or a page on an existing template about 15 tool calls at 1440 and 390; a layout, template, CSS, header or
+  footer change 1440, 768 and 390, about 40; L or a go-live the full run, about 80. The QA brief template names it.
+- Two passes, then stop: pass 1 is the only full sweep; pass 2 re-checks only pass 1's findings and what their fixes
+  touched, anything new goes to "Seen after pass 1" for the lead; pass 2 not 0: the remaining items go to the lead in
+  one list with the proposed fixes, and the lead's word decides (was: up to 3 passes, then QA STUCK).
+- Decisions logged in notes.md or plan.md before pass 1, and wording, tone or judgment items, are "Decisions for the
+  lead", never findings; they go in the OK message (`close-out.md`). Still findings: a decision that breaks a hard
+  rule, security, a form or the page, one logged after pass 1 started, or source text not copied with no decision.
+- QA in the background: the tab drafts report.md and the close-out while the reader runs; nothing is shown or posted
+  before QA 0 (`close-out.md`).
+- "Not checked" names any assumption the result rests on; no list of files read.
+- `references/brief.md`: checks.md evidence shows the value it compares, so the reader can trust it; the QA brief's
+  widths and budget follow the QA size.
+- Mirrors: `codex/agents/zcc-reviewer.toml`, `antigravity/agents/wp-qa.md`, the tool-map rows "The fresh reader" and
+  "The QA loop", `tool-map/shared.md`, README. Classic mode keeps its 3-pass QA STUCK rule.
+- `SKILL.md` stays within its 20972-byte cap and 212 lines: rule 11 says "`qa/brief.md`" and "(a read-only subagent)"
+  (qa-chat.md still says it has no history); the out-of-our-hands line and the sign-in line drop their examples
+  (SPF/DKIM/DMARC, Shopify). The Antigravity rules cap rises from 2800 to 2820 bytes for rule 11's longer words.
+- Tests: `tests/test_faster_qa.py` (new); `test_light.py`, `test_rules.py`, `test_lean_cc.py`, `test_release_1211.py`
+  and `test_continue_line.py` follow the new words and version.
+
 ## [3.2.1] - 2026-12-11
 
 The continue line comes before the clear button (the lead, 11 Dec 2026: "before may clear and contonue dapat may copy

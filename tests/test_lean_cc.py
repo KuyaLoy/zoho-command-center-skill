@@ -218,7 +218,7 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
     def test_fresh_reader_qa(self):
         qa = flat(os.path.join(REF, "qa-chat.md"))
         for words in ("**M and L: a fresh reader**", "`Agent`", "`zcc-reviewer`", "`wp-qa`", "**No subagents**",
-                      "QA thread rules", "Checks required: visual", "**Runs every check itself**"):
+                      "QA thread rules", "Checks required: visual", "**Proves every check itself, re-runs what can be wrong**"):
             self.assertIn(words, qa)
         self.assertIn("fresh reader", flat(os.path.join(REPO, "shared", "hard-rules.md")))
 

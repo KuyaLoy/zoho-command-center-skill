@@ -51,7 +51,7 @@ minutes; the start line (the lead opens the chat) avoids the first, and short ch
   checks.md for the details, and waits. The lead types the go in Command Center's chat; Command Center quotes it
   verbatim to the same subagent and logs it in notes.md (hard rule 7). Follow-ups, re-plans and QA rounds go the same
   way.
-- **QA** is its own subagent (`wp-qa`, `zcc-reviewer`) that runs every check itself (hard rule 11); Command Center
+- **QA** is its own subagent (`wp-qa`, `zcc-reviewer`) that proves every check itself (hard rule 11); Command Center
   briefs it and reads its report. In Codex its read-only state rests on the rule.
 - **The board** lists each task's subagent (tool, agent, id) and its state; Command Center writes its rows (a
   subagent has no board call) and keeps its own title prefix.

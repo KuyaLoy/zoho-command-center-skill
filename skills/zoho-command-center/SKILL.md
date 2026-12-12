@@ -6,7 +6,7 @@ license: MIT
 
 # Zoho Command Center
 
-Version: 3.2.1
+Version: 3.3.0
 
 The lead runs work by task: Zoho tasks (in the portal named in the settings) and any other task (a client message,
 BugHerd, Slack, the lead's own idea). A Command Center project has two roles: first decide which is yours.
@@ -90,8 +90,8 @@ Trigger: "set this as command center", "command center", "take over" or "gawin m
 9. Your state at the front of your title where the tool has one, else on your message's first line (▶ RUNNING, ⏸ WAITING
    on <who>, ✋ BLOCKED, ✓ DONE), once per state change. Each stop under "## Stops" in notes.md and in your board.md row.
 10. Checkpoint at every phase end and at 80% context (checkpoint.md, notes.md, your board row).
-11. QA in the task's own tab: M, L (and S on live or forms) end with a fresh reader (a read-only subagent, no history)
-    once `tasks/<TASK-ID>/qa/brief.md` exists; it runs every check itself; Command Center never runs QA checks.
+11. QA in the task's own tab: M, L (and S on live or forms) end with a fresh reader (a read-only subagent) once
+    `qa/brief.md` exists; it proves every check, re-running risky and weak ones; Command Center never runs QA checks.
 Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, before any Zoho step.
 
 ## Shared rules (both roles)
@@ -115,7 +115,7 @@ Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, bef
   - **Ask the lead only for real decisions or blockers** (20 Nov 2026): the plan go, the comment OK,
     a sign-in, missing information. Anything the chats can settle themselves never waits on the lead.
   - Quality stays fixed: senior-level best practice, a backup before any change, a pass/fail checks list, QA before
-    every Zoho post (a fresh reader until it finds 0). Faster: fewer messages, never skipped checks.
+    every Zoho post (a fresh reader, two passes). Faster: fewer messages, never skipped checks.
   - **Lean and clean code, safe bulk scripts** (19 Nov 2026): before writing code or a bulk script, open
     `references/code-quality.md` and follow it; fixes that bring code up to it are inside the plan and its go.
   - **Helper skills** (added 19 Nov 2026): task, QA and build chats use them when installed, for the task only (no
@@ -138,14 +138,14 @@ Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, bef
   - **Except a serious one** (a hacked site, malware, injected spam, a backdoor): tell the lead at once and fix it
     inside the plan, backup first (open `references/safety.md` > A serious finding before you report it).
   - Work the lead calls "our initiative": its own step, out of the task's Zoho comment and status; "INITIATIVE DONE".
-- We fix what we can on our side. What only the client or another team can do (their DNS such as SPF/DKIM/DMARC,
-  servers, logins we don't have) goes in the Zoho comment or reply draft with exactly what to do; don't chase it.
+- We fix what we can on our side. What only the client or another team can do (their DNS, servers,
+  logins we don't have) goes in the Zoho comment or reply draft with exactly what to do; don't chase it.
 - **No change before the go** (hard rule 7; open `references/how-we-talk.md` > No change before the go when an
   answer could look like a go): only read and plan until the lead's explicit go on the plan; backups run after it.
 - **The project folder is the site** (learned 18 Nov 2026): a local copy goes in the project folder itself
   (`<folder>.test`), backups in `tasks/<TASK-ID>/backup/`; the full rule and its steps: `references/code-quality.md`.
-- Never type passwords or create accounts: the lead does all sign-ins (cPanel, WP admin, Shopify) in Chrome (pasted
-  logins go in no file). A login expires mid-task: stop at a safe point, name the service, wait.
+- Never type passwords or create accounts: the lead does all sign-ins (cPanel, WP admin) in Chrome (pasted logins go
+  in no file). A login expires mid-task: stop at a safe point, name the service, wait.
 - **Deleting, live form tests, browser tabs, handoff files** (open `references/safety.md` before you delete
   anything, test a live form, close a tab or write handoff files): delete by explicit IDs after a dry-run list and a
   backup; live form tests in a browser no AI drives; close tabs only when told; root handoff files: Command Center's.
@@ -179,7 +179,7 @@ same tab, never a chat under a chat. No meter: warn at every phase end. Claude: 
   Follow the plan; if reality differs, stop and report instead of improvising outside scope, and re-plan (below). A
   staging hand-over: the plan marks go-live as its own phase, planned and approved after the client's OK.
 - **QA** (open `references/qa-chat.md` > The task chat's part when your work is done): S: its checks list; M and L end
-  with a fresh reader (qa/brief.md template, scope locked), fix every finding in one pass, re-check, until QA 0.
+  with a fresh reader (qa/brief.md template, QA size, scope lock), one fix pass, one re-check: QA 0 or the lead's list.
 - **Cheaper checks, with proof** (learned 19 and 24 Nov 2026: 80 to 200 calls per task chat; checks never run). The
   pass/fail list in `tasks/<TASK-ID>/checks.md` (`references/brief.md`) is the check; no extra self-review. Cheapest
   reliable check first (curl, wp-cli, a script, a DOM query); a browser only for what needs one (logged-in screens,

@@ -80,12 +80,12 @@ class QaTest(unittest.TestCase):
                       "The fresh reader checks only that list", '"Findings (not touched)" in report.md',
                       "never into a fix pass", 'No "A or B" option that adds scope',
                       "A fix pass may not add pages to the list", "Scope list (locked before pass 1",
-                      "After 3 passes without 0"):
+                      "two passes, then stop"):
             self.assertIn(words, self.qa)
 
     def test_tiers_budget_and_cheapest_proof(self):
-        for words in ("**Risk tiers**", "(live, forms, payments, tracking, SEO tags)",
-                      "L or live work gets the full run", "2 or 3 read-only readers",
+        for words in ("**Risk tiers**", "(the live status of each URL in scope, forms, payments, tracking, SEO tags)",
+                      "L or a go-live gets the full run", "2 or 3 read-only readers",
                       "about 40 tool calls for M, 80 for L", "report what is not checked",
                       "**Cheapest proof first:**", '"add to the skill\'s checks"'):
             self.assertIn(words, self.qa)
@@ -95,7 +95,7 @@ class QaTest(unittest.TestCase):
                       "text at least about 14 px on the phone", "tap targets about 44 px",
                       "one scaled-down screenshot per page per width", "Re-checks look again only at changed pages",
                       "No pixel diff unless the brief or the lead says pixel-perfect",
-                      "visual (1440, 768 and 390", "after the loading state and one scroll"):
+                      "visual (<1440 and 390 | 1440, 768 and 390>", "after the loading state and one scroll"):
             self.assertIn(words, self.qa)
         self.assertNotIn("full-page screenshots at the widths compared", self.qa)
 

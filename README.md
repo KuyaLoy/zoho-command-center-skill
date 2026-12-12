@@ -32,10 +32,12 @@ terminal), Codex, Antigravity and T3 Code:
   Unrelated problems are only listed, except a hacked site or malware, which is fixed with the task and reported.
 - **QA before every Zoho post, inside the tab:** the task tab tests its own work (each check with its command and
   result in `checks.md`). M and L tasks end with a fresh reader: a read-only subagent with no history that reads only
-  the brief, the plan, the diff and the checks, runs the QA checks itself (full-page screenshots after loaders and
-  reveals; speed against the baseline) and lists what it finds; the tab fixes it and a new fresh reader re-checks
-  until 0. S tasks use their own checks list (a fresh reader too when they touch live or a form). Tools without
-  subagents get a short QA thread you open with one line.
+  the brief, the plan, the diff and the checks, proves every check and re-runs the risky and weak ones itself
+  (screenshots after loaders and reveals; speed against the baseline), sized to the task (a page on an existing
+  template: 1440 and 390, about 15 calls), and lists what it finds, with logged decisions and wording calls as
+  decisions for you, not findings; the tab fixes it and one new fresh reader re-checks those findings only: 0, or
+  after two passes a list for you. S tasks use their own checks list (a fresh reader too when they touch live or a
+  form). Tools without subagents get a short QA thread you open with one line.
 - **Gates you control:** nothing changes before your go, and no Zoho comment is posted before you OK the exact text,
   tags and Request Review values. The Zoho status moves to development at your go, so the team sees the work, and
   to review only after QA finds nothing and the approved comment is posted. No cPanel: the

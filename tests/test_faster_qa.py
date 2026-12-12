@@ -1,0 +1,109 @@
+"""3.3.0 (the lead, 11 and 12 Dec 2026, item 17): faster QA without lowering quality.
+
+The fresh reader proves every check and re-runs only what can be wrong, QA is sized to the task, logged decisions and
+wording calls go to the lead, the tab drafts while QA runs, two passes then stop, and "not checked" names assumptions.
+"""
+import os
+import unittest
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SKILL = os.path.join(REPO, "skills", "zoho-command-center")
+REF = os.path.join(SKILL, "references")
+
+
+def flat(*parts):
+    with open(os.path.join(*parts), encoding="utf-8") as f:
+        return " ".join(f.read().split())
+
+
+class ProvesNotRepeatsTest(unittest.TestCase):
+    def test_reader_proves_then_reruns_what_can_be_wrong(self):
+        qa = flat(REF, "qa-chat.md")
+        for words in ("**Proves every check itself, re-runs what can be wrong**",
+                      "its \"## <check>\" section exists and holds the command and its output",
+                      "a check that cannot fail (a hard-coded pass, a compare that strips what it compares)",
+                      "one or two strong lines of its own choosing as a sample",
+                      "A sample that does not reproduce is a finding, and then it re-runs every line",
+                      "\"Verified from checks.md\"", "never a claim taken on trust", "Command Center never runs QA"):
+            self.assertIn(words, qa)
+
+    def test_rule_11_in_every_copy(self):
+        for parts in (("shared", "hard-rules.md"), ("antigravity", "rules", "zcc-hard-rules.md"),
+                      ("codex", "AGENTS-block.md"), ("skills", "zoho-command-center", "SKILL.md")):
+            text = flat(REPO, *parts)
+            self.assertIn("it proves every check, re-running risky and weak ones", text, parts)
+            self.assertNotIn("it runs every check itself", text, parts)
+
+    def test_agents_say_the_same(self):
+        for parts in (("codex", "agents", "zcc-reviewer.toml"), ("antigravity", "agents", "wp-qa.md")):
+            text = flat(REPO, *parts)
+            for words in ("You prove every check yourself", "every weak line", "QA size sets the widths and budget",
+                          "\"Seen after pass 1\"", "\"Decisions for the lead\", never findings",
+                          "names any assumption the result rests on"):
+                self.assertIn(words, text, (parts, words))
+
+    def test_tool_maps(self):
+        for tool in ("claude", "codex", "antigravity", "t3"):
+            text = flat(REF, "tool-map", tool + ".md")
+            self.assertIn("(QA at the end; it proves every check itself)", text, tool)
+            self.assertIn("one new fresh reader on pass 1's findings and what their fixes touched", text, tool)
+            self.assertNotIn("what they touch, until 0", text, tool)
+
+
+class SizedTest(unittest.TestCase):
+    def test_qa_size_and_template(self):
+        qa = flat(REF, "qa-chat.md")
+        for words in ("**QA size**", "**S or a page on an existing template**", "about 15 tool calls, 1440 and 390",
+                      "**Layout:** a layout, template, CSS, header or footer change: 1440, 768 and 390",
+                      "**L or a go-live:** the full run", "- QA size: <S or a page on an existing template | layout",
+                      "Budget: about <15 (S or a page on an existing template) | 40 (layout, M) | 80 (L)>",
+                      "QA size S or a page on an existing template: 1440 and 390 only"):
+            self.assertIn(words, qa)
+
+    def test_brief_evidence_can_fail(self):
+        brief = flat(REF, "brief.md")
+        self.assertIn("**Evidence that can fail**", brief)
+        self.assertIn("its widths and budget follow the QA size", brief)
+
+
+class DecisionsAndLoopTest(unittest.TestCase):
+    def setUp(self):
+        self.qa = flat(REF, "qa-chat.md")
+
+    def test_decisions_for_the_lead(self):
+        for words in ("**Decisions for the lead, not findings**", "before pass 1 started",
+                      "a wording, tone or other judgment item", "Still a finding: a decision that breaks a hard rule",
+                      "one logged after pass 1 started"):
+            self.assertIn(words, self.qa)
+        self.assertIn("\"Decisions for the lead\" go in the OK message", flat(REF, "close-out.md"))
+
+    def test_two_passes_then_stop(self):
+        for words in ("**The loop: two passes, then stop**", "pass 1 is the only full sweep",
+                      "re-checks only pass 1's findings and what their fixes touched",
+                      "the remaining items go to the lead here in one list", "with no third reader",
+                      "\"Seen after pass 1\"", "Pass 2 not 0: board row WAITING"):
+            self.assertIn(words, self.qa)
+        self.assertIn("or after pass 2 on the lead's word on its list", flat(REF, "close-out.md"))
+        self.assertIn("one re-check: QA 0 or the lead's list", flat(SKILL, "SKILL.md"))
+
+    def test_background_and_not_checked(self):
+        self.assertIn("**In the background** (3.3.0): while the fresh reader runs, draft report.md", self.qa)
+        self.assertIn("draft from it while the fresh reader runs; nothing is shown or posted before QA 0",
+                      flat(REF, "close-out.md"))
+        self.assertIn("also names any assumption the result rests on", self.qa)
+        self.assertIn("no list of the files read", self.qa)
+
+    def test_classic_keeps_its_rule(self):
+        self.assertIn("After 3 passes without 0", flat(REF, "classic.md"))
+
+
+class VersionTest(unittest.TestCase):
+    def test_version(self):
+        self.assertIn("Version: 3.3.0", flat(SKILL, "SKILL.md"))
+        self.assertIn('"version": "3.3.0"', flat(REPO, ".claude-plugin", "plugin.json"))
+        self.assertIn("## [3.3.0] - 2026-12-12", flat(REPO, "CHANGELOG.md"))
+        self.assertLessEqual(os.path.getsize(os.path.join(SKILL, "SKILL.md")), 20972)
+
+
+if __name__ == "__main__":
+    unittest.main()

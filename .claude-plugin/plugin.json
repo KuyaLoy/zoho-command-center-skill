@@ -1,6 +1,6 @@
 {
   "name": "zoho-command-center",
-  "version": "3.2.1",
+  "version": "3.3.0",
   "description": "PM/TL workflow for Zoho Projects tasks and any other task: one Command Center chat takes each task in and gives it its own chat (one task, one chat), with a board file, approval gates, QA before Zoho and a quiet close-out. Runs in the Claude desktop app, Claude Code, Codex, Antigravity and T3 Code.",
   "author": { "name": "KuyaLoy", "url": "https://github.com/KuyaLoy" },
   "homepage": "https://github.com/KuyaLoy/zoho-command-center-skill",

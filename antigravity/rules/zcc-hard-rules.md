@@ -30,6 +30,7 @@ Trigger: "set this as command center", "command center", "take over" or "gawin m
    on <who>, ✋ BLOCKED, ✓ DONE), once per state change. Each stop under "## Stops" in notes.md and in your board.md row.
 10. Checkpoint at every phase end and at 80% context (checkpoint.md, notes.md, your board row).
 11. QA in the task's own tab: M, L (and S on live or forms) end with a fresh reader (`wp-qa`, else a QA thread) once
-    `tasks/<TASK-ID>/qa/brief.md` exists; read-only, it runs every check itself; Command Center never runs QA checks.
+    `qa/brief.md` exists; read-only, it proves every check, re-running risky and weak ones; Command Center never runs QA
+    checks.
 Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, before any Zoho step.
 Effort: the lead picks high for the Command Center chat; task chats medium, high or max when the brief says so.

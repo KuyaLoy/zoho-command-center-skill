@@ -48,7 +48,7 @@ class OneSourceTest(unittest.TestCase):
         for name, got in copies.items():
             for n in range(1, 11):
                 self.assertEqual(got[n], base[n], (name, n))
-            self.assertIn("runs every check itself; Command Center never runs QA checks", got[11], name)
+            self.assertIn("it proves every check, re-running risky and weak ones; Command Center never runs QA checks", got[11], name)  # 3.3.0
 
     def test_rule_7_names_both_modes(self):
         text = " ".join(load(hr.SOURCE).split())
@@ -82,7 +82,7 @@ class SubagentModeTest(unittest.TestCase):
         reviewer = load(os.path.join(REPO, "codex", "agents", "zcc-reviewer.toml"))
         self.assertIn('name = "zcc-task-worker"', worker)
         self.assertIn('name = "zcc-reviewer"', reviewer)
-        self.assertIn("You run every check yourself", reviewer)
+        self.assertIn("You prove every check yourself", reviewer)  # 3.3.0
         self.assertIn("PLAN READY", load(os.path.join(REPO, "antigravity", "agents", "task-worker.md")))
 
     def test_command_center_step_2_and_skill_name_subagent_mode(self):

@@ -64,7 +64,7 @@ class ShortRulesTest(unittest.TestCase):
             flat = " ".join(text.split())
             numbers = [int(n) for n in re.findall(r"^(\d+)\. ", text, re.M)]
             self.assertEqual(numbers, list(range(1, 12)), rel)
-            self.assertLess(len(text.encode("utf-8")), 2800, rel)  # 2.10.0 subagents; 2.10.2 browser; 2.11.1 trigger;
+            self.assertLess(len(text.encode("utf-8")), 2820, rel)  # 3.3.0: rule 11 proves every check (item 17)  # 2.10.0 subagents; 2.10.2 browser; 2.11.1 trigger;
             # 2.13.0 the effort line (Antigravity and Codex only); 3.0.3 draft first (rule 6)
             for word in ("checks.md", "Checks required:", "Active Command Center", "## Stops", "qa/brief.md",
                          "open the skill section you need"):
@@ -76,16 +76,16 @@ class QaRunsItsOwnChecksTest(unittest.TestCase):
         for rel in ShortRulesTest.FILES:
             text = load(os.path.join(REPO, rel))
             rule = " ".join(re.search(r"^11\. (.+?)(?=^\S)", text, re.M | re.S).group(1).split())
-            self.assertIn("runs every check itself; Command Center never runs QA checks", rule, rel)
+            self.assertIn("it proves every check, re-running risky and weak ones; Command Center never runs QA checks", rule, rel)  # 3.3.0 item 17
 
     def test_step_5_and_the_qa_brief_say_how(self):
         ref = os.path.join(REPO, "skills", "zoho-command-center", "references")
         text = " ".join((load(os.path.join(ref, "command-center.md")) + load(os.path.join(ref, "qa-chat.md"))).split())
         for words in ("one scaled-down screenshot per page",  # 3.1.0: three widths, not full-page sets "one scroll has triggered the reveals", "LCP above 2.5 s",
-                      "Command Center never runs QA checks", "**Runs every check itself**"):  # 3.0.0: qa-chat.md
+                      "Command Center never runs QA checks", "**Proves every check itself, re-runs what can be wrong**"):  # 3.0.0: qa-chat.md
             self.assertIn(words, text)
         qa = " ".join(load(os.path.join(REPO, "antigravity", "agents", "wp-qa.md")).split())
-        self.assertIn("You run every check yourself", qa)
+        self.assertIn("You prove every check yourself", qa)  # 3.3.0
 
 
 class LoadOnDemandTest(unittest.TestCase):
