@@ -1,8 +1,8 @@
 # QA: the fresh check at the end (and the QA thread)
 
-3.0.0 (the lead, 27 Nov 2026: "one chat does everything per task, no separate QA or tester"): the task tab tests its
-own work and ends with a fresh reader, a read-only check with no history. Classic keeps the separate QA chat
-(`classic.md`). QA 0 before every Zoho post stays (close-out.md).
+One chat does everything per task, no separate QA or tester: the task tab tests its own work and ends with a fresh
+reader, a read-only check with no history. Classic keeps the separate QA chat (`classic.md`). QA 0 before every Zoho
+post stays (close-out.md).
 
 ## The task chat's part
 
@@ -17,22 +17,19 @@ own work and ends with a fresh reader, a read-only check with no history. Classi
   the main model at high (no cheaper model). It reads only brief.md, plan.md, the diff and checks.md, plus the result
   itself (the site, staging or live, the files). L: the reader may be split by area into 2 or 3 read-only readers
   running in parallel, one list each, merged into one qa-<pass>.md.
-- **Scope lock** (3.1.0, the lead, 11 Dec 2026: "the goal is our task"; a QA run grew from one task into every page
-  and offered an option to read 300 more): before pass 1, qa/brief.md lists the exact pages, files or posts the task
-  changed or named, plus the shared parts those changes touch (a header, a template). The fresh reader checks only
-  that list and reports nothing outside it, but for at most 3 one-liners it happened to see (never searched for):
-  they go under "Findings (not touched)" in report.md, never into a fix pass and never into an option that grows
-  the task. No "A or B" option that adds scope: take the in-scope path yourself and
-  list the rest as a follow-up for the lead. A fix pass may not add pages to the list.
-- **QA size** (3.3.0, the lead, 11 Dec 2026: "nauubos oras ko sa QA"; a real task's QA took 20 minutes on one page
-  built on an existing template): qa/brief.md names one, and it sets the widths and the budget.
+- **Scope lock** ("the goal is our task"): before pass 1, qa/brief.md lists the exact pages, files or posts the task
+  changed or named, plus the shared parts those changes touch (a header, a template). The fresh reader checks only that
+  list and reports nothing outside it, but for at most 3 one-liners it happened to see (never searched for): they go
+  under "Findings (not touched)" in report.md, never into a fix pass and never into an option that grows the task. No "A
+  or B" option that adds scope: take the in-scope path yourself and list the rest as a follow-up for the lead. A fix
+  pass may not add pages to the list.
+- **QA size**: qa/brief.md names one, and it sets the widths and the budget.
   - **S or a page on an existing template** (content on a template that already passed QA; no layout, template, CSS,
     header or footer change): about 15 tool calls, 1440 and 390, one regression page.
   - **Layout:** a layout, template, CSS, header or footer change: 1440, 768 and 390, about 40 tool calls.
   - **L or a go-live:** the full run, about 80 tool calls.
-- **The loop: pass 1, then only what needs it (at most 3)** (3.3.0, the lead, 12 Dec 2026: "1 pass diba? if kailangan
-  then 2 and if reallyneede 3 dun palang diba?" and "token din usage less"; a real task ran about 9 passes in 3 tabs
-  because each pass searched wider): pass 1 always runs, and it is the only full sweep. Pass 1 finds 0: QA 0, no pass
+- **The loop: pass 1, then only what needs it (at most 3)**: pass 1 always runs, and it is the only full sweep. Pass 1
+  finds 0: QA 0, no pass
   2. Otherwise it returns one list; write it verbatim to `qa/qa-<pass>.md`; fix every finding in one pass inside the
   plan and its go, update checks.md and report.md. Pass 2 only then: a new fresh reader re-checks only pass 1's
   findings and what their fixes touched. Pass 2 finds 0: QA 0. Pass 3 only when pass 2 still finds real errors that
@@ -41,19 +38,18 @@ own work and ends with a fresh reader, a read-only check with no history. Classi
   each with the fix you propose; the lead's word decides (fix them and check them yourself in checks.md, with no
   further reader, or accept them as they are). Every pass after pass 1 reads only what it re-checks (fewer tokens).
   Board phase "QA" meanwhile; it runs in this tab's slot.
-- **In the background** (3.3.0): while the fresh reader runs, draft report.md and the close-out drafts
+- **In the background**: while the fresh reader runs, draft report.md and the close-out drafts
   (`references/close-out.md`) in the task folder. Show and post nothing before QA 0 (or the lead's word on the pass 2
   list); a finding updates the drafts.
-- **Decisions for the lead** (3.3.0): the reader's "Decisions for the lead" lines (The fresh reader, below) are never
-  fix items: one line each in the OK message (close-out.md), where the lead confirms or overrules them; an overrule is
-  a fix inside the plan, checked by you.
-- **Not checked** (3.3.0, from a lead's prompt, 12 Dec 2026: a list of every file read costs tokens): report.md's "not
-  checked" line also names any assumption the result rests on (e.g. "a live file judged from the page output"); no
-  extra reading and no list of files read.
+- **Decisions for the lead**: the reader's "Decisions for the lead" lines (The fresh reader, below) are never fix items:
+  one line each in the OK message (close-out.md), where the lead confirms or overrules them; an overrule is a fix inside
+  the plan, checked by you.
+- **Not checked**: report.md's "not checked" line also names any assumption the result rests on (e.g. "a live file
+  judged from the page output"); no extra reading and no list of files read.
 - An item you dispute, or one that needs more than the plan: re-plan (PLAN READY in this tab, naming it and why); the
   lead decides here. Items left after the last pass: board row WAITING ("QA list for the lead"), the list in this tab.
-- **Findings a script could catch** (3.1.0): each becomes a check line in this task's checks.md, and report.md lists
-  it under "add to the skill's checks", so the next release adds it.
+- **Findings a script could catch**: each becomes a check line in this task's checks.md, and report.md lists it under
+  "add to the skill's checks", so the next release adds it.
 - **Lessons for the next task:** at the close-out, add one line per pass-1 finding type to the project's
   `tasks/qa-lessons.md` (`<type>: <the check that catches it> (<TASK-ID>)`; a type already there gets the task ID
   added); the next task's plan copies the fitting lines into its checks.md (brief.md > The checks list).
@@ -90,55 +86,47 @@ Load the zoho-command-center skill and follow its fresh reader rules.
 
 ## The fresh reader (and a QA thread)
 
-- **Read-only** (learned 18 Nov 2026: QA found 3 issues after a comment was already posted): never fixes, posts or
-  changes a status. Check every item of the source doc against the real result (the site, staging or live, and the
-  files) and the claims in report.md and checks.md; also links, forms, mobile and console errors where the task
-  touches them, with the cheapest reliable check (SKILL.md "Cheaper checks"). A full run also reads every file the task
-  added or changed (`build/`, snippets, theme files) against Clean code and security (escaping, sanitising, nonces,
-  capabilities), each finding listed like any other.
-- **Proves every check itself, re-runs what can be wrong** (3.3.0, the lead, 11 Dec 2026: a real task's reader re-ran
-  all 19 checks the tab had already proved; never a claim taken on trust, learned 24 Nov 2026: screenshots of the top
-  of each page and a preloader, and an LCP of 4 to 5 s, went in as "0 defects"). First it proves each checks.md line:
-  its "## <check>" section exists and holds the command and its output, and the output says what the line claims.
-  Weak evidence: no output, a check that cannot fail (a hard-coded pass, a compare that strips what it compares),
-  output that does not match the line. Then it re-runs: the risky lines (Risk tiers), every weak line, visual (after
-  the loading state has finished and one scroll has triggered the reveals; Responsive, below), speed (the same measure
-  on the source or preview as the baseline; an LCP above 2.5 s, or clearly worse than the baseline, is a finding), and
-  one or two strong lines of its own choosing as a sample. A sample that does not reproduce is a finding, and then it
-  re-runs every line. Strong lines it did not re-run go under "Verified from checks.md". Command Center never runs QA
-  checks.
-- **Only the scope list** (3.1.0): the pages, files or posts in qa/brief.md's scope list, nothing else. Outside it:
-  nothing searched for; at most 3 one-liners you happened to see, as "Findings (not touched)", never a fix item.
-- **Risk tiers** (3.1.0; 3.3.0): verify checks.md's evidence and re-run only the risky lines (the live status of each
-  URL in scope, forms, payments, tracking, SEO tags) plus a small sample of the rest; L or a go-live gets the full run.
-- **Budget per pass** (3.1.0; 3.3.0 QA size): about 15 tool calls for S or a page on an existing template, about 40
-  tool calls for M, 80 for L. Over it: report what is not checked instead of
-  going on.
+- **Read-only**: never fixes, posts or changes a status. Check every item of the source doc against the real result (the
+  site, staging or live, and the files) and the claims in report.md and checks.md; also links, forms, mobile and console
+  errors where the task touches them, with the cheapest reliable check (SKILL.md "Cheaper checks"). A full run also
+  reads every file the task added or changed (`build/`, snippets, theme files) against Clean code and security
+  (escaping, sanitising, nonces, capabilities), each finding listed like any other.
+- **Proves every check itself, re-runs what can be wrong** (never a claim taken on trust). First it proves each
+  checks.md line: its "## <check>" section exists and holds the command and its output, and the output says what the
+  line claims. Weak evidence: no output, a check that cannot fail (a hard-coded pass, a compare that strips what it
+  compares), output that does not match the line. Then it re-runs: the risky lines (Risk tiers), every weak line, visual
+  (after the loading state has finished and one scroll has triggered the reveals; Responsive, below), speed (the same
+  measure on the source or preview as the baseline; an LCP above 2.5 s, or clearly worse than the baseline, is a
+  finding), and one or two strong lines of its own choosing as a sample. A sample that does not reproduce is a finding,
+  and then it re-runs every line. Strong lines it did not re-run go under "Verified from checks.md". Command Center
+  never runs QA checks.
+- **Only the scope list**: the pages, files or posts in qa/brief.md's scope list, nothing else. Outside it: nothing
+  searched for; at most 3 one-liners you happened to see, as "Findings (not touched)", never a fix item.
+- **Risk tiers**: verify checks.md's evidence and re-run only the risky lines (the live status of each URL in scope,
+  forms, payments, tracking, SEO tags) plus a small sample of the rest; L or a go-live gets the full run.
+- **Budget per pass** (QA size): about 15 tool calls for S or a page on an existing template, about 40 tool calls for M,
+  80 for L. Over it: report what is not checked instead of going on.
 - **Cheapest proof first:** deterministic checks (curl, wp-cli, scripts, DOM queries) before a browser; the browser
   only for visual, logged-in and form checks, its steps batched.
-- **Responsive** (3.1.0, the lead, 11 Dec 2026: it should look right from desktop to phone, not every pixel): three
-  widths, 1440, 768 and 390. Per page and width one DOM script run, its output to `logs/`: no horizontal scroll,
-  nothing cut off or overlapping, text at least about 14 px on the phone, tap targets about 44 px, images not
-  stretched, the menu opens and closes, no console errors. Then one scaled-down screenshot per page per width, read
-  once for "does it look right". Re-checks look again only at changed pages. QA size S or a page on an existing
-  template: 1440 and 390 only (3.3.0). No pixel diff unless the brief or the
-  lead says pixel-perfect.
-- **One consolidated list** per pass (item, where, expected, found); a 0 pass says so in one line ("QA 0: <TASK-ID>
-  pass <n>"). Pass 2 (and a pass 3) checks only the previous pass's findings and what their fixes touched (3.3.0);
-  anything new it notices goes under "Seen after pass 1", one line each for the lead, never a finding or a new pass
-  (something serious, such as a broken page or a security hole, is still named first in that list).
-- **Decisions for the lead, not findings** (3.3.0, the lead, 11 and 12 Dec 2026: 3 of 4 findings on a real task were
-  decisions already in notes.md; another counted wording as findings): a decision logged in notes.md or plan.md
-  ("Defaults chosen") before pass 1 started, and a wording, tone or other judgment item that breaks no rule, check or
-  source line, go under "Decisions for the lead", one line each (what, where it is logged, what the source says).
-  Still a finding: a decision that breaks a hard rule, security, a form or the page; one logged after pass 1 started;
-  a source text not copied verbatim with no logged decision.
-- **Not checked** (3.3.0): the reply's "Not checked" line names what was not run and any assumption the result rests
-  on; no list of the files read.
-- **Converges** (learned 20 Nov 2026: 4 full runs over about 4 hours; the last ones found only minor items in code
-  already reviewed): one full run, then the fixed items and the changed code only; blockers and majors fixed at once;
-  pass 1, a pass 2 only for its fixes, a pass 3 only for client-facing errors,
-  then the lead's list (The loop, 3.3.0).
+- **Responsive** (it should look right from desktop to phone, not every pixel): three widths, 1440, 768 and 390. Per
+  page and width one DOM script run, its output to `logs/`: no horizontal scroll, nothing cut off or overlapping, text
+  at least about 14 px on the phone, tap targets about 44 px, images not stretched, the menu opens and closes, no
+  console errors. Then one scaled-down screenshot per page per width, read once for "does it look right". Re-checks look
+  again only at changed pages. QA size S or a page on an existing template: 1440 and 390 only. No pixel diff unless the
+  brief or the lead says pixel-perfect.
+- **One consolidated list** per pass (item, where, expected, found); a 0 pass says so in one line ("QA 0: <TASK-ID> pass
+  <n>"). Pass 2 (and a pass 3) checks only the previous pass's findings and what their fixes touched; anything new it
+  notices goes under "Seen after pass 1", one line each for the lead, never a finding or a new pass (something serious,
+  such as a broken page or a security hole, is still named first in that list).
+- **Decisions for the lead, not findings**: a decision logged in notes.md or plan.md ("Defaults chosen") before pass 1
+  started, and a wording, tone or other judgment item that breaks no rule, check or source line, go under "Decisions for
+  the lead", one line each (what, where it is logged, what the source says). Still a finding: a decision that breaks a
+  hard rule, security, a form or the page; one logged after pass 1 started; a source text not copied verbatim with no
+  logged decision.
+- **Not checked**: the reply's "Not checked" line names what was not run and any assumption the result rests on; no list
+  of the files read.
+- **Converges**: one full run, then the fixed items and the changed code only; blockers and majors fixed at once; pass
+  1, a pass 2 only for its fixes, a pass 3 only for client-facing errors, then the lead's list (The loop).
 - **A QA thread** (tools without subagents) follows the same rules, writes its own list to
   `tasks/<TASK-ID>/qa/qa-<pass>.md`, keeps its notes in `tasks/<TASK-ID>/qa/`, and closes at QA 0 or after the last
   pass (The loop).

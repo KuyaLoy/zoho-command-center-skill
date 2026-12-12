@@ -41,7 +41,7 @@ class WindowTest(unittest.TestCase):
             self.assertNotIn("about 97%", flat(os.path.join(REF, rel)), rel)
         self.assertIn("`/autocompact 400000`", load(os.path.join(REPO, "README.md")))
         self.assertIn("contextWindow", flat(os.path.join(REF, "command-center.md")))
-        self.assertIn("The context window (Claude, 3.1.0)", load(os.path.join(TM, "claude.md")))
+        self.assertIn("The context window (Claude)", load(os.path.join(TM, "claude.md")))
 
 
 class EffortTest(unittest.TestCase):
@@ -275,8 +275,7 @@ class BoardOpenAndDoneTest(unittest.TestCase):
 
     def test_command_center_reads_the_filter(self):
         cc = flat(os.path.join(REF, "command-center.md"))
-        for words in ("**Lean Command Center**", "A takeover reads only takeover_brief.py's draft and "
-                      "ai-handoff-summary.md", "`board.py show <project> --open`", "never the whole board and "
+        for words in ("**Lean Command Center**", "A takeover reads only what Switching tools > Taking over, step 1, names", "`board.py show <project> --open`", "never the whole board and "
                       "never `cat`", "one read-only subagent that returns at most 10 lines",
                       "deep research belongs in the task tab", "`board.py archive <project> --done`"):
             self.assertIn(words, cc)

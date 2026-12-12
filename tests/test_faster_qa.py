@@ -6,6 +6,8 @@ wording calls go to the lead, the tab drafts while QA runs, pass 1, a pass 2 onl
 import os
 import unittest
 
+from zcc_testlib import SKILL_MAX_BYTES
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILL = os.path.join(REPO, "skills", "zoho-command-center")
 REF = os.path.join(SKILL, "references")
@@ -89,7 +91,7 @@ class DecisionsAndLoopTest(unittest.TestCase):
         self.assertIn("fix, re-check (The loop): QA 0 or the lead's list", flat(SKILL, "SKILL.md"))
 
     def test_background_and_not_checked(self):
-        self.assertIn("**In the background** (3.3.0): while the fresh reader runs, draft report.md", self.qa)
+        self.assertIn("**In the background**: while the fresh reader runs, draft report.md", self.qa)
         self.assertIn("draft from it while the fresh reader runs; nothing is shown or posted before QA 0",
                       flat(REF, "close-out.md"))
         self.assertIn("also names any assumption the result rests on", self.qa)
@@ -98,7 +100,7 @@ class DecisionsAndLoopTest(unittest.TestCase):
     def test_readme_and_command_center(self):
         self.assertIn("a fresh reader that proves every check and re-runs the risky and weak ones",
                       flat(REPO, "README.md"))
-        self.assertIn("then a fresh reader: pass 1, a pass 2 only for its fixes, a pass 3 only for client-facing errors, 3.3.0", flat(REF, "command-center.md"))
+        self.assertIn("then a fresh reader: pass 1, a pass 2 only for its fixes, a pass 3 only for client-facing errors; QA 0", flat(REF, "command-center.md"))
         self.assertNotIn("checks everything again until it finds nothing", flat(REPO, "README.md"))
 
     def test_every_tool(self):  # the lead, 12 Dec 2026: "codex and antigravity too ... other ai like muse code"
@@ -120,7 +122,7 @@ class VersionTest(unittest.TestCase):
         self.assertIn("Version: 3.3.0", flat(SKILL, "SKILL.md"))
         self.assertIn('"version": "3.3.0"', flat(REPO, ".claude-plugin", "plugin.json"))
         self.assertIn("## [3.3.0] - 2026-12-12", flat(REPO, "CHANGELOG.md"))
-        self.assertLessEqual(os.path.getsize(os.path.join(SKILL, "SKILL.md")), 20972)
+        self.assertLessEqual(os.path.getsize(os.path.join(SKILL, "SKILL.md")), SKILL_MAX_BYTES)  # 3.4.0: one shared cap (zcc_testlib)
 
 
 if __name__ == "__main__":

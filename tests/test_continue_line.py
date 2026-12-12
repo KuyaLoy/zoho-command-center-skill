@@ -5,7 +5,7 @@ import os
 import re
 import unittest
 
-from zcc_testlib import REPO, load
+from zcc_testlib import REPO, SKILL_MAX_BYTES, load
 
 SKILL_DIR = os.path.join(REPO, "skills", "zoho-command-center")
 REF = os.path.join(SKILL_DIR, "references")
@@ -27,7 +27,7 @@ class VersionTest(unittest.TestCase):
         self.assertIn("Version: 3.3.0", skill)
         self.assertEqual(json.loads(load(os.path.join(REPO, ".claude-plugin", "plugin.json")))["version"], "3.3.0")  # 3.3.0 follows
         self.assertIn("## [3.2.1] - 2026-12-11", load(os.path.join(REPO, "CHANGELOG.md")))
-        self.assertLessEqual(len(skill.encode("utf-8")), 20972)
+        self.assertLessEqual(len(skill.encode("utf-8")), SKILL_MAX_BYTES)  # 3.4.0: one shared cap (zcc_testlib)
 
 
 class LineBeforeButtonTest(unittest.TestCase):
@@ -80,7 +80,7 @@ class LineBeforeButtonTest(unittest.TestCase):
 class BareContinueTest(unittest.TestCase):
     def test_context_watch(self):
         cw = flat(os.path.join(REF, "context-watch.md"))
-        for words in ("**A bare `continue`** (3.2.1, Claude app)", 'reads its own title with `get_session` ("self")',
+        for words in ("**A bare `continue`** (Claude app)", 'reads its own title with `get_session` ("self")',
                       "takes the task ID from it", "opens `tasks/<ID>/checkpoint.md`",
                       'ask in one line, "Which task ID do I continue?", and wait',
                       "its first message is a continue line or a bare `continue`"):
@@ -99,7 +99,7 @@ class BoardAndTimesTest(unittest.TestCase):
         self.cw = flat(os.path.join(REF, "context-watch.md"))
 
     def test_board_next_holds_the_line(self):
-        self.assertIn('(Phase CHECKPOINT, Next: the continue line itself, "%s", 3.2.1' % LINE, self.cw)
+        self.assertIn('(Phase CHECKPOINT, Next: the continue line itself, "%s", so the lead can copy it' % LINE, self.cw)
         self.assertNotIn('Next "continue from checkpoint.md"', self.cw)
 
     def test_checkpoint_times_from_date(self):

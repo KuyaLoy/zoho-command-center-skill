@@ -43,7 +43,7 @@ class HardRuleTest(unittest.TestCase):
 class CloseOutTest(unittest.TestCase):
     def test_close_out_shows_the_draft_first(self):
         co = ref("close-out.md")
-        for w in ("**Draft first, always** (3.0.3",
+        for w in ("**Draft first, always**: the lead says what to change before anything is posted",
                   'OK typed in this tab ("OK post") on the draft shown here: the comment, the tags, the Request '
                   "Review values and any email",
                   "no standing, blanket or earlier OK skips the draft",

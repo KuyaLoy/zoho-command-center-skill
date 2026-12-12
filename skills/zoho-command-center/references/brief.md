@@ -1,7 +1,7 @@
 # The brief and the checks list
 
-Open when you write a brief (Command Center step 2) or a checks list (Worker rules). Added in 2.12.0 (the lead's
-rule, 27 Nov 2026: a long request sent on as it came costs tokens in every chat that reads it; simplify it first).
+Open when you write a brief (Command Center step 2) or a checks list (Worker rules). Simplify a long request first: sent
+on as it came, it costs tokens in every chat that reads it.
 
 ## The brief
 
@@ -25,20 +25,18 @@ Task: <TASK-ID> <title>. Size <S|M|L>, effort <medium|high|max for the plan> (<w
 - Goal in one line: <one sentence>. Load the zoho-command-center skill and follow its Worker rules.
 ```
 
-- **Where and access** (the lead's intake, 27 Nov 2026; command-center.md step 2, from the lead's answers to the one
-  list of questions): names what exists, never a password, key or login link. "cPanel: no" puts the plan in careful
-  mode (safety.md > No cPanel).
-- **From the comments** (3.0.5, the lead, 30 Nov 2026: often the real details are only in the Zoho comments): a
-  Zoho task's brief always has this line, from reading the description and every comment, oldest to newest
-  (command-center.md step 2). One short item per requirement or change found: its date, its author and a short quote,
-  plus any file or link attached to it. A comment that changes or contradicts the description: the newest word wins,
-  and the line says so ("replaces the description's ..."). No comments: "Comments: none (read <time>)". Other sources:
-  leave it out.
-- **Scope, read first, pitfalls** (3.1.0: medium effort does well when the work is well specified): the exact pages,
-  files or posts in scope and what is out, the files to read before the plan, and the traps already known (a cache, a
-  page builder, a staging difference). Short facts, never a copy of the source.
-- **Design skill** (3.1.0, the lead, 11 Dec 2026: design work always uses a design skill): only for a task that
-  designs or restyles a page; leave the line out otherwise. Which one: `helper-skills.md` > Design skill.
+- **Where and access** (command-center.md step 2, from the lead's answers to the one list of questions): names what
+  exists, never a password, key or login link. "cPanel: no" puts the plan in careful mode (safety.md > No cPanel).
+- **From the comments** (often the real details are only in the Zoho comments): a Zoho task's brief always has this
+  line, from reading the description and every comment, oldest to newest (command-center.md step 2). One short item per
+  requirement or change found: its date, its author and a short quote, plus any file or link attached to it. A comment
+  that changes or contradicts the description: the newest word wins, and the line says so ("replaces the description's
+  ..."). No comments: "Comments: none (read <time>)". Other sources: leave it out.
+- **Scope, read first, pitfalls**: the exact pages, files or posts in scope and what is out, the files to read before
+  the plan, and the traps already known (a cache, a page builder, a staging difference). Short facts, never a copy of
+  the source.
+- **Design skill** (design work always uses a design skill): only for a task that designs or restyles a page; leave the
+  line out otherwise. Which one: `helper-skills.md` > Design skill.
 - **The build skill** (convert-to-wordpress, figma-to-wordpress or none) is named in "Tools and facts"; its
   checklists (installs, phases, QA, go-live) stay in that skill and the tab opens its phase before each phase (hard
   rule 1), never copied into the brief.
@@ -66,9 +64,9 @@ Fail | LCP under 2.5 s | ## speed (3.1 s on mobile)
 - `Pass|Fail | line | evidence`: the line is a brief's check or a plan item; the evidence names its "## <check>"
   section below the list (the command and its output in a code block, hard rule 2) or a screenshot path for a visual
   check. No subjective lines.
-- **Long output stays out** (Worker rules: Lean tool output, 27 Nov 2026): over about 50 lines, the code block holds
-  the command, its result line and the failures, plus "full output: tasks/<TASK-ID>/logs/<name>.log"; the evidence
-  gate reads that block as the check's output.
+- **Long output stays out** (Worker rules: Lean tool output): over about 50 lines, the code block holds the command, its
+  result line and the failures, plus "full output: tasks/<TASK-ID>/logs/<name>.log"; the evidence gate reads that block
+  as the check's output.
 - A Fail is fixed and run again, or reported as Fail. Not run: "not checked". The report's "Checks:" line names them.
 - These lines replace "verify your work" steps: the list is the check, and QA (a fresh reader) reads it.
 - **Run them while you build**, after each section or page, not first at the end; a failing line is fixed on the spot.
@@ -78,6 +76,6 @@ Fail | LCP under 2.5 s | ## speed (3.1 s on mobile)
   own: `python <this skill's folder>/scripts/doc_check.py <source doc> <URL or .html> [--links] [--json <file>]`
   (title, meta, H1, every heading, paragraph, list and FAQ verbatim, slug, cache header, internal links 200; exit 1
   on any miss; `--selftest` proves it catches planted faults). Its table goes in the check's section.
-- **Evidence that can fail** (3.3.0, item 17: a real task's cache check was hard-coded to pass): the output shows the
-  value it compares (the header, the count, the text), so the fresh reader can trust it without re-running it; a check
-  that cannot fail, or strips what it compares, is weak evidence and gets re-run (qa-chat.md > The fresh reader).
+- **Evidence that can fail**: the output shows the value it compares (the header, the count, the text), so the fresh
+  reader can trust it without re-running it; a check that cannot fail, or strips what it compares, is weak evidence and
+  gets re-run (qa-chat.md > The fresh reader).

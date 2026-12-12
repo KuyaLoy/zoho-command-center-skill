@@ -3,15 +3,14 @@
 Part of the tool map (`../tool-map.md`): what every tool needs. Your tool's own table is in its file next to
 this one.
 
-**The start line** (3.0.0, re-plan 3): in every tool but the Claude app (there one button opens the tab, the start
-line only on request or as the fallback, never both: 3.0.4, command-center.md step 2), Command Center writes the brief
-and the board row and gives the lead one line with the brief's effort ("Open a new chat at <medium|high|max> and paste:";
-a plan at max adds "After the go: set <high|medium>"); he opens a new chat in the project folder himself at that
-effort and pastes it (Command Center never starts, links or messages a task tab):
-`<ID> <short title>. Load the zoho-command-center skill (Worker rules). Read ai-handoff-summary.md and tasks/<ID>/brief.md. Plan first, show it in the chat, wait for my go.`
-In Codex it starts with `$zoho-command-center `, in Antigravity with `/zoho-command-center `. Where a tool
-has no subagents, a QA thread gets
-`QA for <ID>. Load the zoho-command-center skill (QA thread rules). Read tasks/<ID>/qa/brief.md and follow it.`
+**The start line**: in every tool but the Claude app (there one button opens the tab, the start line only on request or
+as the fallback, never both: command-center.md step 2), Command Center writes the brief and the board row and gives the
+lead one line with the brief's effort ("Open a new chat at <medium|high|max> and paste:"; a plan at max adds "After the
+go: set <high|medium>"); he opens a new chat in the project folder himself at that effort and pastes it (Command Center
+never starts, links or messages a task tab): `<ID> <short title>. Load the zoho-command-center skill (Worker rules).
+Read ai-handoff-summary.md and tasks/<ID>/brief.md. Plan first, show it in the chat, wait for my go.` In Codex it starts
+with `$zoho-command-center `, in Antigravity with `/zoho-command-center `. Where a tool has no subagents, a QA thread
+gets `QA for <ID>. Load the zoho-command-center skill (QA thread rules). Read tasks/<ID>/qa/brief.md and follow it.`
 (qa-chat.md). After an 80% checkpoint the tab gives the continue line itself, in a code block (Claude app: before its
 [Clear and continue here] button, with no new-tab paste line; the click only clears; context-watch.md).
 
@@ -36,11 +35,8 @@ has no subagents, a QA thread gets
 - Every gate stays: the plan, the lead's go, the comment draft and its OK, backups, the review at done.
 
 ## Subagent mode (option: Antigravity and Codex)
-Off by default since 3.0.0: subagent plans, gos and results all flow into Command Center's chat, which then re-reads
-them every turn (the cost the lead saw on 27 Nov 2026). On with the project rule `Task chats: subagents`. History:
-the lead's rule of 24 Nov 2026 made it the default, as Antigravity conversations created for task chats came out
-empty and mis-titled and, in Codex, a Command Center and two task chats used a small plan's limit in about 20
-minutes; the start line (the lead opens the chat) avoids the first, and short chats the second.
+Off by default: subagent plans, gos and results all flow into Command Center's chat, which then re-reads them every
+turn. On with the project rule `Task chats: subagents`.
 - **Brief, then a subagent:** Command Center writes `tasks/<TASK-ID>/brief.md` and starts the task as a subagent
   (Antigravity: `task-worker`; Codex: `zcc-task-worker`) with the brief's path. It starts light: its agent prompt, the
   Worker rules section and the brief, at the brief's effort (Codex: its agent file sets it; Antigravity: the lead's
@@ -57,14 +53,12 @@ minutes; the start line (the lead opens the chat) avoids the first, and short ch
   subagent has no board call) and keeps its own title prefix.
 - **The start transition:** the go is typed in Command Center's chat, so Command Center does it there (how-we-talk.md
   > The start transition), and sets the subagent's effort at the go.
-- **Report once per state change** (learned 25 Nov 2026: a Command Center repeated its RUNNING line on every poll of
-  the same subagent): one RUNNING line when a subagent starts working, then nothing until its state changes; never a
-  repeat while waiting on the same subagent. Details live in the task files, not in the chat.
+- **Report once per state change**: one RUNNING line when a subagent starts working, then nothing until its state
+  changes; never a repeat while waiting on the same subagent. Details live in the task files, not in the chat.
 - **A separate task chat** instead: the lead opens it with the start line (your tool's "Start a task tab" row).
 
 ## Browser rules (any tool that drives the lead's own browser)
-Learned 25 Nov 2026: Antigravity could only drive its own browser pane, so it now drives the lead's Chrome through the
-Chrome DevTools MCP, which sees every tab of that browser.
+Antigravity drives the lead's Chrome through the Chrome DevTools MCP, which sees every tab of that browser.
 - List the open pages first (titles and addresses only) and act only on the task's own tabs: its site, its local or
   staging copy, and Zoho by the task's own link. Never read, change or close any other tab.
 - Never read or type a password, key or code; sign-ins stay the lead's. A page asks for one: stop and name the

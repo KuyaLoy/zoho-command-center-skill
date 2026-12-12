@@ -37,7 +37,7 @@ class TakeoverBriefTest(unittest.TestCase):
     def test_step_1_sets_up_or_takes_over_from_the_phrase_alone(self):
         text = flat(load(CC))
         self.assertIn("**The lead's phrase alone is enough**", text)
-        self.assertIn("An empty or new folder: set up", text)
+        self.assertIn("Then set up or take over at once as Look first says", text)
         self.assertIn("take over at once", text)
         self.assertIn("keep all its history", text)
 

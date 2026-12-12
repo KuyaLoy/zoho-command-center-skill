@@ -6,7 +6,7 @@ import os
 import re
 import unittest
 
-from zcc_testlib import REPO, load, tool_map_text
+from zcc_testlib import REPO, SKILL_MAX_BYTES, SKILL_MAX_LINES, load, tool_map_text
 
 SKILL_DIR = os.path.join(REPO, "skills", "zoho-command-center")
 REF = os.path.join(SKILL_DIR, "references")
@@ -130,7 +130,7 @@ class NeverBothTest(unittest.TestCase):  # (b)
             for button in BUTTONS:
                 self.assertNotIn(button, text, rel)
         cc = flat(load(CC))
-        other = cc[cc.index("- **Every other tool**"):cc.index("- **Brief** (the lead's rule")]
+        other = cc[cc.index("- **Every other tool**"):cc.index("- **Brief**: rewrite")]
         self.assertIn('"Open a new chat at <medium|high|max> and paste:" and the line', other)
         self.assertIn('"Command Center is full: files are current. Open a new chat and type: take over"', cc)
         self.assertIn("⚠ Context 80%: checkpoint saved. Open a new tab and paste: Continue task <ID>",
@@ -146,7 +146,7 @@ class ArchiveRefusedButtonTest(unittest.TestCase):  # (c)
         sec = self.taking_over()
         start = sec.index("Right after the brief, without asking")
         part = sec[start:sec.index("4. Wait for the lead's command")]
-        for words in ("Try once. Refused or blocked (auto mode refused it, 30 Nov 2026): in the Claude app, one "
+        for words in ("Try once. Refused or blocked (e.g. by auto mode): in the Claude app, one "
                       "button [Archive old Command Center] in the box (the click is the lead's word: archive once).",
                       "That fails too, or another tool: one line with the old chat's link so the lead archives it "
                       "by hand. No retry.", "Whether auto mode needs the click is the app's call."):
@@ -157,7 +157,7 @@ class ArchiveRefusedButtonTest(unittest.TestCase):  # (c)
     def test_reason_quotes_the_leads_words(self):
         part = self.taking_over()
         self.assertIn("Its reason quotes the lead's own takeover words and, when his settings have one, the line "
-                      "that a takeover archives the old chat too (3.0.4); never words he did not type.", part)
+                      "that a takeover archives the old chat too; never words he did not type.", part)
         self.assertIn('"take over and archive old" also asks for the old chat\'s archive', flat(load(CC)))
         cell = claude_cell("Archive or revive a chat")
         for words in ("its `reason` quoting the lead's takeover words",
@@ -178,8 +178,8 @@ class ReleaseTest(unittest.TestCase):
         skill = load(os.path.join(SKILL_DIR, "SKILL.md"))
         self.assertIn("## [3.0.4] - 2026-11-30", load(os.path.join(REPO, "CHANGELOG.md")))  # 3.0.5 pins the version
         # Not larger than 3.0.3 (212 lines, 20928 bytes).
-        self.assertLessEqual(len(skill.splitlines()), 212)
-        self.assertLessEqual(len(skill.encode("utf-8")), 20972)  # 3.2.0: +62 bytes, the lead's effort-by-difficulty line (item 13)
+        self.assertLessEqual(len(skill.splitlines()), SKILL_MAX_LINES)
+        self.assertLessEqual(len(skill.encode("utf-8")), SKILL_MAX_BYTES)  # 3.4.0: one shared cap (zcc_testlib)
 
 
 if __name__ == "__main__":

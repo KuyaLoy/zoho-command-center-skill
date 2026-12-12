@@ -5,7 +5,7 @@ before its plan, and the plan names what came from comments."""
 import os
 import unittest
 
-from zcc_testlib import REPO, load
+from zcc_testlib import REPO, SKILL_MAX_BYTES, SKILL_MAX_LINES, load
 
 SKILL_DIR = os.path.join(REPO, "skills", "zoho-command-center")
 REF = os.path.join(SKILL_DIR, "references")
@@ -53,7 +53,7 @@ class BriefTemplateTest(unittest.TestCase):
 
     def test_rule_for_the_line(self):
         b = ref("brief.md")
-        for w in ("**From the comments** (3.0.5",
+        for w in ("**From the comments** (often the real details are only in the Zoho comments)",
                   "a Zoho task's brief always has this line, from reading the description and every comment, oldest "
                   "to newest",
                   "its date, its author and a short quote, plus any file or link attached to it",
@@ -95,8 +95,8 @@ class ReleaseTest(unittest.TestCase):
         path = os.path.join(SKILL_DIR, "SKILL.md")
         with open(path, encoding="utf-8") as f:
             lines = f.read().count("\n")
-        self.assertLessEqual(lines, 212)
-        self.assertLessEqual(os.path.getsize(path), 20972)  # 3.2.0: +62 bytes, the lead's effort-by-difficulty line (item 13)
+        self.assertLessEqual(lines, SKILL_MAX_LINES)
+        self.assertLessEqual(os.path.getsize(path), SKILL_MAX_BYTES)  # 3.4.0: one shared cap (zcc_testlib)
 
 
 if __name__ == "__main__":

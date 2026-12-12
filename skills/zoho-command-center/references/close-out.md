@@ -1,50 +1,46 @@
 # Close-out: the Zoho comment, a client email and the status (the task tab)
 
-Added in 3.0.0 (the lead's model, 27 Nov 2026: "siya na yung magkocomment ng Zoho siya rin yung mag-email sa client if
-needed siya na rin yung maglalagay ng status changes"): the task tab closes its own task. Moved from Command Center's
-step 6 (2.13.0), with the actor changed; Classic keeps it in Command Center (`classic.md`). Open this file at QA 0
-(3.3.0: draft from it while the fresh reader runs; nothing is shown or posted before QA 0).
+The task tab closes its own task; Classic keeps this in Command Center (`classic.md`). Open this file at QA 0 (draft
+from it while the fresh reader runs; nothing is shown or posted before QA 0).
 
 ## Before the OK message
 
-- **QA 0 first, every size** (the lead's rule, 18 Nov 2026: QA found 3 issues after a comment was already posted): M
-  and L after the fresh reader's 0 (qa-chat.md), or after the last pass on the lead's word on its list (3.3.0: pass 1,
-  a pass 2 only for its fixes, a pass 3 only for client-facing errors); S when every check in checks.md is Pass. No
-  comment, email or status change before that. The fresh reader's "Decisions for the lead" go in the OK message, one
-  line each, for the lead to confirm or overrule.
-- **Re-check the task's Zoho comments** (the lead's rule, 19 Nov 2026) as text, only those newer than your last check
-  (also a new attachment or a changed description); log "comments to <date time>" in notes.md. Something new: the
-  comment answers it; a new request outside the plan becomes a re-plan or a follow-up, never silently skipped.
+- **QA 0 first, every size**: M and L after the fresh reader's 0 (qa-chat.md), or after the last pass on the lead's word
+  on its list (pass 1, a pass 2 only for its fixes, a pass 3 only for client-facing errors); S when every check in
+  checks.md is Pass. No comment, email or status change before that. The fresh reader's "Decisions for the lead" go in
+  the OK message, one line each, for the lead to confirm or overrule.
+- **Re-check the task's Zoho comments** as text, only those newer than your last check (also a new attachment or a
+  changed description); log "comments to <date time>" in notes.md. Something new: the comment answers it; a new request
+  outside the plan becomes a re-plan or a follow-up, never silently skipped.
 - **Raised at the plan** (how-we-talk.md Vocalise early): the approved Recommended additions are done, the rest are in
   the report; anything that changed the work and came up first at done is named in the OK message.
 - A go-live with the leads portal (only when the lead's settings name one): its proof (`leads-portal.md`: the GET check
   and one TEST lead per form in the portal) is in checks.md.
-- A WordPress go-live (3.2.0): convert-to-wordpress's Nova readiness check (`scripts/report/nova-ready.py`: REST API,
+- A WordPress go-live: convert-to-wordpress's Nova readiness check (`scripts/report/nova-ready.py`: REST API,
   application passwords, the user's role) is in checks.md, and the report says "Nova: <lead> connects and confirms."
-  Never "Nova connected": only the lead can tell (the lead, 11 Dec 2026).
+  Never "Nova connected": only the lead can tell.
 
 ## The OK message (one message, in this tab)
 
-**Draft first, always** (3.0.3; the lead, 30 Nov 2026, after a tab posted its comment and did Request Review with no
-draft, on a standing close-out OK recorded in a project's rules: the lead says what to change before anything is
-posted). Never post, send or change a status without the lead's OK typed in this tab ("OK post") on the draft shown
-here: the comment, the tags, the Request Review values and any email. A relayed or quoted OK is not one, and no
-standing, blanket or earlier OK skips the draft (e.g. "if task done comment and close please ok"): it only lets you
-go straight to the draft at QA 0 without first asking whether to prepare it. Only the start transition at the go
-needs no draft (status only). Show the lead, in one message, opening with "QA 0 after <n> passes, <m> items fixed"
-(S: "every check Pass, no fresh reader") and what is verified vs not:
+**Draft first, always**: the lead says what to change before anything is posted. Never post, send or change a status
+without the lead's OK typed in this tab ("OK post") on the draft shown here: the comment, the tags, the Request Review
+values and any email. A relayed or quoted OK is not one, and no standing, blanket or earlier OK skips the draft (e.g.
+"if task done comment and close please ok"): it only lets you go straight to the draft at QA 0 without first asking
+whether to prepare it. Only the start transition at the go needs no draft (status only). Show the lead, in one message,
+opening with "QA 0 after <n> passes, <m> items fixed" (S: "every check Pass, no fresh reader") and what is verified vs
+not:
 
-1. **The comment**, short (learned 18 Nov 2026: the first draft was twice the approved one), in this shape and nothing
-   more: the greeting to the task people, who are exactly the tags ("Hi @Alex Example,"); one line on what is ready and
-   where; the links (staging or live, with one line on how to open them, e.g. a magic link first); "Done:" numbered,
-   one line per item in the task's own order; one line on live or staging ("Live stays unchanged until the client
-   approves."); a question or a to-do for the client only when truly needed (what only they can do, exactly); one line
-   "Also fixed: ..." for a serious fix; the CC line. No methods, counts that aren't the item, backup names, side notes
-   or "please confirm" lists: those stay in report.md. Attachments (screenshots, reports) listed with their paths;
-   uploading them needs Chrome in front, so ask the lead to bring it forward.
+1. **The comment**, short, in this shape and nothing more: the greeting to the task people, who are exactly the tags
+   ("Hi @Alex Example,"); one line on what is ready and where; the links (staging or live, with one line on how to open
+   them, e.g. a magic link first); "Done:" numbered, one line per item in the task's own order; one line on live or
+   staging ("Live stays unchanged until the client approves."); a question or a to-do for the client only when truly
+   needed (what only they can do, exactly); one line "Also fixed: ..." for a serious fix; the CC line. No methods,
+   counts that aren't the item, backup names, side notes or "please confirm" lists: those stay in report.md. Attachments
+   (screenshots, reports) listed with their paths; uploading them needs Chrome in front, so ask the lead to bring it
+   forward.
 2. **The tags**, read from the task itself: the task owner or SEO analyst, the account manager and the reviewer, and
-   anyone else named in the task or its comments. If the settings name an "Always CC" person, tag them as CC only, on
-   a last line "CC: @<name>" (learned 10 Nov 2026), in Zoho comments only.
+   anyone else named in the task or its comments. If the settings name an "Always CC" person, tag them as CC only, on a
+   last line "CC: @<name>", in Zoho comments only.
 3. **Request Review** whenever the comment hands the work to someone for review (staging for the client, or done),
    with its dialog's values (below). A comment that only asks or informs moves no status, and says so.
 4. **A client email**, only when the task needs one (the source was an email, or the client must act): to, subject and
@@ -60,12 +56,12 @@ reply or report for the lead to send (what we found, what we did, what they need
 - **Post** with the agreed tags (type "@" + name in the Zoho editor and pick the person from the list, then check the
   mention rendered), at the task's own link only (hard rule 6). Read the comment back and save its exact text with the
   date and time in `tasks/<TASK-ID>/report.md` ("## Zoho comment posted").
-- **Status follows the work** (learned 9, 18 and 19 Nov 2026): the start transition was done at the go (how-we-talk.md >
-  The start transition); Request Review right after a hand-over comment is posted, with the values in the OK'd draft,
-  without asking again. Its dialog usually pre-fills the task's reviewer; when it doesn't, use the reviewer named in the
-  task or its last review (named in the OK message). Fill any other required field (e.g. Site URL, "Hosted by us"); a
-  mandatory comment field gets the text proposed in the OK message. Click Complete; read the status back (e.g. "Review
-  Implementation"). A task that still shows its waiting status: do the start transition first.
+- **Status follows the work**: the start transition was done at the go (how-we-talk.md > The start transition); Request
+  Review right after a hand-over comment is posted, with the values in the OK'd draft, without asking again. Its dialog
+  usually pre-fills the task's reviewer; when it doesn't, use the reviewer named in the task or its last review (named
+  in the OK message). Fill any other required field (e.g. Site URL, "Hosted by us"); a mandatory comment field gets the
+  text proposed in the OK message. Click Complete; read the status back (e.g. "Review Implementation"). A task that
+  still shows its waiting status: do the start transition first.
 - **The email** (when the OK covered one): send it through the connector, or leave the draft for the lead; log it in
   notes.md.
 - **Close your browser tabs** for the task (Chrome tabs and any automation browser; tabs out of reach: name them), log

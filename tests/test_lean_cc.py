@@ -7,7 +7,7 @@ import tempfile
 import threading
 import unittest
 
-from zcc_testlib import REPO, load, load_module, save, tool_map_text
+from zcc_testlib import REPO, SKILL_MAX_BYTES, SKILL_MAX_LINES, load, load_module, save, tool_map_text
 
 board = load_module("board", "skills/zoho-command-center/scripts/board.py")
 tb = load_module("takeover_brief_lean", "skills/zoho-command-center/scripts/takeover_brief.py")
@@ -185,7 +185,7 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
 
     def test_worker_rules_route_stops_to_the_board_only(self):
         skill = flat(os.path.join(SKILL_DIR, "SKILL.md"))
-        self.assertIn("**Stops go to the board** (3.0.0; Classic: every stop to Command Center, classic.md), never to "
+        self.assertIn("**Stops go to the board** (Classic: every stop to Command Center, classic.md), never to "
                       "Command Center", skill)
         self.assertIn("**Everything about a task happens in its task tab**", skill)
         self.assertNotIn("**Talk to Command Center directly at each milestone**", skill)
@@ -229,7 +229,7 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
         tm = tool_map_text()
         row = [l for l in tm.splitlines() if l.startswith("| Rename your own chat")][0]
         for words in ('set_session_title', 'UpdateConversation', 'set_thread_title',
-                      '[verified 2026-11-27: the lead saw it in T3', '[unverified]'):
+                      '[verified: the lead saw it in T3', '[unverified]'):
             self.assertIn(words, row)
         self.assertIn('"<TASK-ID> (2)"', flat(os.path.join(REF, "context-watch.md")))
         self.assertIn("the build skill to load", load(os.path.join(REF, "brief.md")))
@@ -336,8 +336,8 @@ class ClassicAndSizeTest(unittest.TestCase):
 
     def test_skill_no_larger_than_2_13_0(self):
         path = os.path.join(SKILL_DIR, "SKILL.md")
-        self.assertLessEqual(len(load(path).encode("utf-8")), 20972)  # 3.2.0: +62 bytes, the lead's effort-by-difficulty line (item 13)
-        self.assertLessEqual(len(load(path).splitlines()), 213)
+        self.assertLessEqual(len(load(path).encode("utf-8")), SKILL_MAX_BYTES)  # 3.4.0: one shared cap (zcc_testlib)
+        self.assertLessEqual(len(load(path).splitlines()), SKILL_MAX_LINES)
         version = json.loads(load(os.path.join(REPO, ".claude-plugin", "plugin.json")))["version"]
         self.assertIn("Version: " + version, load(path))  # 3.0.1: follows plugin.json
 

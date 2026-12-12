@@ -22,7 +22,7 @@ class HallmarkGuardTest(unittest.TestCase):
                       "finding; security-and-hardening stays for building |", text)
 
     def test_guard_names_hallmark(self):
-        self.assertIn("**1:1 guard** (added 3 Dec 2026): impeccable, unslop-anything and hallmark never run on a 1:1 "
+        self.assertIn("**1:1 guard**: impeccable, unslop-anything and hallmark never run on a 1:1 "
                       "build (Figma, designer code, an existing site's look); there the design is the spec.",
                       flat(load(HELPERS)))
 

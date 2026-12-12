@@ -5,7 +5,7 @@ import re
 import tomllib
 import unittest
 
-from zcc_testlib import REPO, load, tool_map_text
+from zcc_testlib import REPO, SKILL_MAX_BYTES, SKILL_MAX_LINES, load, tool_map_text
 
 SKILL_DIR = os.path.join(REPO, "skills", "zoho-command-center")
 REF = os.path.join(SKILL_DIR, "references")
@@ -33,15 +33,16 @@ class EffortByNeedTest(unittest.TestCase):
                       "**Task chats and subagents: medium by default.**",
                       "any change to a live site, Zoho or a client document, anything hard to undo, an L task after "
                       "its go, the fresh reader and review chats",
-                      "**Max for a plan that needs deep judgement** (unchanged)",
+                      "**Max for a plan that needs deep judgement**: every L plan",
                       "the lead picks high for the Command Center chat"):
             self.assertIn(words, text)
 
     def test_command_center_checks_its_own_effort(self):
         cc = flat(os.path.join(REF, "command-center.md"))
-        self.assertIn("you run at high, always (mandatory: you decide); confirm it from your session info at step 1 "
-                      "and at a takeover", cc)
-        self.assertIn("a chat cannot raise its own", cc)
+        # 3.4.0: the rest of the Effort rule is task-size.md's (one full text, a pointer here)
+        self.assertIn("you run at high, always; confirm it from your session info at step 1 and at a takeover", cc)
+        self.assertIn("task-size.md > Effort", cc)
+        self.assertIn("a chat cannot raise its own", flat(os.path.join(REF, "task-size.md")))
         self.assertNotIn("every chat runs at high by default", cc)
         self.assertNotIn("goes back to high at its go", cc)
 
@@ -97,8 +98,8 @@ class LeanToolOutputTest(unittest.TestCase):
 class SkillNotLargerTest(unittest.TestCase):
     def test_not_larger_than_2_12_1(self):
         path = os.path.join(SKILL_DIR, "SKILL.md")
-        self.assertLessEqual(len(load(path).splitlines()), 214)
-        self.assertLessEqual(os.path.getsize(path), 20972)  # 3.2.0: +62 bytes, the lead's effort-by-difficulty line (item 13)
+        self.assertLessEqual(len(load(path).splitlines()), SKILL_MAX_LINES)
+        self.assertLessEqual(os.path.getsize(path), SKILL_MAX_BYTES)  # 3.4.0: one shared cap (zcc_testlib)
 
 
 if __name__ == "__main__":

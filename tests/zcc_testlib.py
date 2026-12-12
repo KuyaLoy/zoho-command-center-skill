@@ -50,6 +50,22 @@ def frontmatter(path):
     return dict(line.split(": ", 1) for line in m.group(1).splitlines())
 
 
+# 3.4.0 (item 18, slim the skill): one cap for SKILL.md, its size after the slim plus about 1% headroom.
+SKILL_MAX_BYTES = 20050
+SKILL_MAX_LINES = 210
+# command-center.md after the slim (29,513 bytes before it), plus about 1% headroom.
+CC_MAX_BYTES = 26800
+
+# A dated history tag in rule text, as 3.4.0 moved them to CHANGELOG.md: a whole parenthesis that starts with one
+# ("(learned 18 Nov 2026: ...)", "(the lead's rule, 27 Nov 2026)", "(10 and 11 Nov 2026)", "(3.1.0, the lead, 11 Dec
+# 2026: ...)"), or the dated part at the end of a parenthesis that keeps its rule ("(Antigravity and Codex, the lead's
+# rule, 24 Nov 2026)" -> "(Antigravity and Codex)"). Use it on whitespace-collapsed text.
+_DATE = r"\d{1,2}(?:(?:, | and )\d{1,2})* (?:Nov|Dec) 2026"
+HISTORY_TAG = re.compile(
+    r"\s?\((?:learned |added |Learned |the lead(?:'s [a-z]+)?, |\d\.\d+\.\d+[;,] [^()]*?|(?=\d{1,2}[ ,]))[^()]*?"
+    + _DATE + r"[^()]*\)"
+    + r"|[;,] (?:learned |added |the lead(?:'s [a-z]+)?, )?" + _DATE + r"[^();]*(?=\))")
+
 TOOL_MAP = os.path.join(REPO, "skills", "zoho-command-center", "references", "tool-map")
 TOOL_FILES = ("claude.md", "antigravity.md", "codex.md", "t3.md")
 

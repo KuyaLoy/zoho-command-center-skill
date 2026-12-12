@@ -75,7 +75,7 @@ class TakeoverWaitsTest(unittest.TestCase):
         self.assertNotIn("Re-check each open task's real state instead of trusting the summary", cc)
         self.assertIn('"from the files, not re-checked"', cc)
         self.assertIn("only once the lead picks it", cc)
-        self.assertIn("once the lead has given his first command (3.0.1: never at a takeover or a first turn", cc)
+        self.assertIn("once the lead has given his first command (never at a takeover or a first turn", cc)
         self.assertIn("after the lead's first command at a start, and when you take a task in", cc)
 
     def test_tool_map_and_readme_say_the_same(self):

@@ -5,7 +5,7 @@ import os
 import re
 import unittest
 
-from zcc_testlib import REPO, load
+from zcc_testlib import HISTORY_TAG, REPO, SKILL_MAX_BYTES, load
 
 SKILL_DIR = os.path.join(REPO, "skills", "zoho-command-center")
 SNAPSHOT = os.path.join(REPO, "tests", "data", "skill-2.10.2.md")
@@ -42,10 +42,16 @@ CHANGED = ("**A project's own rules win:**", "One go covers the whole plan.",
            "Command Center answers \"Continue, no reset\"",
            # 3.1.0: the tool map is one file per tool; auto-compact starts at the tool's own point (92% at 400k).
            "**Use the newest skill version**", "Why: a task chat that ran to 100% auto-compacted mid-work")
+# 3.4.0, items 20-22 (not item 18): units whose words changed on purpose, each with its reason. Nothing else is
+# skipped; item 18 only moved dated tags (HISTORY_TAG, dropped on both sides) and merged duplicates.
+CHANGED_3_4_0 = (
+    # item 21: Vocalise early names one line from what the tab already knows, never a review of the five areas.
+    "**Vocalise early**",
+)
 
 
 def norm(text):
-    return " ".join(text.split())
+    return " ".join(HISTORY_TAG.sub("", " ".join(text.split())).split())
 
 
 def units(text):
@@ -64,13 +70,13 @@ def units(text):
         cur.append(re.sub(r"^\s*- ", "", line))
     if cur:
         out.append(norm(" ".join(cur)))
-    return [u for u in out if u and not u.startswith(CHANGED)]
+    return [u for u in out if u and not u.startswith(CHANGED + CHANGED_3_4_0)]
 
 
 class SlimSkillTest(unittest.TestCase):
     def test_about_5000_tokens(self):
         size = len(load(os.path.join(SKILL_DIR, "SKILL.md")).encode("utf-8"))
-        self.assertLess(size, 21000, "SKILL.md is %d bytes (about %d tokens)" % (size, size // 4))
+        self.assertLessEqual(size, SKILL_MAX_BYTES, "SKILL.md is %d bytes (about %d tokens)" % (size, size // 4))
 
     def test_no_rule_of_2_10_2_is_lost(self):
         union = norm(" ".join([load(os.path.join(SKILL_DIR, "SKILL.md"))] +
@@ -92,7 +98,7 @@ class SlimSkillTest(unittest.TestCase):
         for heading in ("## Settings", "## Task size and effort", "## Which role am I?",
                         "## Hard rules (every tool, every turn)", "## Shared rules (both roles)",
                         "## Command Center rules (PM/TL)",
-                        "## Context watch: never let a task chat hit auto-compact (learned 11 Nov 2026)",
+                        "## Context watch: never let a task chat hit auto-compact",
                         "## Worker rules (task chat)"):
             self.assertIn(heading, skill)
         for words in ("Phase 1, plan, read-only", "Phase 2, work", "**Cheaper checks, with proof**",

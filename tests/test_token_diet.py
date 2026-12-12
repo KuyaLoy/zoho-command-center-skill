@@ -73,7 +73,7 @@ class ChatChoiceAndMoveTest(unittest.TestCase):
         skill = flat(os.path.join(SKILL_DIR, "SKILL.md"))
         cc = flat(os.path.join(REF, "command-center.md"))
         self.assertIn("**Chat or subagent**", skill)
-        self.assertIn("a background subagent for read-only work", skill)
+        self.assertIn("**Chat or subagent**: command-center.md step 2", skill)  # 3.4.0: the full rule is step 2's
         for words in ("a background subagent of yours for read-only work", "a branch review",
                       "A new task always starts in a fresh tab"):  # 3.0.0: QA is the task tab's fresh reader
             self.assertIn(words, cc)

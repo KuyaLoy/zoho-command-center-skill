@@ -56,7 +56,7 @@ class AutoArchiveTest(unittest.TestCase):
 class StartLineEffortTest(unittest.TestCase):
     def test_start_line_message_carries_an_effort(self):
         cc = flat(load(CC))
-        sec = cc[cc.index("**Every other tool**"):cc.index("**Brief** (the lead's rule")]
+        sec = cc[cc.index("**Every other tool**"):cc.index("**Brief**: rewrite")]
         self.assertIn('"Open a new chat at <medium|high|max> and paste:" and the line', sec)
         self.assertIn("with the effort to open that chat at, from the brief", sec)
         self.assertIn('A plan at max adds "After the go: set <high|medium>" (its work effort)', sec)

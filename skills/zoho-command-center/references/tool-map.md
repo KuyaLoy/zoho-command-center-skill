@@ -1,7 +1,6 @@
 # Tool map
 
-The skill's steps say what to do in plain words; the tool map gives each action's tool. **Read only your tool's
-file** (3.1.0: the one table for every tool cost each chat about 42 KB to read one column):
+The skill's steps say what to do in plain words; the tool map gives each action's tool. **Read only your tool's file**:
 
 - `tool-map/claude.md`: the Claude desktop app (Code tab, which has the session tools) and Claude Code in an IDE or
   a terminal.

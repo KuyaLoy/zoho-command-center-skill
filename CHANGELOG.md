@@ -3,6 +3,199 @@
 Every change to the skill, newest first. Versions follow [Semantic Versioning](https://semver.org); the format
 follows [Keep a Changelog](https://keepachangelog.com).
 
+## Rule history (moved from the skill text in 3.4.0)
+
+Dated tags, origin stories and version markers that used to sit in the rule text of SKILL.md and the Lean references
+(`references/classic.md` keeps its own). Each line: the file, the rule or section, the tag as it was. The rules
+themselves are unchanged.
+
+- SKILL.md > Settings > Always CC: (learned 18 Nov 2026)
+- SKILL.md > Task size and effort > Lean plans: (learned 18 Nov 2026)
+- SKILL.md > Which role am I? > Mode: Lean (3.0.0)
+- SKILL.md > Shared rules > Real times only: (learned 19 Nov 2026: "18:3x" in a task's notes)
+- SKILL.md > Shared rules > How we talk: fast, without losing quality: (learned 16 Nov 2026)
+- SKILL.md > Shared rules > Ask the lead only for real decisions or blockers: (20 Nov 2026)
+- SKILL.md > Shared rules > Lean and clean code, safe bulk scripts: (19 Nov 2026)
+- SKILL.md > Shared rules > Helper skills: (added 19 Nov 2026)
+- SKILL.md > Shared rules > Everything about a task happens in its task tab: (the lead's model, 27 Nov 2026)
+- SKILL.md > Shared rules > Don't complicate the task: do only what was assigned: (10 and 11 Nov 2026)
+- SKILL.md > Shared rules > The project folder is the site: (learned 18 Nov 2026)
+- SKILL.md > Context watch: never let a task chat hit auto-compact (heading): (learned 11 Nov 2026)
+- SKILL.md > Worker rules > Cheaper checks, with proof: (learned 19 and 24 Nov 2026: 80 to 200 calls per task chat; checks never run)
+- SKILL.md > Worker rules > Lean tool output: (27 Nov 2026)
+- SKILL.md > Worker rules > Stops go to the board: 3.0.0;
+- references/brief.md > intro: Added in 2.12.0 (the lead's rule, 27 Nov 2026: a long request sent on as it came costs tokens in every chat that reads it; simplify it first).
+- references/brief.md > Where and access: the lead's intake, 27 Nov 2026;
+- references/brief.md > From the comments: 3.0.5, the lead, 30 Nov 2026:
+- references/brief.md > Scope, read first, pitfalls: (3.1.0: medium effort does well when the work is well specified)
+- references/brief.md > Design skill: 3.1.0, the lead, 11 Dec 2026:
+- references/brief.md > Long output stays out: 27 Nov 2026
+- references/brief.md > Evidence that can fail: (3.3.0, item 17: a real task's cache check was hard-coded to pass)
+- references/builds.md > Retired: (2.1.0)
+- references/builds.md > intro: (learned 17 Nov 2026 on a multi-chat design build)
+- references/close-out.md > intro: Added in 3.0.0 (the lead's model, 27 Nov 2026: "siya na yung magkocomment ng Zoho siya rin yung mag-email sa client if needed siya na rin yung maglalagay ng status changes")
+- references/close-out.md > intro: Moved from Command Center's step 6 (2.13.0), with the actor changed
+- references/close-out.md > intro: 3.3.0:
+- references/close-out.md > QA 0 first, every size: (the lead's rule, 18 Nov 2026: QA found 3 issues after a comment was already posted)
+- references/close-out.md > QA 0 first, every size: 3.3.0:
+- references/close-out.md > Re-check the task's Zoho comments: (the lead's rule, 19 Nov 2026)
+- references/close-out.md > A WordPress go-live: (3.2.0)
+- references/close-out.md > A WordPress go-live: (the lead, 11 Dec 2026)
+- references/close-out.md > Draft first, always: (3.0.3; the lead, 30 Nov 2026, after a tab posted its comment and did Request Review with no draft, on a standing close-out OK recorded in a project's rules: the lead says what to change before anything is posted)
+- references/close-out.md > The comment: (learned 18 Nov 2026: the first draft was twice the approved one)
+- references/close-out.md > The tags (Always CC): (learned 10 Nov 2026)
+- references/close-out.md > Status follows the work: (learned 9, 18 and 19 Nov 2026)
+- references/code-quality.md > Lean code: (learned 19 Nov 2026)
+- references/code-quality.md > Clean code: the lead's rule, 19 Nov 2026:
+- references/code-quality.md > Bulk scripts are safe to re-run: (learned 19 Nov 2026, a 209-page task)
+- references/code-quality.md > A local copy is outdated until shown otherwise: the lead's intake, 27 Nov 2026:
+- references/code-quality.md > The project folder is the site: learned 18 Nov 2026:
+- references/context-watch.md > intro: (3.0.0, the lead's rule, 27 Nov 2026; replaces the 17 Nov thresholds of 50% and 75% with a reset by Command Center, which Classic keeps: `classic.md`)
+- references/context-watch.md > intro: 3.1.0 (the lead, 11 Dec 2026: "never use chat under chat")
+- references/context-watch.md > 400k, 500k at most: (3.1.0, the lead, 11 Dec 2026: "add it in skill for claude to use 400 or 500k")
+- references/context-watch.md > Under 60%: (learned 17 Nov 2026)
+- references/context-watch.md > One task, one tab: (3.1.0; replaces the 3.0.4 continuation tab the chat started and detached)
+- references/context-watch.md > The line comes before the button: (3.2.1, the lead, 11 Dec 2026: "before may clear and contonue dapat may copy paste prompt muna"; a line said after the click was cleared with the chat before he could copy it)
+- references/context-watch.md > The checkpoint: 3.1.0
+- references/context-watch.md > Real times in the checkpoint: (3.2.1; learned 11 Dec 2026: a task tab's checkpoint said "~17:58" for a file saved at 17:45)
+- references/context-watch.md > A bare continue: 3.2.1,
+- references/context-watch.md > The continuing chat: on 11 Dec 2026 a new Claude chat's base was about 25% of 400k before its reads, and the light start about 30%
+- references/helper-skills.md > intro: Moved from SKILL.md in 2.5.3 (unchanged). Added 19 Nov 2026:
+- references/helper-skills.md > 1:1 guard: (added 3 Dec 2026)
+- references/helper-skills.md > Design skill: Added in 3.1.0 (the lead, 11 Dec 2026: design work should use a design skill, and one is installed when none exists).
+- references/helper-skills.md > Design skill > None fits: 3 Dec 2026
+- references/leads-portal.md > What it is: the lead's rule, 20 Nov 2026:
+- references/qa-chat.md > intro: 3.0.0 (the lead, 27 Nov 2026: "one chat does everything per task, no separate QA or tester")
+- references/qa-chat.md > Scope lock: (3.1.0, the lead, 11 Dec 2026: "the goal is our task"; a QA run grew from one task into every page and offered an option to read 300 more)
+- references/qa-chat.md > QA size: (3.3.0, the lead, 11 Dec 2026: "nauubos oras ko sa QA"; a real task's QA took 20 minutes on one page built on an existing template)
+- references/qa-chat.md > The loop: (3.3.0, the lead, 12 Dec 2026: "1 pass diba? if kailangan then 2 and if reallyneede 3 dun palang diba?" and "token din usage less"; a real task ran about 9 passes in 3 tabs because each pass searched wider)
+- references/qa-chat.md > In the background: (3.3.0)
+- references/qa-chat.md > Decisions for the lead: (3.3.0)
+- references/qa-chat.md > Not checked (task tab): (3.3.0, from a lead's prompt, 12 Dec 2026: a list of every file read costs tokens)
+- references/qa-chat.md > Findings a script could catch: (3.1.0)
+- references/qa-chat.md > Read-only: (learned 18 Nov 2026: QA found 3 issues after a comment was already posted)
+- references/qa-chat.md > Proves every check itself: (3.3.0, the lead, 11 Dec 2026: a real task's reader re-ran all 19 checks the tab had already proved; never a claim taken on trust, learned 24 Nov 2026: screenshots of the top of each page and a preloader, and an LCP of 4 to 5 s, went in as "0 defects")
+- references/qa-chat.md > Only the scope list: (3.1.0)
+- references/qa-chat.md > Risk tiers: (3.1.0; 3.3.0)
+- references/qa-chat.md > Budget per pass: 3.1.0; 3.3.0
+- references/qa-chat.md > Responsive: 3.1.0, the lead, 11 Dec 2026:
+- references/qa-chat.md > Responsive: (3.3.0)
+- references/qa-chat.md > One consolidated list: (3.3.0)
+- references/qa-chat.md > Decisions for the lead, not findings: (3.3.0, the lead, 11 and 12 Dec 2026: 3 of 4 findings on a real task were decisions already in notes.md; another counted wording as findings)
+- references/qa-chat.md > Not checked (fresh reader): (3.3.0)
+- references/qa-chat.md > Converges: (learned 20 Nov 2026: 4 full runs over about 4 hours; the last ones found only minor items in code already reviewed)
+- references/qa-chat.md > Converges: 3.3.0
+- references/safety.md > intro: Moved unchanged from SKILL.md in 2.11.0 to keep the skill light;
+- references/safety.md > Deleting records: (learned 17 Nov 2026: a filtered list command ignored its filter and deleted every page; restored from the backup)
+- references/safety.md > Live form tests: (learned 9 Nov 2026)
+- references/safety.md > Browser tabs: ; learned 12 and 18 Nov 2026
+- references/safety.md > Handoff files: 3.0.0
+- references/safety.md > No cPanel: the lead's intake, 27 Nov 2026;
+- references/safety.md > Except a serious one: (learned 18 Nov 2026)
+- references/task-size.md > intro: Moved unchanged from SKILL.md in 2.11.0 to keep the skill light;
+- references/task-size.md > Effort by need: (the lead's rule, 27 Nov 2026; replaces "high by default" of 19 Nov: task chats paid for high when they did not need it)
+- references/task-size.md > Task chats and subagents: medium by default: (3.2.0, the lead, 11 Dec 2026: "pag blog services or etc na complicated high to max is ok sabi ko nga if yung madali medium is ok"; replaces 3.1.0's list of task types)
+- references/task-size.md > Escalate at a hard point: (3.1.0, the lead, 11 Dec 2026: "we can still use high until max if needed")
+- references/task-size.md > Max for a plan that needs deep judgement: (unchanged)
+- references/task-size.md > Usage pacing: (learned 17 Nov 2026: four chats at once used 97% of the 5-hour limit; the stops were raised later, as 75% wasted a quarter of the window)
+- references/task-size.md > Usage pacing: (raised from 80%, the lead's rule, 19 Nov 2026: the last 20% of the week went unused)
+- references/task-size.md > Builds: learned 18 Nov 2026: multi-chat builds cost far more usage than the work needed
+- references/how-we-talk.md > intro: Moved unchanged from SKILL.md in 2.11.0 to keep the skill light;
+- references/how-we-talk.md > Use the newest skill version: (learned 19 Nov 2026: reload messages to 30 idle Command Centers cost about 29 points of the 5-hour window)
+- references/how-we-talk.md > Never end a turn waiting: (learned 19 Nov 2026: two chats stalled, each waiting on the other)
+- references/how-we-talk.md > The next-step box only for a new decision: learned 18 Nov 2026: "Proceed: wait" came back after every click while waiting for a usage reset; replaces the 17 Nov rule "a box every turn"
+- references/how-we-talk.md > One way per reply, never both: (3.0.4, the lead, 30 Nov 2026: "basta wag redunt dunt")
+- references/how-we-talk.md > One way per reply, never both: 3.2.1,
+- references/how-we-talk.md > No silent idle: (learned 17 Nov 2026)
+- references/how-we-talk.md > No silent idle: (3.0.0)
+- references/how-we-talk.md > Record each stop on the board: (3.0.0)
+- references/how-we-talk.md > RUNNING, not stopped: (learned 20 Nov 2026: a chat that ended its turn while its check ran looked stopped)
+- references/how-we-talk.md > State at the front of the title: (learned 20 Nov 2026: the sidebar shows only titles)
+- references/how-we-talk.md > At the go, a Zoho task's own chat moves its status: (the lead's decision, 27 Nov 2026, 3.0.0; replaces Command Center doing it at "GO: <TASK-ID>", 19 Nov 2026; Classic keeps that)
+- references/how-we-talk.md > Gos and messages: (learned 10 Nov 2026)
+- references/how-we-talk.md > Gos and messages: (learned 24 Nov 2026)
+- references/how-we-talk.md > Vocalise early: (learned 23 Nov 2026)
+- references/how-we-talk.md > Form attribution is the company standard: (27 Nov 2026)
+- references/how-we-talk.md > No change before the go: (learned 18 Nov 2026: a task chat took the lead's answer about the route as a go and started a download and a local copy before its plan existed; replaces "local work may start right after the plan")
+- references/how-we-talk.md > Only the task, straightforward: (learned 18 Nov 2026: the company works with little supervision, so no back and forth)
+- references/how-we-talk.md > Re-plan: (learned 19 Nov 2026)
+- references/how-we-talk.md > Your tool: 3.0.0;
+- references/tool-map.md > intro: (3.1.0: the one table for every tool cost each chat about 42 KB to read one column)
+- references/tool-map/claude.md > A task tab messages Command Center: (3.0.0)
+- references/tool-map/claude.md > A task tab messages Command Center: (3.0.0)
+- references/tool-map/claude.md > Record a stop on the board: 3.0.0
+- references/tool-map/claude.md > The QA loop: 3.3.0
+- references/tool-map/codex.md > A task tab messages Command Center: (3.0.0)
+- references/tool-map/codex.md > A task tab messages Command Center: (3.0.0)
+- references/tool-map/codex.md > Record a stop on the board: 3.0.0
+- references/tool-map/codex.md > The QA loop: 3.3.0
+- references/tool-map/antigravity.md > A task tab messages Command Center: (3.0.0)
+- references/tool-map/antigravity.md > Record a stop on the board: 3.0.0
+- references/tool-map/antigravity.md > The QA loop: 3.3.0
+- references/tool-map/t3.md > A task tab messages Command Center: (3.0.0)
+- references/tool-map/t3.md > Record a stop on the board: 3.0.0
+- references/tool-map/t3.md > The QA loop: 3.3.0
+- references/tool-map/claude.md > Rename your own chat: 2026-11-27
+- references/tool-map/t3.md > Rename your own chat: 2026-11-27
+- references/tool-map/claude.md > The context window: 3.1.0
+- references/tool-map/claude.md > Claude Code in an IDE or terminal: Added in 3.0.0.
+- references/tool-map/antigravity.md > Antigravity mode: Learned 24 Nov 2026 from a build run in Antigravity: skills there load only when the model judges them relevant, so a task chat skipped them, guessed defaults, reported checks it had not run and opened the wrong Zoho page; one conversation did everything.
+- references/tool-map/antigravity.md > Setup, once per machine: (2.11.0)
+- references/tool-map/antigravity.md > Task chats are conversations: 3.0.0;
+- references/tool-map/antigravity.md > Task chats are conversations: (re-plan 3)
+- references/tool-map/antigravity.md > Evidence gate: (2.8.0)
+- references/tool-map/codex.md > Codex mode: 3.0.0;
+- references/tool-map/codex.md > Codex mode: (added 24 Nov 2026)
+- references/tool-map/codex.md > Codex mode: re-plan 3;
+- references/tool-map/shared.md > The start line: (3.0.0, re-plan 3)
+- references/tool-map/shared.md > The start line: 3.0.4,
+- references/tool-map/shared.md > Subagent mode: since 3.0.0
+- references/tool-map/shared.md > Subagent mode: (the cost the lead saw on 27 Nov 2026)
+- references/tool-map/shared.md > Subagent mode: History: the lead's rule of 24 Nov 2026 made it the default, as Antigravity conversations created for task chats came out empty and mis-titled and, in Codex, a Command Center and two task chats used a small plan's limit in about 20 minutes; the start line (the lead opens the chat) avoids the first, and short chats the second.
+- references/tool-map/shared.md > Report once per state change: (learned 25 Nov 2026: a Command Center repeated its RUNNING line on every poll of the same subagent)
+- references/tool-map/shared.md > Browser rules: Learned 25 Nov 2026: Antigravity could only drive its own browser pane, so it now
+- references/tool-map/t3.md > T3 Code: (added 24 Nov 2026)
+- references/command-center.md > intro (front desk): (the lead's model, 27 Nov 2026, 3.0.0: "kakausapin ko lang si Command Center pag may new task ulit ako")
+- references/command-center.md > Stateless and short-lived: replaces the 27 Nov "move to a fresh chat at milestones" and every earlier reset rule:
+- references/command-center.md > Full at 80%: (the lead's rule, 27 and 30 Nov 2026: "wala akong sasabihin na kung ilan na lang percent pero okay din yung 80% pag safe na")
+- references/command-center.md > Full at 80%: 3.0.4,
+- references/command-center.md > Effort: the lead's rule, 27 Nov 2026
+- references/command-center.md > Lean Command Center: 3.1.0, the lead, 11 Dec 2026: a takeover and a few briefs used half of a 400k window, mostly
+- references/command-center.md > Zoho in the browser, text first: learned 19 Nov 2026: a Command Center made 165 calls with 36 screenshots on one task, more than its task chat, mostly in Zoho;
+- references/command-center.md > 1. Look first: (the lead's intake, 27 Nov 2026)
+- references/command-center.md > 1. The lead's phrase alone is enough: the lead's rule, 25 Nov 2026:
+- references/command-center.md > 1. The lead's phrase alone is enough: 3.0.4
+- references/command-center.md > 1. The takeover brief: (3.0.3)
+- references/command-center.md > 1. Catch up from the board: 3.0.0:
+- references/command-center.md > 1. Catch up from the board: 3.0.1:
+- references/command-center.md > 1. Archive finished tabs quietly: (the lead, 27 and 30 Nov 2026: "kaya niya bang i-archive yun? Kung hindi, ignore mo na lang")
+- references/command-center.md > 2. Read it: the lead's rule, 30 Nov 2026:
+- references/command-center.md > 2. Ask once, then the brief: (the lead's rule, 27 Nov 2026: "itatanong niya lahat muna sa akin ... saka niya ako bibigyan ng prompt")
+- references/command-center.md > 2. Where and access: (the lead's intake, 27 Nov 2026)
+- references/command-center.md > 2. Where does it go? One task, one chat: (the lead's rule, 18 Nov 2026)
+- references/command-center.md > 2. Chat or subagent: (the lead's rule, 27 Nov 2026)
+- references/command-center.md > 2. All rules at the plan: learned 20 Nov 2026: the form plugin, placeholders and three skill updates arrived mid-build, and each one reopened finished work
+- references/command-center.md > 2. One way to open the tab, never two: (3.0.4, the lead, 30 Nov 2026: a Command Center gave the start line AND an "open it" button, and the tab it opened sat nested under it: "walang masama if button or prompt copy paste style basta wag redunt dunt")
+- references/command-center.md > 2. Every other tool: re-plan 3, the lead, 27 Nov 2026; replaces subagent mode as the default in Antigravity and Codex
+- references/command-center.md > 2. Every other tool: 3.0.2, the lead, 30 Nov 2026:
+- references/command-center.md > 2. Brief: (the lead's rule, 27 Nov 2026)
+- references/command-center.md > 2. QA is the task tab's: (3.0.0)
+- references/command-center.md > 3. A question, or a stuck tab: 3.0.0;
+- references/command-center.md > 5. QA happens in the task tab: 3.3.0
+- references/command-center.md > 7. Command Center handoff: 3.0.0;
+- references/command-center.md > Switching tools: Learned 24 Nov 2026, simplified 25 Nov 2026 (the lead: no complicated transfer; one person uses these chats, never two at once)
+- references/command-center.md > Switching tools > Taking over: (3.0.1, the lead, 30 Nov 2026, after a takeover re-checked the tasks, migrated the board and edited a site file before he said anything: "gusto ko wait siya ng command ko"; and on Zoho: "walang masama na icheck at sabihin niya ... pero check niya developer")
+- references/command-center.md > Switching tools > Taking over, step 1: (learned 24 Nov 2026: reading everything at a takeover cost a quarter of a small plan's usage)
+- references/command-center.md > Switching tools > Taking over, step 3: (3.0.2, the lead, 30 Nov 2026: "kailangan ko pa sabihin na mag archive ng old command center")
+- references/command-center.md > Switching tools > Taking over, step 3: (3.0.4)
+- references/command-center.md > Switching tools > Taking over, step 3: (auto mode refused it, 30 Nov 2026)
+- references/tool-map/claude.md > The QA loop: 3.3.0
+- references/tool-map/codex.md > The QA loop: 3.3.0
+- references/tool-map/claude.md > Continue after an 80% checkpoint: 3.2.1
+- references/tool-map/claude.md > Continue after an 80% checkpoint: (the lead, 11 Dec 2026: "never use chat under chat")
+- references/context-watch.md > The checkpoint: 3.2.1
+- references/code-quality.md > intro: (moved unchanged from SKILL.md in 2.10.0 to make room for the hard rules there)
+
 ## [Unreleased]
 
 ## [3.3.0] - 2026-12-12

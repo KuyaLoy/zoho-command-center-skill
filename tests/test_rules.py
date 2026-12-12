@@ -96,7 +96,7 @@ class SubagentModeTest(unittest.TestCase):
 class MovedRulesTest(unittest.TestCase):
     def test_code_rules_moved_unchanged(self):
         ref = " ".join(load(os.path.join(REF, "code-quality.md")).split())
-        for words in ("**Lean code** (learned 19 Nov 2026)", "**Clean code** (the lead's rule, 19 Nov 2026",
+        for words in ("**Lean code**: before writing code", "**Clean code** (reusable, simple, best practice, no spaghetti",
                       "**Bulk scripts are safe to re-run**", "**The project folder is the site**"):
             self.assertIn(words, ref)
         skill = load(os.path.join(REPO, "skills", "zoho-command-center", "SKILL.md"))

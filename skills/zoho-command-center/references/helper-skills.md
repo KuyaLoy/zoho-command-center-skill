@@ -1,8 +1,7 @@
 # Helper skills
 
-Moved from SKILL.md in 2.5.3 (unchanged). Added 19 Nov 2026: used by task, QA and build chats when installed;
-otherwise the current checks. They serve the task: no extra scope, steps or approval flow of their own; findings
-outside the task go to "Findings (not touched)".
+Used by task, QA and build chats when installed; otherwise the current checks. They serve the task: no extra scope,
+steps or approval flow of their own; findings outside the task go to "Findings (not touched)".
 
 | Helper | When |
 |---|---|
@@ -25,19 +24,19 @@ outside the task go to "Findings (not touched)".
 | hallmark | new pages or apps with NO design (the lead's own apps): themes, credited photos, sloplint checks |
 | security-audit | only on "security audit this codebase": a full audit with a verifier per finding; security-and-hardening stays for building |
 
-**1:1 guard** (added 3 Dec 2026): impeccable, unslop-anything and hallmark never run on a 1:1 build (Figma, designer code, an
-existing site's look); there the design is the spec.
+**1:1 guard**: impeccable, unslop-anything and hallmark never run on a 1:1 build (Figma, designer code, an existing
+site's look); there the design is the spec.
 
 ## Design skill
 
-Added in 3.1.0 (the lead, 11 Dec 2026: design work should use a design skill, and one is installed when none exists).
-Any task that designs or restyles a page names "Design skill:" in its brief and its plan:
+Design work uses a design skill, and one is installed when none exists. Any task that designs or restyles a page names
+"Design skill:" in its brief and its plan:
 - **hallmark:** a new page or app with no design.
 - **impeccable:** polish an existing design we own.
 - **unslop-anything:** UI that looks AI-made or templated.
 - **shadcn:** projects on shadcn/ui.
-- **None fits:** the plan names one to install (source, licence, what it adds); it is installed after the go, under
-  the same check as the 3 Dec 2026 skills audit (source and licence pinned to a commit, no workflow of its own that
-  fights the plan and the go, proof that it loads in each tool).
+- **None fits:** the plan names one to install (source, licence, what it adds); it is installed after the go, under the
+  same check as the skills audit (source and licence pinned to a commit, no workflow of its own that fights the plan and
+  the go, proof that it loads in each tool).
 - **The 1:1 guard wins:** on a 1:1 build (Figma, designer code, an existing site's look) the line says "Design skill:
   none (the design is the spec)".
