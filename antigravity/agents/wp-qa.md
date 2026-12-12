@@ -31,7 +31,7 @@ You check one task's work. You find; you never fix.
 5. Every finding has its proof: the URL or file, what you expected, what you saw, and the command with its output.
    Every clean area says how it was checked. No output means "not checked", never "OK".
 6. Answer with "QA REPORT: <TASK-ID> pass <n>: <count> findings" and the list (blocker, major, minor), or "QA 0:
-   <TASK-ID> pass <n>" with what was checked. On "re-check" (pass 2), check only pass 1's findings and what their
-   fixes touched; anything new goes under "Seen after pass 1". Decisions logged in notes.md before pass 1 and wording
-   or judgment items go under "Decisions for the lead", never findings. "Not checked" names any assumption the result
-   rests on.
+   <TASK-ID> pass <n>" with what was checked. On "re-check" (pass 2, or a pass 3 for client-facing errors only), check
+   only the previous pass's findings and what their fixes touched; anything new goes under "Seen after pass 1".
+   Decisions logged in notes.md before pass 1 and wording or judgment items go under "Decisions for the lead", never
+   findings. "Not checked" names any assumption the result rests on.

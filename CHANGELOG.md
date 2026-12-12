@@ -23,9 +23,15 @@ on an existing template, and, on another task, widened its search on every pass 
   "Verified from checks.md". The 24 Nov protection (no claim taken on trust) stays.
 - QA size: S or a page on an existing template about 15 tool calls at 1440 and 390; a layout, template, CSS, header or
   footer change 1440, 768 and 390, about 40; L or a go-live the full run, about 80. The QA brief template names it.
-- Two passes, then stop: pass 1 is the only full sweep; pass 2 re-checks only pass 1's findings and what their fixes
-  touched, anything new goes to "Seen after pass 1" for the lead; pass 2 not 0: the remaining items go to the lead in
-  one list with the proposed fixes, and the lead's word decides (was: up to 3 passes, then QA STUCK).
+- Two passes, a third only for client-facing errors (the lead, 12 Dec 2026: "maybe 3 passes for those tlagang need
+  ng client fix ... token din usage less"): pass 1 is the only full sweep; pass 2 re-checks only pass 1's findings and
+  what their fixes touched, anything new goes to "Seen after pass 1" for the lead; pass 3 only when pass 2 still finds
+  real errors that would reach the client (wrong text, a broken link, a form, the layout), and only those items; never
+  for wording or judgment. Then the rest goes to the lead in one list with the proposed fixes, and the lead's word
+  decides (was: up to 3 passes, then QA STUCK). Every pass after pass 1 reads only what it re-checks.
+- Every tool (the lead, 12 Dec 2026: "codex and antigravity too ... other ai like muse code"): the same rules in the
+  Codex and Antigravity copies and agents, the tool-map rows, and qa-chat.md names any other tool (e.g. Muse Code): a
+  read-only subagent where it has one, else the QA thread; `tool-map.md` lists Muse Code with the other tools (t3.md).
 - Decisions logged in notes.md or plan.md before pass 1, and wording, tone or judgment items, are "Decisions for the
   lead", never findings; they go in the OK message (`close-out.md`). Still findings: a decision that breaks a hard
   rule, security, a form or the page, one logged after pass 1 started, or source text not copied with no decision.

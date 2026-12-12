@@ -115,7 +115,7 @@ Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, bef
   - **Ask the lead only for real decisions or blockers** (20 Nov 2026): the plan go, the comment OK,
     a sign-in, missing information. Anything the chats can settle themselves never waits on the lead.
   - Quality stays fixed: senior-level best practice, a backup before any change, a pass/fail checks list, QA before
-    every Zoho post (a fresh reader, two passes). Faster: fewer messages, never skipped checks.
+    every Zoho post (a fresh reader, 2 or 3 passes). Faster: fewer messages, never skipped checks.
   - **Lean and clean code, safe bulk scripts** (19 Nov 2026): before writing code or a bulk script, open
     `references/code-quality.md` and follow it; fixes that bring code up to it are inside the plan and its go.
   - **Helper skills** (added 19 Nov 2026): task, QA and build chats use them when installed, for the task only (no
@@ -179,7 +179,7 @@ same tab, never a chat under a chat. No meter: warn at every phase end. Claude: 
   Follow the plan; if reality differs, stop and report instead of improvising outside scope, and re-plan (below). A
   staging hand-over: the plan marks go-live as its own phase, planned and approved after the client's OK.
 - **QA** (open `references/qa-chat.md` > The task chat's part when your work is done): S: its checks list; M and L end
-  with a fresh reader (qa/brief.md template, QA size, scope lock), one fix pass, one re-check: QA 0 or the lead's list.
+  with a fresh reader (qa/brief.md template, QA size, scope lock), fix, re-check (The loop): QA 0 or the lead's list.
 - **Cheaper checks, with proof** (learned 19 and 24 Nov 2026: 80 to 200 calls per task chat; checks never run). The
   pass/fail list in `tasks/<TASK-ID>/checks.md` (`references/brief.md`) is the check; no extra self-review. Cheapest
   reliable check first (curl, wp-cli, a script, a DOM query); a browser only for what needs one (logged-in screens,

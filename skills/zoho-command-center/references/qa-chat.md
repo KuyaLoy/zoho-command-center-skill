@@ -11,7 +11,9 @@ own work and ends with a fresh reader, a read-only check with no history. Classi
   live site or a lead form.
 - **M and L: a fresh reader** (a background subagent with a read-only prompt and no history): first write
   `tasks/<TASK-ID>/qa/brief.md` from the template below (hard rule 11), then start it with that brief: Claude app and
-  Claude Code, `Agent`; Codex, `spawn_agent` with `zcc-reviewer`; Antigravity, `invoke_subagent` with `wp-qa`. L: on
+  Claude Code, `Agent`; Codex, `spawn_agent` with `zcc-reviewer`; Antigravity, `invoke_subagent` with `wp-qa`; any
+  other tool (e.g. Muse Code, with no tool map of its own): a read-only subagent where it has one, else the QA
+  thread below, with the same rules. L: on
   the main model at high (no cheaper model). It reads only brief.md, plan.md, the diff and checks.md, plus the result
   itself (the site, staging or live, the files). L: the reader may be split by area into 2 or 3 read-only readers
   running in parallel, one list each, merged into one qa-<pass>.md.
@@ -27,12 +29,16 @@ own work and ends with a fresh reader, a read-only check with no history. Classi
     header or footer change): about 15 tool calls, 1440 and 390, one regression page.
   - **Layout:** a layout, template, CSS, header or footer change: 1440, 768 and 390, about 40 tool calls.
   - **L or a go-live:** the full run, about 80 tool calls.
-- **The loop: two passes, then stop** (3.3.0, the lead, 12 Dec 2026; a real task ran about 9 passes in 3 tabs
-  because each pass searched wider): pass 1 is the only full sweep. It returns one list; write it verbatim to
+- **The loop: two passes, a third only for client-facing errors** (3.3.0, the lead, 12 Dec 2026: "maybe 3 passes
+  for those tlagang need ng client fix ... token din usage less"; a real task ran about 9 passes in 3 tabs because
+  each pass searched wider): pass 1 is the only full sweep. It returns one list; write it verbatim to
   `qa/qa-<pass>.md`; fix every finding in one pass inside the plan and its go, update checks.md and report.md; then
   pass 2, a new fresh reader, re-checks only pass 1's findings and what their fixes touched. Pass 2 finds 0: QA 0.
-  Not 0: stop; the remaining items go to the lead here in one list, each with the fix you propose; the lead's word
-  decides (fix them and check them yourself in checks.md, with no third reader, or accept them as they are). Board
+  Pass 2 still finds real errors that would reach the client (wrong text, a broken link, a form, the layout): fix
+  them, and pass 3 re-checks only those items; never a third pass for wording or judgment items. Then stop: what is
+  left goes to the lead here in one list, each with the fix you propose; the lead's word decides (fix them and check
+  them yourself in checks.md, with no further reader, or accept them as they are). Every pass after pass 1 reads only
+  what it re-checks (fewer tokens). Board
   phase "QA" meanwhile; it runs in this tab's slot.
 - **In the background** (3.3.0): while the fresh reader runs, draft report.md and the close-out drafts
   (`references/close-out.md`) in the task folder. Show and post nothing before QA 0 (or the lead's word on the pass 2
@@ -44,7 +50,7 @@ own work and ends with a fresh reader, a read-only check with no history. Classi
   checked" line also names any assumption the result rests on (e.g. "a live file judged from the page output"); no
   extra reading and no list of files read.
 - An item you dispute, or one that needs more than the plan: re-plan (PLAN READY in this tab, naming it and why); the
-  lead decides here. Pass 2 not 0: board row WAITING ("QA list for the lead"), the list in this tab.
+  lead decides here. Items left after the last pass: board row WAITING ("QA list for the lead"), the list in this tab.
 - **Findings a script could catch** (3.1.0): each becomes a check line in this task's checks.md, and report.md lists
   it under "add to the skill's checks", so the next release adds it.
 - **No subagents** (T3, Codex or Antigravity in an IDE): give the lead one line for a short QA thread in the project
@@ -59,7 +65,8 @@ own work and ends with a fresh reader, a read-only check with no history. Classi
 Your brief.md stays the scope, so the check is never narrower than the task:
 
 ```markdown
-QA for <TASK-ID> <title>, pass <1: full run | 2: re-check of pass 1's findings: items>.
+QA for <TASK-ID> <title>, pass <1: full run | 2: re-check of pass 1's findings: items | 3: client-facing
+errors left after pass 2: items>.
 - QA size: <S or a page on an existing template | layout | L or a go-live> (qa-chat.md > QA size).
 - Scope: tasks/<TASK-ID>/brief.md (the task verbatim and its source doc) and plan.md; the result: <URLs, folders>.
 - Read: the diff (<how: git diff, file list>), tasks/<TASK-ID>/checks.md and notes.md (decisions logged before pass 1);
@@ -73,7 +80,7 @@ QA for <TASK-ID> <title>, pass <1: full run | 2: re-check of pass 1's findings: 
   <every check of the brief's "Checks required:" line>
 Prove every checks.md line; re-run only the risky, weak, visual and speed lines and a sample (fresh reader rules).
 Read-only: change nothing, post nothing. Return: Findings (item, where, expected, found, or "0 findings"); Decisions
-for the lead; Verified from checks.md (not re-run); Seen after pass 1 (pass 2 only); Not checked (with assumptions).
+for the lead; Verified from checks.md (not re-run); Seen after pass 1 (passes 2 and 3); Not checked (with assumptions).
 Load the zoho-command-center skill and follow its fresh reader rules.
 ```
 
@@ -113,9 +120,9 @@ Load the zoho-command-center skill and follow its fresh reader rules.
   template: 1440 and 390 only (3.3.0). No pixel diff unless the brief or the
   lead says pixel-perfect.
 - **One consolidated list** per pass (item, where, expected, found); a 0 pass says so in one line ("QA 0: <TASK-ID>
-  pass <n>"). Pass 2 checks only pass 1's findings and what their fixes touched (3.3.0); anything new it notices goes
-  under "Seen after pass 1", one line each for the lead, never a finding or a new pass (something serious, such as a
-  broken page or a security hole, is still named first in that list).
+  pass <n>"). Pass 2 (and a pass 3) checks only the previous pass's findings and what their fixes touched (3.3.0);
+  anything new it notices goes under "Seen after pass 1", one line each for the lead, never a finding or a new pass
+  (something serious, such as a broken page or a security hole, is still named first in that list).
 - **Decisions for the lead, not findings** (3.3.0, the lead, 11 and 12 Dec 2026: 3 of 4 findings on a real task were
   decisions already in notes.md; another counted wording as findings): a decision logged in notes.md or plan.md
   ("Defaults chosen") before pass 1 started, and a wording, tone or other judgment item that breaks no rule, check or
@@ -126,6 +133,7 @@ Load the zoho-command-center skill and follow its fresh reader rules.
   on; no list of the files read.
 - **Converges** (learned 20 Nov 2026: 4 full runs over about 4 hours; the last ones found only minor items in code
   already reviewed): one full run, then the fixed items and the changed code only; blockers and majors fixed at once;
-  two passes, then the lead's list (The loop, 3.3.0).
+  two passes, a third only for client-facing errors, then the lead's list (The loop, 3.3.0).
 - **A QA thread** (tools without subagents) follows the same rules, writes its own list to
-  `tasks/<TASK-ID>/qa/qa-<pass>.md`, keeps its notes in `tasks/<TASK-ID>/qa/`, and closes at QA 0 or after pass 2.
+  `tasks/<TASK-ID>/qa/qa-<pass>.md`, keeps its notes in `tasks/<TASK-ID>/qa/`, and closes at QA 0 or after the last
+  pass (The loop).
