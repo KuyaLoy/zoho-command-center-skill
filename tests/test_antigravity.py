@@ -97,7 +97,7 @@ class FilesTest(unittest.TestCase):
 
     def test_task_worker_opens_the_skills(self):
         fm = frontmatter(os.path.join(REPO, "antigravity", "agents", "task-worker.md"))
-        for s in ("zoho-command-center", "handoff", "convert-to-wordpress", "figma-to-wordpress"):
+        for s in ("zoho-command-center", "convert-to-wordpress", "figma-to-wordpress"):  # 3.5.0: task chats skip handoff
             self.assertIn(s, fm["skills"])
 
     def test_every_file_has_the_marker(self):

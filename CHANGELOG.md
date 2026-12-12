@@ -229,6 +229,9 @@ no command or script option removed; a running task keeps its brief and plan.
   and "Command Center", and a chat reads two of them; a revive reads checkpoint.md, report.md and the last 40 lines of
   notes.md.
 - Hard rule 10 (all copies): checkpoint at 80% context; at phase ends too only with no context meter.
+- Task chats skip the handoff skill (finding 5, the lead's decision 12 Dec): hard rule 1 (all copies) loads `handoff`
+  for Command Center only; Worker rules, how-we-talk.md, the Antigravity task-worker (its skills list too) and the
+  Codex zcc-task-worker say a task chat keeps only its own notes.md and checkpoint.md, never the root handoff files.
 - One set of values (finding 7): context 60% heads-up / 80% checkpoint in the same chat (codex.md and shared.md said
   50/75); a cheaper model only for a read-only reader, never for L (builds.md said Sonnet); no "Command Center's
   review" left (leads-portal.md, t3.md, shared.md); the Antigravity task-worker no longer writes the root handoff files;

@@ -67,8 +67,8 @@ Command Center sizes every task when it arrives and puts the size in the brief. 
 Always on in the Antigravity and Codex setups too (source: `shared/hard-rules.md`).
 Trigger: "set this as command center", "command center", "take over" or "gawin mong command center": open
 `zoho-command-center`, step 1.
-1. Before each phase, open the skill section you need (`zoho-command-center`: Worker rules or the Command Center step
-   you run; the build skill's phase; `handoff` at start and stops) and name it in one line.
+1. Before each phase, open the skill section you need (`zoho-command-center`: Worker rules or your Command Center step;
+   the build skill's phase; Command Center only: `handoff` at start, stops) and name it.
 2. No check reported without its output: a "Pass|Fail" line and a "## <check>" section (command and output) in
    `tasks/<TASK-ID>/checks.md`, all named in the report's "Checks:" line, every "Checks required:" one included. Not
    run: "not checked".
@@ -190,8 +190,8 @@ tab, never a chat under a chat. No meter: warn at every phase end. Claude: 400k 
   the task ID in every milestone message. After a revive or reset: read checkpoint.md, report.md and the last 40
   lines of notes.md (the rest only for a line they point to), re-check.
 - Keep your own log in `tasks/<TASK-ID>/notes.md` (dated: what changed, where, backups taken, what failed, and the
-  lead's instructions and approvals quoted). Don't edit the root handoff files or `eod/`; in `board.md` only your own
-  row, with board.py.
+  lead's instructions and approvals quoted). No handoff skill here; don't edit the root handoff files or `eod/`; in
+  `board.md` only your own row, with board.py.
 - **Stops go to the board** (Classic: every stop to Command Center, classic.md), never to Command Center:
   - Every stop (No silent idle), the lead's own turns included: hard rule 9 (`scripts/board.py stop`: how-we-talk.md >
     Stops; no shell: edit your row).

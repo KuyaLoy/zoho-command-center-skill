@@ -6,8 +6,8 @@ SKILL.md says when to open each part.
 
 - **Use the newest skill version**: Command Center on its first turn after a lead's message and after any reset, and a
   task chat at a new task or a revive: read the "Version:" line of the installed SKILL.md (the file at the skill's path
-  on disk) and compare it with the one loaded in this chat. Installed newer: load the zoho-command-center and handoff
-  skills again before the work (Command Center also reads `references/command-center.md` and its tool's file of
+  on disk) and compare it with the one loaded in this chat. Installed newer: load the zoho-command-center skill again (Command
+  Center also the handoff skill) before the work (Command Center also reads `references/command-center.md` and its tool's file of
   `references/tool-map/` again), and tell the lead in one line "Skills updated to <version>". A running task keeps its
   rules ("Which role am I?").
 - **Never end a turn waiting for another chat to go idle**. Check its state now; idle: do the step in this turn; still
