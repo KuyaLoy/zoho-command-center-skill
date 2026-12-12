@@ -1,0 +1,309 @@
+"""The pre-QA evidence gate (3.5.0), any tool with Python 3, read-only: it checks a task's checks.md the way the fresh
+reader would, so QA passes are not spent on evidence lines.
+
+    python checks.py <task-dir> [--json <file>] [--allow-fail]
+    python checks.py --selftest          plants each fault in a temporary task folder and must catch it
+
+Run it before you call the fresh reader and before report.md; the reader runs it again instead of re-reading the
+evidence by eye. It checks:
+  - every list line is "Pass|Fail|not checked | <line> | <evidence>"; the evidence names a "## <check>" section that
+    holds a code block with a command and its output (2+ lines), or a file (screenshot, log) that exists;
+  - a "full output: <path>" or "logs/<file>" a section names exists;
+  - a count on a Pass line ("5/5", "5 of 5") is whole and both numbers stand in its section's output;
+  - every check the brief's "Checks required:" line names has a list line;
+  - an open Fail line (fixed and re-run, or reported: --allow-fail at the report);
+  - stale: a file a section names changed after checks.md was last written (a warning: re-run that check);
+  - QA passes so far (qa/qa-<n>.md) against the 1/2/3 pass ladder (a warning over 3: the lead decides).
+Prints one line per problem, then "checks.py: OK ..." (exit 0) or "checks.py: FAIL ..." (exit 1); exit 2 when it
+cannot run (no folder, no checks.md).
+"""
+import json
+import os
+import re
+import sys
+import tempfile
+import time
+
+# "Pass | line | ## check", "| Pass | line | ## a, ## b |" (a table row) or "Pass | line: see \"## check\"".
+LIST_LINE = re.compile(r"^\s*\|?\s*(Pass|Fail|not checked)\s*\|(.+)$", re.I)
+# "Phase 2/3", "step 1 of 4" are labels, not counts.
+LABEL = re.compile(r"(?:phase|step|pass|part|item|items|qa|tab|round)\s*$", re.I)
+SECTION = re.compile(r"^##+\s+(.+?)\s*$", re.M)
+FENCE = re.compile(r"```[^\n]*\n(.*?)```", re.S)
+COUNT = re.compile(r"(?<![\w/.:-])(\d+)\s*(?:/|\bof\b)\s*(\d+)(?![\w/.:-])")
+REQUIRED_LINE = re.compile(r"^[\W_]*Checks required\s*:\s*(.+)$", re.M | re.I)
+PATHISH = re.compile(r"(?:full output:\s*)?((?:[\w.-]+/)*[\w.-]+\.(?:log|txt|json|png|jpe?g|webp|md|csv|tsv|html|xml|diff|patch))\b")
+MAX_PASSES = 3
+# The task's own documents change all the time: they are never evidence that went stale.
+OWN_FILES = ("checks.md", "notes.md", "report.md", "checkpoint.md", "plan.md", "brief.md")
+
+
+def read(path):
+    with open(path, encoding="utf-8", errors="replace") as f:
+        return f.read()
+
+
+def flat(text):
+    return " ".join(re.sub(r"[`*]", "", text).split()).lower()
+
+
+def sections(text):
+    """{flattened heading: body} for every "## " section."""
+    out, heads = {}, list(SECTION.finditer(text))
+    for i, h in enumerate(heads):
+        body = text[h.end():heads[i + 1].start() if i + 1 < len(heads) else len(text)]
+        out[flat(h.group(1))] = out.get(flat(h.group(1)), "") + body
+    return out
+
+
+def has_output(body):
+    return any(len([ln for ln in b.splitlines() if ln.strip()]) >= 2 for b in FENCE.findall(body))
+
+
+def find_section(evidence, secs):
+    """The section an evidence cell names: "## home 200", "## speed (3.1 s on mobile)", or a heading's start."""
+    m = re.search(r"##+\s*(.+)$", evidence)
+    if not m:
+        return None, None
+    want = flat(re.sub(r"\s*\([^()]*\)\s*$", "", m.group(1)))
+    for name, body in secs.items():
+        if name == want or name.startswith(want) or want.startswith(name):
+            return name, body
+    return want, None
+
+
+def resolve(path, task_dir):
+    for base in (task_dir, os.path.dirname(os.path.dirname(task_dir)), os.getcwd()):
+        cand = os.path.normpath(os.path.join(base, path))
+        if os.path.exists(cand):
+            return cand
+    return None
+
+
+def counts(text):
+    return [(a, b) for m in COUNT.finditer(text) for a, b in [m.groups()] if not LABEL.search(text[:m.start()])]
+
+
+def words(text):
+    return {w for w in re.findall(r"[a-z0-9]+", flat(text)) if len(w) > 2 or w.isdigit()} - {"the", "and", "n"}
+
+
+def covers(line, name):
+    """A list line covers a required check when it has most of its words ("N of N" placeholders left out)."""
+    need = words(name)
+    return bool(need) and len(need & words(line)) >= max(1, round(0.6 * len(need)))
+
+
+def inside(path, folder):
+    return os.path.normcase(os.path.abspath(path)).startswith(os.path.normcase(os.path.abspath(folder)) + os.sep)
+
+
+def required(task_dir):
+    p = os.path.join(task_dir, "brief.md")
+    if not os.path.isfile(p):
+        return []
+    names = []
+    for m in REQUIRED_LINE.finditer(read(p)):
+        for n in re.split(r"[,;]", m.group(1)):
+            n = n.strip().strip("`*.").strip()
+            if n and not n.startswith("<"):
+                names.append(n)
+    return names
+
+
+def check(task_dir, allow_fail=False):
+    """(problems, warnings, stats)."""
+    path = os.path.join(task_dir, "checks.md")
+    text = read(path)
+    secs = sections(text)
+    mtime = os.path.getmtime(path)
+    problems, warnings = [], []
+    stats = {"lines": 0, "pass": 0, "fail": 0, "not checked": 0}
+    listed = []
+    for n, line in enumerate(text.splitlines(), 1):
+        m = LIST_LINE.match(line)
+        if not m:
+            continue
+        state, rest = m.group(1).lower(), m.group(2)
+        cellz = [c.strip() for c in rest.strip().strip("|").split("|")]
+        what = cellz[0]
+        stats["lines"] += 1
+        stats[state] += 1
+        listed.append(flat(rest))
+        where = "checks.md:%d (%s)" % (n, what[:50])
+        if state == "not checked":
+            continue
+        if state == "fail" and not allow_fail:
+            problems.append("%s: open Fail: fix it and run it again, or report it as Fail (--allow-fail)" % where)
+        bodies, files = [], [p for p in PATHISH.findall(rest) if resolve(p, task_dir)]
+        for ref in re.findall(r"##+\s*([^|,\"]+)", rest):
+            name, body = find_section("## " + ref.strip(), secs)
+            if body is None:
+                problems.append("%s: no section \"## %s\" in checks.md" % (where, name))
+            elif not has_output(body):
+                problems.append("%s: section \"## %s\" has no code block with a command and its output" %
+                                (where, name))
+            else:
+                bodies.append(body)
+        if not bodies and not files and not re.search(r"##", rest):
+            problems.append("%s: evidence names no \"## <check>\" section and no file that exists" % where)
+        for body in bodies:
+            named = set(re.findall(r"full output:\s*(\S+)", body))
+            for ref in PATHISH.findall(body):
+                real = resolve(ref, task_dir)
+                if real is None:
+                    if ref in named or ref.startswith(("logs/", "qa/", "tasks/")):
+                        problems.append("%s: section names %s, which does not exist" % (where, ref))
+                elif real not in files:
+                    files.append(real)
+        evidence = "\n".join(bodies)
+        for f in files:
+            real = resolve(f, task_dir) or f
+            if not os.path.isfile(real):
+                continue
+            if os.path.getmtime(real) > mtime + 1 and inside(real, task_dir) and \
+                    os.path.basename(real) not in OWN_FILES:
+                warnings.append("%s: stale: %s changed after checks.md was written: run the check again" %
+                                (where, os.path.relpath(real, task_dir)))
+            if os.path.getsize(real) < 2000000 and not real.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
+                body = read(real)
+                rows = len([ln for ln in body.splitlines() if ln.strip()])
+                evidence += "\n%s\n(%d rows)" % (body, rows)  # a table or log of N rows proves "N/N"
+        if state == "pass":
+            for a, b in counts(what):
+                if int(a) < int(b):
+                    problems.append("%s: Pass with a partial count %s/%s" % (where, a, b))
+                elif evidence and not (re.search(r"\b%s\b" % a, evidence) and re.search(r"\b%s\b" % b, evidence)):
+                    problems.append("%s: count %s/%s is not in its evidence" % (where, a, b))
+    for name in required(task_dir):
+        if not any(covers(what, name) for what in listed):
+            problems.append("brief.md Checks required: \"%s\" has no line in checks.md" % name)
+    qa = os.path.join(task_dir, "qa")
+    passes = len([f for f in os.listdir(qa) if re.match(r"qa-\d+\.md$", f)]) if os.path.isdir(qa) else 0
+    stats["qa passes"] = passes
+    if passes > MAX_PASSES:
+        warnings.append("QA passes: %d, over the %d-pass ladder: the lead decides what is left" % (passes, MAX_PASSES))
+    return problems, warnings, stats
+
+
+def report(task_dir, allow_fail=False, json_path=None):
+    if not os.path.isdir(task_dir):
+        print("checks.py: cannot run: no folder %s" % task_dir)
+        return 2
+    if not os.path.isfile(os.path.join(task_dir, "checks.md")):
+        print("checks.py: cannot run: no checks.md in %s" % task_dir)
+        return 2
+    problems, warnings, s = check(task_dir, allow_fail)
+    for p in problems:
+        print("FAIL " + p)
+    for w in warnings:
+        print("WARN " + w)
+    summary = "%d lines (%d pass, %d fail, %d not checked), %d problem(s), %d warning(s), QA passes %d" % (
+        s["lines"], s["pass"], s["fail"], s["not checked"], len(problems), len(warnings), s["qa passes"])
+    if json_path:
+        with open(json_path, "w", encoding="utf-8") as f:
+            json.dump({"problems": problems, "warnings": warnings, "stats": s}, f, indent=1)
+    ok = not problems and s["lines"] > 0
+    print("checks.py: %s %s" % ("OK" if ok else "FAIL", summary if s["lines"] else "no check lines in checks.md"))
+    return 0 if ok else 1
+
+
+GOOD = """# T checks
+
+Pass | home 200 | ## home 200
+Pass | links 5/5 | ## links
+| Pass | Phase 2/3 build, two sections | ## home 200, ## links |
+Pass | home again: see "## home 200"
+not checked | live form | needs the lead's sign-in
+
+## home 200
+```
+$ curl -sI https://example.test/ | head -1
+HTTP/1.1 200 OK
+```
+## links
+```
+$ python linkcheck.py
+5/5 links 200
+```
+"""
+
+FAULTS = {
+    "missing section": ("Pass | speed | ## speed\n", "no section"),
+    "no output": ("Pass | empty | ## empty\n\n## empty\nI ran it.\n", "no code block"),
+    "partial count": ("Pass | pages 4/5 | ## pages\n\n## pages\n```\n$ x\n4/5\n```\n", "partial count"),
+    "count not shown": ("Pass | pages 9/9 | ## pages\n\n## pages\n```\n$ x\nall good\n```\n", "not in its evidence"),
+    "no evidence": ("Pass | no evidence cell\n", "names no"),
+    "open fail": ("Fail | LCP | ## lcp\n\n## lcp\n```\n$ x\n3.1 s\n```\n", "open Fail"),
+    "missing log": ("Pass | big | ## big\n\n## big\n```\n$ x\nfull output: logs/big.log\n```\n", "does not exist"),
+}
+
+
+def selftest():
+    caught, total = 0, 0
+    with tempfile.TemporaryDirectory() as tmp:
+        task = os.path.join(tmp, "tasks", "ABC1-T8")
+        os.makedirs(os.path.join(task, "qa"))
+        with open(os.path.join(task, "checks.md"), "w", encoding="utf-8") as f:
+            f.write(GOOD)
+        problems, warnings, _ = check(task)
+        total += 1
+        caught += not problems and not warnings
+        print("%s clean checks.md passes %s" % ("ok  " if not problems else "MISS", problems[:1]))
+        for name, (extra, expect) in FAULTS.items():
+            with open(os.path.join(task, "checks.md"), "w", encoding="utf-8") as f:
+                f.write(GOOD.replace("\n\n## home 200", "\n" + extra.split("\n\n")[0] + "\n\n## home 200", 1) +
+                        ("\n" + extra.split("\n\n", 1)[1] if "\n\n" in extra else ""))
+            problems, _, _ = check(task)
+            hit = any(expect in p for p in problems)
+            total += 1
+            caught += hit
+            print("%s %s" % ("ok  " if hit else "MISS", name))
+        with open(os.path.join(task, "checks.md"), "w", encoding="utf-8") as f:
+            f.write(GOOD)
+        with open(os.path.join(task, "brief.md"), "w", encoding="utf-8") as f:
+            f.write("- Checks required: home 200, sitemap\n")
+        problems, _, _ = check(task)
+        total += 1
+        hit = any("sitemap" in p for p in problems) and not any("home 200" in p for p in problems)
+        caught += hit
+        print("%s required check missing" % ("ok  " if hit else "MISS"))
+        os.remove(os.path.join(task, "brief.md"))
+        for i in range(1, 5):
+            open(os.path.join(task, "qa", "qa-%d.md" % i), "w").close()
+        _, warnings, _ = check(task)
+        total += 1
+        hit = any("ladder" in w for w in warnings)
+        caught += hit
+        print("%s over the 3-pass ladder" % ("ok  " if hit else "MISS"))
+        os.makedirs(os.path.join(task, "logs"))
+        log = os.path.join(task, "logs", "links.log")
+        with open(log, "w") as f:
+            f.write("x")
+        with open(os.path.join(task, "checks.md"), "w", encoding="utf-8") as f:
+            f.write(GOOD.replace("5/5 links 200\n", "5/5 links 200\nfull output: logs/links.log\n"))
+        later = time.time() + 60
+        os.utime(log, (later, later))
+        _, warnings, _ = check(task)
+        total += 1
+        hit = any("stale" in w for w in warnings)
+        caught += hit
+        print("%s stale evidence" % ("ok  " if hit else "MISS"))
+    print("selftest: %d of %d caught" % (caught, total))
+    return 0 if caught == total else 1
+
+
+def main(argv):
+    if "--selftest" in argv:
+        return selftest()
+    if not argv or argv[0] in ("-h", "--help"):
+        print(__doc__.strip())
+        return 0 if argv else 2
+    json_path = argv[argv.index("--json") + 1] if "--json" in argv and argv.index("--json") + 1 < len(argv) else None
+    return report(os.path.abspath(argv[0]), "--allow-fail" in argv, json_path)
+
+
+if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.exit(main(sys.argv[1:]))
