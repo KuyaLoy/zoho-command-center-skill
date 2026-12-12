@@ -245,8 +245,9 @@ no command or script option removed; a running task keeps its brief and plan.
 ### Tests (finding 8)
 - Sentence locks replaced: 15 wording-only test files and the 2.10.2 verbatim snapshot dropped; `test_structure.py`
   guards size caps, the hard rules in every copy (one phrase each), the section names and steps 1-7, every
-  "file > Section" pointer, no dated tag, no client task IDs, and a cp1252 console run of every script. New tests for
-  checks.py, board.py stop, and the finding 3 fixes.
+  "file > Section" pointer, no dated tag, no client task IDs, a cp1252 console run of the skill's scripts and the
+  utf-8 line in every other Python file (hooks and installers are not run: they would change the machine). New tests
+  for checks.py, board.py stop, and the finding 3 fixes.
 
 ## [3.4.0] - 2026-12-12
 

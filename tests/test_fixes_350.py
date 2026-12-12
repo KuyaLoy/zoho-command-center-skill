@@ -26,6 +26,11 @@ class RedirectGuardTest(unittest.TestCase):
         self.assertEqual(codex("echo hi >> 'report.md'")[0][0], "report.md")
         self.assertEqual(codex("Get-Content a | Out-File checks.md")[0][0], "checks.md")
 
+    def test_quoted_path_with_a_space(self):
+        self.assertEqual(codex('echo x >> "C:/Users/First Last/site/tasks/X/notes.md"')[0][0],
+                         "C:/Users/First Last/site/tasks/X/notes.md")
+        self.assertEqual(codex("echo x > 'my notes.md'")[0][0], "my notes.md")
+
     def test_other_gt_signs_do_not(self):
         for cmd in ("python run.py 2>&1 | tail -3; cat notes.md", "grep -n 'a -> b' plan.md",
                     "python -c \"print(1 > 0)\" && cat report.md", "echo x > out.txt; cat notes.md"):

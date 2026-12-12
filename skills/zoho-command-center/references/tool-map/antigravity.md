@@ -25,7 +25,7 @@ Three tables, read only yours: a task chat (or fresh reader) reads "Every chat" 
 | Action | Antigravity (Antigravity mode, below) |
 |---|---|
 | The fresh reader (QA at the end; it proves every check itself) | `invoke_subagent` with `wp-qa`, only after qa/brief.md exists; read-only by its tools, the sandbox and the rule |
-| A task tab messages Command Center | never: every stop goes on the board (`board.py set`) and under "## Stops" in notes.md; the lead talks to the tab itself; its title prefix shows its state |
+| A task tab messages Command Center | never: every stop goes on the board (`board.py stop`) and under "## Stops" in notes.md; the lead talks to the tab itself; its title prefix shows its state |
 | Long tool output (Worker rules: Lean tool output) | `run_command` with the same redirect into `tasks/<TASK-ID>/logs/`, then the result line and the failures (PowerShell: `Select-Object -Last 5`, `Select-String -Pattern fail,error`); `read_file` the log only when needed |
 | Continue after an 80% checkpoint (one task, one tab) | the tab stops at 80%, writes the checkpoint and gives the lead the continue line in its own code block, so it copies in one click (context-watch.md); the lead opens a new conversation with it, which renames itself "<TASK-ID> (2)"; the lead archives the old one |
 | Read-only helper (branch review, QA second read, release check, research, facts) | `invoke_subagent` with a read-only prompt |
@@ -33,7 +33,7 @@ Three tables, read only yours: a task chat (or fresh reader) reads "Every chat" 
 | Rename your own chat | on its first reply a task tab names itself "<TASK-ID> <short title>" (a continue tab "<TASK-ID> (2)", a QA thread "<TASK-ID> QA"), with its state prefix; CS `UpdateConversation` with `conversationId` $ANTIGRAVITY_CONVERSATION_ID and `annotations.title` |
 | The state prefix in a title | CS `UpdateConversation` `annotations.title` with the same prefixes, once per state change: the task conversation sets its own ($ANTIGRAVITY_CONVERSATION_ID) |
 | The recap (sidebar status) | the first line of the last message, and the title prefix |
-| Record a stop on the board (task chats) | the same through `run_command` |
+| Record a stop on the board (task chats) | `python <this skill's folder>/scripts/board.py stop <project> <TASK-ID> <TYPE> "<why>" --next "<step>" --waiting "<who>"` through `run_command` |
 | Read Zoho, post comments, change status (the task tab, close-out.md; Command Center reads only, at intake) | the lead's own Chrome through the `chrome-devtools` MCP (`list_pages`, `select_page`, `navigate_page`, `click`, `fill`, `take_screenshot`), under the Browser rules (shared.md), at the task's own link only (rule 6); the built-in browser pane only when that MCP is unavailable; comment text, tags, transition and Request Review only on the lead's OK |
 | Send a client email (only on the lead's "OK post" to its draft in the tab) | the draft for the lead to send |
 | Close a task's browser tabs | `close_page` (chrome-devtools) on the tabs the task opened, never others; else name them |

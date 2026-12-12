@@ -326,9 +326,9 @@ def phase_of(names, line):
 
 
 def is_phase(phase, *words):
-    """A phase is closed when one of the words stands anywhere in it ("DONE", "\u2713 DONE", "DONE 12 Dec"), the
-    same match takeover_brief.py uses."""
-    return bool(re.search(r"\b(%s)\b" % "|".join(words), phase, re.I))
+    """A phase is closed when it starts with one of the words, after any state symbol ("DONE", "\u2713 DONE",
+    "DONE 12 Dec"); "PART DONE" or "NOT DONE YET" stay open."""
+    return bool(re.match(r"[^\w]*(%s)\b" % "|".join(words), phase.strip(), re.I))
 
 
 def archive_done(root, dry, review=False):
@@ -457,7 +457,9 @@ def stop(root, task, kind, why, opts):
         body = text[:sp[1]].rstrip("\n") + "\n" + line + "\n"
         text = body + ("\n" + text[sp[1]:].lstrip("\n") if text[sp[1]:].strip() else "")
     else:
-        text = text.rstrip("\n") + "\n\n## Stops\n" + line + "\n"
+        # no Stops section yet: it goes at the top, under the title line when there is one
+        head, sep, rest = text.partition("\n") if text.startswith("# ") else ("", "", text)
+        text = (head + sep + "\n" if head else "") + "## Stops\n" + line + "\n\n" + rest.lstrip("\n")
     os.makedirs(os.path.dirname(notes), exist_ok=True)
     write(notes, text)
     report = "%s: %s %s. Decisions: %s. Next: %s \u2014 waiting on %s" % (

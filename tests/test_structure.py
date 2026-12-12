@@ -1,7 +1,8 @@
 """3.5.0 (F8): behaviour and structure tests instead of sentence locks. The skill text may be reworded freely; these
 guard what must not break: size caps, the hard rules (one source, every copy), the section names and Command Center
 steps that running chats reload, every "file > Section" pointer, no dated tag in the Lean files, no client task IDs,
-and every Python script printing safely on a Windows console (cp1252)."""
+and every Python script printing safely on a Windows console (cp1252): the skill's scripts are run, every other
+Python file (hooks, installers: running them would change the machine) carries the utf-8 line."""
 import glob
 import os
 import re
@@ -130,7 +131,8 @@ class HygieneTest(unittest.TestCase):
 
 
 class WindowsConsoleTest(unittest.TestCase):
-    """Every script prints safely when stdout is a pipe in cp1252 (the Windows default)."""
+    """The skill's scripts run with stdout a cp1252 pipe (the Windows default); every other Python file is checked
+    for the utf-8 line only (hooks and installers are not run)."""
 
     def test_scripts_under_cp1252(self):
         env = dict(os.environ, PYTHONIOENCODING="cp1252", PYTHONUTF8="0")

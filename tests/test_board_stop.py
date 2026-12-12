@@ -50,6 +50,22 @@ class BoardTest(unittest.TestCase):
         notes = load(os.path.join(self.root, "tasks", "ABC1-T10", "notes.md"))
         self.assertIn("## Stops\n- ", notes)
 
+    def test_new_stops_section_goes_at_the_top(self):
+        save(os.path.join(self.root, "tasks", "ABC1-T10", "notes.md"), "# T10 notes\n\n## 2026-12-12 start\n- log\n")
+        board.main(["stop", self.root, "ABC1-T10", "PLAN READY", "plan written", "--next", "go", "--waiting", "lead"])
+        notes = load(os.path.join(self.root, "tasks", "ABC1-T10", "notes.md"))
+        self.assertTrue(notes.startswith("# T10 notes\n\n## Stops\n- "), notes)
+        self.assertLess(notes.index("## Stops"), notes.index("## 2026-12-12 start"))
+
+    def test_part_done_stays_open(self):
+        save(os.path.join(self.root, "board.md"), board.board_template("Test") + "\n".join(
+            [row("ABC1-T1", "PART DONE"), row("ABC1-T2", "NOT DONE YET"), row("ABC1-T3", "DONE 12 Dec")]) + "\n")
+        shown = board.show(self.root, True)
+        self.assertIn("ABC1-T1", shown)
+        self.assertIn("ABC1-T2", shown)
+        self.assertNotIn("ABC1-T3", shown)
+        self.assertIn("1 row(s)", board.main(["archive", self.root, "--done", "--dry-run"]))
+
     def test_prefixed_done_is_done(self):
         shown = board.show(self.root, True)
         self.assertNotIn("ABC1-T9", shown)
