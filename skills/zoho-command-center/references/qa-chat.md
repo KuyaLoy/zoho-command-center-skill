@@ -29,17 +29,17 @@ own work and ends with a fresh reader, a read-only check with no history. Classi
     header or footer change): about 15 tool calls, 1440 and 390, one regression page.
   - **Layout:** a layout, template, CSS, header or footer change: 1440, 768 and 390, about 40 tool calls.
   - **L or a go-live:** the full run, about 80 tool calls.
-- **The loop: two passes, a third only for client-facing errors** (3.3.0, the lead, 12 Dec 2026: "maybe 3 passes
-  for those tlagang need ng client fix ... token din usage less"; a real task ran about 9 passes in 3 tabs because
-  each pass searched wider): pass 1 is the only full sweep. It returns one list; write it verbatim to
-  `qa/qa-<pass>.md`; fix every finding in one pass inside the plan and its go, update checks.md and report.md; then
-  pass 2, a new fresh reader, re-checks only pass 1's findings and what their fixes touched. Pass 2 finds 0: QA 0.
-  Pass 2 still finds real errors that would reach the client (wrong text, a broken link, a form, the layout): fix
-  them, and pass 3 re-checks only those items; never a third pass for wording or judgment items. Then stop: what is
-  left goes to the lead here in one list, each with the fix you propose; the lead's word decides (fix them and check
-  them yourself in checks.md, with no further reader, or accept them as they are). Every pass after pass 1 reads only
-  what it re-checks (fewer tokens). Board
-  phase "QA" meanwhile; it runs in this tab's slot.
+- **The loop: pass 1, then only what needs it (at most 3)** (3.3.0, the lead, 12 Dec 2026: "1 pass diba? if kailangan
+  then 2 and if reallyneede 3 dun palang diba?" and "token din usage less"; a real task ran about 9 passes in 3 tabs
+  because each pass searched wider): pass 1 always runs, and it is the only full sweep. Pass 1 finds 0: QA 0, no pass
+  2. Otherwise it returns one list; write it verbatim to `qa/qa-<pass>.md`; fix every finding in one pass inside the
+  plan and its go, update checks.md and report.md. Pass 2 only then: a new fresh reader re-checks only pass 1's
+  findings and what their fixes touched. Pass 2 finds 0: QA 0. Pass 3 only when pass 2 still finds real errors that
+  would reach the client (wrong text, a broken link, a form, the layout): fix them, and pass 3 re-checks only those
+  items; never a third pass for wording or judgment items. Then stop: what is left goes to the lead here in one list,
+  each with the fix you propose; the lead's word decides (fix them and check them yourself in checks.md, with no
+  further reader, or accept them as they are). Every pass after pass 1 reads only what it re-checks (fewer tokens).
+  Board phase "QA" meanwhile; it runs in this tab's slot.
 - **In the background** (3.3.0): while the fresh reader runs, draft report.md and the close-out drafts
   (`references/close-out.md`) in the task folder. Show and post nothing before QA 0 (or the lead's word on the pass 2
   list); a finding updates the drafts.
@@ -133,7 +133,8 @@ Load the zoho-command-center skill and follow its fresh reader rules.
   on; no list of the files read.
 - **Converges** (learned 20 Nov 2026: 4 full runs over about 4 hours; the last ones found only minor items in code
   already reviewed): one full run, then the fixed items and the changed code only; blockers and majors fixed at once;
-  two passes, a third only for client-facing errors, then the lead's list (The loop, 3.3.0).
+  pass 1, a pass 2 only for its fixes, a pass 3 only for client-facing errors,
+  then the lead's list (The loop, 3.3.0).
 - **A QA thread** (tools without subagents) follows the same rules, writes its own list to
   `tasks/<TASK-ID>/qa/qa-<pass>.md`, keeps its notes in `tasks/<TASK-ID>/qa/`, and closes at QA 0 or after the last
   pass (The loop).

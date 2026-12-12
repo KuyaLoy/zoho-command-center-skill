@@ -8,10 +8,10 @@ step 6 (2.13.0), with the actor changed; Classic keeps it in Command Center (`cl
 ## Before the OK message
 
 - **QA 0 first, every size** (the lead's rule, 18 Nov 2026: QA found 3 issues after a comment was already posted): M
-  and L after the fresh reader's 0 (qa-chat.md), or after the last pass on the lead's word on its list (3.3.0: two
-  passes, a third only for client-facing errors); S when every check in checks.md is Pass. No comment, email or status
-  change before that. The fresh reader's "Decisions for the lead" go in the OK message, one line each, for the lead to
-  confirm or overrule.
+  and L after the fresh reader's 0 (qa-chat.md), or after the last pass on the lead's word on its list (3.3.0: pass 1,
+  a pass 2 only for its fixes, a pass 3 only for client-facing errors); S when every check in checks.md is Pass. No
+  comment, email or status change before that. The fresh reader's "Decisions for the lead" go in the OK message, one
+  line each, for the lead to confirm or overrule.
 - **Re-check the task's Zoho comments** (the lead's rule, 19 Nov 2026) as text, only those newer than your last check
   (also a new attachment or a changed description); log "comments to <date time>" in notes.md. Something new: the
   comment answers it; a new request outside the plan becomes a re-plan or a follow-up, never silently skipped.

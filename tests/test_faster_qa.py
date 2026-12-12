@@ -1,7 +1,7 @@
 """3.3.0 (the lead, 11 and 12 Dec 2026, item 17): faster QA without lowering quality.
 
 The fresh reader proves every check and re-runs only what can be wrong, QA is sized to the task, logged decisions and
-wording calls go to the lead, the tab drafts while QA runs, two passes (a third only for client-facing errors), and "not checked" names assumptions.
+wording calls go to the lead, the tab drafts while QA runs, pass 1, a pass 2 only for its fixes, a pass 3 only for client-facing errors, and "not checked" names assumptions.
 """
 import os
 import unittest
@@ -78,7 +78,8 @@ class DecisionsAndLoopTest(unittest.TestCase):
         self.assertIn("\"Decisions for the lead\" go in the OK message", flat(REF, "close-out.md"))
 
     def test_two_passes_then_stop(self):
-        for words in ("**The loop: two passes, a third only for client-facing errors**", "pass 1 is the only full sweep",
+        for words in ("**The loop: pass 1, then only what needs it (at most 3)**", "pass 1 always runs, and it is the only full sweep",
+                      "Pass 1 finds 0: QA 0, no pass 2", "Pass 2 only then", "Pass 3 only when pass 2 still finds real errors",
                       "re-checks only pass 1's findings and what their fixes touched",
                       "left goes to the lead here in one list", "with no further reader", "never a third pass for wording or judgment items",
                       "pass 3 re-checks only those items", "Every pass after pass 1 reads only what it re-checks",
@@ -97,15 +98,16 @@ class DecisionsAndLoopTest(unittest.TestCase):
     def test_readme_and_command_center(self):
         self.assertIn("a fresh reader that proves every check and re-runs the risky and weak ones",
                       flat(REPO, "README.md"))
-        self.assertIn("then a fresh reader, two passes, a third only for client-facing errors, 3.3.0", flat(REF, "command-center.md"))
+        self.assertIn("then a fresh reader: pass 1, a pass 2 only for its fixes, a pass 3 only for client-facing errors, 3.3.0", flat(REF, "command-center.md"))
         self.assertNotIn("checks everything again until it finds nothing", flat(REPO, "README.md"))
 
     def test_every_tool(self):  # the lead, 12 Dec 2026: "codex and antigravity too ... other ai like muse code"
         self.assertIn("any other tool (e.g. Muse Code, with no tool map of its own)", self.qa)
         self.assertIn("(Cursor, OpenCode, Cline, Muse Code and others)", flat(REF, "tool-map.md"))
         for parts in (("codex", "agents", "zcc-reviewer.toml"), ("antigravity", "agents", "wp-qa.md")):
-            self.assertIn("a pass 3 for client-facing errors only", flat(REPO, *parts), parts)
+            self.assertIn("(pass 2, only after pass 1 had findings, or a pass 3 for client-facing errors only)", flat(REPO, *parts), parts)
         for tool in ("claude", "codex", "antigravity", "t3"):
+            self.assertIn("pass 1 finds 0: QA 0; else it fixes every item in one pass", flat(REF, "tool-map", tool + ".md"), tool)
             self.assertIn("a third pass only for client-facing errors, then the lead's list",
                           flat(REF, "tool-map", tool + ".md"), tool)
 

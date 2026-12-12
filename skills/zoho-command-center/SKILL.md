@@ -115,7 +115,7 @@ Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, bef
   - **Ask the lead only for real decisions or blockers** (20 Nov 2026): the plan go, the comment OK,
     a sign-in, missing information. Anything the chats can settle themselves never waits on the lead.
   - Quality stays fixed: senior-level best practice, a backup before any change, a pass/fail checks list, QA before
-    every Zoho post (a fresh reader, 2 or 3 passes). Faster: fewer messages, never skipped checks.
+    every Zoho post (a fresh reader, 1 to 3 passes). Faster: fewer messages, never skipped checks.
   - **Lean and clean code, safe bulk scripts** (19 Nov 2026): before writing code or a bulk script, open
     `references/code-quality.md` and follow it; fixes that bring code up to it are inside the plan and its go.
   - **Helper skills** (added 19 Nov 2026): task, QA and build chats use them when installed, for the task only (no

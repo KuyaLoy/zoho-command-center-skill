@@ -394,8 +394,8 @@ Then open a new chat.
 3. Talk to the task tab directly: read its plan (in the chat, with numbered options), answer its questions, say
    **go** there. At the go it moves the Zoho task to development.
 4. The tab builds and tests, and an M or L task ends with a fresh reader that proves every check and re-runs the risky
-   and weak ones; one re-check of those findings (a third only for errors that would reach the client), then QA 0 or a
-   short list for you. Then the tab shows you the short Zoho comment draft with the tags, the status steps and any
+   and weak ones; 0 findings is QA 0, else one re-check of those fixes (a third only for errors that would reach
+   the client), then QA 0 or a short list for you. Then the tab shows you the short Zoho comment draft with the tags, the status steps and any
    client email; say **OK post** there, and it posts, moves the status to review, closes its browser tabs and updates
    its board line. Other tasks: it gives you a reply or report draft to send. At 80% context it saves and shows the
    continue line to copy first (Claude app: then one [Clear and continue here] button for the same tab, no new-tab

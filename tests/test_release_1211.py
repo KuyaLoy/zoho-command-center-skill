@@ -80,7 +80,7 @@ class QaTest(unittest.TestCase):
                       "The fresh reader checks only that list", '"Findings (not touched)" in report.md',
                       "never into a fix pass", 'No "A or B" option that adds scope',
                       "A fix pass may not add pages to the list", "Scope list (locked before pass 1",
-                      "two passes, a third only for client-facing errors"):
+                      "a pass 3 only for client-facing errors"):
             self.assertIn(words, self.qa)
 
     def test_tiers_budget_and_cheapest_proof(self):
