@@ -54,7 +54,7 @@ def frontmatter(path):
 SKILL_MAX_BYTES = 20050
 SKILL_MAX_LINES = 210
 # command-center.md after the slim (29,513 bytes before it), plus about 1% headroom.
-CC_MAX_BYTES = 26800
+CC_MAX_BYTES = 27100  # 3.5.0: + step headings, so a takeover or a step reads only its part
 
 # A dated history tag in rule text, as 3.4.0 moved them to CHANGELOG.md: a whole parenthesis that starts with one
 # ("(learned 18 Nov 2026: ...)", "(the lead's rule, 27 Nov 2026)", "(10 and 11 Nov 2026)", "(3.1.0, the lead, 11 Dec
@@ -71,13 +71,14 @@ TOOL_FILES = ("claude.md", "antigravity.md", "codex.md", "t3.md")
 
 
 def _first_table(text):
-    """{action: cells} of a tool file's first table (the action table), in order."""
+    """{action: cells} of a tool file's action tables (3.5.0: "Every chat", "Task chats", "Command Center"), in order."""
     rows, on = {}, False
     for line in text.splitlines():
         if line.startswith("| Action |"):
             on = True
         if on and not line.startswith("|"):
-            break
+            on = False
+            continue
         if on and not line.startswith("|---"):
             cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip()[1:-1])]
             rows.setdefault(cells[0], cells)

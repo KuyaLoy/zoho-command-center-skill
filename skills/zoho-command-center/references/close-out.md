@@ -47,6 +47,12 @@ not:
    body, short, in the comment's shape. Sent through the tool's mail connector only on the OK; without one it is a
    draft for the lead to send.
 
+- **Review values and style, asked once per project**: read the "Review values:" line under the project rules in
+  handoff.md (e.g. "Review values: hosted=yes, reviewer=Alex Example") and use it; ask the lead only when it is missing,
+  then put the answer in report.md and your board row's Next as "Review values: ..." for Command Center to write under
+  the project rules. Draft the comment in the style of the lead's last approved one in this project (the newest
+  `tasks/*/report.md` with "## Zoho comment posted"), so fewer rounds are needed.
+
 Ask: OK to post, who to add or remove, anything to add? Wait for the answer. Changes from the lead: show the new
 draft and wait again; post only the text that was OK'd. **Any other source** (no Zoho task): the
 reply or report for the lead to send (what we found, what we did, what they need to do); nothing in Zoho.

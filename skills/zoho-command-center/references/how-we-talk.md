@@ -33,9 +33,12 @@ SKILL.md says when to open each part.
   pause, blocked, a part done) ends with a short report: what was done, the state, decisions taken (defaults chosen) and
   the Next line; the recap opens with the stop reason. No FYIs or duplicates. Classic: every stop goes to Command Center
   (classic.md).
-- **Record each stop on the board**, whoever started the turn, never to Command Center: `python <this skill's
-  folder>/scripts/board.py set <project> <TASK-ID> --set "Phase=<TYPE>" --set "Waiting on=<who>" --set "Next=<step>"`.
-  It prints one line, OK or FAIL (fix the cause and run it again; "locked": run it again). No shell: edit only your own
+- **Record each stop on the board**, whoever started the turn, never to Command Center, in one call: `python <this
+  skill's folder>/scripts/board.py stop <project> <TASK-ID> <TYPE> "<why>" --next "<step>" --waiting "<who>"
+  [--decisions "<defaults taken>"]`. It sets the row's Phase, Waiting on and Next, adds the "## Stops" line with the
+  clock time to tasks/<TASK-ID>/notes.md and prints the stop report line to use as is. `board.py set ... --set
+  "Phase=<TYPE>"` still works for a row change that is not a stop. It prints OK or FAIL (fix the cause and run it
+  again; "locked": run it again). No shell: edit only your own
   row by hand. A fresh reader or QA thread sets nothing: its task tab's row carries the phase.
 - **RUNNING, not stopped**: a turn that ends while the chat's own work keeps running (a background command, a subagent,
   a check) opens its last message, its recap's first sentence (the sidebar status) and the progress page's Now line with

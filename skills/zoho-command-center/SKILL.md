@@ -182,17 +182,18 @@ tab, never a chat under a chat. No meter: warn at every phase end. Claude: 400k 
 - **Cheaper checks, with proof**: the pass/fail list in `tasks/<TASK-ID>/checks.md` (`references/brief.md`) is the
   check; no extra self-review. Cheapest reliable check first (curl, wp-cli, a script, a DOM query); a browser only for
   what needs one (logged-in screens, visual checks, forms), steps batched; screenshots only as visual proof. Evidence:
-  hard rule 2 (evidence gate).
+  hard rule 2; `scripts/checks.py` proves it before the fresh reader and before report.md.
 - **Lean tool output**: output over about 50 lines goes to a file in `tasks/<TASK-ID>/logs/`; the chat shows the result
   line and failures only. Compact flags first (`--porcelain`, `-q`, `--format=json --fields=...`); injected text: stable
   first, changing last.
 - A second task here: finish or park the first (DONE, or only waiting on the lead), then Phase 1 in `tasks/<NEW-ID>/`;
-  the task ID in every milestone message. After a revive or reset: read report.md, notes.md, checkpoint.md, re-check.
+  the task ID in every milestone message. After a revive or reset: read checkpoint.md, report.md and the last 40
+  lines of notes.md (the rest only for a line they point to), re-check.
 - Keep your own log in `tasks/<TASK-ID>/notes.md` (dated: what changed, where, backups taken, what failed, and the
   lead's instructions and approvals quoted). Don't edit the root handoff files or `eod/`; in `board.md` only your own
   row, with board.py.
 - **Stops go to the board** (Classic: every stop to Command Center, classic.md), never to Command Center:
-  - Every stop (No silent idle), the lead's own turns included: hard rule 9 (`scripts/board.py set`: how-we-talk.md >
+  - Every stop (No silent idle), the lead's own turns included: hard rule 9 (`scripts/board.py stop`: how-we-talk.md >
     Stops; no shell: edit your row).
   - The report of each stop is in this tab, in at most 4 lines: "<TYPE>: <TASK-ID> <why it stopped>. Decisions:
     <defaults taken, or none>. Next: <step> — waiting on <who>". Never RUNNING (not a stop). A serious finding: one line

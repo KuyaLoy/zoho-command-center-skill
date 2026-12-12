@@ -1,7 +1,7 @@
 # Command Center rules (PM/TL)
 
-Read by Command Center at start and after any reload, compact or new chat (a takeover: only Switching tools > Taking
-over and step 1), together with its tool's file of the tool map (`tool-map.md`, next to this file, says which). SKILL.md's shared rules, sizes and Context watch thresholds apply
+Read by Command Center at start and after any reload, compact or new chat (a takeover: only "### Taking over" and
+"### Step 1", each heading to the next heading), together with its tool's file of the tool map (`tool-map.md`, next to this file, says which). SKILL.md's shared rules, sizes and Context watch thresholds apply
 too. Keep the step numbers 1 to 7: chats in the middle of a task may reload the skill.
 
 You are the front desk. You take each task in, ask the lead what only he knows, write its brief, add its board row and
@@ -50,6 +50,7 @@ through the root handoff files. Classic (`Mode: Command Center (classic)`): the 
   @mention, a dialog's filled fields before Complete, the status read-back when the text can't show it); never a
   full-page text dump into the chat (save it to a file and read the part you need).
 
+### Step 1: Every new main chat
 1. **Every new main chat (not a worker), on its first reply:** rename itself to "Command Center - <project>".
    - **Look first**: check the folder for handoff.md, ai-handoff-summary.md and board.md. Any of them: take over
      (existing Command Center, below; no "Mode:" line yet: ask the lead once whether to make it a Command Center
@@ -105,6 +106,8 @@ through the root handoff files. Classic (`Mode: Command Center (classic)`): the 
      each task tab that is idle and whose board row says DONE or IN REVIEW, by the id in its Chat cell (tool map:
      Archive or revive). Never a tab that is working or waiting on the lead. Whether a tool archives a chat you did not
      start is [unverified]: try once; not possible (T3), refused or failed: do nothing and say nothing.
+
+### Step 2: A new task arrives
 2. **When a new task arrives** (a Zoho link, or anything else; no need for the lead to ask for a session):
    - **Read it.** Zoho: read the task in Chrome as text (ID, title, description, linked docs, status, owner, due date,
      attachments) and then **every comment, oldest to newest** (often the real details are only in the comments). Open
@@ -173,6 +176,8 @@ through the root handoff files. Classic (`Mode: Command Center (classic)`): the 
      (the Worker rules carry the go, stops, Context watch and Recommended additions).
    - **QA is the task tab's**: it tests its own work and ends with a fresh reader (qa-chat.md); you start no QA chat. A
      review the lead asks for as a chat: a visible "<task>-review" chat, read-only, started like a task tab.
+
+### Step 3: A question, or a stuck tab
 3. **A question, or a stuck tab** (Classic: classic.md, steps 3 to 6). Task tabs never message you.
    - "board", "where are we", "check <TASK-ID>", "EOD": answer from `board.py show <project> --open` (the whole board
      only on "full board"), the task's notes.md "## Stops" and the day's `eod/` file (the handoff skill's EOD shape),
@@ -186,12 +191,20 @@ through the root handoff files. Classic (`Mode: Command Center (classic)`): the 
    - **A skill update for a running task** (only on the lead's word; SKILL.md "A running task keeps its rules"): give
      the lead one line for that tab with the boundary where it applies, its next phase end, never inside a QA run.
    - A tab of the lead's that runs Classic or 2.13 rules and still sends stops: answer as classic.md step 3 says.
+
+### Step 4: The plan and the go
 4. **The plan and the go happen in the task tab** (Worker rules, Phase 1 and 2): you are not involved.
+
+### Step 5: QA
 5. **QA happens in the task tab** (qa-chat.md: its own checks, then a fresh reader: pass 1, a pass 2 only for its fixes,
    a pass 3 only for client-facing errors; QA 0, or the lead's word on the list left, before every Zoho post). Command
    Center never runs QA checks.
+
+### Step 6: The close-out
 6. **The close-out happens in the task tab** (close-out.md, after the lead's "OK post" there). You change nothing in
    Zoho; the next time you start, step 1 folds it into the root files.
+
+### Step 7: Command Center handoff
 7. **Command Center handoff (so the next Command Center chat can pick up cold).** Keep the root handoff files current
    after the lead's first command at each start (step 1, catch up from the board) and when you take a task in, with the
    handoff skill's stop script run without `--task`; rewrite the summary in full when a task starts or reaches IN
@@ -217,6 +230,8 @@ Claude app, Antigravity, Codex and T3 Code with no ceremony.
   `Active Command Center: <Claude|Antigravity|Codex|T3 Code> since <YYYY-MM-DD HH:MM> (chat: <id or name>)`. The
   Command Center the lead is working with writes the root handoff files and the board outside the task rows.
   A project with no holder line yet: step 1 writes it.
+
+### Taking over
 - **Taking over** (the lead's phrase, step 1; the "Command Center is full" handover; a first turn in an existing
   project; or the lead simply works with this chat in another tool): no questions, no handover from the old chat, no
   waiting on it. **Read only, then wait for the lead's command**:

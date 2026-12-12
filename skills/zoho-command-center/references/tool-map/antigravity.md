@@ -3,6 +3,44 @@
 Part of the tool map (`../tool-map.md`); read only your tool's file. Steps say what to do in plain words; this table
 gives each action's tool here. What every tool shares (the start line, Start-line mode, Subagent mode, Browser
 rules): `shared.md`.
+Three tables, read only yours: a task chat (or fresh reader) reads "Every chat" and "Task chats"; Command Center reads
+"Every chat" and "Command Center". A pointer "tool map: <row>" names a row in one of them.
+
+## Every chat
+
+| Action | Antigravity (Antigravity mode, below) |
+|---|---|
+| A chat's context % | no meter in the App: a checkpoint at every phase end (rule 10); a long phase gets a fresh conversation |
+| Usage limits (5-hour, weekly), any chat | the App's quota, or ask the lead at each start; keep the 2-chat limit |
+| Keep usage low (small plans) | one conversation per task with the start line (it starts light: the Worker rules section and the brief; the brief names the effort, medium by default, the lead picks the setting); Command Center cleared often (it starts from the summary and the board); one task chat at a time on a small plan; heavy visual QA in a tool with a larger plan |
+| Set a chat's effort | no effort setting: every conversation and subagent keeps the lead's current model and setting (Command Center's chat: high, the lead picks it); the brief names the level, a plan that needs more depth gets it from the brief (read the source in full, plan at the L length), and a different model only when the lead names it |
+| Stop a chat | the lead stops it |
+| Archive or revive a chat | Command Center archives finished idle tabs (board DONE or IN REVIEW) and, by the id on the board; refused or failed (a chat it did not start may be refused [unverified]): nothing, silently. The old Command Center after a takeover: automatically, once, right after the takeover brief, once it is idle; refused or failed: one line with its link for the lead, no retry. CS `UpdateConversation` `annotations.archived` true (false to revive) |
+| The next-step box | a last line "Decide: <question> (<option 1> / <option 2>)" |
+| What is on the lead's screen | ask the lead |
+| Resume at a set time | tell the lead the time (or the lead sets `/schedule`); resume on the lead's next message |
+
+## Task chats
+
+| Action | Antigravity (Antigravity mode, below) |
+|---|---|
+| The fresh reader (QA at the end; it proves every check itself) | `invoke_subagent` with `wp-qa`, only after qa/brief.md exists; read-only by its tools, the sandbox and the rule |
+| A task tab messages Command Center | never: every stop goes on the board (`board.py set`) and under "## Stops" in notes.md; the lead talks to the tab itself; its title prefix shows its state |
+| Long tool output (Worker rules: Lean tool output) | `run_command` with the same redirect into `tasks/<TASK-ID>/logs/`, then the result line and the failures (PowerShell: `Select-Object -Last 5`, `Select-String -Pattern fail,error`); `read_file` the log only when needed |
+| Continue after an 80% checkpoint (one task, one tab) | the tab stops at 80%, writes the checkpoint and gives the lead the continue line in its own code block, so it copies in one click (context-watch.md); the lead opens a new conversation with it, which renames itself "<TASK-ID> (2)"; the lead archives the old one |
+| Read-only helper (branch review, QA second read, release check, research, facts) | `invoke_subagent` with a read-only prompt |
+| The QA loop (fresh reader, or a QA thread) | the tab writes each returned list to qa/qa-<pass>.md, pass 1 finds 0: QA 0; else it fixes every item in one pass, then starts one new fresh reader on pass 1's findings and what their fixes touched; a third pass only for client-facing errors, then the lead's list (qa-chat.md) |
+| Rename your own chat | on its first reply a task tab names itself "<TASK-ID> <short title>" (a continue tab "<TASK-ID> (2)", a QA thread "<TASK-ID> QA"), with its state prefix; CS `UpdateConversation` with `conversationId` $ANTIGRAVITY_CONVERSATION_ID and `annotations.title` |
+| The state prefix in a title | CS `UpdateConversation` `annotations.title` with the same prefixes, once per state change: the task conversation sets its own ($ANTIGRAVITY_CONVERSATION_ID) |
+| The recap (sidebar status) | the first line of the last message, and the title prefix |
+| Record a stop on the board (task chats) | the same through `run_command` |
+| Read Zoho, post comments, change status (the task tab, close-out.md; Command Center reads only, at intake) | the lead's own Chrome through the `chrome-devtools` MCP (`list_pages`, `select_page`, `navigate_page`, `click`, `fill`, `take_screenshot`), under the Browser rules (shared.md), at the task's own link only (rule 6); the built-in browser pane only when that MCP is unavailable; comment text, tags, transition and Request Review only on the lead's OK |
+| Send a client email (only on the lead's "OK post" to its draft in the tab) | the draft for the lead to send |
+| Close a task's browser tabs | `close_page` (chrome-devtools) on the tabs the task opened, never others; else name them |
+| Live form tests (bot checks) | a browser with no AI control, or the lead submits |
+| Checkpoint before auto-compact | phase-end checkpoints (the App compacts by itself, with no meter) |
+
+## Command Center
 
 | Action | Antigravity (Antigravity mode, below) |
 |---|---|
@@ -11,41 +49,17 @@ rules): `shared.md`.
 | A subagent's plan and the lead's go (subagent option) | its PLAN READY comes back to Command Center: show the short plan with numbered options; the lead types the go in Command Center's chat; quote it verbatim to the same subagent (`send_message`) and log it in notes.md |
 | Follow-ups, re-plans and QA rounds to a subagent (subagent option) | `send_message` to the same subagent (it keeps its context) |
 | A subagent's state on the board (subagent option) | the Chat cell names it (`Antigravity: task-worker / <id> (subagent)`), the Phase cell its state: planning, waiting on the lead's go, working, QA, done |
-| The fresh reader (QA at the end; it proves every check itself) | `invoke_subagent` with `wp-qa`, only after qa/brief.md exists; read-only by its tools, the sandbox and the rule |
 | Send a chat a message (task tabs: never; the lead pastes in the tab himself) | a top-level task conversation has no message call: add a dated "## Follow-up" to its brief.md and tell the lead to say "read your brief's follow-up" in it. A subagent (the QA agent, for its re-check rounds): `send_message` |
-| A task tab messages Command Center | never: every stop goes on the board (`board.py set`) and under "## Stops" in notes.md; the lead talks to the tab itself; its title prefix shows its state |
 | A chat's stop reaches Command Center | the board (`board.py show`) and the task's notes.md, when the lead asks ("board", "check <TASK-ID>"); Command Center is never woken |
-| A chat's context % | no meter in the App: a checkpoint at every phase end (rule 10); a long phase gets a fresh conversation |
-| Usage limits (5-hour, weekly), any chat | the App's quota, or ask the lead at each start; keep the 2-chat limit |
-| Keep usage low (small plans) | one conversation per task with the start line (it starts light: the Worker rules section and the brief; the brief names the effort, medium by default, the lead picks the setting); Command Center cleared often (it starts from the summary and the board); one task chat at a time on a small plan; heavy visual QA in a tool with a larger plan |
-| Long tool output (Worker rules: Lean tool output) | `run_command` with the same redirect into `tasks/<TASK-ID>/logs/`, then the result line and the failures (PowerShell: `Select-Object -Last 5`, `Select-String -Pattern fail,error`); `read_file` the log only when needed |
 | A chat's state and effort | CS `GetConversation`: `runState` (IDLE, RUNNING) and the title prefix; its notes.md |
 | List the task tabs | the board; CS `ListConversations` with `projectId` and `tags` ["<TASK-ID>"] where the tab tagged itself |
-| Set a chat's effort | no effort setting: every conversation and subagent keeps the lead's current model and setting (Command Center's chat: high, the lead picks it); the brief names the level, a plan that needs more depth gets it from the brief (read the source in full, plan at the L length), and a different model only when the lead names it |
-| Continue after an 80% checkpoint (one task, one tab) | the tab stops at 80%, writes the checkpoint and gives the lead the continue line in its own code block, so it copies in one click (context-watch.md); the lead opens a new conversation with it, which renames itself "<TASK-ID> (2)"; the lead archives the old one |
 | Replace Command Center when it is full (80%; never clear yourself) | at 80% Command Center brings the files up to date and says "Command Center is full: files are current. Open a new chat and type: take over"; the lead opens a new conversation and types "take over" |
-| Read-only helper (branch review, QA second read, release check, research, facts) | `invoke_subagent` with a read-only prompt |
-| The QA loop (fresh reader, or a QA thread) | the tab writes each returned list to qa/qa-<pass>.md, pass 1 finds 0: QA 0; else it fixes every item in one pass, then starts one new fresh reader on pass 1's findings and what their fixes touched; a third pass only for client-facing errors, then the lead's list (qa-chat.md) |
-| Stop a chat | the lead stops it |
-| Archive or revive a chat | Command Center archives finished idle tabs (board DONE or IN REVIEW) and, by the id on the board; refused or failed (a chat it did not start may be refused [unverified]): nothing, silently. The old Command Center after a takeover: automatically, once, right after the takeover brief, once it is idle; refused or failed: one line with its link for the lead, no retry. CS `UpdateConversation` `annotations.archived` true (false to revive) |
-| Rename your own chat | on its first reply a task tab names itself "<TASK-ID> <short title>" (a continue tab "<TASK-ID> (2)", a QA thread "<TASK-ID> QA"), with its state prefix; CS `UpdateConversation` with `conversationId` $ANTIGRAVITY_CONVERSATION_ID and `annotations.title` |
-| The state prefix in a title | CS `UpdateConversation` `annotations.title` with the same prefixes, once per state change: the task conversation sets its own ($ANTIGRAVITY_CONVERSATION_ID) |
 | Open a chat beside Command Center (only when the lead asks) | the lead opens it |
-| The next-step box | a last line "Decide: <question> (<option 1> / <option 2>)" |
-| The recap (sidebar status) | the first line of the last message, and the title prefix |
-| What is on the lead's screen | ask the lead |
 | Wait for a chat to go idle | CS `GetConversation` `runState` now; never end a turn only waiting: the lead says "check <TASK-ID>" when it stops |
-| Resume at a set time | tell the lead the time (or the lead sets `/schedule`); resume on the lead's next message |
 | Record a stop | the stop script through `run_command` |
-| Record a stop on the board (task chats) | the same through `run_command` |
-| Read Zoho, post comments, change status (the task tab, close-out.md; Command Center reads only, at intake) | the lead's own Chrome through the `chrome-devtools` MCP (`list_pages`, `select_page`, `navigate_page`, `click`, `fill`, `take_screenshot`), under the Browser rules (shared.md), at the task's own link only (rule 6); the built-in browser pane only when that MCP is unavailable; comment text, tags, transition and Request Review only on the lead's OK |
-| Send a client email (only on the lead's "OK post" to its draft in the tab) | the draft for the lead to send |
-| Close a task's browser tabs | `close_page` (chrome-devtools) on the tabs the task opened, never others; else name them |
 | Link a chat for the lead | its title and task ID |
-| Live form tests (bot checks) | a browser with no AI control, or the lead submits |
 | Take over as Command Center (command-center.md, Switching tools) | the same steps; holder line "Active Command Center: Antigravity since <time> (chat: <conversation id>)" |
 | Hand over to another tool | the same |
-| Checkpoint before auto-compact | phase-end checkpoints (the App compacts by itself, with no meter) |
 
 ## Antigravity mode
 Skills in Antigravity load only when the model judges them relevant, so a task chat may skip them, guess defaults,

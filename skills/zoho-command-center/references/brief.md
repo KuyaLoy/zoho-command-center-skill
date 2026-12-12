@@ -70,6 +70,13 @@ Fail | LCP under 2.5 s | ## speed (3.1 s on mobile)
 - A Fail is fixed and run again, or reported as Fail. Not run: "not checked". The report's "Checks:" line names them.
 - These lines replace "verify your work" steps: the list is the check, and QA (a fresh reader) reads it.
 - **Run them while you build**, after each section or page, not first at the end; a failing line is fixed on the spot.
+- **Rule lists at plan time**: when the task has a rule list (banned words, compliance phrases, PII patterns), the plan
+  writes the full list into checks.md as one grep check over the whole scope, run after each section. The attribution
+  and PII cleaner comes from the landing-page starter (its attribution code and lead-test cases), never rewritten per
+  project.
+- **The evidence gate**: `python <this skill's folder>/scripts/checks.py tasks/<TASK-ID>` checks this file the way the
+  fresh reader would (format, sections with output, counts, required checks, stale evidence, QA passes); run it before
+  the fresh reader and before report.md (qa-chat.md > The task chat's part).
 - **Lessons from earlier tasks:** at the plan, copy the lines of `tasks/qa-lessons.md` (the project's, if any) that
   fit this task into checks.md.
 - **Content from a source doc** (doc -> page, copy edits): check it with the shared checker, not a checks.py of your
