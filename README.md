@@ -453,7 +453,9 @@ skills/zoho-command-center/references/command-center.md  Command Center's steps 
 skills/zoho-command-center/references/tool-map.md  the index: each tool reads only its own file in tool-map/
 skills/zoho-command-center/references/tool-map/   claude.md, codex.md, antigravity.md, t3.md, shared.md
 skills/zoho-command-center/references/classic.md  Classic mode: the 2.13.0 parts, for projects that keep them
-skills/zoho-command-center/scripts/board.py  the board (board.md): migrate, show (--open), set a row, archive (--done)
+skills/zoho-command-center/scripts/board.py  the board (board.md): migrate, show (--open), set a row, stop (one call
+                                   per stop), archive (--done, --review)
+skills/zoho-command-center/scripts/checks.py  the pre-QA evidence gate for tasks/<TASK-ID>/checks.md (--selftest)
 skills/zoho-command-center/references/leads-portal.md  the leads portal, only when the settings name one: way, proof
 skills/zoho-command-center/references/helper-skills.md  the helper skills: which one for what
 skills/zoho-command-center/references/builds.md  retired: builds already running with builder and QA chats

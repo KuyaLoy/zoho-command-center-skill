@@ -198,6 +198,53 @@ themselves are unchanged.
 
 ## [Unreleased]
 
+## [3.5.0] - 2026-12-12
+
+The weekly release from the skills review (findings 1-15 of 21; 16-21 later). Additive in behaviour: no file renamed,
+no command or script option removed; a running task keeps its brief and plan.
+
+### Added
+- `scripts/checks.py <task-dir>` (finding 1): the pre-QA evidence gate, read-only, stdlib. Every list line names a
+  "## <check>" section with a command and its output (or a file that exists); a "full output" log exists; a count on a
+  Pass line is whole and stands in its evidence; every "Checks required:" check has a line; an open Fail line; stale
+  evidence (a cited file changed after checks.md); QA passes against the 1/2/3 ladder. `--selftest` plants 11 faults.
+  It reads the formats real tasks use (table rows, two cells, "see ## X", several sections). Worker rules, qa-chat.md,
+  brief.md: run it before the fresh reader and before report.md; the fresh reader (zcc-reviewer, wp-qa) runs it first.
+- `board.py stop <project> <TASK-ID> <TYPE> "<why>" --next --waiting [--decisions]` (finding 12): one call per stop
+  (the row, the notes.md "## Stops" line with the clock time, the report line). `archive --done --review` also moves
+  IN REVIEW rows. A phase with a state prefix ("✓ DONE") counts as DONE in show and archive (one match, as in
+  takeover_brief.py).
+- Review values asked once per project (finding 13, close-out.md): "Review values:" under the project rules; the next
+  draft follows the lead's last approved comment in the project.
+- Rule lists at plan time (finding 9, brief.md): banned words, compliance phrases or PII patterns become one grep
+  check over the whole scope; the attribution and PII cleaner comes from the landing-page starter.
+
+### Changed
+- QA readers report only what breaks a check, the plan, the source or a hard rule (finding 2, qa-chat.md template and
+  reader rules, zcc-reviewer, wp-qa): wording, comments, style and Info items are one Notes line; pass 2+ re-checks the
+  fixed items plus checks.py; a one-off script that already ran gets no QA pass. Budget wording: 15 / 40 (M or a
+  layout change) / 80.
+- Smaller reads (finding 5): command-center.md steps 1-7 and "Taking over" are `###` headings (a takeover reads about
+  11 KB instead of 27 KB); each tool map (claude, codex, antigravity, t3) has three tables, "Every chat", "Task chats"
+  and "Command Center", and a chat reads two of them; a revive reads checkpoint.md, report.md and the last 40 lines of
+  notes.md.
+- Hard rule 10 (all copies): checkpoint at 80% context; at phase ends too only with no context meter.
+- One set of values (finding 7): context 60% heads-up / 80% checkpoint in the same chat (codex.md and shared.md said
+  50/75); a cheaper model only for a read-only reader, never for L (builds.md said Sonnet); no "Command Center's
+  review" left (leads-portal.md, t3.md, shared.md); the Antigravity task-worker no longer writes the root handoff files;
+  stale pointers fixed (classic.md > The fresh reader, how-we-talk.md > tool map).
+
+### Fixed (finding 3)
+- Every Python script prints UTF-8 on a Windows console (cp1252 when piped): hooks, installers, setup scripts.
+- doc_check.py accepts a self-signed certificate on a local site (.test, .localhost, localhost, 127.0.0.1) only.
+- The Codex secrets guard counts a shell redirect only when its target is a .md file ("2>&1", "->" no longer do).
+
+### Tests (finding 8)
+- Sentence locks replaced: 15 wording-only test files and the 2.10.2 verbatim snapshot dropped; `test_structure.py`
+  guards size caps, the hard rules in every copy (one phrase each), the section names and steps 1-7, every
+  "file > Section" pointer, no dated tag, no client task IDs, and a cp1252 console run of every script. New tests for
+  checks.py, board.py stop, and the finding 3 fixes.
+
 ## [3.4.0] - 2026-12-12
 
 The lean release (the lead, 12 Dec 2026: "sabay mo na lahat"; every task is urgent, speed > quality > less edits).
