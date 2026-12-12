@@ -6,7 +6,9 @@ post stays (close-out.md).
 
 ## The task chat's part
 
-- **When:** the work is done and every check has its line in checks.md (command and result).
+- **When:** the work is done, every check has its line in checks.md (command and result), and the evidence gate
+  passes: `python <this skill's folder>/scripts/checks.py tasks/<TASK-ID>` prints "checks.py: OK" (fix each FAIL line
+  first; it is not a QA pass). Run it again before report.md (`--allow-fail` when a Fail line is reported as Fail).
 - **S:** its own checks list: every check Pass with its evidence is QA 0. A fresh reader too when the task touches a
   live site or a lead form.
 - **M and L: a fresh reader** (a background subagent with a read-only prompt and no history): first write
@@ -26,7 +28,7 @@ post stays (close-out.md).
 - **QA size**: qa/brief.md names one, and it sets the widths and the budget.
   - **S or a page on an existing template** (content on a template that already passed QA; no layout, template, CSS,
     header or footer change): about 15 tool calls, 1440 and 390, one regression page.
-  - **Layout:** a layout, template, CSS, header or footer change: 1440, 768 and 390, about 40 tool calls.
+  - **M or a layout change** (a layout, template, CSS, header or footer): 1440, 768 and 390, about 40 tool calls.
   - **L or a go-live:** the full run, about 80 tool calls.
 - **The loop: pass 1, then only what needs it (at most 3)**: pass 1 always runs, and it is the only full sweep. Pass 1
   finds 0: QA 0, no pass
@@ -73,13 +75,18 @@ errors left after pass 2: items>.
 - Read: the diff (<how: git diff, file list>), tasks/<TASK-ID>/checks.md and notes.md (decisions logged before pass 1);
   report.md for what is claimed done.
 - Scope list (locked before pass 1; check only these): <pages, files or posts changed or named; shared parts touched>.
-- Budget: about <15 (S or a page on an existing template) | 40 (layout, M) | 80 (L)> tool calls; over it, list what
-  is not checked and stop.
+- Budget: about <15 (S or a page on an existing template) | 40 (M or a layout change) | 80 (L)> tool calls; over it,
+  list what is not checked and stop.
+- Scope of findings: report only what breaks a check, the plan, the source or a hard rule. Task-file wording, code
+  comments, style and Info-level items go in one Notes line, not as findings. Pass 2 and later re-check only the fixed
+  items plus `scripts/checks.py` (zoho-command-center) where the task has a task folder; a one-off script that already
+  ran gets no QA pass.
 - Checks required: visual (<1440 and 390 | 1440, 768 and 390>: one DOM script per page and width, then one scaled-down
   screenshot per page and width, after the loading state and one scroll),
   speed (the same measure on the source or preview as the baseline; LCP above 2.5 s or clearly worse: a finding),
   <every check of the brief's "Checks required:" line>
-Prove every checks.md line; re-run only the risky, weak, visual and speed lines and a sample (fresh reader rules).
+Run `python <the zoho-command-center skill folder>/scripts/checks.py tasks/<TASK-ID>` first: its FAIL lines are
+findings; it proves the evidence, so do not re-read it by eye. Prove every checks.md line; re-run only the risky, weak, visual and speed lines and a sample (fresh reader rules).
 Read-only: change nothing, post nothing. Return: Findings (item, where, expected, found, or "0 findings"); Decisions
 for the lead; Verified from checks.md (not re-run); Seen after pass 1 (passes 2 and 3); Not checked (with assumptions).
 Load the zoho-command-center skill and follow its fresh reader rules.
@@ -92,9 +99,10 @@ Load the zoho-command-center skill and follow its fresh reader rules.
   errors where the task touches them, with the cheapest reliable check (SKILL.md "Cheaper checks"). A full run also
   reads every file the task added or changed (`build/`, snippets, theme files) against Clean code and security
   (escaping, sanitising, nonces, capabilities), each finding listed like any other.
-- **Proves every check itself, re-runs what can be wrong** (never a claim taken on trust). First it proves each
-  checks.md line: its "## <check>" section exists and holds the command and its output, and the output says what the
-  line claims. Weak evidence: no output, a check that cannot fail (a hard-coded pass, a compare that strips what it
+- **Proves every check itself, re-runs what can be wrong** (never a claim taken on trust). First it runs
+  `scripts/checks.py tasks/<TASK-ID>` (this skill): each FAIL line is a finding; it proves that each line's "## <check>"
+  section holds the command and its output, counts, required checks and stale evidence, so the reader does not
+  re-read that by eye. Then it reads whether each output says what its line claims. Weak evidence: no output, a check that cannot fail (a hard-coded pass, a compare that strips what it
   compares), output that does not match the line. Then it re-runs: the risky lines (Risk tiers), every weak line, visual
   (after the loading state has finished and one scroll has triggered the reveals; Responsive, below), speed (the same
   measure on the source or preview as the baseline; an LCP above 2.5 s, or clearly worse than the baseline, is a
@@ -105,16 +113,19 @@ Load the zoho-command-center skill and follow its fresh reader rules.
   searched for; at most 3 one-liners you happened to see, as "Findings (not touched)", never a fix item.
 - **Risk tiers**: verify checks.md's evidence and re-run only the risky lines (the live status of each URL in scope,
   forms, payments, tracking, SEO tags) plus a small sample of the rest; L or a go-live gets the full run.
-- **Budget per pass** (QA size): about 15 tool calls for S or a page on an existing template, about 40 tool calls for M,
-  80 for L. Over it: report what is not checked instead of going on.
+- **Budget per pass** (QA size): about 15 tool calls for S or a page on an existing template, 40 for M or a layout
+  change, 80 for L. Over it: report what is not checked instead of going on.
 - **Cheapest proof first:** deterministic checks (curl, wp-cli, scripts, DOM queries) before a browser; the browser
   only for visual, logged-in and form checks, its steps batched.
 - **Responsive** (it should look right from desktop to phone, not every pixel): three widths, 1440, 768 and 390. Per
-  page and width one DOM script run, its output to `logs/`: no horizontal scroll, nothing cut off or overlapping, text
+  page and width one DOM script run (where the build skill ships `scripts/responsive.mjs`, figma-to-wordpress and
+  convert-to-wordpress, one call for every page and width instead), its output to `logs/`: no horizontal scroll, nothing cut off or overlapping, text
   at least about 14 px on the phone, tap targets about 44 px, images not stretched, the menu opens and closes, no
   console errors. Then one scaled-down screenshot per page per width, read once for "does it look right". Re-checks look
   again only at changed pages. QA size S or a page on an existing template: 1440 and 390 only. No pixel diff unless the
   brief or the lead says pixel-perfect.
+- **Scope of findings:** only what breaks a check, the plan, the source or a hard rule is a finding. Task-file wording,
+  code comments, style and Info-level items go in one Notes line. A one-off script that already ran gets no QA pass.
 - **One consolidated list** per pass (item, where, expected, found); a 0 pass says so in one line ("QA 0: <TASK-ID> pass
   <n>"). Pass 2 (and a pass 3) checks only the previous pass's findings and what their fixes touched; anything new it
   notices goes under "Seen after pass 1", one line each for the lead, never a finding or a new pass (something serious,

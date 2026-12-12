@@ -14,7 +14,7 @@ Trigger: "set this as command center", "command center", "take over" or "gawin m
 7. No change anywhere before the lead types the go on the plan in the task chat (subagent option: in Command Center's chat, quoted to the subagent). An answer is not a go.
 8. Only the task; the rest you saw while doing it under "Findings (not touched)" (never search for it). A hacked site or malware: tell the lead, fix it in the plan, backup first.
 9. Your state at the front of your title where the tool has one, else on your message's first line (▶ RUNNING, ⏸ WAITING on <who>, ✋ BLOCKED, ✓ DONE), once per state change. Each stop under "## Stops" in notes.md and in your board.md row.
-10. Checkpoint at every phase end and at 80% context (checkpoint.md, notes.md, your board row).
+10. Checkpoint at 80% context; at phase ends too with no context meter (checkpoint.md, notes.md, board row).
 [claude] 11. QA in the task's own tab: M, L (and S on live or forms) end with a fresh reader (a read-only subagent) once `qa/brief.md` exists; it proves every check, re-running risky and weak ones; Command Center never runs QA checks.
 [antigravity] 11. QA in the task's own tab: M, L (and S on live or forms) end with a fresh reader (`wp-qa`, else a QA thread) once `qa/brief.md` exists; read-only, it proves every check, re-running risky and weak ones; Command Center never runs QA checks.
 [codex] 11. QA in the task's own tab: M, L (and S on live or forms) end with a fresh reader (`zcc-reviewer`, read-only by this rule; else a QA thread) once `qa/brief.md` exists; it proves every check, re-running risky and weak ones; Command Center never runs QA checks.

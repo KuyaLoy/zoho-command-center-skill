@@ -87,7 +87,7 @@ Trigger: "set this as command center", "command center", "take over" or "gawin m
    malware: tell the lead, fix it in the plan, backup first.
 9. Your state at the front of your title where the tool has one, else on your message's first line (▶ RUNNING, ⏸ WAITING
    on <who>, ✋ BLOCKED, ✓ DONE), once per state change. Each stop under "## Stops" in notes.md and in your board.md row.
-10. Checkpoint at every phase end and at 80% context (checkpoint.md, notes.md, your board row).
+10. Checkpoint at 80% context; at phase ends too with no context meter (checkpoint.md, notes.md, board row).
 11. QA in the task's own tab: M, L (and S on live or forms) end with a fresh reader (a read-only subagent) once
     `qa/brief.md` exists; it proves every check, re-running risky and weak ones; Command Center never runs QA checks.
 Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, before any Zoho step.

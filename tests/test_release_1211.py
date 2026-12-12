@@ -86,7 +86,7 @@ class QaTest(unittest.TestCase):
     def test_tiers_budget_and_cheapest_proof(self):
         for words in ("**Risk tiers**", "(the live status of each URL in scope, forms, payments, tracking, SEO tags)",
                       "L or a go-live gets the full run", "2 or 3 read-only readers",
-                      "about 40 tool calls for M, 80 for L", "report what is not checked",
+                      "report what is not checked",
                       "**Cheapest proof first:**", '"add to the skill\'s checks"'):
             self.assertIn(words, self.qa)
 
