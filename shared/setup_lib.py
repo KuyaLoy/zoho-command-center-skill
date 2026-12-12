@@ -9,6 +9,8 @@ import re
 import shutil
 import subprocess
 import sys
+if hasattr(sys.stdout, "reconfigure"):  # Windows consoles print cp1252 when piped
+    sys.stdout.reconfigure(encoding="utf-8")
 
 MARKER = "zcc-managed"
 SHARED = os.path.dirname(os.path.abspath(__file__))

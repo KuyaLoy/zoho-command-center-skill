@@ -8,6 +8,8 @@ or the message itself. Otherwise the chat is sent back once (Antigravity: contin
 """
 import os
 import sys
+if hasattr(sys.stdout, "reconfigure"):  # Windows consoles print cp1252 when piped
+    sys.stdout.reconfigure(encoding="utf-8")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import zcc_hooklib as lib  # noqa: E402

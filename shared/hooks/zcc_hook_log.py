@@ -5,6 +5,8 @@
 import datetime
 import json
 import sys
+if hasattr(sys.stdout, "reconfigure"):  # Windows consoles print cp1252 when piped
+    sys.stdout.reconfigure(encoding="utf-8")
 
 
 def main():

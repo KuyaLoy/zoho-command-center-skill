@@ -10,6 +10,8 @@ import os
 import re
 import sys
 import textwrap
+if hasattr(sys.stdout, "reconfigure"):  # Windows consoles print cp1252 when piped
+    sys.stdout.reconfigure(encoding="utf-8")
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE = os.path.join(REPO, "shared", "hard-rules.md")

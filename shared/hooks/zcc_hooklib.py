@@ -7,6 +7,8 @@ import json
 import os
 import re
 import sys
+if hasattr(sys.stdout, "reconfigure"):  # Windows consoles print cp1252 when piped
+    sys.stdout.reconfigure(encoding="utf-8")
 
 SUMMARY_LIMIT = 1500  # characters of the summary a session start injects (2.9.3: usage)
 

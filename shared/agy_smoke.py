@@ -20,6 +20,9 @@ import sys
 import tempfile
 import time
 
+if hasattr(sys.stdout, "reconfigure"):  # Windows consoles print cp1252 when piped
+    sys.stdout.reconfigure(encoding="utf-8")
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GUARD = os.path.join(REPO, "shared", "hooks", "zcc_secrets_guard.py")
 GATE = os.path.join(REPO, "shared", "hooks", "zcc_evidence_gate.py")

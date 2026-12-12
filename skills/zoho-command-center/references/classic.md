@@ -297,7 +297,7 @@ SKILL.md has the thresholds, the safe point and the Worker part.
     rewrite plan.md in place, report PLAN READY again and wait for the new go.
   - **Done and close-out** (open `references/how-we-talk.md` > Done and close-out when you finish): a DONE
     handover with report.md's path; answer Command Center's questions; close your tabs when told.
-- **A QA chat** (your brief says you are one): open `references/qa-chat.md` > The QA chat and follow it (read-only;
+- **A QA chat** (your brief says you are one): open `references/qa-chat.md` > The fresh reader (and a QA thread) and follow it (read-only;
   one consolidated list per pass; QA 0 to Command Center and the task chat).
 
 ## QA chat (qa-chat.md, whole)
