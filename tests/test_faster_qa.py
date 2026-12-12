@@ -93,6 +93,12 @@ class DecisionsAndLoopTest(unittest.TestCase):
         self.assertIn("also names any assumption the result rests on", self.qa)
         self.assertIn("no list of the files read", self.qa)
 
+    def test_readme_and_command_center(self):
+        self.assertIn("a fresh reader that proves every check and re-runs the risky and weak ones",
+                      flat(REPO, "README.md"))
+        self.assertIn("then a fresh reader, two passes, 3.3.0", flat(REF, "command-center.md"))
+        self.assertNotIn("checks everything again until it finds nothing", flat(REPO, "README.md"))
+
     def test_classic_keeps_its_rule(self):
         self.assertIn("After 3 passes without 0", flat(REF, "classic.md"))
 

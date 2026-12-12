@@ -35,7 +35,7 @@ on an existing template, and, on another task, widened its search on every pass 
 - `references/brief.md`: checks.md evidence shows the value it compares, so the reader can trust it; the QA brief's
   widths and budget follow the QA size.
 - Mirrors: `codex/agents/zcc-reviewer.toml`, `antigravity/agents/wp-qa.md`, the tool-map rows "The fresh reader" and
-  "The QA loop", `tool-map/shared.md`, README. Classic mode keeps its 3-pass QA STUCK rule.
+  "The QA loop", `tool-map/shared.md`, `command-center.md` step 5, README (QA and Use step 4). Classic mode keeps its 3-pass QA STUCK rule.
 - `SKILL.md` stays within its 20972-byte cap and 212 lines: rule 11 says "`qa/brief.md`" and "(a read-only subagent)"
   (qa-chat.md still says it has no history); the out-of-our-hands line and the sign-in line drop their examples
   (SPF/DKIM/DMARC, Shopify). The Antigravity rules cap rises from 2800 to 2820 bytes for rule 11's longer words.

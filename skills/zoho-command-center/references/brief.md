@@ -51,8 +51,8 @@ Task: <TASK-ID> <title>. Size <S|M|L>, effort <medium|high|max for the plan> (<w
   build or site change, the forms (plugin and where leads go), placeholders for missing content and the build
   skill's live checklist; several chats on the same site or repo: their own local ports and temp folders, the files
   they share, no whole-database restores, live uploads announced to each other.
-- A follow-up or a QA brief uses the same shape; the QA brief's "Checks required:" line always names the visual check and the speed check (step 2); its
-  widths and budget follow the QA size (qa-chat.md > QA size).
+- A follow-up or a QA brief uses the same shape; the QA brief's "Checks required:" line always names the visual check
+  and the speed check (step 2); its widths and budget follow the QA size (qa-chat.md > QA size).
 
 ## The checks list (checks.md)
 

@@ -207,8 +207,8 @@ over time; they hand off through the root handoff files. Classic (`Mode: Command
      the lead one line for that tab with the boundary where it applies, its next phase end, never inside a QA run.
    - A tab of the lead's that runs Classic or 2.13 rules and still sends stops: answer as classic.md step 3 says.
 4. **The plan and the go happen in the task tab** (Worker rules, Phase 1 and 2): you are not involved.
-5. **QA happens in the task tab** (qa-chat.md: its own checks, then a fresh reader until 0; QA 0 before every Zoho
-   post). Command Center never runs QA checks.
+5. **QA happens in the task tab** (qa-chat.md: its own checks, then a fresh reader, two passes, 3.3.0;
+   QA 0, or the lead's word on the pass 2 list, before every Zoho post). Command Center never runs QA checks.
 6. **The close-out happens in the task tab** (close-out.md: the OK message, the Zoho comment and any client email
    after the lead's "OK post" there, Request Review, closing its tabs, its board row and EOD line). You change nothing
    in Zoho; the next time you start, step 1 folds it into the root files.
