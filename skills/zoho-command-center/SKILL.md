@@ -54,7 +54,8 @@ Command Center sizes every task when it arrives and puts the size in the brief. 
   after a clear: you are the task in your title (context-watch.md).
 - **Command Center:** anything else in a Command Center project: the front desk (intake, brief, open the tab, board).
   Open the command-center.md step you run and your tool's part of the tool map (Files), at start and after any reload,
-  compact or new chat (a reload of SKILL.md alone is not one for Command Center); follow them too. One Command Center
+  compact or new chat (a reload of SKILL.md alone is not one for Command Center); follow them too; a takeover opens
+  only "Switching tools > Taking over" and step 1 (heading to next heading), not the whole file. One Command Center
   at a time, in any tool: the one the lead works with (handoff.md records it; command-center.md, Switching tools).
 - **Mode** (handoff.md's project rules): `Mode: Command Center` is Lean (3.0.0): each task gets its own tab, which
   does everything. `Mode: Command Center (classic)`: 2.13.0's way, `references/classic.md`.
@@ -85,8 +86,8 @@ Trigger: "set this as command center", "command center", "take over" or "gawin m
    sign-ins stay the lead's.
 7. No change anywhere before the lead types the go on the plan in the task chat (subagent option: in Command Center's
    chat, quoted to the subagent). An answer is not a go.
-8. Only the task; the rest under "Findings (not touched)". A hacked site or malware: tell the lead, fix it in the plan,
-   backup first.
+8. Only the task; the rest you saw while doing it under "Findings (not touched)" (never search for it). A hacked site or
+   malware: tell the lead, fix it in the plan, backup first.
 9. Your state at the front of your title where the tool has one, else on your message's first line (▶ RUNNING, ⏸ WAITING
    on <who>, ✋ BLOCKED, ✓ DONE), once per state change. Each stop under "## Stops" in notes.md and in your board.md row.
 10. Checkpoint at every phase end and at 80% context (checkpoint.md, notes.md, your board row).
@@ -109,6 +110,8 @@ Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, bef
   - **Last line of every turn, every chat:** "Next: <step> — waiting on <who>". Never end a turn on a bare status.
   - One go covers the whole plan. After it, don't ask again for steps the plan described. Ask again only for what the
     plan marked as needing its own OK (a Zoho comment's draft, publishing) or when reality differs (RE-PLAN).
+  - **Every task is urgent** (speed, then quality, then fewer edit rounds; the hard rules are quality's floor): the
+    S-path discipline is the default: plan at the size's length, the task's own checks, QA sized to the task, no extras.
   - **Stops, RUNNING, titles, the box** (open `references/how-we-talk.md` before your first stop report, when your
     state changes and before a next-step box): no silent idle; one RUNNING line while your own work runs; your state
     at the front of your title (a created chat starts as WAITING); a box only for a new decision.
@@ -131,10 +134,11 @@ Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, bef
 - **Don't complicate the task: do only what was assigned** (10 and 11 Nov 2026): no extra scope, tasks or questions.
   - Something connected to the task that blocks it: raise it as a question or blocker. Don't fix outside scope.
   - **Vocalise early** (open `references/how-we-talk.md` > Vocalise early when you plan a task that builds or
-    changes a website): "Recommended additions" at the plan for form attribution, SEO, site speed, testing and
-    tracking; none built without the lead's OK; anything that changes the work said at once, never first at done.
+    changes a website): "Recommended additions" at the plan: one line from what you already know (form
+    attribution, SEO, speed, testing, tracking), never a review of the five areas; none built without the lead's OK; anything that changes the work said at once, never first at done.
   - Anything NOT connected to the task: don't act on it or ask anyone about it; one line each under "Findings (not
-    touched)" in the report (the lead's team decides those after submission, only ones we can fix ourselves).
+    touched)" in the report, only what you saw while doing the task, never searched for (the lead's team decides
+    those after submission, only ones we can fix ourselves).
   - **Except a serious one** (a hacked site, malware, injected spam, a backdoor): tell the lead at once and fix it
     inside the plan, backup first (open `references/safety.md` > A serious finding before you report it).
   - Work the lead calls "our initiative": its own step, out of the task's Zoho comment and status; "INITIATIVE DONE".
@@ -176,7 +180,9 @@ same tab, never a chat under a chat. No meter: warn at every phase end. Claude: 
   plan in this chat (relayed: only in the subagent option). Quote the go verbatim in notes.md at once. Then, before
   your first step: a Zoho task's start transition (open `references/how-we-talk.md` > The start transition; Classic:
   send "GO: <TASK-ID>" instead), and a chat that planned at max asks the lead in one line to set its work effort.
-  Follow the plan; if reality differs, stop and report instead of improvising outside scope, and re-plan (below). A
+  Follow the plan; if reality differs, stop and report instead of improvising outside scope, and re-plan (below).
+  Build to the checklist: run checks.md's lines after each section or page and fix a failing one on the spot; write
+  each deliberate difference from the source as a decision when you make it (notes.md, report's clarifications). A
   staging hand-over: the plan marks go-live as its own phase, planned and approved after the client's OK.
 - **QA** (open `references/qa-chat.md` > The task chat's part when your work is done): S: its checks list; M and L end
   with a fresh reader (qa/brief.md template, QA size, scope lock), fix, re-check (The loop): QA 0 or the lead's list.

@@ -84,9 +84,10 @@ Moved unchanged from SKILL.md in 2.11.0 to keep the skill light; SKILL.md says w
 
 ## Vocalise early
 
-- **Vocalise early** (learned 23 Nov 2026): a task that builds or changes a website assesses form attribution, SEO,
-  site speed, testing and tracking at the plan. Its plan and the top of PLAN READY carry "Recommended additions":
-  per area one line, what the site lacks and what we recommend, with size ("nothing to add" is valid). The lead
+- **Vocalise early** (learned 23 Nov 2026): a task that builds or changes a website names, at the plan, what it already
+  knows the site lacks in form attribution, SEO, site speed, testing and tracking: one line of "Recommended
+  additions" atop its plan and PLAN READY, from what the tab already knows, never a review of the five areas
+  ("nothing to add" is valid). The lead
   decides: approved ones go into the plan, the rest into the report; none is built without the lead's OK (form
   attribution on a build's lead forms is the build skill's default). Anything else that changes the work (a risk,
   a blocker, a better way): one line as soon as it is known, never first at done.

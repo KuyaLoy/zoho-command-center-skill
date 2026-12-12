@@ -71,6 +71,13 @@ Fail | LCP under 2.5 s | ## speed (3.1 s on mobile)
   gate reads that block as the check's output.
 - A Fail is fixed and run again, or reported as Fail. Not run: "not checked". The report's "Checks:" line names them.
 - These lines replace "verify your work" steps: the list is the check, and QA (a fresh reader) reads it.
+- **Run them while you build**, after each section or page, not first at the end; a failing line is fixed on the spot.
+- **Lessons from earlier tasks:** at the plan, copy the lines of `tasks/qa-lessons.md` (the project's, if any) that
+  fit this task into checks.md.
+- **Content from a source doc** (doc -> page, copy edits): check it with the shared checker, not a checks.py of your
+  own: `python <this skill's folder>/scripts/doc_check.py <source doc> <URL or .html> [--links] [--json <file>]`
+  (title, meta, H1, every heading, paragraph, list and FAQ verbatim, slug, cache header, internal links 200; exit 1
+  on any miss; `--selftest` proves it catches planted faults). Its table goes in the check's section.
 - **Evidence that can fail** (3.3.0, item 17: a real task's cache check was hard-coded to pass): the output shows the
   value it compares (the header, the count, the text), so the fresh reader can trust it without re-running it; a check
   that cannot fail, or strips what it compares, is weak evidence and gets re-run (qa-chat.md > The fresh reader).

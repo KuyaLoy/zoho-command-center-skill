@@ -28,8 +28,8 @@ class TakeoverWaitsTest(unittest.TestCase):
         sec = flat(taking_over())
         for words in ("the lead's phrase, step 1", 'the "Command Center is full" handover',
                       "a first turn in an existing project", "**Read only, then wait for the lead's command**",
-                      "its Zoho page by its own link as text",
-                      "no other site or file checks, no edits, no subagents. Close the browser tabs you opened",
+                      "No Zoho page reads (option 1 re-checks",  # 3.4.0 item 20
+                      "no other site or file checks, no edits, no subagents.",
                       "the takeover itself and the only write",
                       "4. Wait for the lead's command: an option's number, a task or a question. Do nothing else"):
             self.assertIn(words, sec)
@@ -45,7 +45,7 @@ class TakeoverWaitsTest(unittest.TestCase):
                 self.fail("action before the lead's command: " + sentence)
         brief = flat(sec[sec.index("3. Report the takeover brief"):])
         self.assertIn("each done only when the lead picks it", brief)
-        options = [brief.index(o) for o in ("1. Re-check the open tasks' files and site", "2. Migrate the old board to board.md",
+        options = [brief.index(o) for o in ("1. Re-check the open tasks' Zoho pages, files and site", "2. Migrate the old board to board.md",
                                             "3. Block board.md and handoff-archive.md from the web")]
         self.assertEqual(options, sorted(options))
         self.assertLess(options[-1], brief.index("4. Wait for the lead's command"))
@@ -58,7 +58,7 @@ class TakeoverWaitsTest(unittest.TestCase):
                       "Someone else's: \"<TASK-ID>: Last done: <...>. Now assigned to <name>: closed for us.\"",
                       "Never act on it and never give a start line for it",
                       "mark its board row \"handed to <name>\" only on the lead's OK",
-                      "A Zoho page you could not read, or a task with no Zoho link: \"from the files, not re-checked\""):
+                      "Every Open now line comes from the files (board row, report.md, notes.md"):
             self.assertIn(words, brief)
         self.assertLess(brief.index("closed for us"), brief.index("Below it, the numbered options"))
 
@@ -82,7 +82,8 @@ class TakeoverWaitsTest(unittest.TestCase):
         tm = tool_map_text()
         row = next(l for l in tm.splitlines() if l.startswith("| Take over as Command Center"))
         self.assertIn("read only", row)
-        self.assertIn("each open task's Zoho page as text: status, assignee, newer comments", row)
+        self.assertIn("no Zoho page reads", row)  # 3.4.0 item 20
+        self.assertNotIn("Zoho page as text", row)
         self.assertIn("someone else's: closed for us", row)
         self.assertIn("wait for the lead's command", row)
         self.assertNotIn("re-check each task", row)

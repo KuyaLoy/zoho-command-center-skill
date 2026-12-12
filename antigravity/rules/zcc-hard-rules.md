@@ -24,8 +24,8 @@ Trigger: "set this as command center", "command center", "take over" or "gawin m
    sign-ins stay the lead's.
 7. No change anywhere before the lead types the go on the plan in the task chat (subagent option: in Command Center's
    chat, quoted to the subagent). An answer is not a go.
-8. Only the task; the rest under "Findings (not touched)". A hacked site or malware: tell the lead, fix it in the plan,
-   backup first.
+8. Only the task; the rest you saw while doing it under "Findings (not touched)" (never search for it). A hacked site or
+   malware: tell the lead, fix it in the plan, backup first.
 9. Your state at the front of your title where the tool has one, else on your message's first line (▶ RUNNING, ⏸ WAITING
    on <who>, ✋ BLOCKED, ✓ DONE), once per state change. Each stop under "## Stops" in notes.md and in your board.md row.
 10. Checkpoint at every phase end and at 80% context (checkpoint.md, notes.md, your board row).

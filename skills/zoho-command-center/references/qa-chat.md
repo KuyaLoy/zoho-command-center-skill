@@ -20,8 +20,9 @@ own work and ends with a fresh reader, a read-only check with no history. Classi
 - **Scope lock** (3.1.0, the lead, 11 Dec 2026: "the goal is our task"; a QA run grew from one task into every page
   and offered an option to read 300 more): before pass 1, qa/brief.md lists the exact pages, files or posts the task
   changed or named, plus the shared parts those changes touch (a header, a template). The fresh reader checks only
-  that list. Anything found outside it goes under "Findings (not touched)" in report.md, never into a fix pass and
-  never into an option that grows the task. No "A or B" option that adds scope: take the in-scope path yourself and
+  that list and reports nothing outside it, but for at most 3 one-liners it happened to see (never searched for):
+  they go under "Findings (not touched)" in report.md, never into a fix pass and never into an option that grows
+  the task. No "A or B" option that adds scope: take the in-scope path yourself and
   list the rest as a follow-up for the lead. A fix pass may not add pages to the list.
 - **QA size** (3.3.0, the lead, 11 Dec 2026: "nauubos oras ko sa QA"; a real task's QA took 20 minutes on one page
   built on an existing template): qa/brief.md names one, and it sets the widths and the budget.
@@ -53,6 +54,9 @@ own work and ends with a fresh reader, a read-only check with no history. Classi
   lead decides here. Items left after the last pass: board row WAITING ("QA list for the lead"), the list in this tab.
 - **Findings a script could catch** (3.1.0): each becomes a check line in this task's checks.md, and report.md lists
   it under "add to the skill's checks", so the next release adds it.
+- **Lessons for the next task:** at the close-out, add one line per pass-1 finding type to the project's
+  `tasks/qa-lessons.md` (`<type>: <the check that catches it> (<TASK-ID>)`; a type already there gets the task ID
+  added); the next task's plan copies the fitting lines into its checks.md (brief.md > The checks list).
 - **No subagents** (T3, Codex or Antigravity in an IDE): give the lead one line for a short QA thread in the project
   folder, which names itself "<TASK-ID> QA" (Codex: `$zoho-command-center ` in front, Antigravity:
   `/zoho-command-center `): `QA for <ID>. Load the zoho-command-center skill (QA thread rules). Read
@@ -104,7 +108,7 @@ Load the zoho-command-center skill and follow its fresh reader rules.
   re-runs every line. Strong lines it did not re-run go under "Verified from checks.md". Command Center never runs QA
   checks.
 - **Only the scope list** (3.1.0): the pages, files or posts in qa/brief.md's scope list, nothing else. Outside it:
-  "Findings (not touched)", one line each, never a fix item.
+  nothing searched for; at most 3 one-liners you happened to see, as "Findings (not touched)", never a fix item.
 - **Risk tiers** (3.1.0; 3.3.0): verify checks.md's evidence and re-run only the risky lines (the live status of each
   URL in scope, forms, payments, tracking, SEO tags) plus a small sample of the rest; L or a go-live gets the full run.
 - **Budget per pass** (3.1.0; 3.3.0 QA size): about 15 tool calls for S or a page on an existing template, about 40

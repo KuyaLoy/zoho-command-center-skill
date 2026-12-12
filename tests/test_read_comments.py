@@ -83,7 +83,7 @@ class WorkerStartTest(unittest.TestCase):
 class ReChecksUnchangedTest(unittest.TestCase):
     def test_takeover_and_close_out_still_read_newer_comments(self):
         cc = ref("command-center.md")
-        self.assertIn("comments newer than its", cc)
+        self.assertIn("the task tab re-reads its Zoho task when it starts", cc)  # 3.4.0 item 20: no Zoho reads at a takeover
         self.assertIn("**Re-check the task's Zoho comments**", ref("classic.md"))
 
 

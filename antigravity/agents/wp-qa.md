@@ -35,3 +35,5 @@ You check one task's work. You find; you never fix.
    client-facing errors only), check only the previous pass's findings and what their fixes touched; anything new goes
    under "Seen after pass 1". Decisions logged in notes.md before pass 1 and wording or judgment items go under
    "Decisions for the lead", never findings. "Not checked" names any assumption the result rests on.
+7. Only the brief's scope list: search nothing outside it; at most 3 one-liners you happened to see go under
+   "Findings (not touched)", never findings.

@@ -71,8 +71,8 @@ over time; they hand off through the root handoff files. Classic (`Mode: Command
      Taking over: read only, brief, then wait for the lead's command) and keep all its history; what an old layout
      lacks (board.md: `board.py migrate`, below) is an option in the brief. No questions unless a real blocker.
    - **The takeover brief** (after a takeover, or a first turn in an existing project): at most 10 lines, always in this
-     order, facts only from what you read (the files, and at a takeover each open task's Zoho page; what you have
-     not re-checked: "from the files, not re-checked"; unsure: "unverified"):
+     order, facts only from what you read (the files; no Zoho page is read at a takeover: "from the files, not
+     re-checked"; the task tab re-reads its Zoho task when it starts; unsure: "unverified"):
      - Project: name, site, mode, the holder now (one line).
      - Last jobs: the last 1 or 2 finished or stopped jobs, from the newest `eod/` files and handoff.md's Changes Made:
        task ID, what was done, state, date (one line each).
@@ -246,9 +246,9 @@ at once): one project's Command Center moves between the Claude app, Antigravity
   1. Read light and read only (learned 24 Nov 2026: reading everything at a takeover cost a quarter of a small plan's
      usage): takeover_brief.py's draft, ai-handoff-summary.md, board.md through `board.py show <project> --open` (an
      old layout: the board in handoff.md) and the holder line; for each
-     open task, its Zoho page by its own link as text (status, assigned developer or owner, comments newer than its
-     board row's Updated time) and its report.md or notes.md "## Stops" for the last thing done. Nothing else before
-     the lead's command: no other site or file checks, no edits, no subagents. Close the browser tabs you opened.
+     open task, its report.md or notes.md "## Stops" for the last thing done. No Zoho page reads (option 1 re-checks
+     them; the task tab re-reads its Zoho task when it starts). Of this file, only this section and step 1. Nothing
+     else before the lead's command: no other site or file checks, no edits, no subagents.
   2. Overwrite the holder line with this tool and chat, without asking: the takeover itself and the only write. The
      board's "moved to <tool>" marks and the handoff.md line "taken over from <tool>" wait for the lead's first
      command.
@@ -258,9 +258,10 @@ at once): one project's Command Center moves between the Claude app, Antigravity
        none>".
      - Someone else's: "<TASK-ID>: Last done: <...>. Now assigned to <name>: closed for us." Never act on it and
        never give a start line for it; mark its board row "handed to <name>" only on the lead's OK.
-     - A Zoho page you could not read, or a task with no Zoho link: "from the files, not re-checked".
+     - Every Open now line comes from the files (board row, report.md, notes.md; the assignee as the board has it):
+       "from the files, not re-checked".
      Below it, the numbered options that apply, each done only when the lead picks it:
-     1. Re-check the open tasks' files and site (checkpoint.md, the live or local page; read only).
+     1. Re-check the open tasks' Zoho pages, files and site (checkpoint.md, the live or local page; read only).
      2. Migrate the old board to board.md (`board.py migrate`, its backup included; step 1).
      3. Block board.md and handoff-archive.md from the web, when the folder is a web root and they are served
         (backup first, each checked for 403; step 1).
@@ -273,6 +274,8 @@ at once): one project's Command Center moves between the Claude app, Antigravity
      line with the old chat's link so the lead archives it by hand. No retry. Whether auto mode needs the click is
      the app's call.
   4. Wait for the lead's command: an option's number, a task or a question. Do nothing else until then.
+  5. After the lead's first command, with Board hygiene (housekeeping, backup first): a handoff.md over 30 KB is
+     archived once (handoff skill), and a project with no board.md gets `board.py migrate` (option 2).
 - **Continuation chats across tools:** a task tab cannot move tools. For each open task the lead moves, give him the
   continue line (context-watch.md) for a new tab in this tool (it names itself "<TASK-ID> (2)"; any later
   continuation stays in that tab, never a "(3)"). The lead's go quoted in notes.md still covers the approved plan; a task

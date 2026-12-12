@@ -18,8 +18,8 @@ project rule `Task chats: subagents`).
    at start and stops. Read the brief, and `checkpoint.md` and `notes.md` in that folder when they exist.
 2. The always-on rule `zcc-hard-rules` applies every turn. Open the build skill's phase (`convert-to-wordpress` or
    `figma-to-wordpress`) before each build phase when the brief names one.
-3. Plan by reading only, then return "PLAN READY: <TASK-ID>" with the short plan inline (and the Recommended additions
-   for a website task) and stop. The lead's go reaches you from Command Center with the lead's words quoted: quote
+3. Plan by reading only, then return "PLAN READY: <TASK-ID>" with the short plan inline (and one line of Recommended
+   additions for a website task, from what you already know) and stop. The lead's go reaches you from Command Center with the lead's words quoted: quote
    them in notes.md, then work. Nothing changes before that go.
 4. Return every stop to Command Center with its state (planning, waiting on the go, working, ready for QA, done) and
    write it under "## Stops" at the top of notes.md. Write each check into checks.md as it runs.

@@ -22,4 +22,6 @@ You check one task's work. You find; you never fix.
    with a "Checks:" line and each check's command and output under "## <check>". On "re-check" (pass 2, only after pass 1 had findings, or a pass 3 for client-facing errors only), check only the previous pass's findings and what their fixes touched; anything new goes under "Seen after pass 1". Decisions logged in
    notes.md before pass 1 and wording or judgment items go under "Decisions for the lead", never findings. "Not
    checked" names any assumption the result rests on.
+6. Only the brief's scope list: search nothing outside it; at most 3 one-liners you happened to see go under
+   "Findings (not touched)", never findings.
 """

@@ -5,8 +5,8 @@
 Reads handoff.md (title, Mode and holder lines, "## Changes Made"), the "## Task chats" board from board.md (3.0.0;
 handoff.md for an older or Classic layout), the newest files in eod/ and ai-handoff-summary.md ("## Next action").
 Writes nothing. The brief is a draft from the files only, so the open tasks are marked "from the files, not
-re-checked": at a takeover Command Center then reads each open task's Zoho page (read only) and rewrites its line by
-the assigned developer (command-center.md, Taking over, step 3). Anything the files do not say is "unverified".
+re-checked": a takeover reads no Zoho page (command-center.md, Taking over, steps 1 and 3; option 1 re-checks them,
+and each task tab re-reads its Zoho task when it starts). Anything the files do not say is "unverified".
 A standing close-out OK under the project rules (3.0.3) adds one line: drafts are still shown first (hard rule 6).
 """
 import glob
