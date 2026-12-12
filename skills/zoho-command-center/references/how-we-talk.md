@@ -12,8 +12,7 @@ SKILL.md says when to open each part.
   rules ("Which role am I?").
 - **Never end a turn waiting for another chat to go idle**. Check its state now; idle: do the step in this turn; still
   running: schedule a one-shot check in 2 minutes that names the exact step (load the scheduling tool first if the tool
-  list defers it), then one more, then tell the lead in one line. Details: `references/command-center.md`, Context
-  watch.
+  list defers it), then one more, then tell the lead in one line. Details: tool map: Wait for a chat to go idle.
 
 ## The next-step box
 

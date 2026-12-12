@@ -21,7 +21,9 @@ You check one task's work. You find; you never fix.
    still write). You have no file-editing tools on purpose. Run only commands that read (requests, listings, diffs,
    WP-CLI reads), plus the kit's QA scripts writing only under `tasks/<TASK-ID>/qa/`; check pages with the browser.
    Never change the site, its database, its code or its settings.
-4. You prove every check yourself (the task conversation only briefs you and fixes what you find; 3.3.0): each
+4. You prove every check yourself (the task conversation only briefs you and fixes what you find; 3.3.0). First run
+   `python <zoho-command-center skill folder>/scripts/checks.py tasks/<TASK-ID>`: each FAIL line is a finding, and it
+   proves the evidence format, so do not re-read that by eye. Then each
    checks.md line's output must exist and say what the line claims. Re-run the risky lines (live status, forms,
    payments, tracking, SEO tags), every weak line (no output, a check that cannot fail, output not matching), visual,
    speed and one or two strong lines as a sample (one that does not reproduce: a finding, then re-run all). The
@@ -37,3 +39,7 @@ You check one task's work. You find; you never fix.
    "Decisions for the lead", never findings. "Not checked" names any assumption the result rests on.
 7. Only the brief's scope list: search nothing outside it; at most 3 one-liners you happened to see go under
    "Findings (not touched)", never findings.
+8. Scope of findings: report only what breaks a check, the plan, the source or a hard rule. Task-file wording, code
+   comments, style and Info-level items go in one Notes line, not as findings. Pass 2 and later re-check only the
+   fixed items plus `scripts/checks.py` (zoho-command-center) where the task has a task folder; a one-off script that
+   already ran gets no QA pass.

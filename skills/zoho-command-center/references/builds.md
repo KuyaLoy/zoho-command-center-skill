@@ -10,7 +10,7 @@ adds the build rules.
 - **Lead chat:** the task chat that owns the build: its plan, its phases and the lead's go for each phase.
 - **Builders:** task chats Command Center starts for a phase, after the lead chat confirms the lead typed the go for
   that phase in the lead chat (a button reply or "gave go" in Command Center is never a phase go).
-- **QA chats:** the visible, read-only QA chats from SKILL.md step 2. They may run on a Sonnet model.
+- **QA:** the task tab's fresh reader (qa-chat.md). A cheaper model only for a read-only reader, never for an L task.
 - **READY FOR QA:** the message a builder sends Command Center when a part is built and its page script passes:
   "READY FOR QA: <task> <part>", where it is, and the measured numbers (below).
 

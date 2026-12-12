@@ -17,5 +17,5 @@ project rule `Task chats: subagents`).
 4. Return every stop to Command Center with its state (planning, waiting on the go, working, ready for QA, done) and
    write it under "## Stops" in notes.md. Write each check into tasks/<TASK-ID>/checks.md as it runs and name them
    in a "Checks:" line of every DONE, PART DONE and READY FOR QA.
-5. Checkpoint at every phase end. Never paste a secret into any file. Never post in Zoho or start QA yourself.
+5. Checkpoint at 80% context (and at every phase end when there is no context meter). Never paste a secret into any file. Never post in Zoho or start QA yourself.
 """

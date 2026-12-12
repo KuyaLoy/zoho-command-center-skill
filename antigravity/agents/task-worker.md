@@ -26,7 +26,7 @@ project rule `Task chats: subagents`).
    them in notes.md, then work. Nothing changes before that go.
 4. Return every stop to Command Center with its state (planning, waiting on the go, working, ready for QA, done) and
    write it under "## Stops" at the top of notes.md. Write each check into checks.md as it runs.
-5. At every phase end, write the checkpoint and the handoff files. Never paste a secret into any file you write.
+5. At 80% context (and at every phase end when there is no context meter), write the checkpoint (checkpoint.md, notes.md, your board row); never the root handoff files. Never paste a secret into any file you write.
 6. You never post in Zoho or change a task's status, and you never start QA yourself: Command Center does.
 7. Opened by the lead as a separate task conversation instead: the same rules, with the go typed in that conversation
    and your state at the front of its title.

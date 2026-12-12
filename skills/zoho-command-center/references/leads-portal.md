@@ -34,4 +34,4 @@ checks the endpoint and key and stores nothing. There is no test key: a test POS
 - The GET check passes with the live endpoint and key (convert-to-wordpress has a script for it, `leads-check.py`;
   it never prints the key).
 - Then one TEST lead per form, sent from the live site, shows in the portal's form counts.
-- Command Center's review at done (step 5) checks both before the close-out comment.
+- The task tab's fresh reader at QA (qa-chat.md) checks both before the close-out comment.

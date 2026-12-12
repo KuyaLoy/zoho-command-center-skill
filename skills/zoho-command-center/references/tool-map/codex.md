@@ -10,7 +10,7 @@ Three tables, read only yours: a task chat (or fresh reader) reads "Every chat" 
 
 | Action | Codex terminal (Codex mode, below) | Codex desktop app (Codex mode, below) |
 |---|---|---|
-| A chat's context % | each session reads its own context left (Codex shows it) and checkpoints at a page end from 50%, at 75% at once, and at every phase end | as in the terminal: each thread checkpoints from its own context left and at every phase end |
+| A chat's context % | each session reads its own context left (Codex shows it) and gives one heads-up line at 60% and checkpoints at 80% (70% with fast growth), continuing in the same session (context-watch.md) | as in the terminal: each thread does the same from its own context left |
 | Usage limits (5-hour, weekly), any chat | `/status` in the session, or ask the lead at each start; keep the 2-chat limit | the app's usage view, or ask the lead at each start; keep the 2-chat limit |
 | Keep usage low (small plans) | one session per task with the start line; the session-start hook injects only the summary's essentials; Command Center cleared often; open only the sections you need (SKILL.md, Files) | the same as the terminal |
 | Set a chat's effort | Command Center's session at high (the lead sets it with `/model`); the agent files set the subagents' `model_reasoning_effort`: `zcc-task-worker` medium, `zcc-reviewer` high; a task that needs high or max says so in its brief and runs as a separate session at that level (`codex -c model_reasoning_effort=high`) | the same agent files as the terminal; Command Center's thread at high (the lead picks it); a task that needs high or max: its own thread at that level, said in one line |

@@ -29,13 +29,13 @@ gets `QA for <ID>. Load the zoho-command-center skill (QA thread rules). Read ta
 - QA: the task chat's own checks, then a fresh reader where the tool has subagents (Claude Code: `Agent`); else a
   QA thread the lead opens with the QA line (qa-chat.md); the loop runs through the files (your tool's row "The QA
   loop").
-- Every stop goes on the board (`board.py set`) and into the task's notes.md ("## Stops" at the top).
-- Context comes from the tool's own meter, with a checkpoint at each page end from 50% and at 75% at once; on
-  "check <TASK-ID>" after a CHECKPOINT, Command Center gives the lead the resume message to paste into a new chat.
+- Every stop goes on the board (`board.py stop`) and into the task's notes.md ("## Stops" at the top).
+- Context comes from the tool's own meter: one heads-up line at 60%, a checkpoint at 80% (70% with fast growth), then
+  the same chat continues (context-watch.md); a tool with no meter checkpoints at every phase end.
 - Close-out: the task tab does it (close-out.md); the lead closes or archives the chat.
 - The task tab always shows the draft (comment, tags, Request Review values, any email) and waits for the lead's OK
   on it, whatever standing OK a project records; the lead posts it when the tool cannot drive a browser.
-- Every gate stays: the plan, the lead's go, the comment draft and its OK, backups, the review at done.
+- Every gate stays: the plan, the lead's go, the comment draft and its OK, backups, the fresh reader at done.
 
 ## Subagent mode (option: Antigravity and Codex)
 Off by default: subagent plans, gos and results all flow into Command Center's chat, which then re-reads them every
