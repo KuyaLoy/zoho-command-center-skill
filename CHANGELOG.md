@@ -205,12 +205,15 @@ An urgent fix released alone (item 28). A running task keeps its brief and plan.
 ### Fixed
 - A takeover moves an old-layout board itself, never as an option for the lead: command-center.md > Taking over,
   step 2 (no board.md, not Classic) runs `board.py migrate <project>` at once (it backs up handoff.md first and moves
-  the board verbatim), then the handoff skill's full summary rewrite when the board moved or the summary's Updated
-  date is older than handoff.md's newest dated entry; one line each in the brief. Option 2 (Migrate the old board)
+  the board verbatim), then, when the board moved or the summary's Updated date is older than handoff.md's newest
+  dated entry, Catch up from the board and the handoff skill's full summary rewrite (Catch up first, so no task's
+  Changes Made line is lost); one line each in the brief. Option 2 (Migrate the old board)
   and step 5's migrate are gone; step 1 (Existing Command Center project), Board hygiene, the Claude tool-map takeover
   row and README.md say the same. A House of Perfumes takeover had asked "Which option should I run first?" (Migrate
   board / Re-check tasks) on a project last worked before 3.0.0.
-- Tests: tests/test_fix_28.py; all four fail on 3.6.1. command-center.md stays under its 27,100-byte cap.
+- `board.py migrate` always writes its backup (tasks/_migration/handoff-before-3.0.0.md) before it changes handoff.md,
+  also in a project with no tasks/ folder (it skipped the backup there).
+- Tests: tests/test_fix_28.py; all fail on 3.6.1. command-center.md cap 27,100 to 27,115 (the Catch up order).
 
 ## [3.6.1] - 2026-12-14
 

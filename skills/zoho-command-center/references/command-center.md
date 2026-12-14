@@ -97,7 +97,7 @@ through the root handoff files. Classic (`Mode: Command Center (classic)`): the 
      NOT the Zoho status", the 27 Nov "move to a fresh chat at about 200K" or "at milestones", subagent mode as the
      default in Antigravity and Codex): name them in one line of the brief and replace them on the lead's word.
    - **Catch up from the board** (task tabs write their own rows and EOD lines): at each start, once the lead has given
-     his first command (never at a takeover or a first turn before it), fold what changed since the summary's Updated
+     his first command (before it only in Taking over, step 2), fold what changed since the summary's Updated
      line into the root files: a Changes Made line per task that reached IN REVIEW, DONE or BLOCKED, and the summary's
      Now, Waiting on and Next action (handoff skill). A row IN REVIEW with no change for 14 days, or one the lead calls
      closed: `board.py archive` (a follow-up still finds it in handoff-archive.md).
@@ -240,10 +240,10 @@ Claude app, Antigravity, Codex and T3 Code with no ceremony.
      its Zoho task when it starts). Of this file, only this section and step 1. Nothing else before the lead's command:
      no other site or file checks, no edits (step 2's writes aside), no subagents.
   2. Without asking: overwrite the holder line with this tool and chat; a project with no board.md (not Classic):
-     `board.py migrate <project>` (it backs up handoff.md first and moves the board verbatim); then the handoff
-     skill's full summary rewrite when the board moved or ai-handoff-summary.md's Updated date is older than
-     handoff.md's newest dated entry. Each gets one line in the brief. The board's "moved to <tool>" marks and the
-     handoff.md line "taken over from <tool>" wait for the lead's first command.
+     `board.py migrate <project>` (it backs up handoff.md first and moves the board verbatim); then, when the board
+     moved or ai-handoff-summary.md's Updated date is older than handoff.md's newest dated entry, Catch up from the
+     board (step 1) and the handoff skill's full summary rewrite. One line each in the brief. The board's "moved to
+     <tool>" marks and the handoff.md line "taken over from <tool>" wait for the lead's first command.
   3. Report the takeover brief (step 1: at most 10 lines; Project, Last jobs, Open now, Next). Open now, one line per
      open task, by its assigned developer against the lead's name (settings, `Lead:`):
      - The lead's: "<TASK-ID>: Last we did: <from report.md or notes.md>. New request: <from the board or notes.md,

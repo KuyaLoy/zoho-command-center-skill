@@ -209,11 +209,10 @@ def migrate(root, dry):
     summary = "OK moved %d open request lines and %d board rows to board.md" % (len(add), len(new_rows))
     if dry:
         return summary + " (dry run, nothing written)"
-    tasks = os.path.join(root, "tasks")
-    if os.path.isdir(tasks):
-        os.makedirs(os.path.join(tasks, "_migration"), exist_ok=True)
-        write(os.path.join(tasks, "_migration", "handoff-before-3.0.0.md"), handoff)
-        summary += "; backup tasks/_migration/handoff-before-3.0.0.md"
+    # 3.6.2: always back up first (a takeover runs this unasked), tasks/ or not.
+    os.makedirs(os.path.join(root, "tasks", "_migration"), exist_ok=True)
+    write(os.path.join(root, "tasks", "_migration", "handoff-before-3.0.0.md"), handoff)
+    summary += "; backup tasks/_migration/handoff-before-3.0.0.md"
     write(board_path, board)
     write(os.path.join(root, HANDOFF), new_handoff.rstrip("\n") + "\n")
     return summary
