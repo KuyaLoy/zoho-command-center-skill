@@ -217,8 +217,9 @@ python <clone>\codex\install.py --dry-run
 python <clone>\codex\install.py
 ```
 
-Then run `codex`, open `/hooks` and trust the three "zcc:" hooks and the two `zcc_context_watch.py` ones: Codex runs a hook only after you trust it, and asks
-again when it changes. `--uninstall` removes only what it installed. Start the main session in the project with
+Then run `codex`, open `/hooks` and trust the three "zcc:" hooks and the two `zcc_context_watch.py` ones: Codex runs a
+hook only after you trust it, and asks again when it changes. `--uninstall` removes only what it installed. Start the
+main session in the project with
 `$zoho-command-center`: for each task it gives you the start line, which you paste into a new session or thread
 (`$zoho-command-center ` in front); subagents only with the project rule `Task chats: subagents` (below). A
 sandboxed read-only QA only on your word (`codex exec -s read-only ... -o tasks/<TASK-ID>/qa/qa-<n>.md`). The Codex

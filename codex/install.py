@@ -109,7 +109,8 @@ def install(home, dry, py, claude_md=None):
 
     new_hooks = merged_hooks(hooks, py, home)
     state = "unchanged" if new_hooks == hooks else ("update" if hooks else "add")
-    print("%-9s %s (SessionStart, PreToolUse, Stop, PostToolUse, UserPromptSubmit groups marked \"zcc:\"; hooks run with: %s)"
+    print("%-9s %s (SessionStart, PreToolUse, Stop groups marked \"zcc:\", PostToolUse and UserPromptSubmit for the "
+          "context watch; hooks run with: %s)"
           % (state, os.path.normpath(hooks_path), py))
     if state != "unchanged":
         lib.save_json(hooks_path, new_hooks, dry)

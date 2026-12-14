@@ -85,7 +85,8 @@ def main(argv=None):
         try:  # a broken settings.json stops it before any file is copied
             lib.load_json(os.path.join(a.claude_home, "settings.json"))
         except ValueError as e:
-            print("STOPPED, nothing changed: %s (%s)" % (os.path.normpath(os.path.join(a.claude_home, "settings.json")), e))
+            path = os.path.normpath(os.path.join(a.claude_home, "settings.json"))
+            print("STOPPED, nothing changed: %s (%s)" % (path, e))
             return 2
         plan, conflicts = lib.plan_files([(s, os.path.join(a.claude_home, d)) for s, d in FILES.items()])
         if conflicts:

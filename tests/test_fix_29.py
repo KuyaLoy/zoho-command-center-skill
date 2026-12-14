@@ -123,7 +123,8 @@ class ContextHookTest(unittest.TestCase):
         c = Env()
         try:  # Codex may not show systemMessage: at 60% the chat is told to say the line itself
             c.write(codex_line(300000, 475000))
-            self.assertIn("Give the lead the one heads-up line", c.run(tool="codex")["hookSpecificOutput"]["additionalContext"])
+            told = c.run(tool="codex")["hookSpecificOutput"]["additionalContext"]
+            self.assertIn("Give the lead the one heads-up line", told)
         finally:
             c.close()
 
@@ -212,7 +213,8 @@ class SameChatResetTest(unittest.TestCase):
 
     def test_the_hook_is_named(self):
         self.assertIn("zcc_context_watch", flat(os.path.join(REF, "context-watch.md")))
-        self.assertIn("A hook (Claude, Codex) gives the 60% and 80% lines", flat(os.path.join(REPO, "skills", "zoho-command-center", "SKILL.md")))
+        skill = flat(os.path.join(REPO, "skills", "zoho-command-center", "SKILL.md"))
+        self.assertIn("A hook (Claude, Codex) gives the 60% and 80% lines", skill)
 
 
 if __name__ == "__main__":
