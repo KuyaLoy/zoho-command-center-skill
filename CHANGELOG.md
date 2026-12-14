@@ -209,12 +209,15 @@ task keeps its brief and plan.
   that we can do ourselves (no client, SEO team or CXM) is done inside the task, even when not badly needed. Seen at
   the plan: its own "Connected work" plan heading, so the go covers it; after the go, small and reversible: done and
   logged under "Connected fixes"; big, live-risky or a new decision: re-plan. QA readers keep their scope lock; the tab
-  may take a connected reader item into its fix pass. Worker agent files (Codex, Antigravity) plan it too.
+  may take a connected reader item into its fix pass. Worker agent files (Codex, Antigravity) plan it too, and the
+  PLAN READY report names Connected work, so the lead sees it before the go.
 - Context watch inside long steps (item 25, hard rule 10, context-watch.md): the context % is read also after each
   helper or subagent returns and about every 10 tool calls in one long step; at 80% the tab stops at the next safe
-  point, mid-step too.
+  point, mid-step too. The same trigger is in the Codex and shared tool maps and the Codex and Antigravity worker
+  agent files.
 - checks.py length warnings (finding 18): plan.md over its size's length (S 8, M 25, L 45 lines, from the brief's
-  "Size") or brief.md over 12 lines below the lead's quoted words; a warning, never a fail; in the selftest.
+  "Size", read outside the lead's quoted words) or brief.md over 12 lines below the lead's quoted words; a warning,
+  never a fail; in the selftest.
 
 ### Changed
 - Classic text lives only in classic.md (finding 19): SKILL.md and how-we-talk.md lost their inline "Classic:"
