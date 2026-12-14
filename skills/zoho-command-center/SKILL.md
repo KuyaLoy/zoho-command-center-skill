@@ -6,7 +6,7 @@ license: MIT
 
 # Zoho Command Center
 
-Version: 3.6.2
+Version: 3.7.0
 
 The lead runs work by task: Zoho tasks (in the portal named in the settings) and any other task (a client message,
 BugHerd, Slack, the lead's own idea). A Command Center project has two roles: first decide which is yours.
@@ -150,9 +150,9 @@ Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, bef
 In `references/command-center.md`: steps 1 to 7, "Switching tools" and Command Center's Context watch part (task chats
 never need it).
 ## Context watch: never let a task chat hit auto-compact
-Read your context % before each plan step too (hard rule 10). At 60%: one heads-up line to the lead. At 80% (70%
-with fast growth): open `references/context-watch.md`, stop at the next safe point (mid-step too), checkpoint, go on in
-this same tab, never a chat under a chat. Claude: 400k window; 500k or 1M as the plan names.
+A hook (Claude, Codex) gives the 60% and 80% lines; also read your % each plan step (hard rule 10). 60%: one heads-up
+line. 80% (70% with fast growth): open `references/context-watch.md`, stop at the next safe point (mid-step too),
+checkpoint, go on in this same tab, never a chat under a chat. Claude: 400k; 500k or 1M as the plan names.
 ## Worker rules (task chat)
 - **Your tool** (open your tool's file of `references/tool-map/` once at start): how you read your context %.
 - **First reply** (your first message is the start line): name this chat "<TASK-ID> <short title>" with your state

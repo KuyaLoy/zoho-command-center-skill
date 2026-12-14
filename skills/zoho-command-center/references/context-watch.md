@@ -30,6 +30,10 @@ your helpers first reach a safe point):
 - **80%** (the lead's limit): stop at the next safe point, write the checkpoint (below) and continue as "One task,
   one tab" says. Never work on past 85%.
 - **Fast growth** (10% or more in one turn, e.g. with subagents): from 70%, stop at the next safe point.
+**The hook** (`zcc_context_watch`; Claude: the plugin or `claude/install.py`; Codex: its installer; Antigravity has no
+meter, so none): after each tool call and each message of the lead it reads the % from the chat's transcript and shows
+the 60% line and the 80% stop itself, once each (70% after 10 points in one turn). Its 60% line is the heads-up; act on
+its 80% line at once. It fails open (no line, never a blocked turn), so the reads above stay.
 A safe point = no half-done edit, upload, import, migration or deploy; files saved; the site in a working state; and
 no subagent the tab started is still working (a fresh start knows nothing of them).
 
@@ -73,8 +77,9 @@ clearly long (many big outputs, a long build phase), and say it is approximate: 
 - **A bare `continue`** (Claude app): a tab whose first message after a clear is only `continue` (any case, with or
   without a full stop) reads its own title with `get_session` ("self"), takes the task ID from it (the title is "<state>
   | <TASK-ID> <short title>"; a continue tab "<TASK-ID> (2)") and opens `tasks/<ID>/checkpoint.md`, then goes on as the
-  continuing chat below. No task ID in the title, no checkpoint.md for it, or no `get_session` (other tools): ask in one
-  line, "Which task ID do I continue?", and wait.
+  continuing chat below. No task ID in the title in a Command Center project: you are Command Center, so Catch up
+  (command-center.md, Full at 80%). No checkpoint.md for the ID, or no `get_session` (other tools): ask in one line,
+  "Which task ID do I continue?", and wait.
 - **The continuing chat** (its first message is a continue line or a bare `continue`, after a clear or in a new tab):
   load the zoho-command-center skill (Worker rules), read checkpoint.md and only the skill and task-file sections it
   names (notes.md and report.md never whole), re-run only the last finished step's check (output to `logs/`) and report

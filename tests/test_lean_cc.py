@@ -236,7 +236,7 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
     def test_command_center_full_line_and_quiet_archiving(self):  # re-plan 3b
         cc = flat(os.path.join(REF, "command-center.md"))
         for words in ("**Full at 80%**", "no percentages and no heads-up",
-                      '"Command Center is full: files are current. Open a new chat and type: take over"',
+                      '"Continue as Command Center: read ai-handoff-summary.md and the board, then carry on."',
                       "**Archive finished tabs quietly**", "Never a tab that is working or waiting on the lead",
                       "archive the old Command Center chat named on the holder line", "do nothing and say nothing"):
             self.assertIn(words, cc)

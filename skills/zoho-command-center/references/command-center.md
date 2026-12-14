@@ -14,15 +14,16 @@ through the root handoff files. Classic (`Mode: Command Center (classic)`): the 
   in this chat: every decision and open request goes into the files at once. At start and after any clear, read
   `ai-handoff-summary.md` and the board through its filter (`python <this skill's folder>/scripts/board.py show
   <project> --open`) only; open other files only for what a check needs. The lead may clear this chat, or open a new one
-  with "take over", any time; you never clear yourself.
-  **Full at 80%**: no percentages and no heads-up. At 80% context (no meter: when the chat is clearly long), at a safe
-  point: bring the board and ai-handoff-summary.md up to date, write the holder line, then say one line (every tool but
-  the Claude app): "Command Center is full: files are current. Open a new chat and type: take over". Claude app (no
-  paste line): "Command Center is full: files are current." and the box's one button [Open new Command Center], which
-  starts a chat whose first message is "take over" and detaches it at once (tool map). The new chat takes over from the
-  files (Switching tools: it reads, briefs and waits for the lead's command). Changing model or tool (e.g. in T3) works
-  the same way: a new chat and "take over"; a model switch inside the same thread is not relied on, as another provider
-  may not get the history [unverified].
+  with "take over", any time; you clear yourself only on his click (Full at 80%).
+  **Full at 80%**: no percentages and no heads-up (the context hook, where installed, shows the lead its own lines). At
+  80% context (the hook's line or your meter; no meter: when the chat is clearly long), at a safe point: bring the board
+  and ai-handoff-summary.md up to date, write the holder line, then the tool map's 80% row for task tabs with this line
+  in place of the checkpoint one: "Continue as Command Center: read ai-handoff-summary.md and the board, then carry
+  on." Claude app: the line in its own code block, then one button [Clear and continue here]; on the lead's click,
+  `clear_session` ("self"); never in a turn that shows him something to read (a report gets its own turn first). After
+  the clear, that line or a bare `continue` (a chat with no task ID in its title) runs Catch up from the board (step 1)
+  in the same chat; no new chat. Changing model or tool (e.g. in T3) is the other way: a new chat and "take over"; a
+  model switch inside the same thread is not relied on, as another provider may not get the history [unverified].
 - **One or two turns per task:** intake and the task tab (step 2); the rest happens in the tab.
 - **No hallucination:** answer from files and checks made now, never from memory. Unknown means check first (the
   board, task files, the chat's session info, the live page), or say "not checked". Keep the lead's open requests in
@@ -231,7 +232,7 @@ Claude app, Antigravity, Codex and T3 Code with no ceremony.
   A project with no holder line yet: step 1 writes it.
 
 ### Taking over
-- **Taking over** (the lead's phrase, step 1; the "Command Center is full" handover; a first turn in an existing
+- **Taking over** (the lead's phrase, step 1; a first turn in an existing
   project; or the lead simply works with this chat in another tool): no questions, no handover from the old chat, no
   waiting on it. **Read only, then wait for the lead's command**:
   1. Read light and read only: takeover_brief.py's draft, ai-handoff-summary.md, board.md through `board.py show
@@ -279,4 +280,4 @@ Claude app, Antigravity, Codex and T3 Code with no ceremony.
 ## Context watch: Command Center's part
 Task tabs watch their own context and usage and warn the lead themselves (context-watch.md: a heads-up at 60%, stop
 and save at 80%, then continue in the same tab); you send them nothing. Your own chat: "Full at 80%" (the first bullets
-above): the files current, then the one line, and the next chat takes over. Classic: classic.md.
+above): the files current, the continue line, then this same chat clears on the lead's click. Classic: classic.md.

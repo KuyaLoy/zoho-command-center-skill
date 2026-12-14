@@ -7,6 +7,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 if hasattr(sys.stdout, "reconfigure"):  # Windows consoles print cp1252 when piped
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -376,6 +377,144 @@ def gate_answer(tool, payload):
     return {"decision": "continue", "reason": reason}
 
 
+# ---------------------------------------------------------------- the context watch (3.7.0)
+
+DEFAULT_WINDOW = 400000  # the skill's default auto-compact window (context-watch.md > The window)
+TAIL_BYTES = 8 * 1024 * 1024  # only the transcript's end is read
+
+
+def tail_lines(path):
+    with open(path, "rb") as f:
+        f.seek(0, os.SEEK_END)
+        size = f.tell()
+        f.seek(max(0, size - TAIL_BYTES))
+        data = f.read()
+    lines = data.decode("utf-8", errors="replace").splitlines()
+    return lines[1:] if size > TAIL_BYTES else lines
+
+
+def json_lines(path):
+    for line in tail_lines(path):
+        try:
+            d = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(d, dict):
+            yield d
+
+
+def claude_context(path):
+    """(context tokens, model) from the last main-chain answer, as Claude counts them; None after a compact."""
+    found = None
+    for d in json_lines(path):
+        if d.get("type") == "system" and d.get("subtype") == "compact_boundary":
+            found = None
+            continue
+        m = d.get("message")
+        if d.get("type") != "assistant" or d.get("isSidechain") or not isinstance(m, dict):
+            continue
+        u = m.get("usage") or {}
+        tokens = sum(u.get(k) or 0 for k in ("input_tokens", "cache_read_input_tokens",
+                                              "cache_creation_input_tokens"))
+        if tokens and m.get("model") != "<synthetic>":
+            found = (tokens, m.get("model"))
+    return found
+
+
+def claude_window(model):
+    """The auto-compact window the lead set for this model (settings.json modelSettings), else the default."""
+    home = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.join(os.path.expanduser("~"), ".claude")
+    try:
+        with open(os.path.join(home, "settings.json"), encoding="utf-8") as f:
+            per_model = (json.load(f).get("modelSettings") or {}).get(model) or {}
+        return int(per_model.get("autoCompactWindow") or DEFAULT_WINDOW)
+    except (OSError, ValueError, TypeError, AttributeError):
+        return DEFAULT_WINDOW
+
+
+def codex_context(path):
+    """(context tokens, window) from the rollout's last token_count event."""
+    found = None
+    for d in json_lines(path):
+        p = d.get("payload") if isinstance(d.get("payload"), dict) else {}
+        info = p.get("info") if p.get("type") == "token_count" else None
+        if isinstance(info, dict) and info.get("last_token_usage"):
+            found = (info["last_token_usage"].get("input_tokens") or 0,
+                     info.get("model_context_window") or DEFAULT_WINDOW)
+    return found
+
+
+def context_percent(tool, payload):
+    path = payload.get("transcript_path")
+    if not path or not os.path.isfile(path):
+        return None
+    if tool == "codex":
+        found = codex_context(path)
+        return int(100 * found[0] / found[1]) if found and found[0] else None
+    found = claude_context(path)
+    return int(100 * found[0] / claude_window(found[1])) if found else None
+
+
+def state_file(payload):
+    folder = os.environ.get("ZCC_STATE_DIR") or os.path.join(tempfile.gettempdir(), "zcc-context")
+    os.makedirs(folder, exist_ok=True)
+    name = re.sub(r"[^\w.-]", "_", str(payload.get("session_id") or "unknown"))
+    return os.path.join(folder, name + ".json")
+
+
+def context_message(pct, level, event):
+    if level == 60:
+        shown = "Context %d%% (zcc context watch): this chat stops and saves at 80%%." % pct
+        told = ("zcc context watch: this chat's context is %d%%. The lead already saw the 60%% heads-up line, so "
+                "do not repeat it; keep working." % pct)
+    else:
+        shown = "\u26a0 Context %d%% (zcc context watch): this chat stops at the next safe point and saves." % pct
+        told = ("zcc context watch: this chat's context is %d%%. Stop at the next safe point (no half-done edit, "
+                "upload or deploy; your subagents finished) and save before any new work: a task tab follows "
+                "context-watch.md (checkpoint, then One task, one tab); Command Center follows command-center.md, "
+                "Full at 80%%." % pct)
+    return {"systemMessage": shown, "hookSpecificOutput": {"hookEventName": event, "additionalContext": told}}
+
+
+def context_answer(tool, payload):
+    """60%: one line, once; 80% (70% after 10 points in one turn): stop and save, once; re-armed below 60%."""
+    if payload.get("agent_id"):
+        return None  # a subagent's tool call: the parent chat gets the line
+    pct = context_percent(tool, payload)
+    if pct is None:
+        return None
+    event = payload.get("hook_event_name") or "PostToolUse"
+    path = state_file(payload)
+    try:
+        with open(path, encoding="utf-8") as f:
+            state = json.load(f)
+    except (OSError, ValueError):
+        state = {}
+    level, turn = state.get("level") or 0, state.get("turn")
+    if pct < 60:
+        level = 0
+    target = 80 if pct >= 80 or (pct >= 70 and turn is not None and pct - turn >= 10) else 60 if pct >= 60 else 0
+    answer = context_message(pct, target, event) if target > level else None
+    level = max(level, target)
+    if event == "UserPromptSubmit" or turn is None:
+        turn = pct
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"level": level, "turn": turn}, f)
+    return answer
+
+
+def log_error(where):
+    """A failing hook says nothing in the chat; it leaves one line here instead."""
+    try:
+        folder = os.environ.get("ZCC_STATE_DIR") or os.path.join(tempfile.gettempdir(), "zcc-context")
+        os.makedirs(folder, exist_ok=True)
+        import traceback
+        with open(os.path.join(folder, "errors.log"), "a", encoding="utf-8") as f:
+            f.write("%s %s\n" % (where, traceback.format_exc().strip().splitlines()[-1]))
+    except OSError:
+        pass
+
+
 # ---------------------------------------------------------------- runner
 
 
@@ -383,6 +522,7 @@ ON_ERROR = {  # what Antigravity gets when a hook itself fails: never a silent d
     "secrets": {"decision": "ask", "reason": "zcc secrets guard error: the lead decides this write."},
     "gate": {"decision": "stop"},
     "session": {"injectSteps": []},
+    "context": None,
 }
 
 
@@ -398,6 +538,8 @@ def run(answer_fn, tool=None, kind="secrets"):
     try:
         answer = answer_fn(tool, read_payload())
     except Exception:  # never break or silently block the session on the hook's own error
+        if kind == "context":
+            log_error(tool)
         answer = ON_ERROR[kind] if tool == "antigravity" else ({} if kind == "gate" else None)
     emit(answer)
     try:

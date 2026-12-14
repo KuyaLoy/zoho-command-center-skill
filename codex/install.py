@@ -9,10 +9,11 @@ What it installs (each piece carries the marker "zcc-managed"):
                                    (copied from ~/.claude/CLAUDE.md at install, local only; the rest is kept)
     agents/zcc-task-worker.toml    the task worker subagent (name "zcc-task-worker")
     agents/zcc-reviewer.toml       the QA subagent, read-only by its rule (name "zcc-reviewer")
-    hooks/zcc/*.py and three groups in hooks.json
-        SessionStart (handoff brief), PreToolUse (no secrets in .md), Stop (the evidence gate)
+    hooks/zcc/*.py and five groups in hooks.json
+        SessionStart (handoff brief), PreToolUse (no secrets in .md), Stop (the evidence gate),
+        PostToolUse and UserPromptSubmit (the context watch: one line at 60%, stop and save at 80%; 3.7.0)
 
-Codex runs a new or changed hook only after you trust it once: run `codex`, open /hooks and trust the three "zcc:"
+Codex runs a new or changed hook only after you trust it once: run `codex`, open /hooks and trust the "zcc:"
 hooks. It never overwrites or deletes a file it did not install; hooks.json and AGENTS.md get a .bak first.
 """
 import argparse
@@ -31,9 +32,9 @@ FILES = {
     os.path.join(HERE, "agents", "zcc-task-worker.toml"): "agents/zcc-task-worker.toml",
     os.path.join(HERE, "agents", "zcc-reviewer.toml"): "agents/zcc-reviewer.toml",
 }
-FILES.update({os.path.join(lib.HOOKS, f): "hooks/zcc/" + f for f in lib.HOOK_FILES})
+FILES.update({os.path.join(lib.HOOKS, f): "hooks/zcc/" + f for f in lib.HOOK_FILES + ["zcc_context_watch.py"]})
 WRITE_TOOLS = "apply_patch|Bash|shell|Edit|Write"
-SCRIPTS = ("zcc_session_start.py", "zcc_secrets_guard.py", "zcc_evidence_gate.py")
+SCRIPTS = ("zcc_session_start.py", "zcc_secrets_guard.py", "zcc_evidence_gate.py", "zcc_context_watch.py")
 
 
 def hook_groups(py, codex_home):
@@ -48,6 +49,8 @@ def hook_groups(py, codex_home):
                          "hooks": [handler("zcc_session_start.py", "handoff brief", 10, additionalContextLimit=2000)]},
         "PreToolUse": {"matcher": WRITE_TOOLS, "hooks": [handler("zcc_secrets_guard.py", "no secrets in .md", 10)]},
         "Stop": {"hooks": [handler("zcc_evidence_gate.py", "evidence gate", 20)]},
+        "PostToolUse": {"hooks": [handler("zcc_context_watch.py", "context watch", 5)]},
+        "UserPromptSubmit": {"hooks": [handler("zcc_context_watch.py", "context watch", 5)]},
     }
 
 
@@ -105,14 +108,14 @@ def install(home, dry, py, claude_md=None):
 
     new_hooks = merged_hooks(hooks, py, home)
     state = "unchanged" if new_hooks == hooks else ("update" if hooks else "add")
-    print("%-9s %s (SessionStart, PreToolUse, Stop groups marked \"zcc:\"; hooks run with: %s)"
+    print("%-9s %s (SessionStart, PreToolUse, Stop, PostToolUse, UserPromptSubmit groups marked \"zcc:\"; hooks run with: %s)"
           % (state, os.path.normpath(hooks_path), py))
     if state != "unchanged":
         lib.save_json(hooks_path, new_hooks, dry)
     if dry:
         print("Dry run: nothing changed.")
     else:
-        print("Done. Next: run `codex`, open /hooks and trust the three \"zcc:\" hooks (Codex skips a hook until "
+        print("Done. Next: run `codex`, open /hooks and trust the five \"zcc:\" hooks (Codex skips a hook until "
               "you trust it, and again after it changes).")
     return 0
 

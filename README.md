@@ -49,8 +49,9 @@ terminal), Codex, Antigravity and T3 Code:
   a clear: the exact line for one new tab, "Continue task <ID>: read tasks/<ID>/checkpoint.md, then carry on."; the
   board row's Next cell holds the same line; never a chat under a chat). Heavy reading, research and QA run as the tab's
   own subagents, so it rarely gets there. Tools without a meter warn at every phase end (approximate). Command Center
-  gives one line when it is full ("Command Center is full: files are current. Open a new chat and type: take over"), and
-  the new chat takes over from the files, in any tool or model: it reads only the summary, the board, the holder line,
+  at 80% brings its files up to date and resets in its own chat on your click ([Clear and continue here]); a hook
+  gives every chat its 60% and 80% lines (Claude, Codex).
+  "take over" in a new chat moves it to any tool or model: it reads only the summary, the board, the holder line,
   each open task's notes and the Taking over section of its rules (no Zoho page reads; each task tab re-reads its task),
   gives a short brief (your tasks: what was done last; tasks now assigned to someone else: closed for us) with numbered
   options (re-check Zoho, files and site, web-block the board files), moves an old board to board.md itself (backup
@@ -121,6 +122,10 @@ Then set the context window once in Claude (the skill runs Claude chats at 400k 
 Without the plugin system, or for another AI tool: clone this repository once and link (or copy)
 `skills/zoho-command-center/` into the tool's skills folder (`~/.claude/skills/`, `~/.agents/skills/`, or the folder
 your tool documents). A clone updates with `git pull --ff-only`.
+
+The context watch hook (one line at 60%, stop and save at 80%) comes with the plugin. A linked or copied skill in
+Claude adds it once with `python <clone>/claude/install.py` (`--dry-run` first; it keeps your other hooks and backs up
+`settings.json`); the Codex installer below adds it there.
 
 ## Check it works in another AI tool
 
@@ -402,7 +407,7 @@ Then open a new chat.
    continue line to copy first (Claude app: then one [Clear and continue here] button for the same tab, no new-tab
    paste line; Claude Code: `/clear` in the same chat, then the line; tools without a clear: the line opens a new
    tab). Back in Command Center: "board" for where everything is, "EOD" for the day's summary, a new task for a new
-   tab; when it says it is full, open a new chat and type "take over".
+   tab; at 80% it saves and shows [Clear and continue here]: click it, then paste its line.
 
 ## Update
 

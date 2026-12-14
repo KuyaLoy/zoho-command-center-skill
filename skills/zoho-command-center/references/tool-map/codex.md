@@ -53,7 +53,7 @@ Three tables, read only yours: a task chat (or fresh reader) reads "Every chat" 
 | A chat's stop reaches Command Center | the board (`board.py show`) and the task's notes.md, when the lead asks ("board", "check <TASK-ID>"); Command Center is never woken | the board (`board.py show`) and the task's notes.md, when the lead asks ("board", "check <TASK-ID>"); Command Center is never woken |
 | A chat's state and effort | its notes.md (the stop lines) and the board | `read_thread`, the title prefix and its notes.md |
 | List the task tabs | the board (`codex resume` lists the lead's sessions) | the board; `list_threads` |
-| Replace Command Center when it is full (80%; never clear yourself) | at 80% Command Center brings the files up to date and says "Command Center is full: files are current. Open a new chat and type: take over"; the lead starts a new session (or `/new`) and types "take over" | at 80% Command Center brings the files up to date and says "Command Center is full: files are current. Open a new chat and type: take over"; the lead opens a new thread and types "take over" |
+| Command Center at 80% (same chat; command-center.md, Full at 80%) | files current, then "Continue as Command Center: read ai-handoff-summary.md and the board, then carry on." in its own code block; the lead types `/new` in the same terminal, then the line | the same line; the lead opens a new thread with it and archives the old one |
 | Open a chat beside Command Center (only when the lead asks) | the lead opens it | the lead opens it |
 | Wait for a chat to go idle | the lead says "check <TASK-ID>" when that session has stopped | `wait_threads` |
 | Record a stop | the stop script in the shell | the stop script in the shell |

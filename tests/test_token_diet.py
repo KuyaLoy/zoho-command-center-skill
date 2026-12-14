@@ -84,18 +84,19 @@ class ChatChoiceAndMoveTest(unittest.TestCase):
 
     def test_command_center_moves_never_clears_itself(self):
         cc = flat(os.path.join(REF, "command-center.md"))
-        # 3.0.0: stateless and short-lived; the lead may clear it any time, it never clears itself
+        # 3.0.0: stateless and short-lived; 3.7.0 (item 29): it clears itself only on the lead's click, at 80%
         self.assertIn("Stateless and short-lived", cc)
-        self.assertIn("you never clear yourself", cc)
+        self.assertIn("you clear yourself only on his click (Full at 80%)", cc)
         self.assertNotIn("Reset yourself only when it is safe", cc)
         tool_map = tool_map_text()
         self.assertFalse(any(l.startswith("| Reset Command Center") for l in tool_map.splitlines()))
         self.assertFalse(any(l.startswith("| Move Command Center") for l in tool_map.splitlines()))
-        cells = row(tool_map, "Replace Command Center when it is full")  # 3.0.0 re-plan 3b
+        cells = row(tool_map, "Command Center at 80% (same chat")  # 3.7.0: replaced "Replace Command Center"
         self.assertEqual(len(cells), 6)
-        self.assertIn('never `clear_session` "self"', cells[1])
+        self.assertIn('[Clear and continue here]; on the lead\'s click `clear_session` ("self")', cells[1])
+        self.assertIn("`/clear` in the same chat", cells[5])
         for cell in cells[1:]:
-            self.assertIn("take over", cell)
+            self.assertTrue("Continue as Command Center" in cell or "the same line" in cell, cell)
 
     def test_effort_by_need(self):  # 2.13.0 replaced "high by default" (test_effort_lean.py has the rest)
         self.assertIn("| M | everything else: the usual task | medium", load(os.path.join(SKILL_DIR, "SKILL.md")))

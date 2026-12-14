@@ -47,10 +47,6 @@ class TakeoverMigratesTest(unittest.TestCase):
         self.assertIn("backup tasks/_migration/handoff-before-3.0.0.md", run("migrate", d))
         self.assertEqual(load(os.path.join(d, "tasks", "_migration", "handoff-before-3.0.0.md")), HANDOFF)
 
-    def test_version(self):
-        self.assertIn("Version: 3.6.2", load(os.path.join(REPO, "skills", "zoho-command-center", "SKILL.md")))
-        self.assertIn('"version": "3.6.2"', load(os.path.join(REPO, ".claude-plugin", "plugin.json")))
-
 
 if __name__ == "__main__":
     unittest.main()
