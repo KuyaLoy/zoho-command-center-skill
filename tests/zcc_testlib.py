@@ -51,7 +51,7 @@ def frontmatter(path):
 
 
 # 3.4.0 (item 18, slim the skill): one cap for SKILL.md, its size after the slim plus about 1% headroom.
-SKILL_MAX_BYTES = 20050
+SKILL_MAX_BYTES = 20160  # 3.6.1: hard rule 4 names the project rules (item 27), +102 bytes
 SKILL_MAX_LINES = 210
 # command-center.md after the slim (29,513 bytes before it), plus about 1% headroom.
 CC_MAX_BYTES = 27100  # 3.5.0: + step headings, so a takeover or a step reads only its part

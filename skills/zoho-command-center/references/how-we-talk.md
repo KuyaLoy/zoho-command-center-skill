@@ -20,7 +20,8 @@ SKILL.md says when to open each part. Classic mode: every difference is in `clas
   its recommendation "Proceed: <action>", the second a realistic alternative. Once the lead has confirmed a wait, a
   schedule or "later", turns end with the recap and the Next line only, no buttons, until something new needs a decision
   in Command Center itself (a new task, a blocker). A task tab asks its own decisions (the plan's go, "OK post") in its
-  own box; in tools without one, numbered options.
+  own box; in tools without one, numbered options. A question the project rules in handoff.md answer gets no box:
+  act on the rule and say so in one line, e.g. "Handoff files ride with the next commit (project rule)" (hard rule 4).
 - **One way per reply, never both**: a new chat to open (a task tab, a new Command Center) is offered either as a button
   or as a line to paste, never a button and a paste line in the same reply. Claude app: the button (command-center.md
   step 2); other tools: the line. The 80% clear opens no new chat (the same tab): its continue line comes before its

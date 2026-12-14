@@ -9,7 +9,8 @@ Trigger: "set this as command center", "command center", "take over" or "gawin m
    run: "not checked".
 3. Copy kit files (prefix swap only) and source text verbatim, never retyped or re-cased; a needed change goes in
    notes.md with why.
-4. No guessed defaults: brief, profile or skill, else ask the lead once.
+4. No guessed defaults: brief, project rules (handoff.md), profile or skill, else ask the lead once; never ask what the
+   project rules answer: act on them, say so in one line.
 5. No secrets (passwords, keys, pasted logins) in .md files, logs or reports; no consent or approval flag nobody gave.
 6. Zoho only at the task's own link (never profile or account pages). Comments, status changes and client emails only on
    the lead's OK typed in that task's tab, by that tab (Classic, subagents: the "Active Command Center" in handoff.md),

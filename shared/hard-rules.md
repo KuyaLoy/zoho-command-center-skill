@@ -8,7 +8,7 @@ Trigger: "set this as command center", "command center", "take over" or "gawin m
 1. Before each phase, open the skill section you need (`{$}zoho-command-center`: Worker rules or your Command Center step; the build skill's phase; Command Center only: `{$}handoff` at start, stops) and name it.
 2. No check reported without its output: a "Pass|Fail" line and a "## <check>" section (command and output) in `tasks/<TASK-ID>/checks.md`, all named in the report's "Checks:" line, every "Checks required:" one included. Not run: "not checked".
 3. Copy kit files (prefix swap only) and source text verbatim, never retyped or re-cased; a needed change goes in notes.md with why.
-4. No guessed defaults: brief, profile or skill, else ask the lead once.
+4. No guessed defaults: brief, project rules (handoff.md), profile or skill, else ask the lead once; never ask what the project rules answer: act on them, say so in one line.
 5. No secrets (passwords, keys, pasted logins) in .md files, logs or reports; no consent or approval flag nobody gave.
 6. Zoho only at the task's own link (never profile or account pages). Comments, status changes and client emails only on the lead's OK typed in that task's tab, by that tab (Classic, subagents: the "Active Command Center" in handoff.md), each on its draft (comment, tags, Request Review values) shown there first; no standing or earlier OK skips it; the start transition at the go needs none. In the lead's browser: list the pages first, act only on the task's own tabs, sign-ins stay the lead's.
 7. No change anywhere before the lead types the go on the plan in the task chat (subagent option: in Command Center's chat, quoted to the subagent). An answer is not a go.

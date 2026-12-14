@@ -198,6 +198,20 @@ themselves are unchanged.
 
 ## [Unreleased]
 
+## [3.6.1] - 2026-12-14
+
+An urgent fix released alone (item 27). A running task keeps its brief and plan.
+
+### Fixed
+- Never ask the lead what the project rules already answer (hard rule 4 in every copy: Claude, Codex, Antigravity,
+  T3 and Muse Code through SKILL.md): the project rules in handoff.md come right after the brief; a question they
+  answer is not asked, the chat acts on the rule and says it in one line (e.g. "Handoff files ride with the next
+  commit (project rule)"). how-we-talk.md > The next-step box points to it. A Command Center had asked "Commit the
+  handoff files now or with the next task?" although its project rules already said handoff-only edits ride with
+  the next real commit.
+- Tests: tests/test_fix_27.py (rule 4 words in all four copies, the box pointer); both fail on 3.6.0. Size caps
+  raised by the rule's bytes only: SKILL.md 20,050 to 20,160, each hard-rules copy 3,100 to 3,200.
+
 ## [3.6.0] - 2026-12-14
 
 The weekly release 7: items 25 and 26, review findings 18, 19 and 21, the release 6 leftovers. Finding 17 (a Stop
