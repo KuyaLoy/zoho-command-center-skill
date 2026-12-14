@@ -462,11 +462,14 @@ def state_file(payload):
     return os.path.join(folder, name + ".json")
 
 
-def context_message(pct, level, event):
+def context_message(pct, level, event, tool="claude"):
     if level == 60:
         shown = "Context %d%% (zcc context watch): this chat stops and saves at 80%%." % pct
         told = ("zcc context watch: this chat's context is %d%%. The lead already saw the 60%% heads-up line, so "
                 "do not repeat it; keep working." % pct)
+        if tool == "codex":  # Codex may not show systemMessage to the lead [unverified]: the chat says it
+            told = ("zcc context watch: this chat's context is %d%%. Give the lead the one heads-up line, \"Context "
+                    "%d%%: I stop and save at 80%%.\", then keep working." % (pct, pct))
     else:
         shown = "\u26a0 Context %d%% (zcc context watch): this chat stops at the next safe point and saves." % pct
         told = ("zcc context watch: this chat's context is %d%%. Stop at the next safe point (no half-done edit, "
@@ -494,7 +497,7 @@ def context_answer(tool, payload):
     if pct < 60:
         level = 0
     target = 80 if pct >= 80 or (pct >= 70 and turn is not None and pct - turn >= 10) else 60 if pct >= 60 else 0
-    answer = context_message(pct, target, event) if target > level else None
+    answer = context_message(pct, target, event, tool) if target > level else None
     level = max(level, target)
     if event == "UserPromptSubmit" or turn is None:
         turn = pct

@@ -209,14 +209,15 @@ Codex also opens a skill by itself only when it judges it relevant. The `codex/`
 - `agents/zcc-task-worker.toml` and `agents/zcc-reviewer.toml`: the `zcc-task-worker` subagent that does each task
   (subagent option) and the `zcc-reviewer` fresh reader a task session starts at the end (read-only by its rule: a
   subagent keeps the parent's sandbox).
-- The same three hooks, in `~/.codex/hooks.json`.
+- The same three hooks, in `~/.codex/hooks.json`, plus the context watch (`zcc_context_watch.py`, after each tool
+  call and each message: one line at 60%, stop and save at 80%).
 
 ```powershell
 python <clone>\codex\install.py --dry-run
 python <clone>\codex\install.py
 ```
 
-Then run `codex`, open `/hooks` and trust the three "zcc:" hooks: Codex runs a hook only after you trust it, and asks
+Then run `codex`, open `/hooks` and trust the three "zcc:" hooks and the two `zcc_context_watch.py` ones: Codex runs a hook only after you trust it, and asks
 again when it changes. `--uninstall` removes only what it installed. Start the main session in the project with
 `$zoho-command-center`: for each task it gives you the start line, which you paste into a new session or thread
 (`$zoho-command-center ` in front); subagents only with the project rule `Task chats: subagents` (below). A

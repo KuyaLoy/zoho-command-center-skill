@@ -75,7 +75,8 @@ setup, hooks and rules below are the same for both.
   block (copied from CLAUDE.md at install) to `~/.codex/AGENTS.md`
   (all AGENTS.md files together are read up to 32 KiB), the `zcc-task-worker` and `zcc-reviewer` agents
   (`~/.codex/agents/`), and three hooks in `~/.codex/hooks.json`: the handoff brief at session start, a write that
-  puts a secret into a .md file denied, and the evidence gate at Stop. Codex runs a hook only after the lead trusts it
+  puts a secret into a .md file denied, the evidence gate at Stop, and the context watch (`zcc_context_watch.py`: 60% line, 80% stop, after each tool
+  call and message). Codex runs a hook only after the lead trusts it
   once in `/hooks` (again after it changes).
 - **Force the skill** with `$zoho-command-center` (and `$convert-to-wordpress`, `$figma-to-wordpress`, `$handoff`):
   Codex opens a skill by itself only when it judges it relevant. Skills are read from `~/.agents/skills`.

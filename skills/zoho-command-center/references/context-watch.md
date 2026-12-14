@@ -32,8 +32,8 @@ your helpers first reach a safe point):
 - **Fast growth** (10% or more in one turn, e.g. with subagents): from 70%, stop at the next safe point.
 **The hook** (`zcc_context_watch`; Claude: the plugin or `claude/install.py`; Codex: its installer; Antigravity has no
 meter, so none): after each tool call and each message of the lead it reads the % from the chat's transcript and shows
-the 60% line and the 80% stop itself, once each (70% after 10 points in one turn). Its 60% line is the heads-up; act on
-its 80% line at once. It fails open (no line, never a blocked turn), so the reads above stay.
+the 60% line and the 80% stop itself, once each (70% after 10 points in one turn). Its 60% line is the heads-up (Codex: the
+chat also says it); act on its 80% line at once. It fails open (no line, never a blocked turn), so the reads above stay.
 A safe point = no half-done edit, upload, import, migration or deploy; files saved; the site in a working state; and
 no subagent the tab started is still working (a fresh start knows nothing of them).
 

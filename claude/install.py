@@ -82,6 +82,11 @@ def main(argv=None):
         lib.remove_files([os.path.join(a.claude_home, d) for d in FILES.values()], a.dry_run)
         code = apply(a.claude_home, a.dry_run, None)
     else:
+        try:  # a broken settings.json stops it before any file is copied
+            lib.load_json(os.path.join(a.claude_home, "settings.json"))
+        except ValueError as e:
+            print("STOPPED, nothing changed: %s (%s)" % (os.path.normpath(os.path.join(a.claude_home, "settings.json")), e))
+            return 2
         plan, conflicts = lib.plan_files([(s, os.path.join(a.claude_home, d)) for s, d in FILES.items()])
         if conflicts:
             return lib.stopped(conflicts)

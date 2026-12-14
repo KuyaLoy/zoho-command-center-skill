@@ -40,8 +40,9 @@ SCRIPTS = ("zcc_session_start.py", "zcc_secrets_guard.py", "zcc_evidence_gate.py
 def hook_groups(py, codex_home):
     def handler(script, status, timeout, **extra):
         path = os.path.join(codex_home, "hooks", "zcc", script)
-        h = {"type": "command", "command": '%s "%s" --tool codex' % (py, path), "timeout": timeout,
-             "statusMessage": "zcc: " + status}
+        h = {"type": "command", "command": '%s "%s" --tool codex' % (py, path), "timeout": timeout}
+        if status:  # the context watch runs after every tool call: no status text to flash
+            h["statusMessage"] = "zcc: " + status
         h.update(extra)
         return h
     return {
@@ -49,8 +50,8 @@ def hook_groups(py, codex_home):
                          "hooks": [handler("zcc_session_start.py", "handoff brief", 10, additionalContextLimit=2000)]},
         "PreToolUse": {"matcher": WRITE_TOOLS, "hooks": [handler("zcc_secrets_guard.py", "no secrets in .md", 10)]},
         "Stop": {"hooks": [handler("zcc_evidence_gate.py", "evidence gate", 20)]},
-        "PostToolUse": {"hooks": [handler("zcc_context_watch.py", "context watch", 5)]},
-        "UserPromptSubmit": {"hooks": [handler("zcc_context_watch.py", "context watch", 5)]},
+        "PostToolUse": {"hooks": [handler("zcc_context_watch.py", None, 5)]},
+        "UserPromptSubmit": {"hooks": [handler("zcc_context_watch.py", None, 5)]},
     }
 
 
@@ -115,7 +116,8 @@ def install(home, dry, py, claude_md=None):
     if dry:
         print("Dry run: nothing changed.")
     else:
-        print("Done. Next: run `codex`, open /hooks and trust the five \"zcc:\" hooks (Codex skips a hook until "
+        print("Done. Next: run `codex`, open /hooks and trust the \"zcc:\" hooks and the two "
+              "zcc_context_watch.py ones (Codex skips a hook until "
               "you trust it, and again after it changes).")
     return 0
 

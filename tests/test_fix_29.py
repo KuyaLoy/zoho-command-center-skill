@@ -120,6 +120,24 @@ class ContextHookTest(unittest.TestCase):
         self.e.write(codex_line(100000, 475000), codex_line(390000, 475000))
         a = self.e.run(tool="codex")
         self.assertIn("82%", a["systemMessage"])
+        c = Env()
+        try:  # Codex may not show systemMessage: at 60% the chat is told to say the line itself
+            c.write(codex_line(300000, 475000))
+            self.assertIn("Give the lead the one heads-up line", c.run(tool="codex")["hookSpecificOutput"]["additionalContext"])
+        finally:
+            c.close()
+
+    def test_claude_installer_stops_on_broken_settings_before_copying(self):
+        home = tempfile.mkdtemp()
+        try:
+            with open(os.path.join(home, "settings.json"), "w", encoding="utf-8") as f:
+                f.write("{broken")
+            mod = load_module("claude_install2", os.path.join("claude", "install.py"))
+            code, out = run_main(mod, ["--claude-home", home, "--python", "python"])
+            self.assertEqual(code, 2)
+            self.assertFalse(os.path.exists(os.path.join(home, "hooks")))
+        finally:
+            shutil.rmtree(home, ignore_errors=True)
 
     def test_fails_open(self):
         self.e.write("not json", "{}")
