@@ -126,7 +126,7 @@ def length_warnings(task_dir):
     blines = [ln for ln in btext.splitlines() if ln.strip() and not ln.lstrip().startswith(">")]
     if len(blines) > BRIEF_LINES:
         warnings.append("length: brief.md has %d lines, over about %d: keep detail in notes.md" % (len(blines), BRIEF_LINES))
-    m = SIZE.search(btext)
+    m = SIZE.search("\n".join(blines))  # never from the lead's quoted words
     if m and os.path.isfile(plan):
         n = len([ln for ln in read(plan).splitlines() if ln.strip()])
         if n > PLAN_LINES[m.group(1)]:

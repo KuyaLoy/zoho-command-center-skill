@@ -56,6 +56,17 @@ class LongStepContextTest(unittest.TestCase):
         self.assertIn("stop at the next safe point (mid-step too)", flat(os.path.join(SKILL, "SKILL.md")))
 
 
+class QaPass1Test(unittest.TestCase):
+    def test_long_step_trigger_in_tool_maps_and_workers(self):
+        for rel in ("skills/zoho-command-center/references/tool-map/codex.md",
+                    "skills/zoho-command-center/references/tool-map/shared.md",
+                    "codex/agents/zcc-task-worker.toml", "antigravity/agents/task-worker.md"):
+            self.assertIn("after each helper and every ~10 tool calls in a long step", flat(os.path.join(REPO, rel)), rel)
+
+    def test_plan_ready_names_connected_work(self):
+        self.assertIn("rollback; Recommended additions, Connected work, blockers)", flat(os.path.join(SKILL, "SKILL.md")))
+
+
 class LengthWarningTest(unittest.TestCase):
     def run_checks(self, size, plan_lines):
         with tempfile.TemporaryDirectory() as tmp:
@@ -73,6 +84,17 @@ class LengthWarningTest(unittest.TestCase):
         self.assertNotIn("WARN length", self.run_checks("M", 25))
         self.assertNotIn("WARN length", self.run_checks("L", 45))
         self.assertIn("over 8 for size S", self.run_checks("S", 9))
+
+    def test_size_never_from_the_quoted_words(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with open(os.path.join(tmp, "checks.md"), "w", encoding="utf-8") as f:
+                f.write("not checked | live form | needs the lead\n")
+            with open(os.path.join(tmp, "brief.md"), "w", encoding="utf-8") as f:
+                f.write("> the lead: Size S is fine\nTask: X-1. Size: L, effort high.\n")
+            with open(os.path.join(tmp, "plan.md"), "w", encoding="utf-8") as f:
+                f.write("".join("line %d\n" % i for i in range(20)))
+            out = subprocess.run([sys.executable, CHECKS, tmp], capture_output=True, text=True, encoding="utf-8").stdout
+        self.assertNotIn("WARN length: plan.md", out)
 
     def test_warning_does_not_fail(self):
         self.assertIn("checks.py: OK", self.run_checks("M", 40))

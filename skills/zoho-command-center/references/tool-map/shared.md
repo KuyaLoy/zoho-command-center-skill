@@ -30,8 +30,9 @@ gets `QA for <ID>. Load the zoho-command-center skill (QA thread rules). Read ta
   QA thread the lead opens with the QA line (qa-chat.md); the loop runs through the files (your tool's row "The QA
   loop").
 - Every stop goes on the board (`board.py stop`) and into the task's notes.md ("## Stops" at the top).
-- Context comes from the tool's own meter: one heads-up line at 60%, a checkpoint at 80% (70% with fast growth), then
-  the same chat continues (context-watch.md); a tool with no meter checkpoints at every phase end.
+- Context comes from the tool's own meter: one heads-up line at 60%, a checkpoint at 80% (70% with fast growth; read
+  it also after each helper and every ~10 tool calls in a long step), then the same chat continues (context-watch.md);
+  a tool with no meter checkpoints at every phase end.
 - Close-out: the task tab does it (close-out.md); the lead closes or archives the chat.
 - The task tab always shows the draft (comment, tags, Request Review values, any email) and waits for the lead's OK
   on it, whatever standing OK a project records; the lead posts it when the tool cannot drive a browser.

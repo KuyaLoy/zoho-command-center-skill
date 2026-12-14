@@ -166,8 +166,8 @@ this same tab, never a chat under a chat. Claude: 400k window; 500k or 1M as the
   rollback, the checks (the brief's pass/fail lines plus one per plan item), defaults chosen, "Design skill:" for
   design work (helper-skills.md), Recommended additions, Connected work, real blockers only; L adds dry run and risks.
   Default to the source doc verbatim. Report PLAN READY in this chat, in every tool: at most 8 lines (what, where,
-  backup, check, rollback; Recommended additions, blockers), the numbered options and plan.md's path (the record); ask
-  for the go here; end your turn (S read-only work: Task size and effort).
+  backup, check, rollback; Recommended additions, Connected work, blockers), the numbered options and plan.md's path
+  (the record); ask for the go here; end your turn (S read-only work: Task size and effort).
 - Phase 2, work (at the brief's effort, follow-ups too): every change, local or live, only after the go (hard rule 7;
   relayed: only in the subagent option). Quote the go verbatim in notes.md at once. Then, before your first step: a
   Zoho task's start transition (`references/how-we-talk.md` > The start transition), and a chat that planned at max
