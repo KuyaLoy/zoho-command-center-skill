@@ -203,8 +203,8 @@ themselves are unchanged.
 An urgent fix released alone (item 27). A running task keeps its brief and plan.
 
 ### Fixed
-- Never ask the lead what the project rules already answer (hard rule 4 in every copy: Claude, Codex, Antigravity,
-  T3 and Muse Code through SKILL.md): the project rules in handoff.md come right after the brief; a question they
+- Never ask the lead what the project rules already answer (hard rule 4 in every copy: SKILL.md, the Codex block,
+  the Antigravity rules and the GEMINI.md block built from them, so Claude, Codex, Antigravity, T3 and Muse Code): the project rules in handoff.md come right after the brief; a question they
   answer is not asked, the chat acts on the rule and says it in one line (e.g. "Handoff files ride with the next
   commit (project rule)"). how-we-talk.md > The next-step box points to it. A Command Center had asked "Commit the
   handoff files now or with the next task?" although its project rules already said handoff-only edits ride with
