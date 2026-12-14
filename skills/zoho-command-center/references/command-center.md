@@ -43,8 +43,8 @@ through the root handoff files. Classic (`Mode: Command Center (classic)`): the 
     returns at most 10 lines (tool map: Read-only helper); you keep only the answer.
   - A brief is written from the lead's words plus the few files they name; deep research belongs in the task tab.
   - **Board hygiene:** at each takeover (after the lead's first command, with Catch up from the board; the takeover
-    itself stays read only) and at each milestone, `board.py archive <project> --done` moves DONE, DROPPED and
-    ANSWERED open requests and DONE task rows to handoff-archive.md, so board.md keeps only what is open.
+    itself writes only Taking over, step 2) and at each milestone, `board.py archive <project> --done` moves DONE,
+    DROPPED and ANSWERED open requests and DONE task rows to handoff-archive.md, so board.md keeps only what is open.
 - **Zoho in the browser, text first** (step 2, and the task tab's close-out). Read Zoho as text (the page text or an
   element search), not screenshots; batch browser steps; take a screenshot only to confirm something visual (a rendered
   @mention, a dialog's filled fields before Complete, the status read-back when the text can't show it); never a
@@ -86,10 +86,9 @@ through the root handoff files. Classic (`Mode: Command Center (classic)`): the 
      checked for 403. In a git repo, keep `tasks/`, `eod/`, board.md and the handoff files out of commits
      (`.git/info/exclude`) unless the lead says otherwise.
    - Existing Command Center project: take over (Switching tools > Taking over: its step 1 names the reads); the holder
-     line is a record, not a lock. An old layout (the board still in handoff.md; not Classic): migrating is an option in
-     the brief; `board.py migrate <project>`, only once the lead picks it (option 2, or the housekeeping after his first
-     command: Taking over, step 5), moves `## Open requests` and `## Task chats`
-     to board.md verbatim, adds the Next and Updated columns (and any missing board column, format below), backs up
+     line is a record, not a lock. An old layout (the board still in handoff.md; not Classic): the takeover moves it
+     at once (Taking over, step 2): `board.py migrate <project>` moves `## Open requests` and `## Task chats` to
+     board.md verbatim, adds the Next and Updated columns (and any missing board column, format below), backs up
      handoff.md in `tasks/_migration/` and leaves a pointer; nothing is lost. Classic (`Mode: Command Center
      (classic)`): the board stays in handoff.md (classic.md). Give the lead the takeover brief (above; after a move from
      your own earlier chat: one line "Moved from <old chat>; nothing changed" unless the lead asks). Never restart a
@@ -239,10 +238,12 @@ Claude app, Antigravity, Codex and T3 Code with no ceremony.
      <project> --open` (an old layout: the board in handoff.md) and the holder line; for each open task, its report.md
      or notes.md "## Stops" for the last thing done. No Zoho page reads (option 1 re-checks them; the task tab re-reads
      its Zoho task when it starts). Of this file, only this section and step 1. Nothing else before the lead's command:
-     no other site or file checks, no edits, no subagents.
-  2. Overwrite the holder line with this tool and chat, without asking: the takeover itself and the only write. The
-     board's "moved to <tool>" marks and the handoff.md line "taken over from <tool>" wait for the lead's first
-     command.
+     no other site or file checks, no edits (step 2's writes aside), no subagents.
+  2. Without asking: overwrite the holder line with this tool and chat; a project with no board.md (not Classic):
+     `board.py migrate <project>` (it backs up handoff.md first and moves the board verbatim); then the handoff
+     skill's full summary rewrite when the board moved or ai-handoff-summary.md's Updated date is older than
+     handoff.md's newest dated entry. Each gets one line in the brief. The board's "moved to <tool>" marks and the
+     handoff.md line "taken over from <tool>" wait for the lead's first command.
   3. Report the takeover brief (step 1: at most 10 lines; Project, Last jobs, Open now, Next). Open now, one line per
      open task, by its assigned developer against the lead's name (settings, `Lead:`):
      - The lead's: "<TASK-ID>: Last we did: <from report.md or notes.md>. New request: <from the board or notes.md,
@@ -253,8 +254,7 @@ Claude app, Antigravity, Codex and T3 Code with no ceremony.
        "from the files, not re-checked".
      Below it, the numbered options that apply, each done only when the lead picks it:
      1. Re-check the open tasks' Zoho pages, files and site (checkpoint.md, the live or local page; read only).
-     2. Migrate the old board to board.md (`board.py migrate`, its backup included; step 1).
-     3. Block board.md and handoff-archive.md from the web, when the folder is a web root and they are served
+     2. Block board.md and handoff-archive.md from the web, when the folder is a web root and they are served
         (backup first, each checked for 403; step 1).
      Right after the brief, without asking: archive the old Command Center chat named on the holder line, once it is
      idle (tool map: Archive or revive). Housekeeping, not task work. Its reason quotes the lead's own takeover words
@@ -264,7 +264,7 @@ Claude app, Antigravity, Codex and T3 Code with no ceremony.
      link so the lead archives it by hand. No retry. Whether auto mode needs the click is the app's call.
   4. Wait for the lead's command: an option's number, a task or a question. Do nothing else until then.
   5. After the lead's first command, with Board hygiene (housekeeping, backup first): a handoff.md over 30 KB is
-     archived once (handoff skill), and a project with no board.md gets `board.py migrate` (option 2).
+     archived once (handoff skill).
 - **Continuation chats across tools:** a task tab cannot move tools. For each open task the lead moves, give him the
   continue line (context-watch.md) for a new tab in this tool (it names itself "<TASK-ID> (2)"; any later
   continuation stays in that tab, never a "(3)"). The lead's go quoted in notes.md still covers the approved plan; a task

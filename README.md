@@ -53,7 +53,8 @@ terminal), Codex, Antigravity and T3 Code:
   the new chat takes over from the files, in any tool or model: it reads only the summary, the board, the holder line,
   each open task's notes and the Taking over section of its rules (no Zoho page reads; each task tab re-reads its task),
   gives a short brief (your tasks: what was done last; tasks now assigned to someone else: closed for us) with numbered
-  options (re-check Zoho, files and site, migrate an old board, web-block the board files), archives the old Command Center once by itself (refused: one
+  options (re-check Zoho, files and site, web-block the board files), moves an old board to board.md itself (backup
+  first), archives the old Command Center once by itself (refused: one
   [Archive old Command Center] button in the Claude app, else one line with its link) and waits for your command. "take
   over and archive old" also works. In the Claude app, the new Command Center opens from one button too, never a button
   and a paste line together. At most 2 tabs work at once; a heads-up at 80% of the 5-hour usage limit, a stop and save
