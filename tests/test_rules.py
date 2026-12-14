@@ -90,7 +90,7 @@ class SubagentModeTest(unittest.TestCase):
         self.assertIn("**One way to open the tab, never two**", cc)
         self.assertIn("Antigravity and Codex: subagent mode", load(os.path.join(REF, "classic.md")))
         skill = " ".join(load(os.path.join(REPO, "skills", "zoho-command-center", "SKILL.md")).split())
-        self.assertIn("**Subagent option** (Antigravity and Codex", skill)
+        self.assertIn("**Subagent option** (project rule `Task chats: subagents`", skill)
 
 
 class MovedRulesTest(unittest.TestCase):

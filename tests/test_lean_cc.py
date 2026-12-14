@@ -185,8 +185,7 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
 
     def test_worker_rules_route_stops_to_the_board_only(self):
         skill = flat(os.path.join(SKILL_DIR, "SKILL.md"))
-        self.assertIn("**Stops go to the board** (Classic: every stop to Command Center, classic.md), never to "
-                      "Command Center", skill)
+        self.assertIn("**Stops go to the board**, never to Command Center", skill)  # 3.6.0: Classic text in classic.md
         self.assertIn("**Everything about a task happens in its task tab**", skill)
         self.assertNotIn("**Talk to Command Center directly at each milestone**", skill)
         self.assertNotIn("EFFORT: <TASK-ID>", skill)

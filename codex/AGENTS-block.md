@@ -18,11 +18,13 @@ Trigger: "set this as command center", "command center", "take over" or "gawin m
    sign-ins stay the lead's.
 7. No change anywhere before the lead types the go on the plan in the task chat (subagent option: in Command Center's
    chat, quoted to the subagent). An answer is not a go.
-8. Only the task; the rest you saw while doing it under "Findings (not touched)" (never search for it). A hacked site or
-   malware: tell the lead, fix it in the plan, backup first.
+8. Only the task, plus connected work we can do ourselves (no client, SEO team or CXM): in the plan, or after the go
+   when small and reversible ("Connected fixes"), else re-plan; the rest you saw under "Findings (not touched)" (never
+   search for it). A hacked site or malware: tell the lead, fix it in the plan, backup first.
 9. Your state at the front of your title where the tool has one, else on your message's first line (▶ RUNNING, ⏸ WAITING
    on <who>, ✋ BLOCKED, ✓ DONE), once per state change. Each stop under "## Stops" in notes.md and in your board.md row.
-10. Checkpoint at 80% context; at phase ends too with no context meter (checkpoint.md, notes.md, board row).
+10. Checkpoint at 80% context (also after each helper and every ~10 tool calls in a long step); at phase ends with no
+    context meter (checkpoint.md, notes.md, board row).
 11. QA in the task's own tab: M, L (and S on live or forms) end with a fresh reader (`zcc-reviewer`, read-only by this
     rule; else a QA thread) once `qa/brief.md` exists; it proves every check, re-running risky and weak ones; Command
     Center never runs QA checks.

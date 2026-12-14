@@ -12,17 +12,17 @@ SKILL.md says when to open each part.
     SEO fix, one blog post, a text edit, a check, an investigation. Complicated = high, max when really needed, whatever
     the type: blog + service pages, several pages, several systems. The brief and the plan name the level and why (easy
     or minor, or complicated) in one line. High also for: any change to a live site, Zoho or a client document, anything
-    hard to undo, an L task after its go, the fresh reader and review chats (judgement). Medium does well when the brief
+    hard to undo, an L task, the fresh reader and review chats (judgement). Medium does well when the brief
     is exact (brief.md: exact scope, the files to read, known pitfalls), never by prompting it to "think hard".
   - **Escalate at a hard point, in one jump to max**: a step that failed twice, a bug that survived a fix, or a plan
     that turned risky. One jump from medium to max, never one level at a time. Claude app: one line plus a button [Raise
     to max]; the click is the lead's ask, so the tab calls `set_session_effort` ("self", max; the tool allows a self
     change only on the user's ask, and it applies from its next request; tool map: Set a chat's effort). Other tools:
     one line asking the lead to set it. Once the hard point is solved, back to the work effort the same way.
-  - **Max for a plan that needs deep judgement**: every L plan, and an M plan that is unclear or risky (a new approach,
-    several systems, data or SEO at scale, a conversion or build plan). At the go the chat goes to its work effort (high
-    for an L task or live work, else medium) before the first work step; a re-plan after the go stays at that effort.
-    "use max" from the lead still raises any part the lead names.
+  - **Max for a plan that needs deep judgement**: an M plan that is unclear or risky (a new approach, several systems,
+    data or SEO at scale, a conversion or build plan). At the go the chat goes to its work effort (high for live work,
+    else medium) before the first work step; a re-plan after the go stays at that effort. An L task runs at high from
+    its plan to its close (one effort, no effort asks); "use max" from the lead or a hard point (above) raises it.
   - Antigravity has no effort per chat or subagent: they run on the lead's setting (high, for Command Center), and
     the brief's level says how deep to go. Codex's agent files set it (`zcc-task-worker` medium, `zcc-reviewer`
     high); a task needing high or max says so in its brief and runs as its own session at that level.

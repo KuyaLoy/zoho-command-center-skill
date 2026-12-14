@@ -13,7 +13,9 @@ evidence by eye. It checks:
   - every check the brief's "Checks required:" line names has a list line;
   - an open Fail line (fixed and re-run, or reported: --allow-fail at the report);
   - stale: a file a section names changed after checks.md was last written (a warning: re-run that check);
-  - QA passes so far (qa/qa-<n>.md) against the 1/2/3 pass ladder (a warning over 3: the lead decides).
+  - QA passes so far (qa/qa-<n>.md) against the 1/2/3 pass ladder (a warning over 3: the lead decides);
+  - length: plan.md over its size's length (the brief's "Size S|M|L": 8, 25, 45 lines) or brief.md over 12 lines
+    below the lead's quoted words (a warning: keep detail in notes.md).
 Prints one line per problem, then "checks.py: OK ..." (exit 0) or "checks.py: FAIL ..." (exit 1); exit 2 when it
 cannot run (no folder, no checks.md).
 """
@@ -111,6 +113,28 @@ def required(task_dir):
     return names
 
 
+PLAN_LINES = {"S": 8, "M": 25, "L": 45}
+BRIEF_LINES = 12
+SIZE = re.compile(r"\bSize[:\s]+\**([SML])\b")
+
+
+def length_warnings(task_dir):
+    """Warnings for a plan.md or brief.md over its length (blank lines and the lead's quoted words not counted)."""
+    brief, plan = os.path.join(task_dir, "brief.md"), os.path.join(task_dir, "plan.md")
+    warnings = []
+    btext = read(brief) if os.path.isfile(brief) else ""
+    blines = [ln for ln in btext.splitlines() if ln.strip() and not ln.lstrip().startswith(">")]
+    if len(blines) > BRIEF_LINES:
+        warnings.append("length: brief.md has %d lines, over about %d: keep detail in notes.md" % (len(blines), BRIEF_LINES))
+    m = SIZE.search(btext)
+    if m and os.path.isfile(plan):
+        n = len([ln for ln in read(plan).splitlines() if ln.strip()])
+        if n > PLAN_LINES[m.group(1)]:
+            warnings.append("length: plan.md has %d lines, over %d for size %s: keep detail in notes.md" %
+                            (n, PLAN_LINES[m.group(1)], m.group(1)))
+    return warnings
+
+
 def check(task_dir, allow_fail=False):
     """(problems, warnings, stats)."""
     path = os.path.join(task_dir, "checks.md")
@@ -183,6 +207,7 @@ def check(task_dir, allow_fail=False):
     stats["qa passes"] = passes
     if passes > MAX_PASSES:
         warnings.append("QA passes: %d, over the %d-pass ladder: the lead decides what is left" % (passes, MAX_PASSES))
+    warnings += length_warnings(task_dir)
     return problems, warnings, stats
 
 
@@ -289,6 +314,15 @@ def selftest():
         hit = any("stale" in w for w in warnings)
         caught += hit
         print("%s stale evidence" % ("ok  " if hit else "MISS"))
+        with open(os.path.join(task, "brief.md"), "w", encoding="utf-8") as f:
+            f.write("> the lead's words\nTask: ABC1-T8. Size M.\n")
+        with open(os.path.join(task, "plan.md"), "w", encoding="utf-8") as f:
+            f.write("".join("step %d\n" % i for i in range(30)))
+        _, warnings, _ = check(task)
+        total += 1
+        hit = any("plan.md has 30 lines, over 25" in w for w in warnings)
+        caught += hit
+        print("%s plan over its size's length" % ("ok  " if hit else "MISS"))
     print("selftest: %d of %d caught" % (caught, total))
     return 0 if caught == total else 1
 

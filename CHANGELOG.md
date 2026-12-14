@@ -198,6 +198,35 @@ themselves are unchanged.
 
 ## [Unreleased]
 
+## [3.6.0] - 2026-12-14
+
+The weekly release 7: items 25 and 26, review findings 18, 19 and 21, the release 6 leftovers. Finding 17 (a Stop
+hook as the done-gate) stays later: checks.py has one real run so far, not the week of use it waits for. A running
+task keeps its brief and plan.
+
+### Added
+- Connected work (item 26, hard rule 8 in every copy, how-we-talk.md > Connected work): work connected to the task
+  that we can do ourselves (no client, SEO team or CXM) is done inside the task, even when not badly needed. Seen at
+  the plan: its own "Connected work" plan heading, so the go covers it; after the go, small and reversible: done and
+  logged under "Connected fixes"; big, live-risky or a new decision: re-plan. QA readers keep their scope lock; the tab
+  may take a connected reader item into its fix pass. Worker agent files (Codex, Antigravity) plan it too.
+- Context watch inside long steps (item 25, hard rule 10, context-watch.md): the context % is read also after each
+  helper or subagent returns and about every 10 tool calls in one long step; at 80% the tab stops at the next safe
+  point, mid-step too.
+- checks.py length warnings (finding 18): plan.md over its size's length (S 8, M 25, L 45 lines, from the brief's
+  "Size") or brief.md over 12 lines below the lead's quoted words; a warning, never a fail; in the selftest.
+
+### Changed
+- Classic text lives only in classic.md (finding 19): SKILL.md and how-we-talk.md lost their inline "Classic:"
+  notes (classic.md gains the go and stop lines); claude.md's four "not used" subagent rows are one row (t3.md keeps
+  its rows: its row set must match Codex's and Antigravity's).
+- Effort (finding 21, the lead's decision at the go): an L task runs at high from its plan to its close, max only on
+  "use max" or at a hard point; an unclear or risky M plan still plans at max.
+- code-quality.md: bulk edits keep each file's line endings, with a checks.md line (finding 21). Codex tool map: the
+  state line only when the state changes, never a status line per step (finding 21). The description gains "Not for:".
+- Tap targets, one rule (release 6 leftover): under 24x24 px fails, under 44 px is only a look note (qa-chat.md).
+- safety.md and command-center.md name `board.py stop` for a task tab's row at a stop (release 6 leftover).
+
 ## [3.5.0] - 2026-12-12
 
 The weekly release from the skills review (findings 1-15 of 21; 16-21 later). Additive in behaviour: no file renamed,

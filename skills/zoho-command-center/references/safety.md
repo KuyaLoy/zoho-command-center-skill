@@ -19,8 +19,8 @@ SKILL.md says when to open each part.
   such rules: `handoff.md` is the full log (Goal, Current State, Task chats, Changes Made, Failed Attempts, Next Steps;
   dated entries) and `ai-handoff-summary.md` is a short brief of at most 60 lines for the next chat. No secrets in
   either. Command Center is their only writer once task chats exist; workers log in their own task folder. The board
-  (`board.md`) is the one shared root file: each task tab changes only its own row (`board.py set`) and adds its own EOD
-  lines (`board.py eod`).
+  (`board.md`) is the one shared root file: each task tab changes only its own row (`board.py stop` at a stop, else
+  `board.py set`) and adds its own EOD lines (`board.py eod`).
 
 ## No cPanel: careful mode
 

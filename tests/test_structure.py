@@ -29,7 +29,7 @@ HARD_RULE_PHRASES = (
     "5. No secrets (passwords, keys, pasted logins)",
     "6. Zoho only at the task's own link",
     "7. No change anywhere before the lead types the go on the plan",
-    "8. Only the task;",
+    "8. Only the task, plus connected work",
     "9. Your state at the front of your title",
     "10. Checkpoint at",
     "11. QA in the task's own tab",

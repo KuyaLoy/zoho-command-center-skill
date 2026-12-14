@@ -8,6 +8,8 @@ text below, the lead's choice for every project on 30 Nov 2026). The parts below
 otherwise; each replaces the
 3.0.0 text of the same place.
 
+- Classic at the go (moved from SKILL.md): the task chat sends "GO: <TASK-ID>" to Command Center instead of
+  the start transition (Command Center moves the status at it); every stop goes to Command Center, not only the board.
 - Still from 3.0.0 in Classic: the intake (command-center.md step 1 "Look first", step 2 "Where and access",
   safety.md "No cPanel", code-quality.md "A local copy is outdated until shown otherwise"), PLAN READY shown in the
   task chat in at most 8 lines with numbered options, and the hard rules (rules 6 and 11 name Classic's way).

@@ -92,7 +92,7 @@ class QaTest(unittest.TestCase):
 
     def test_three_widths(self):
         for words in ("three widths, 1440, 768 and 390", "one DOM script run", "no horizontal scroll",
-                      "text at least about 14 px on the phone", "tap targets about 44 px",
+                      "text at least about 14 px on the phone", "tap targets at least 24x24 px (a fail below; under 44 px only a look note)",
                       "one scaled-down screenshot per page per width", "Re-checks look again only at changed pages",
                       "No pixel diff unless the brief or the lead says pixel-perfect",
                       "visual (<1440 and 390 | 1440, 768 and 390>", "after the loading state and one scroll"):

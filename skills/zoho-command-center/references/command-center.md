@@ -143,7 +143,7 @@ through the root handoff files. Classic (`Mode: Command Center (classic)`): the 
      **Chat or subagent**: its own chat for work that needs the lead's go, changes anything live or runs long (every
      task); a background subagent of yours for read-only work (a branch review, a release check, research, collecting
      facts; tool map: read-only helper), which hands back only its result. Tell the lead in one line where it goes, e.g.
-     "Same task: its tab ABC1-T8 Metadata", "New tab, M, medium" or "New tab, L, max for the plan".
+     "Same task: its tab ABC1-T8 Metadata", "New tab, M, medium" or "New tab, L, high".
    - **Leads portal** (only when the lead's settings name one; "none" or no line: skip this): a build, a new or
      changed lead form, or a go-live: read `leads-portal.md` (next to this file) and put the way for this site's stack
      in the brief.
@@ -210,7 +210,7 @@ through the root handoff files. Classic (`Mode: Command Center (classic)`): the 
    handoff skill's stop script run without `--task`; rewrite the summary in full when a task starts or reaches IN
    REVIEW. The board is `board.md` at the project root (Classic: handoff.md's `## Task chats`): `## Open requests`
    first, then the task rows (a chat that takes a second task gets a second row). Task tabs change only their own row
-   and add their own EOD lines, with `board.py set` and `board.py eod`; the rest is yours:
+   and add their own EOD lines, with `board.py stop`, `board.py set` and `board.py eod`; the rest is yours:
 
    ```markdown
    ## Task chats

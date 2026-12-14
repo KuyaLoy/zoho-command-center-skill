@@ -22,7 +22,9 @@ Why: a task chat that ran to 100% auto-compacted mid-work, lost track and broke 
 safe point, from a checkpoint on disk, and carries on from it. Auto-compact starts at the tool's auto-compact point
 (`get_usage`'s `autoCompactsAtPercent`; 92% at 400k); the 80% stop always comes first.
 
-Thresholds (the tab's context %; read it before each step of the plan and after any big step, tool map):
+Thresholds (the tab's context %; read it before each step of the plan and after any big step, tool map; inside one
+long step too, after each helper or subagent returns and about every 10 tool calls, so 80% is caught mid-step, where
+your helpers first reach a safe point):
 - **Under 60%:** keep working. Never checkpoint earlier "to have room for the next step".
 - **60%:** one heads-up line to the lead, then keep working: "Context <n>%: I stop and save at 80%."
 - **80%** (the lead's limit): stop at the next safe point, write the checkpoint (below) and continue as "One task,

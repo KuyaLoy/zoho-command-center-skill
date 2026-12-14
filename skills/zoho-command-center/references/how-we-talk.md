@@ -1,6 +1,6 @@
 # How we talk: versions, stops, titles and gos
 
-SKILL.md says when to open each part.
+SKILL.md says when to open each part. Classic mode: every difference is in `classic.md`, not repeated here.
 
 ## Versions and waiting
 
@@ -30,8 +30,7 @@ SKILL.md says when to open each part.
 
 - **No silent idle**: a turn that stops without the work going on (plan ready, waiting on someone, checkpoint, usage
   pause, blocked, a part done) ends with a short report: what was done, the state, decisions taken (defaults chosen) and
-  the Next line; the recap opens with the stop reason. No FYIs or duplicates. Classic: every stop goes to Command Center
-  (classic.md).
+  the Next line; the recap opens with the stop reason. No FYIs or duplicates.
 - **Record each stop on the board**, whoever started the turn, never to Command Center, in one call: `python <this
   skill's folder>/scripts/board.py stop <project> <TASK-ID> <TYPE> "<why>" --next "<step>" --waiting "<who>"
   [--decisions "<defaults taken>"]`. It sets the row's Phase, Waiting on and Next, adds the "## Stops" line with the
@@ -52,7 +51,7 @@ SKILL.md says when to open each part.
 
 ## The start transition
 
-- **At the go, a Zoho task's own chat moves its status** (Classic: Command Center does it at "GO: <TASK-ID>"). Right
+- **At the go, a Zoho task's own chat moves its status**. Right
   after quoting the go in notes.md, before the first work step: open the task by its own link (hard rule 6; in the
   lead's Chrome, list the pages first), read it as text and the comments newer than the last check, opening collapsed or
   paged ones (the plan already read every comment: Worker rules > Phase 1; something that changes the task: re-plan
@@ -109,6 +108,17 @@ SKILL.md says when to open each part.
   Zoho comment or reply draft. Other clarifications go in the report, without holding up the work; the Zoho comment only
   carries what the client must act on.
 
+## Connected work
+Work connected to the task that we can do ourselves (no client, SEO team or CXM needed) is done inside the task,
+even when it is not badly needed: fewer edit rounds.
+- **Seen at the plan:** list it under its own plan heading "Connected work", so the go covers it.
+- **Seen after the go:** small and reversible: do it, log it in notes.md and in report.md under "Connected fixes".
+  Big, live-risky or needing a new decision: RE-PLAN first (Re-plan, below).
+- **Seen by a QA reader:** readers keep their scope lock and never fix; the tab may take a connected item from the
+  reader's "Findings (not touched)" into its fix pass when it is small and reversible; the next pass re-checks it.
+- **Not connected:** "Findings (not touched)", as before. **Needs the client, SEO team or CXM:** the Zoho comment or
+  reply draft. **A hacked site or malware:** unchanged (safety.md > A serious finding).
+
 ## Re-plan
 
 - Re-plan: if the lead answers your plan with changes instead of a go, or reality differs from the plan, re-plan right
@@ -120,11 +130,11 @@ SKILL.md says when to open each part.
 ## Your tool
 
 - **In the Claude desktop app:** `get_usage` ("self") gives your context % and the usage limits; a task tab is not
-  linked to Command Center and sends it nothing (Classic: classic.md). In any other tool, read your tool's file of
+  linked to Command Center and sends it nothing. In any other tool, read your tool's file of
   `references/tool-map/` once at start (every stop: the line under "## Stops" in notes.md and your board row).
 
 ## Done and close-out
 
 - At QA 0, open `references/close-out.md` and follow it: the OK message (the drafts) in this tab, then on the lead's "OK
   post" the Zoho comment, any client email, Request Review, your browser tabs closed, your board row and EOD line. The
-  task is done in this tab; a reviewer's or the client's reply later comes back here. Classic: classic.md.
+  task is done in this tab; a reviewer's or the client's reply later comes back here.

@@ -22,6 +22,8 @@ review.
   slug or ID before each create; a script never trashes or deletes. Duplicates: keep the one that menus or links use,
   else the lowest ID; check what links to the others, then trash them by explicit ID under the rule above (trash only;
   emptying the trash needs the lead's OK).
+- **Line endings stay**: a bulk edit, upload, restore or `sed` keeps each file's line endings (CRLF stays CRLF; Python
+  writes with `newline=""`); checks.md gets one line "line endings unchanged" (`git diff --stat` or `file` before/after).
 - **A local copy is outdated until shown otherwise** (the lead often does not know whether a local copy exists or is
   current). When the work is local, the plan pulls a fresh copy from live after the go, live backup first, into the
   project folder (below); an existing local copy is replaced, or kept only when the plan shows it matches live (database

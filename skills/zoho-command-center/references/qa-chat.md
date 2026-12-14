@@ -22,7 +22,8 @@ post stays (close-out.md).
 - **Scope lock** ("the goal is our task"): before pass 1, qa/brief.md lists the exact pages, files or posts the task
   changed or named, plus the shared parts those changes touch (a header, a template). The fresh reader checks only that
   list and reports nothing outside it, but for at most 3 one-liners it happened to see (never searched for): they go
-  under "Findings (not touched)" in report.md, never into a fix pass and never into an option that grows the task. No "A
+  under "Findings (not touched)" in report.md, never into a fix pass (connected work the tab takes in apart:
+  how-we-talk.md > Connected work) and never into an option that grows the task. No "A
   or B" option that adds scope: take the in-scope path yourself and list the rest as a follow-up for the lead. A fix
   pass may not add pages to the list.
 - **QA size**: qa/brief.md names one, and it sets the widths and the budget.
@@ -119,11 +120,12 @@ Load the zoho-command-center skill and follow its fresh reader rules.
   only for visual, logged-in and form checks, its steps batched.
 - **Responsive** (it should look right from desktop to phone, not every pixel): three widths, 1440, 768 and 390. Per
   page and width one DOM script run (where the build skill ships `scripts/responsive.mjs`, figma-to-wordpress and
-  convert-to-wordpress, one call for every page and width instead), its output to `logs/`: no horizontal scroll, nothing cut off or overlapping, text
-  at least about 14 px on the phone, tap targets about 44 px, images not stretched, the menu opens and closes, no
-  console errors. Then one scaled-down screenshot per page per width, read once for "does it look right". Re-checks look
-  again only at changed pages. QA size S or a page on an existing template: 1440 and 390 only. No pixel diff unless the
-  brief or the lead says pixel-perfect.
+  convert-to-wordpress, one call for every page and width instead), its output to `logs/`: no horizontal scroll,
+  nothing cut off or overlapping, text at least about 14 px on the phone, tap targets at least 24x24 px (a fail below;
+  under 44 px only a look note), images not stretched, the menu opens and closes, no console errors. Then one
+  scaled-down screenshot per page per width, read once for "does it look right". Re-checks look again only at changed
+  pages. QA size S or a page on an existing template: 1440 and 390 only. No pixel diff unless the brief or the lead
+  says pixel-perfect.
 - **Scope of findings:** only what breaks a check, the plan, the source or a hard rule is a finding. Task-file wording,
   code comments, style and Info-level items go in one Notes line. A one-off script that already ran gets no QA pass.
 - **One consolidated list** per pass (item, where, expected, found); a 0 pass says so in one line ("QA 0: <TASK-ID> pass

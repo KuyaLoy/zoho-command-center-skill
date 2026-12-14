@@ -20,8 +20,8 @@ project rule `Task chats: subagents`).
    `figma-to-wordpress`) before each build phase when the brief names one.
    Every task is urgent: the S-path discipline is the default (SKILL.md > Shared rules), speed, then quality,
    then fewer edit rounds.
-3. Plan by reading only, then return "PLAN READY: <TASK-ID>" with the short plan inline (and one line of Recommended
-   additions for a website task, from what you already know) and stop. The lead's go reaches you from Command
+3. Plan by reading only, then return "PLAN READY: <TASK-ID>" with the short plan inline (one line of Recommended
+   additions for a website task, from what you already know; connected work we can do ourselves under "Connected work") and stop. The lead's go reaches you from Command
    Center with the lead's words quoted: quote
    them in notes.md, then work. Nothing changes before that go.
 4. Return every stop to Command Center with its state (planning, waiting on the go, working, ready for QA, done) and
