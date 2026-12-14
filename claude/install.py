@@ -7,7 +7,7 @@
 For a skill linked or copied into ~/.claude/skills. The plugin install needs none of this: the plugin's
 hooks/hooks.json brings the same hook. What it installs (each piece marked "zcc-managed" or "zcc:"):
     hooks/zcc/zcc_hooklib.py, hooks/zcc/zcc_context_watch.py
-    two groups in settings.json: PostToolUse and UserPromptSubmit, "zcc: context watch"
+    two groups in settings.json: PostToolUse and UserPromptSubmit, running zcc_context_watch.py
 It keeps every other setting and hook, writes settings.json.bak first and never touches a file it did not install.
 """
 import argparse
@@ -28,7 +28,7 @@ EVENTS = ("PostToolUse", "UserPromptSubmit")
 def group(py, home):
     path = os.path.join(home, "hooks", "zcc", SCRIPT)
     return {"matcher": "", "hooks": [{"type": "command", "command": '%s "%s" --tool claude' % (py, path),
-                                      "timeout": 5, "statusMessage": "zcc: context watch"}]}
+                                      "timeout": 5}]}  # no statusMessage: it would flash on every tool call
 
 
 def is_ours(g):
@@ -63,8 +63,8 @@ def apply(home, dry, py):
     new = merged(settings, py, home)
     state = "unchanged" if new == settings else "update" if settings else "add"
     print("%-9s %s (%s)" % (state, os.path.normpath(path),
-                            "remove the \"zcc:\" groups" if py is None else "PostToolUse, UserPromptSubmit groups marked "
-                            "\"zcc:\"; hooks run with: %s" % py))
+                            "remove the zcc context watch groups" if py is None else "PostToolUse, UserPromptSubmit "
+                            "groups for the zcc context watch; hooks run with: %s" % py))
     if state != "unchanged":
         lib.save_json(path, new, dry)
     return 0
