@@ -3,22 +3,6 @@
 Every change to the skill, newest first. Versions follow [Semantic Versioning](https://semver.org); the format
 follows [Keep a Changelog](https://keepachangelog.com).
 
-## 3.7.0 (2026-12-14)
-- Item 29: the context watch is automatic. New hook `shared/hooks/zcc_context_watch.py` (PostToolUse and
-  UserPromptSubmit): it reads the chat's context % from its transcript (Claude: the last answer's usage against
-  `modelSettings.<model>.autoCompactWindow` in settings.json, default 400k; Codex: the rollout's last token_count) and
-  shows one line at 60% and "stop at the next safe point and save" at 80% (70% after 10 points in one turn), each once
-  per chat, re-armed below 60%. Subagent calls skipped; any error is silent (logged in the temp folder's
-  zcc-context/errors.log), never a blocked turn.
-- Installs: plugin `hooks/hooks.json`; new `claude/install.py` for a linked or copied skill (settings.json.bak first,
-  other hooks kept, --dry-run, --uninstall); `codex/install.py` adds the two groups (trust them in /hooks).
-  Antigravity: no meter, so no hook; its phase-end checkpoints stay.
-- Command Center at 80% resets in its own chat: files current, holder line, then "Continue as Command Center: read
-  ai-handoff-summary.md and the board, then carry on." and one button [Clear and continue here]; the clear only on the
-  lead's click, never in a turn that shows him something to read; then Catch up. "never clear yourself" and the
-  [Open new Command Center] row are gone (command-center.md, SKILL.md, context-watch.md, every tool map, README).
-  Classic is unchanged.
-
 ## Rule history (moved from the skill text in 3.4.0)
 
 Dated tags, origin stories and version markers that used to sit in the rule text of SKILL.md and the Lean references
@@ -213,6 +197,30 @@ themselves are unchanged.
 - references/code-quality.md > intro: (moved unchanged from SKILL.md in 2.10.0 to make room for the hard rules there)
 
 ## [Unreleased]
+
+## [3.7.0] - 2026-12-14
+
+An urgent fix released alone (item 29). A running task keeps its brief and plan.
+
+### Added
+- Item 29: the context watch is automatic. New hook `shared/hooks/zcc_context_watch.py` (PostToolUse and
+  UserPromptSubmit): it reads the chat's context % from its transcript (Claude: the last answer's usage against
+  `modelSettings.<model>.autoCompactWindow` in settings.json, default 400k; Codex: the rollout's last token_count) and
+  shows one line at 60% and "stop at the next safe point and save" at 80% (70% after 10 points in one turn), each once
+  per chat, re-armed below 60%. Subagent calls skipped; any error is silent (logged in the temp folder's
+  zcc-context/errors.log), never a blocked turn.
+- Installs: plugin `hooks/hooks.json`; new `claude/install.py` for a linked or copied skill (settings.json.bak first,
+  other hooks kept, --dry-run, --uninstall); `codex/install.py` adds the two groups (trust them in /hooks).
+  Antigravity: no meter, so no hook; its phase-end checkpoints stay.
+- Codex: at 60% the chat also says the heads-up line (Codex may not show the hook's own line). The context groups
+  carry no status text, so nothing flashes on every tool call.
+
+### Changed
+- Command Center at 80% resets in its own chat: files current, holder line, then "Continue as Command Center: read
+  ai-handoff-summary.md and the board, then carry on." and one button [Clear and continue here]; the clear only on the
+  lead's click, never in a turn that shows him something to read; then Catch up. "never clear yourself" and the
+  [Open new Command Center] row are gone (command-center.md, SKILL.md, context-watch.md, every tool map, README).
+  Classic is unchanged.
 
 ## [3.6.2] - 2026-12-14
 
