@@ -67,7 +67,10 @@ class ToolMapsTest(unittest.TestCase):
 
     def test_every_tool_map_says_how_the_tab_reads_its_effort(self):
         for tool in ("claude", "codex", "antigravity", "t3"):
-            self.assertIn("first reply", row(tool, "Set a chat's effort"), tool)
+            cells = row(tool, "Set a chat's effort").strip().strip("|").split(" | ")[1:]
+            self.assertTrue(cells)
+            for cell in cells:  # every column a tab can run in (QA pass 1)
+                self.assertIn("first reply", cell, tool)
 
 
 class TaskSizeTest(unittest.TestCase):

@@ -6,8 +6,9 @@ SKILL.md says when to open each part.
 
 - **Effort by need.** The size table in SKILL.md shows it; the brief states it ("effort <level>").
   - **Command Center: high, always** (mandatory: it decides). At step 1 and at a takeover it confirms its own effort
-    from its session info; not high: it tells the lead in one line to set it (a chat raises its own only on the lead's ask; Claude: on the lead's click (tool map: Set a chat's effort)). In
-    Antigravity, Codex and T3 Code the lead picks high for the Command Center chat.
+    from its session info; not high: it tells the lead in one line to set it (a chat raises its own only on the lead's
+    ask; Claude: on the lead's click (tool map: Set a chat's effort)). In Antigravity, Codex and T3 Code the lead picks
+    high for the Command Center chat.
   - **Task chats and subagents: medium by default.** By difficulty, not by task type. Easy or minor = medium: a minor
     SEO fix, one blog post, a text edit, a check, an investigation. Complicated = high, max when really needed, whatever
     the type: blog + service pages, several pages, several systems. The brief and the plan name the level and why (easy
