@@ -6,7 +6,7 @@ license: MIT
 
 # Zoho Command Center
 
-Version: 3.7.0
+Version: 3.7.1
 
 The lead runs work by task: Zoho tasks (in the portal named in the settings) and any other task (a client message,
 BugHerd, Slack, the lead's own idea). A Command Center project has two roles: first decide which is yours.
@@ -157,8 +157,8 @@ checkpoint, go on in this same tab, never a chat under a chat. Claude: 400k; 500
 - **Your tool** (open your tool's file of `references/tool-map/` once at start): how you read your context %.
 - **First reply** (your first message is the start line): name this chat "<TASK-ID> <short title>" with your state
   prefix (a continue tab "<TASK-ID> (2)"; tool map: Rename your own chat; else your first line names it for the lead),
-  put your tool and chat id in your board row's Chat cell, and check your effort against the brief's (or max on "use
-  max"); it differs: ask the lead in one line to set it.
+  put your tool and chat id in your board row's Chat cell, and read your real effort (tool map: Set a chat's effort;
+  never assume) into notes.md; not the brief's (or max on "use max"): ask the lead in one line; again at the go.
 - Phase 1, plan, read-only (at the brief's effort; below it: say so atop your report): a Zoho task first: read it
   again in full, the description and every comment oldest to newest (new ones follow the brief), and the plan names
   what came from comments. Investigate by reading only (hard rule 7), decide local vs live (a local copy is outdated
@@ -171,12 +171,12 @@ checkpoint, go on in this same tab, never a chat under a chat. Claude: 400k; 500
   (the record); ask for the go here; end your turn (S read-only work: Task size and effort).
 - Phase 2, work (at the brief's effort, follow-ups too): every change, local or live, only after the go (hard rule 7;
   relayed: only in the subagent option). Quote the go verbatim in notes.md at once. Then, before your first step: a
-  Zoho task's start transition (`references/how-we-talk.md` > The start transition), and a chat that planned at max
-  asks the lead in one line to set its work effort. Follow the plan; if reality differs, stop and report instead of
-  improvising outside scope, and re-plan (below). Build to the checklist: run checks.md's lines after each section or
-  page and fix a failing one on the spot; write each deliberate difference from the source as a decision when you make
-  it (notes.md, report's clarifications). A staging hand-over: the plan marks go-live as its own phase, planned and
-  approved after the client's OK.
+  Zoho task's start transition (`references/how-we-talk.md` > The start transition) and the effort read at the go
+  (First reply). Follow the plan; if reality differs, stop and report instead of improvising outside scope, and
+  re-plan (below). Build to the checklist: run checks.md's lines after each section or page and fix a failing one on the
+  spot; write each deliberate difference from the source as a decision when you make it (notes.md, report's
+  clarifications). A staging hand-over: the plan marks go-live as its own phase, planned and approved after the client's
+  OK.
 - **QA** (open `references/qa-chat.md` > The task chat's part when your work is done): S: its checks list; M and L end
   with a fresh reader (qa/brief.md template, QA size, scope lock), fix, re-check (The loop): QA 0 or the lead's list.
 - **Cheaper checks, with proof**: the pass/fail list in `tasks/<TASK-ID>/checks.md` (`references/brief.md`) is the

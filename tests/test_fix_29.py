@@ -195,10 +195,6 @@ class InstallersTest(unittest.TestCase):
 
 
 class SameChatResetTest(unittest.TestCase):
-    def test_version(self):
-        self.assertIn("Version: 3.7.0", load(os.path.join(REPO, "skills", "zoho-command-center", "SKILL.md")))
-        self.assertIn('"version": "3.7.0"', load(os.path.join(REPO, ".claude-plugin", "plugin.json")))
-
     def test_command_center_clears_itself_on_the_lead_click(self):
         cc = flat(os.path.join(REF, "command-center.md"))
         for words in ("[Clear and continue here]", "Continue as Command Center: read ai-handoff-summary.md and the "

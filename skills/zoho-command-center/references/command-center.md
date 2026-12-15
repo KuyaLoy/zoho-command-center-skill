@@ -31,9 +31,10 @@ through the root handoff files. Classic (`Mode: Command Center (classic)`): the 
   or new chat, and list all of them with their status in every report on a round, not only the newest.
 - **Effort** (task-size.md > Effort: who runs at which level): you run at high, always; confirm it from your session
   info at step 1 and at a takeover (not high: one line to the lead to set it). Put the level in the brief and with every
-  start line you give (step 2). The tab checks its own level against the brief and asks the lead to set it; "use max"
-  (here or in the tab) goes into the brief or the tab's one-line ask, and the lead sets it. An effort change applies
-  from a chat's next turn. Confirm a chat's effort only from its session info; the picker and turn markers can lag.
+  start line you give (step 2). Right after you start a tab, set its effort to the brief's level and confirm it from its
+  session info (tool map: Set a chat's effort); refused or another level shown: one line to the lead to set it. A
+  scheduled start has no effort setting: its tab's first reply catches it. "use max" goes into the brief or the tab's
+  one-line ask. An effort change applies from a chat's next turn; the picker and turn markers can lag.
   Claude: at your first turn also read `contextWindow` from `get_usage`; above what the plan named (none: above 400k), the
   one line in context-watch.md > The window (400k by default; 500k or 1M as a plan names).
 - **Lean Command Center** (big tool output in the chat fills the window):
@@ -157,8 +158,8 @@ through the root handoff files. Classic (`Mode: Command Center (classic)`): the 
        top level at once (tool map: Start a task tab), so it is a normal chat in the project folder, not nested under
        you, not archived with you, with no wake notes; then one line with its link. "Not now": nothing; when the lead
        later says "open it", the same step. The start line only when the lead asks for it (e.g. for another tool), or
-       as the fallback when the start or the detach is refused (one line why, then the line). Its effort: the tab's
-       first-reply check asks the lead when it differs from the brief.
+       as the fallback when the start or the detach is refused (one line why, then the line). Its effort: set and
+       confirmed at once (Effort, above).
      - **Every other tool**: give the lead one line to paste into a new chat in the project folder (T3: never "New
        worktree"), with the effort to open that chat at, from the brief (he opens task chats himself and they start at
        the app's default): "Open a new chat at <medium|high|max> and paste:" and the line. A plan at max adds "After the

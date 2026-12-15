@@ -198,6 +198,22 @@ themselves are unchanged.
 
 ## [Unreleased]
 
+## [3.7.1] - 2026-12-15
+
+An urgent fix released alone (item 30). A running task keeps its brief and plan.
+
+### Fixed
+- Item 30: the brief's effort really gets set. A task tab started without an effort inherits Command Center's own
+  (fix 29's tab ran at high while its brief said max), and a scheduled run starts at the app's default (this fix's own
+  run started at medium for a high brief). Command Center now sets the tab's effort right after the start and the
+  detach and confirms it from its session info (Claude: `set_session_effort` on the new id, then `get_session`; the
+  app may ask the lead to approve a level above Command Center's own); refused or another level: one line to the
+  lead. The tab's first reply reads its real effort (never assumes it), writes the read level in notes.md, and asks
+  in one line when it differs from the brief (Claude: the button [Set to <level>]; the click is the lead's ask, so
+  the tab sets its own); the same read at the go. Tool maps: Claude, Codex, Antigravity and T3 say how the first
+  reply reads it. task-size.md: "a chat cannot raise its own" corrected (Claude: on the lead's click).
+- Size caps: SKILL.md 20185 (+15), command-center.md 27380 (+70).
+
 ## [3.7.0] - 2026-12-14
 
 An urgent fix released alone (item 29). A running task keeps its brief and plan.
