@@ -2,9 +2,20 @@
 
 SKILL.md says when to open each part.
 
+## Sizes
+
+Command Center sizes every task when it arrives (SKILL.md, Task size and effort); the tab plans at the size's length
+(Worker rules > Plan by size).
+| Size | When | Effort |
+|---|---|---|
+| S | one small, reversible change (a text, a setting, a redirect, one section), a check, an investigation, local-only work | medium (high for live work) |
+| M | everything else: the usual task | medium (high for live work); max for the plan when it is unclear or risky |
+| L | a go-live or launch, migration, DNS, database change or restore, bulk changes over many pages, live checkout, payments or tracking, anything hard to undo | high (max on "use max" or at a hard point) |
+- **Chat or subagent**: command-center.md step 2; a fresh chat per new task or release.
+
 ## Effort
 
-- **Effort by need.** The size table in SKILL.md shows it; the brief states it ("effort <level>").
+- **Effort by need.** The size table (Sizes) shows it; the brief states it ("effort <level>").
   - **Command Center: high, always** (mandatory: it decides). At step 1 and at a takeover it confirms its own effort
     from its session info; not high: it tells the lead in one line to set it (a chat raises its own only on the lead's
     ask; Claude: on the lead's click (tool map: Set a chat's effort)). In Antigravity, Codex and T3 Code the lead picks

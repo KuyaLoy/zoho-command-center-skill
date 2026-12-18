@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-from zcc_testlib import HOOKS, PY, REPO, load, load_module, run_main, save, tool_map_text
+from zcc_testlib import HOOKS, PY, REPO, WORKER_FILES, flat_all, load, load_module, run_main, save, tool_map_text
 
 ag = load_module("ag_install_hotfix", "antigravity/install.py")
 
@@ -76,7 +76,7 @@ class ReportStyleTest(unittest.TestCase):
         self.assertIn("**Report once per state change**", tool_map)
         self.assertIn("at most 8 lines (what, where, backup, check, rollback) plus the options as a numbered list",
                       tool_map)
-        skill = " ".join(load(os.path.join(REPO, "skills", "zoho-command-center", "SKILL.md")).split())
+        skill = flat_all(WORKER_FILES)
         self.assertIn("Report PLAN READY in this chat, in every tool: at most 8 lines (what, where, backup, check, "
                       "rollback", skill)  # 3.0.0: the task chat shows it in every tool
         self.assertIn("once per state change", " ".join(load(os.path.join(REPO, "shared", "hard-rules.md")).split()))

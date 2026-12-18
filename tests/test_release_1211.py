@@ -6,7 +6,7 @@ import os
 import tempfile
 import unittest
 
-from zcc_testlib import REPO, load, load_module, save
+from zcc_testlib import CC_FILES, REPO, WORKER_FILES, flat_all, load, load_module, save
 
 board = load_module("board_1211", "skills/zoho-command-center/scripts/board.py")
 SKILL_DIR = os.path.join(REPO, "skills", "zoho-command-center")
@@ -40,7 +40,7 @@ class WindowTest(unittest.TestCase):
         for rel in ("context-watch.md", "classic.md"):
             self.assertNotIn("about 97%", flat(os.path.join(REF, rel)), rel)
         self.assertIn("`/autocompact 400000`", load(os.path.join(REPO, "README.md")))
-        self.assertIn("contextWindow", flat(os.path.join(REF, "command-center.md")))
+        self.assertIn("contextWindow", flat_all(CC_FILES))
         self.assertIn("The context window (Claude)", load(os.path.join(TM, "claude.md")))
 
 
@@ -68,7 +68,7 @@ class DesignSkillTest(unittest.TestCase):
             self.assertIn(words, hs)
         self.assertIn("- Design skill: <hallmark | impeccable | unslop-anything | shadcn", load(os.path.join(REF,
                                                                                                          "brief.md")))
-        self.assertIn('"Design skill:" for design work', flat(os.path.join(SKILL_DIR, "SKILL.md")))
+        self.assertIn('"Design skill:" for design work', flat_all(WORKER_FILES))
 
 
 class QaTest(unittest.TestCase):
@@ -274,7 +274,7 @@ class BoardOpenAndDoneTest(unittest.TestCase):
         self.assertTrue(call("archive", self.d, "--done", "--now").startswith("FAIL"))
 
     def test_command_center_reads_the_filter(self):
-        cc = flat(os.path.join(REF, "command-center.md"))
+        cc = flat_all(CC_FILES)
         for words in ("**Lean Command Center**", "A takeover reads only what Switching tools > Taking over, step 1, names", "`board.py show <project> --open`", "never the whole board and "
                       "never `cat`", "one read-only subagent that returns at most 10 lines",
                       "deep research belongs in the task tab", "`board.py archive <project> --done`"):

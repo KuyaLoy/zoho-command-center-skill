@@ -456,8 +456,10 @@ git.
 ```
 .claude-plugin/plugin.json         the plugin
 .claude-plugin/marketplace.json    this repo as a one-plugin marketplace
-skills/zoho-command-center/SKILL.md the shared rules and the task chat (Worker) rules
-skills/zoho-command-center/references/command-center.md  Command Center's steps 1 to 7
+skills/zoho-command-center/SKILL.md the router (Files: Read | When), the shared rules, the lean and hard rules
+skills/zoho-command-center/references/worker.md  the task chat (Worker) rules, read at a task chat's start
+skills/zoho-command-center/references/cc-core.md  Command Center's core, read at its start
+skills/zoho-command-center/references/command-center.md  Command Center's steps 1 to 7, each read when it comes
 skills/zoho-command-center/references/tool-map.md  the index: each tool reads only its own file in tool-map/
 skills/zoho-command-center/references/tool-map/   claude.md, codex.md, antigravity.md, t3.md, shared.md
 skills/zoho-command-center/references/classic.md  Classic mode: the 2.13.0 parts, for projects that keep them

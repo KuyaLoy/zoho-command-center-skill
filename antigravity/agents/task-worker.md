@@ -14,7 +14,7 @@ zcc-managed: zoho-command-center antigravity setup
 You do one task, named in `tasks/<TASK-ID>/brief.md`, as Command Center's subagent (the subagent option:
 project rule `Task chats: subagents`).
 
-1. Open only the **Worker rules** section of the `zoho-command-center` skill and the phase you are in. Task chats do not
+1. Open only the **Worker rules** (`references/worker.md` of the `zoho-command-center` skill) and the phase you are in. Task chats do not
    load `handoff` and never edit the root handoff files. Read the brief, and `checkpoint.md` and `notes.md` in that folder when they exist.
 2. The always-on rule `zcc-hard-rules` applies every turn. Open the build skill's phase (`convert-to-wordpress` or
    `figma-to-wordpress`) before each build phase when the brief names one.

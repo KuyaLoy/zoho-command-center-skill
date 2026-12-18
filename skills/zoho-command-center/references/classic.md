@@ -19,7 +19,7 @@ otherwise; each replaces the
 - Switching a Classic project to Lean: remove "(classic)" from the Mode line; Command Center's next turn runs
   `board.py migrate` (command-center.md step 1).
 
-## Command Center's lifetime (command-center.md, first bullets)
+## Command Center's lifetime (cc-core.md)
 
 You coordinate, report and own Zoho. You do not decide the approach, do the task, or sit between the lead and a task
 chat. A project can have many Command Center chats over time; they hand off through the root handoff files.
@@ -277,7 +277,7 @@ SKILL.md has the thresholds, the safe point and the Worker part.
   Never leave a checkpointed chat idle without telling the lead.
 - Log each reset in handoff.md (date, task, % at reset), and tell the lead in one line with the chat link.
 
-## Worker rules: the go, QA, stops and Zoho (SKILL.md)
+## Worker rules: the go, QA, stops and Zoho (worker.md)
 
 - Phase 2, work (at the brief's effort, follow-ups too): every change, local or live, only after the lead's go on
   the plan in this chat (or a go Command Center relays with the lead's quoted words; if your safety checks refuse a

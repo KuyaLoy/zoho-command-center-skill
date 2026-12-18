@@ -5,7 +5,7 @@ import os
 import re
 import unittest
 
-from zcc_testlib import REPO, load, load_module, tool_map_text
+from zcc_testlib import CC_FILES, REPO, WORKER_FILES, flat_all, load, load_module, tool_map_text
 
 SKILL_DIR = os.path.join(REPO, "skills", "zoho-command-center")
 REF = os.path.join(SKILL_DIR, "references")
@@ -45,7 +45,7 @@ class BriefTemplateTest(unittest.TestCase):
         self.assertNotIn("until the lead says go", self.block)
 
     def test_step_2_points_to_it(self):
-        cc = flat(os.path.join(REF, "command-center.md"))
+        cc = flat_all(CC_FILES)
         self.assertIn("a brief of about 8 lines in the shape of `brief.md`", cc)
         self.assertIn("Never restate rules the worker already loads", cc)
         self.assertIn("brief.md", flat(os.path.join(SKILL_DIR, "SKILL.md")))
@@ -70,8 +70,8 @@ class NoSelfCheckLinesTest(unittest.TestCase):
 
 class ChatChoiceAndMoveTest(unittest.TestCase):
     def test_chat_or_subagent(self):
-        skill = flat(os.path.join(SKILL_DIR, "SKILL.md"))
-        cc = flat(os.path.join(REF, "command-center.md"))
+        skill = flat(os.path.join(REF, "task-size.md"))  # 3.10.0: the size rules moved to task-size.md > Sizes
+        cc = flat_all(CC_FILES)
         self.assertIn("**Chat or subagent**", skill)
         self.assertIn("**Chat or subagent**: command-center.md step 2", skill)  # 3.4.0: the full rule is step 2's
         for words in ("a background subagent of yours for read-only work", "a branch review",
@@ -83,7 +83,7 @@ class ChatChoiceAndMoveTest(unittest.TestCase):
         self.assertTrue(all(cells))
 
     def test_command_center_moves_never_clears_itself(self):
-        cc = flat(os.path.join(REF, "command-center.md"))
+        cc = flat_all(CC_FILES)
         # 3.0.0: stateless and short-lived; 3.7.0 (item 29): it clears itself only on the lead's click, at 80%
         self.assertIn("Stateless and short-lived", cc)
         self.assertIn("you clear yourself only on his click (Full at 200k)", cc)
@@ -99,7 +99,7 @@ class ChatChoiceAndMoveTest(unittest.TestCase):
             self.assertTrue("Continue as Command Center" in cell or "the same line" in cell, cell)
 
     def test_effort_by_need(self):  # 2.13.0 replaced "high by default" (test_effort_lean.py has the rest)
-        self.assertIn("| M | everything else: the usual task | medium", load(os.path.join(SKILL_DIR, "SKILL.md")))
+        self.assertIn("| M | everything else: the usual task | medium", load(os.path.join(REF, "task-size.md")))  # 3.10.0
 
 
 if __name__ == "__main__":

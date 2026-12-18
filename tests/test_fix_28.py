@@ -3,7 +3,7 @@ import os
 import unittest
 
 from test_lean_cc import HANDOFF, project, run
-from zcc_testlib import REPO, load
+from zcc_testlib import CC_FILES, REPO, flat_all, load
 
 REF = os.path.join(REPO, "skills", "zoho-command-center", "references")
 
@@ -14,7 +14,7 @@ def flat(path):
 
 class TakeoverMigratesTest(unittest.TestCase):
     def setUp(self):
-        self.cc = flat(os.path.join(REF, "command-center.md"))
+        self.cc = flat_all(CC_FILES)
 
     def test_step_2_migrates_and_rewrites_a_stale_summary(self):
         for words in ("a project with no board.md (not Classic): `board.py migrate <project>` (it backs up handoff.md "

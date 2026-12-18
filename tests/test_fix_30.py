@@ -2,7 +2,7 @@
 import os
 import unittest
 
-from zcc_testlib import REPO, load
+from zcc_testlib import CC_FILES, REPO, WORKER_FILES, flat_all, load
 
 SKILL_DIR = os.path.join(REPO, "skills", "zoho-command-center")
 REF = os.path.join(SKILL_DIR, "references")
@@ -22,7 +22,7 @@ def row(tool, name):
 
 class CommandCenterSetsEffortTest(unittest.TestCase):
     def setUp(self):
-        self.cc = flat(os.path.join(REF, "command-center.md"))
+        self.cc = flat_all(CC_FILES)
 
     def test_effort_set_and_confirmed_right_after_the_start(self):
         self.assertIn("Right after you start a tab, set its effort to the brief's level and confirm it from its "
@@ -33,14 +33,14 @@ class CommandCenterSetsEffortTest(unittest.TestCase):
         self.assertIn("A scheduled start has no effort setting: its tab's first reply catches it.", self.cc)
 
     def test_claude_bullet_points_to_the_effort_rule(self):
-        self.assertIn("Its effort: set and confirmed at once (Effort, above).", self.cc)
+        self.assertIn("Its effort: set and confirmed at once (cc-core.md > Effort).", self.cc)
         self.assertNotIn("Its effort: the tab's first-reply check asks the lead when it differs from the brief.",
                          self.cc)
 
 
 class TabReadsItsEffortTest(unittest.TestCase):
     def setUp(self):
-        self.skill = flat(os.path.join(SKILL_DIR, "SKILL.md"))
+        self.skill = flat_all(WORKER_FILES)
 
     def test_first_reply_reads_the_real_effort_and_notes_it(self):
         self.assertIn("read your real effort (tool map: Set a chat's effort; never assume) into notes.md; not the "

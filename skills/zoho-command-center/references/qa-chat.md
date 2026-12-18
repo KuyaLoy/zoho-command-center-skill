@@ -99,7 +99,7 @@ Load the zoho-command-center skill and follow its fresh reader rules.
 
 - **Read-only**: never fixes, posts or changes a status. Check every item of the source doc against the real result (the
   site, staging or live, and the files) and the claims in report.md and checks.md; also links, forms, mobile and console
-  errors where the task touches them, with the cheapest reliable check (SKILL.md "Cheaper checks"). A full run also
+  errors where the task touches them, with the cheapest reliable check (worker.md "Cheaper checks"). A full run also
   reads every file the task added or changed (`build/`, snippets, theme files) against Clean code and security
   (escaping, sanitising, nonces, capabilities), each finding listed like any other.
 - **Proves every check itself, re-runs what can be wrong** (never a claim taken on trust). First it runs

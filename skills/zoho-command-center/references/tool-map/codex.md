@@ -54,7 +54,7 @@ Three tables, read only yours: a task chat (or fresh reader) reads "Every chat" 
 | A chat's stop reaches Command Center | the board (`board.py show`) and the task's notes.md, when the lead asks ("board", "check <TASK-ID>"); Command Center is never woken | the board (`board.py show`) and the task's notes.md, when the lead asks ("board", "check <TASK-ID>"); Command Center is never woken |
 | A chat's state and effort | its notes.md (the stop lines) and the board | `read_thread`, the title prefix and its notes.md |
 | List the task tabs | the board (`codex resume` lists the lead's sessions) | the board; `list_threads` |
-| Command Center at 200k (same chat; command-center.md, Full at 200k) | files current, then "Continue as Command Center: read ai-handoff-summary.md and the board, then carry on." in its own code block; the lead types `/new` in the same terminal, then the line | the same line; the lead opens a new thread with it and archives the old one |
+| Command Center at 200k (same chat; cc-core.md, Full at 200k) | files current, then "Continue as Command Center: read ai-handoff-summary.md and the board, then carry on." in its own code block; the lead types `/new` in the same terminal, then the line | the same line; the lead opens a new thread with it and archives the old one |
 | Open a chat beside Command Center (only when the lead asks) | the lead opens it | the lead opens it |
 | Wait for a chat to go idle | the lead says "check <TASK-ID>" when that session has stopped | `wait_threads` |
 | Record a stop | the stop script in the shell | the stop script in the shell |

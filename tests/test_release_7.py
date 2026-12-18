@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-from zcc_testlib import REPO, load
+from zcc_testlib import CC_FILES, REPO, WORKER_FILES, flat_all, load
 
 SKILL = os.path.join(REPO, "skills", "zoho-command-center")
 REF = os.path.join(SKILL, "references")
@@ -36,7 +36,7 @@ class ConnectedWorkTest(unittest.TestCase):
             self.assertIn(words, text, words)
 
     def test_plan_report_and_workers(self):
-        skill = flat(os.path.join(SKILL, "SKILL.md"))
+        skill = flat_all(WORKER_FILES)
         self.assertIn("Recommended additions, Connected work, real blockers only", skill)
         self.assertIn('obvious and "Connected fixes" made', skill)
         self.assertIn("(how-we-talk.md > Connected work)", skill)
@@ -53,7 +53,7 @@ class LongStepContextTest(unittest.TestCase):
         text = flat(os.path.join(REF, "context-watch.md"))
         self.assertIn("after each helper or subagent returns and about every 10 tool calls, so 200k is caught mid-step",
                       text)
-        self.assertIn("stop at the next safe point (mid-step too)", flat(os.path.join(SKILL, "SKILL.md")))
+        self.assertIn("stop at the next safe point (mid-step too)", flat_all(WORKER_FILES))
 
 
 class QaPass1Test(unittest.TestCase):
@@ -64,7 +64,7 @@ class QaPass1Test(unittest.TestCase):
             self.assertIn("after each helper and every ~10 tool calls in a long step", flat(os.path.join(REPO, rel)), rel)
 
     def test_plan_ready_names_connected_work(self):
-        self.assertIn("rollback; Recommended additions, Connected work, blockers)", flat(os.path.join(SKILL, "SKILL.md")))
+        self.assertIn("rollback; Recommended additions, Connected work, blockers)", flat_all(WORKER_FILES))
 
 
 class LengthWarningTest(unittest.TestCase):
@@ -111,7 +111,7 @@ class ClassicAndEffortTest(unittest.TestCase):
         self.assertIn("| Subagent option (Subagent mode, shared.md", claude)
 
     def test_l_task_runs_at_high(self):
-        self.assertIn('| high (max on "use max" or at a hard point) |', load(os.path.join(SKILL, "SKILL.md")))
+        self.assertIn('| high (max on "use max" or at a hard point) |', load(os.path.join(REF, "task-size.md")))  # 3.10.0
         text = flat(os.path.join(REF, "task-size.md"))
         self.assertIn("An L task runs at high from its plan to its close (one effort, no effort asks)", text)
         self.assertNotIn("every L plan", text)

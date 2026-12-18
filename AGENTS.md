@@ -5,8 +5,9 @@ This repository is the **zoho-command-center** skill, packaged as a Claude Code 
 ## Using it
 
 Read `skills/zoho-command-center/SKILL.md` and follow it. The full workflow needs the Claude desktop app (Code tab);
-other AI tools run it in one chat (`references/tool-map.md` points each tool to its own file). Command Center's
-steps live in `references/command-center.md`; SKILL.md says when to read each file in `references/`. The line cap is
+other AI tools run it in one chat (`references/tool-map.md` points each tool to its own file). The Worker rules live
+in `references/worker.md`, Command Center's core in `references/cc-core.md` and its steps in
+`references/command-center.md`; SKILL.md says when to read each file in `references/`. The line cap is
 for SKILL.md only. Keep the frontmatter to `name`, `description` and `license`, and write steps in plain words: tool
 names belong in the tool map.
 

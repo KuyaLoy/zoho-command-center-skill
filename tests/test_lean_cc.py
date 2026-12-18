@@ -7,7 +7,7 @@ import tempfile
 import threading
 import unittest
 
-from zcc_testlib import REPO, SKILL_MAX_BYTES, SKILL_MAX_LINES, load, load_module, save, tool_map_text
+from zcc_testlib import CC_FILES, REPO, SKILL_MAX_BYTES, SKILL_MAX_LINES, WORKER_FILES, flat_all, load, load_module, save, tool_map_text
 
 board = load_module("board", "skills/zoho-command-center/scripts/board.py")
 tb = load_module("takeover_brief_lean", "skills/zoho-command-center/scripts/takeover_brief.py")
@@ -184,14 +184,14 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
     """Re-plan 2 (the lead's model, 27 Nov 2026): the task tab does the whole task; Command Center is the front desk."""
 
     def test_worker_rules_route_stops_to_the_board_only(self):
-        skill = flat(os.path.join(SKILL_DIR, "SKILL.md"))
+        skill = flat_all(WORKER_FILES)
         self.assertIn("**Stops go to the board**, never to Command Center", skill)  # 3.6.0: Classic text in classic.md
         self.assertIn("**Everything about a task happens in its task tab**", skill)
         self.assertNotIn("**Talk to Command Center directly at each milestone**", skill)
         self.assertNotIn("EFFORT: <TASK-ID>", skill)
 
     def test_command_center_is_the_front_desk(self):
-        cc = flat(os.path.join(REF, "command-center.md"))
+        cc = flat_all(CC_FILES)
         for words in ("You are the front desk", "**Stateless and short-lived**", "board.py show", "board.py migrate",
                       "board.py archive", "The lead may clear this chat", "**Catch up from the board**",
                       "4. **The plan and the go happen in the task tab**", "5. **QA happens in the task tab**",
@@ -222,7 +222,7 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
         self.assertIn("fresh reader", flat(os.path.join(REPO, "shared", "hard-rules.md")))
 
     def test_first_reply_names_the_tab(self):
-        skill = flat(os.path.join(SKILL_DIR, "SKILL.md"))
+        skill = flat_all(WORKER_FILES)
         self.assertIn('**First reply** (your first message is the start line): name this chat "<TASK-ID> <short '
                       'title>"', skill)
         tm = tool_map_text()
@@ -234,7 +234,7 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
         self.assertIn("the build skill to load", load(os.path.join(REF, "brief.md")))
 
     def test_command_center_full_line_and_quiet_archiving(self):  # re-plan 3b
-        cc = flat(os.path.join(REF, "command-center.md"))
+        cc = flat_all(CC_FILES)
         for words in ("**Full at 200k**", "no percentages and no heads-up",
                       '"Continue as Command Center: read ai-handoff-summary.md and the board, then carry on."',
                       "**Archive finished tabs quietly**", "Never a tab that is working or waiting on the lead",
@@ -301,7 +301,7 @@ class StartLineTest(unittest.TestCase):
 
 class IntakeTest(unittest.TestCase):
     def test_intake_lines(self):
-        cc = flat(os.path.join(REF, "command-center.md"))
+        cc = flat_all(CC_FILES)
         self.assertIn("check the folder for handoff.md, ai-handoff-summary.md and board.md", cc)
         self.assertIn("**Where and access**", cc)
         self.assertIn("the requester's chat the lead pastes", cc)
@@ -317,7 +317,7 @@ class IntakeTest(unittest.TestCase):
 
 class ClassicAndSizeTest(unittest.TestCase):
     def test_mode_lines_and_classic_file(self):
-        skill = flat(os.path.join(SKILL_DIR, "SKILL.md"))
+        skill = flat_all(WORKER_FILES)
         self.assertIn("`Mode: Command Center (classic)`", skill)
         classic = flat(os.path.join(REF, "classic.md"))
         for words in ("Move to a fresh chat at milestones; never clear yourself", "Antigravity and Codex: subagent mode",

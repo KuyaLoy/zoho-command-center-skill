@@ -79,7 +79,7 @@ clearly long (many big outputs, a long build phase), and say it is approximate: 
   without a full stop) reads its own title with `get_session` ("self"), takes the task ID from it (the title is "<state>
   | <TASK-ID> <short title>"; a continue tab "<TASK-ID> (2)") and opens `tasks/<ID>/checkpoint.md`, then goes on as the
   continuing chat below. No task ID in the title in a Command Center project: you are Command Center, so Catch up
-  (command-center.md, Full at 200k). No checkpoint.md for the ID, or no `get_session` (other tools): ask in one line,
+  (cc-core.md, Full at 200k). No checkpoint.md for the ID, or no `get_session` (other tools): ask in one line,
   "Which task ID do I continue?", and wait.
 - **The continuing chat** (its first message is a continue line or a bare `continue`, after a clear or in a new tab):
   load the zoho-command-center skill (Worker rules), read checkpoint.md and only the skill and task-file sections it

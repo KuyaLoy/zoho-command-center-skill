@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-from zcc_testlib import HOOKS, REPO, load, load_module, run_main
+from zcc_testlib import CC_FILES, HOOKS, REPO, flat_all, load, load_module, run_main
 
 REF = os.path.join(REPO, "skills", "zoho-command-center", "references")
 SCRIPT = os.path.join(HOOKS, "zcc_context_watch.py")
@@ -143,7 +143,7 @@ class InstallersTest(unittest.TestCase):
 
 class SameChatResetTest(unittest.TestCase):
     def test_command_center_clears_itself_on_the_lead_click(self):
-        cc = flat(os.path.join(REF, "command-center.md"))
+        cc = flat_all(CC_FILES)
         for words in ("[Clear and continue here]", "Continue as Command Center: read ai-handoff-summary.md and the "
                       "board, then carry on.", "never in a turn that shows him something to read"):
             self.assertIn(words, cc)

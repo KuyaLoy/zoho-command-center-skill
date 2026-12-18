@@ -11,7 +11,7 @@ import tempfile
 import time
 import unittest
 
-from zcc_testlib import HOOKS, REPO, hook, load, load_module, run_main, save
+from zcc_testlib import CC_FILES, HOOKS, REPO, WORKER_FILES, flat_all, hook, load, load_module, run_main, save
 
 SKILL = os.path.join(REPO, "skills", "zoho-command-center")
 REF = os.path.join(SKILL, "references")
@@ -408,7 +408,7 @@ class DocsTest(unittest.TestCase):
         self.assertIn("Ask once, at the start", flat(os.path.join(REF, "brief.md")))
         self.assertIn("scoped to the change", flat(os.path.join(REF, "safety.md")))
         self.assertIn("One batch", flat(os.path.join(REF, "close-out.md")))
-        cc = flat(os.path.join(REF, "command-center.md"))
+        cc = flat_all(CC_FILES)
         for phrase in ("clears itself after each intake", "one board call per state change",
                        "no root handoff write per task", "skill updates wait"):
             self.assertIn(phrase, cc)

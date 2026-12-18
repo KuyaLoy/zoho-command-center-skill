@@ -12,7 +12,7 @@ import sys
 import tempfile
 import unittest
 
-from zcc_testlib import CC_MAX_BYTES, REPO, SKILL_MAX_BYTES, SKILL_MAX_LINES, load, load_module, save
+from zcc_testlib import CC_FILES, CC_MAX_BYTES, REPO, SKILL_MAX_BYTES, SKILL_MAX_LINES, WORKER_FILES, flat_all, load, load_module, save
 
 SKILL_DIR = os.path.join(REPO, "skills", "zoho-command-center")
 REF = os.path.join(SKILL_DIR, "references")
@@ -174,7 +174,7 @@ class UsageTest(unittest.TestCase):  # item 40
         for words in ("**Budget days**", "\"budget day\"", "task tabs open in Codex (S and M at medium, L at high)",
                       "at most 2 tabs working", "scripts/tool_status.py usage"):
             self.assertIn(words, ts)
-        cc = flat(os.path.join(REF, "command-center.md"))
+        cc = flat_all(CC_FILES)
         self.assertIn("scripts/tool_status.py usage", cc)
         self.assertIn("\"Open in Codex at high (22% left, resets 14:44) and paste:\"", cc)
         self.assertIn("read it fresh", cc)
@@ -198,7 +198,7 @@ class GoLiveAndCloseOutTest(unittest.TestCase):  # items 33, 34
 
 class SignInsAndAccountTest(unittest.TestCase):  # item 35
     def test_plan_names_every_sign_in(self):
-        skill = flat(os.path.join(SKILL_DIR, "SKILL.md"))
+        skill = flat_all(WORKER_FILES)
         self.assertIn("the sign-ins it needs (service and account)", skill)
 
     def test_the_cpanel_account_is_checked(self):
@@ -235,7 +235,7 @@ class ProjectRuleTest(unittest.TestCase):  # item 36
         hwt = flat(os.path.join(REF, "how-we-talk.md"))
         self.assertIn("## A correction becomes a project rule", load(os.path.join(REF, "how-we-talk.md")))
         self.assertIn("board.py rule <project> <TASK-ID>", hwt)
-        cc = flat(os.path.join(REF, "command-center.md"))
+        cc = flat_all(CC_FILES)
         self.assertIn("a RULE line (board.py rule): copy it verbatim under the project rules in handoff.md", cc)
 
 
@@ -319,7 +319,7 @@ global.fetch = async (url, init) => {
 
 class FewerPlanVersionsTest(unittest.TestCase):  # item 39
     def test_one_batch_of_questions_and_a_one_line_replan(self):
-        self.assertIn("one numbered list before plan v1", flat(os.path.join(SKILL_DIR, "SKILL.md")))
+        self.assertIn("one numbered list before plan v1", flat_all(WORKER_FILES))
         hwt = flat(os.path.join(REF, "how-we-talk.md"))
         self.assertIn("PLAN READY again states only what changed, in one line, plus the go", hwt)
 
@@ -336,7 +336,7 @@ class KnownLimitsAndBugHerdTest(unittest.TestCase):  # items 41, 42
         shared = flat(os.path.join(MAPS, "shared.md"))
         self.assertIn("Read Zoho and BugHerd as text first", shared)
         self.assertIn("BugHerd", flat(os.path.join(REF, "task-size.md")))
-        self.assertIn("tool-map/shared.md > Browser rules", flat(os.path.join(REF, "command-center.md")))
+        self.assertIn("tool-map/shared.md > Browser rules", flat_all(CC_FILES))
 
 
 class SecurityCheckTest(unittest.TestCase):  # item 43

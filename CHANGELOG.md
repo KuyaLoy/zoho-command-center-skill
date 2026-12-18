@@ -198,6 +198,37 @@ themselves are unchanged.
 
 ## [Unreleased]
 
+## [3.10.0] - 2026-12-18
+
+SKILLS-OVERHAUL-51 wave 2. Core files slimmed: Worker core 7.1 KB, Command Center core 5.7 KB; moved: the Worker
+rules to `references/worker.md`, Command Center's core to `references/cc-core.md`, the size table to
+`references/task-size.md` > Sizes, the "open X when Y" pointers to a Read | When table. No rule dropped; a repeat
+keeps one copy. A running task keeps its brief and plan.
+
+### Changed
+- SKILL.md 22,551 -> 14,980 bytes (232 -> 161 lines): the router (Files: a Read | When table), Settings, Task size
+  and effort (short), Which role am I?, the lean rules (byte-identical), the hard rules (generated, unchanged), the
+  shared rules and Context watch. The section names stay; Command Center rules and Worker rules point to their files.
+- Worker core: `references/worker.md` (7,066 bytes), the Worker rules moved from SKILL.md, plus "Plan by size" (the
+  plan's length per size, lean plans, S read-only work needs no go; from Task size and effort) and its own Read |
+  When table. A task chat reads SKILL.md and this file at start; nothing else.
+- Command Center core: `references/cc-core.md` (5,682 bytes), the head of `references/command-center.md` moved
+  unchanged (front desk, stateless, Full at 200k, lean per task, open requests, effort, lean Command Center, Zoho text
+  first) with its own Read | When table. `command-center.md` keeps steps 1 to 7, Switching tools and Command Center's
+  Context watch part, each read when it comes (25,040 -> 20,216 bytes).
+- `references/task-size.md` > Sizes (new): the size table (Size, When, Effort) and "Chat or subagent".
+- The tool map is read by row when a step names one (first reply: Rename your own chat, Set a chat's effort; A chat's
+  context %), never the whole tool file at start (how-we-talk.md > Your tool, Versions and waiting).
+- Pointers follow the move: context-watch.md, classic.md, qa-chat.md, the four tool-map files ("cc-core.md, Full at
+  200k"), the context hook's 200k line, the Codex and Antigravity task-worker agents (Worker rules in worker.md),
+  README layout, AGENTS.md.
+
+### Tests
+- `tests/test_core_size.py`: measures what each role loads at start (SKILL.md plus the files its "Which role am I?"
+  bullet names), checks that no Read | When row is read at start and that every file a table names exists.
+- Caps (`tests/zcc_testlib.py`): SKILL.md 15,130 bytes and 163 lines; Worker core 8,000; Command Center core 6,000;
+  command-center.md 20,420. Phrase tests read a rule's role files together (`WORKER_FILES`, `CC_FILES`).
+
 ## [3.9.0] - 2026-12-18
 
 SKILLS-OVERHAUL-51 wave 1 (items 51 + 49): every task type at about half today's time and tokens, with the same

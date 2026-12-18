@@ -54,7 +54,7 @@ Three tables, read only yours: a task chat (or fresh reader) reads "Every chat" 
 | A chat's stop reaches Command Center | the board (`board.py show`) and the task's notes.md, when the lead asks ("board", "check <TASK-ID>"); Command Center is never woken |
 | A chat's state and effort | CS `GetConversation`: `runState` (IDLE, RUNNING) and the title prefix; its notes.md |
 | List the task tabs | the board; CS `ListConversations` with `projectId` and `tags` ["<TASK-ID>"] where the tab tagged itself |
-| Command Center at 200k (same chat; command-center.md, Full at 200k) | files current, then "Continue as Command Center: read ai-handoff-summary.md and the board, then carry on." in its own code block; the lead opens a new conversation with it and archives the old one |
+| Command Center at 200k (same chat; cc-core.md, Full at 200k) | files current, then "Continue as Command Center: read ai-handoff-summary.md and the board, then carry on." in its own code block; the lead opens a new conversation with it and archives the old one |
 | Open a chat beside Command Center (only when the lead asks) | the lead opens it |
 | Wait for a chat to go idle | CS `GetConversation` `runState` now; never end a turn only waiting: the lead says "check <TASK-ID>" when it stops |
 | Record a stop | the stop script through `run_command` |

@@ -6,10 +6,9 @@ SKILL.md says when to open each part. Classic mode: every difference is in `clas
 
 - **Use the newest skill version**: Command Center on its first turn after a lead's message and after any reset, and a
   task chat at a new task or a revive: read the "Version:" line of the installed SKILL.md (the file at the skill's path
-  on disk) and compare it with the one loaded in this chat. Installed newer: load the zoho-command-center skill again (Command
-  Center also the handoff skill) before the work (Command Center also reads `references/command-center.md` and its tool's file of
-  `references/tool-map/` again), and tell the lead in one line "Skills updated to <version>". A running task keeps its
-  rules ("Which role am I?").
+  on disk) and compare it with the one loaded in this chat. Installed newer: load the zoho-command-center skill again
+  (Command Center also the handoff skill) before the work (Command Center also reads `references/cc-core.md` again), and
+  tell the lead in one line "Skills updated to <version>". A running task keeps its rules ("Which role am I?").
 - **Never end a turn waiting for another chat to go idle**. Check its state now; idle: do the step in this turn; still
   running: schedule a one-shot check in 2 minutes that names the exact step (load the scheduling tool first if the tool
   list defers it), then one more, then tell the lead in one line. Details: tool map: Wait for a chat to go idle.
@@ -150,8 +149,8 @@ or errs again. An instruction for this task only stays in notes.md.
 ## Your tool
 
 - **In the Claude desktop app:** `get_usage` ("self") gives your context % and the usage limits; a task tab is not
-  linked to Command Center and sends it nothing. In any other tool, read your tool's file of
-  `references/tool-map/` once at start (every stop: the line under "## Stops" in notes.md and your board row).
+  linked to Command Center and sends it nothing. In any other tool, read your tool's row "A chat's
+  context %" (tool map) when you check it (every stop: the line under "## Stops" in notes.md and your board row).
 
 ## Done and close-out
 

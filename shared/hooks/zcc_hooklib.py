@@ -573,7 +573,7 @@ def context_message(tokens, level, event, tool="claude", stop_at=CHECKPOINT):
         told = ("zcc context watch: this chat's context is %s (past %s). Stop at the next safe point (no half-done "
                 "edit, upload or deploy; your subagents finished), write the checkpoint and clear before any new work: "
                 "a task tab follows context-watch.md (checkpoint, then clear in this same tab); Command Center follows "
-                "command-center.md, Full." % (k, at))
+                "cc-core.md, Full at 200k." % (k, at))
     return {"systemMessage": shown, "hookSpecificOutput": {"hookEventName": event, "additionalContext": told}}
 
 

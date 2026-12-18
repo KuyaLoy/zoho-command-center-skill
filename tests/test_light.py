@@ -92,8 +92,8 @@ class QaRunsItsOwnChecksTest(unittest.TestCase):
 class LoadOnDemandTest(unittest.TestCase):
     def test_skill_says_what_to_open(self):
         skill = " ".join(load(os.path.join(REPO, "skills", "zoho-command-center", "SKILL.md")).split())
-        self.assertIn("open only the section you need", skill)
-        self.assertIn("task chats never need it", skill)
+        self.assertIn("or only the section named, when its row says", skill)
+        self.assertIn("task chats never need them", skill)
         self.assertIn("names your tool's file in `tool-map/`: read only that one", skill)  # 3.1.0: one file per tool
 
     def test_takeover_reads_light(self):
