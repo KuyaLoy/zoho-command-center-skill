@@ -55,10 +55,10 @@ def frontmatter(path):
 # in the same chat, item 29).
 # 3.7.1: SKILL.md +15 (First reply reads the real effort, item 30); command-center.md +70 (Command Center sets the
 # tab's effort right after the start, item 30).
-SKILL_MAX_BYTES = 20185  # 3.6.1: hard rule 4 names the project rules (item 27), +105 bytes
-SKILL_MAX_LINES = 210
+SKILL_MAX_BYTES = 19885  # 3.8.0: the KISS/DRY trim (item 31), lowered from 20185 with items 35, 39 added
+SKILL_MAX_LINES = 205  # 3.8.0: lowered from 210 (item 31)
 # command-center.md after the slim (29,513 bytes before it), plus about 1% headroom.
-CC_MAX_BYTES = 27380  # 3.6.2: takeover Catch up before the summary rewrite (item 28 QA), +15; 3.5.0: + step headings
+CC_MAX_BYTES = 24485  # 3.8.0: the KISS/DRY trim (item 31), lowered from 27380 with items 36, 40, 42 added
 
 # A dated history tag in rule text, as 3.4.0 moved them to CHANGELOG.md: a whole parenthesis that starts with one
 # ("(learned 18 Nov 2026: ...)", "(the lead's rule, 27 Nov 2026)", "(10 and 11 Nov 2026)", "(3.1.0, the lead, 11 Dec

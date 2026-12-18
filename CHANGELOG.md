@@ -198,6 +198,50 @@ themselves are unchanged.
 
 ## [Unreleased]
 
+## [3.8.0] - 2026-12-18
+
+The weekly release, zoho part (items 31-44, from a scan of this week's 29 task chats). A running task keeps its brief
+and plan.
+
+### Added
+- Item 32: `scripts/tool_status.py effort` reads a chat's effort from its own transcript (Claude: the session file
+  named by CLAUDE_CODE_SESSION_ID; Codex: the rollout named by CODEX_THREAD_ID, else the newest for the folder, marked
+  unverified). The T3, Codex and Claude Code tool-map rows use it; the lead is asked only when it cannot be read or
+  differs from the brief.
+- Item 40: `scripts/tool_status.py usage` prints the Claude CLI seat (seatTier) and the Codex account (plan_type) with
+  its 5-hour and weekly use, resets and the reading's age; never an email, name, id, key or token. task-size.md >
+  Budget days (Opus = Command Center; task tabs in Codex, S and M at medium, L at high; at most 2 tabs). command-center.md
+  step 2: the start line names tool, effort and headroom ("Open in Codex at high (22% left, resets 14:44) and paste:").
+- Item 36: `board.py rule` adds a lead's correction as one RULE line to the board's Open requests; Command Center's
+  Catch up copies it under the project rules (how-we-talk.md > A correction becomes a project rule).
+- Item 38: safety.md > Live WordPress edits (the Preview Changes / max_input_vars trap; exact backups only;
+  `scripts/cpanel_backup.js`: account check, server-side copy to ~/aiims-backups/<TASK-ID>/<time>/, size compare,
+  database via getsqlbackup, a Pass/Fail table only). code-quality.md: cPanel saves through upload_files or URLSearchParams.
+- Item 41: tool-map/shared.md > Known limits (10 MB upload, downloads that never land, the filter on code reads, T3
+  "Too many server browser tabs", the Zoho comment box blocked from an IP), each with its way around.
+- Item 43: references/security-check.md, the "is the site compromised?" playbook (outside checks first, evidence per
+  finding, backup before cleanup, cleanup only on the go).
+- Item 31: code-quality.md > DRY, KISS and SOLID (S), with QA lines and `scripts/dup_check.py` (repeated blocks of 10+
+  lines, exit 1).
+
+### Changed
+- Item 34: close-out.md: the Request Review dialog is read (then cancelled) before the OK message, so one "OK post"
+  posts the comment and completes Request Review; a missing reviewer is asked in that message and saved with
+  `board.py rule`.
+- Item 35: every plan names the sign-ins it needs (service and account); safety.md: the cPanel account is checked
+  before each cPanel action.
+- Item 39: questions that could change the plan go in one numbered list before plan v1; a re-plan states only what
+  changed, in one line, plus the go.
+- Item 42: Zoho and BugHerd are read as text first (tool-map/shared.md > Browser rules); visual-heavy BugHerd cards to
+  the stronger model (task-size.md).
+- Item 33: close-out.md points to the build skills' go-live list (cwp launch.md, figma live.md). Item 44: an existing
+  WordPress site with comments open and no blog needing them: comments off as Connected work (cwp build.md).
+- Item 31: a KISS/DRY trim of SKILL.md and command-center.md (no rule lost: a rule inventory checked by the fresh
+  reader); size caps lowered to the new sizes.
+
+### Fixed
+- `python -m unittest tests.test_<name>` runs one module on its own (tests/__init__.py; 3.7.1 QA finding).
+
 ## [3.7.1] - 2026-12-15
 
 An urgent fix released alone (item 30). A running task keeps its brief and plan.

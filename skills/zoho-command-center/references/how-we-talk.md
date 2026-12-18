@@ -117,16 +117,28 @@ even when it is not badly needed: fewer edit rounds.
   Big, live-risky or needing a new decision: RE-PLAN first (Re-plan, below).
 - **Seen by a QA reader:** readers keep their scope lock and never fix; the tab may take a connected item from the
   reader's "Findings (not touched)" into its fix pass when it is small and reversible; the next pass re-checks it.
+- **An existing WordPress site** whose comments are open while no blog needs them (spam arrives even with no comment
+  form): comments off is Connected work; the steps and their proof are convert-to-wordpress `references/build.md`.
 - **Not connected:** "Findings (not touched)", as before. **Needs the client, SEO team or CXM:** the Zoho comment or
   reply draft. **A hacked site or malware:** unchanged (safety.md > A serious finding).
 
+## A correction becomes a project rule
+When the lead corrects how the project works (the team chat is Teams not Cliq, no staging talk, ACF not custom
+post types, don't change the Zoho status), follow it at once and, that same turn, hand it on: `python <this skill's
+folder>/scripts/board.py rule <project> <TASK-ID> "<the rule> (the lead, <date>: \"<his words>\")"`. It adds one RULE
+line to the board's Open requests, which Command Center copies under the project rules in handoff.md, so no chat asks
+or errs again. An instruction for this task only stays in notes.md.
+
 ## Re-plan
 
+- **Questions first**: before plan v1, every question that could change the plan goes to the lead in one numbered list
+  (or as options in PLAN READY), never one question per plan version.
 - Re-plan: if the lead answers your plan with changes instead of a go, or reality differs from the plan, re-plan right
-  away at your current effort (every size) and report PLAN READY again. After the go too: an instruction from the lead
-  that changes the method or scope rewrites those plan.md steps in place (never "see notes"), listing done steps the
-  change affects with their undo; make no further change until the new go, then PLAN READY and wait; plan.md always
-  matches what is being done. A question that changes nothing is answered right away.
+  away at your current effort (every size); PLAN READY again states only what changed, in one line, plus the go. After
+  the go too: an instruction from the lead that changes the method or scope rewrites those plan.md steps in place
+  (never "see notes"), listing done steps the change affects with their undo; make no further change until the new go,
+  then PLAN READY and wait; plan.md always matches what is being done. A question that changes nothing is answered
+  right away.
 
 ## Your tool
 

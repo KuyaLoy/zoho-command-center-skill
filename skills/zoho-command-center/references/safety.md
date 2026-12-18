@@ -1,4 +1,4 @@
-# Safety: records, live forms, browser tabs and handoff files
+# Safety: records, live edits, live forms, browser tabs and handoff files
 
 SKILL.md says when to open each part.
 
@@ -6,6 +6,21 @@ SKILL.md says when to open each part.
 
 - Delete pages, menus, media, options or records only by explicit IDs, after a dry-run list, a count check and a
   database backup, never by a filter. Tag scratch content with one marker.
+
+## Live WordPress edits
+
+- **Preview Changes can save the live page**: an edit screen with big ACF fields (flexible content, clones) can post
+  more inputs than PHP's `max_input_vars`, and the cut request saves the page instead of previewing it. Before Preview
+  or Update on a live page, count the form's inputs (`document.querySelectorAll('#post [name]').length`) against
+  `max_input_vars` (cPanel > MultiPHP INI Editor); over it: disable the clone templates' inputs first (`.acf-clone
+  [name]`, `.clones [name]`), or make the change locally or through WP-CLI and push it.
+- **Backups are exact copies**: before any live file or database change, run `scripts/cpanel_backup.js` in the lead's
+  cPanel tab (it checks the account, copies on the server to `~/aiims-backups/<TASK-ID>/<time>/`, compares sizes and
+  returns only a Pass/Fail table for checks.md) or, with SSH, `cp -a` plus `sha256sum` of both; never a backup through
+  File Manager's editor or `get_file_content` (they can change the file).
+- **The right cPanel account**: the plan names it; before each cPanel action, read the account the page is in (user and
+  main domain; the backup script does it for backups) and compare it with the plan's; another account: stop, nothing
+  written, one line to the lead.
 
 ## Live form tests, browser tabs and handoff files
 
@@ -38,4 +53,4 @@ SKILL.md says when to open each part.
 - **Except a serious one**: a hacked site, malware, injected spam or a backdoor. Tell the lead in one line when you find
   it and add the fix to the plan (backup first; the task's go covers it; the task itself still gets done). The fix waits
   for the go like every step. Report it under "Serious finding (fixed)": what was found, what was removed, how it was
-  checked.
+  checked. A task that asks "is the site compromised?": `security-check.md`.

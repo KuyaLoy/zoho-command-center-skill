@@ -16,8 +16,11 @@
                                                     row, appends "- <clock time> <TYPE>: <why>" under "## Stops" in
                                                     tasks/<TASK-ID>/notes.md, prints the stop report line
     python board.py eod <project> "<TASK-ID> <title>: <what> [verified: how]"   one line in eod/<today>.md
+    python board.py rule <project> <TASK-ID> "<rule, with the lead's words in quotes>"   3.8.0: one dated RULE line
+                                                    in "## Open requests" (once); Command Center copies it verbatim
+                                                    under the project rules in handoff.md, then sets it DONE
 
-A task chat changes only its own row and adds its own EOD lines; Command Center owns the rest of the file. "Updated"
+A task chat changes only its own row and adds its own EOD and RULE lines; Command Center owns the rest of the file. "Updated"
 is set from the clock on every set. An open request is a "- " line in "## Open requests" with its indented lines; its
 state is the first word after its last "Status:". A lock file (board.md.lock) keeps two chats from writing at once.
 Prints one line: "OK ..." or "FAIL ..." (exit 1, nothing written); show prints the board part.
@@ -468,9 +471,34 @@ def stop(root, task, kind, why, opts):
     return ok + "; notes.md Stops line added\n" + report
 
 
+def rule(root, task, text):
+    """A task tab hands a project rule to Command Center: one dated line in "## Open requests", added once."""
+    text = " ".join(text.split()).rstrip(".")
+    if not text:
+        raise Fail("rule needs one line of text")
+    if not re.search(r'"[^"]+"|\u201c[^\u201d]+\u201d', text):
+        raise Fail("a rule quotes the lead's words: <rule> (the lead: \"<his words>\")")
+    with Lock(root):
+        board = read(os.path.join(root, BOARD))
+        if board is None:
+            raise Fail("no board.md in %s" % root)
+        if text in board:
+            return "OK rule %s: already in Open requests" % task
+        entry = ("- %s %s: project rule to add: %s. Status: RULE (Command Center copies it under the project rules in "
+                 "handoff.md, then DONE)" % (now(), task, text))
+        span = find_section(board, "Open requests")
+        if span:
+            head = board.index("\n", span[0]) + 1
+            board = board[:head] + entry + "\n" + board[head:]
+        else:
+            board = board.rstrip("\n") + "\n\n## Open requests\n" + entry + "\n"
+        write(os.path.join(root, BOARD), board)
+    return "OK rule %s: added to Open requests for Command Center to move into the project rules" % task
+
+
 def main(argv):
-    if len(argv) < 2 or argv[0] not in ("migrate", "show", "set", "archive", "eod", "stop"):
-        raise Fail("usage: board.py migrate|show|set|archive|eod|stop <project> ... (see the docstring)")
+    if len(argv) < 2 or argv[0] not in ("migrate", "show", "set", "archive", "eod", "stop", "rule"):
+        raise Fail("usage: board.py migrate|show|set|archive|eod|stop|rule <project> ... (see the docstring)")
     if argv[0] in ("show", "archive") and argv[1] in ("--open", "--done") and len(argv) > 2:
         argv = [argv[0], argv[2], argv[1]] + argv[3:]  # "show --open <project>" works too
     cmd, root, rest = argv[0], argv[1], argv[2:]
@@ -493,6 +521,10 @@ def main(argv):
         if [o for o in opts if o not in ("--dry-run", "--review")]:
             raise Fail("archive --done takes only --dry-run and --review")
         return archive_done(root, "--dry-run" in opts, "--review" in opts)
+    if cmd == "rule":
+        if len(opts) != 1:
+            raise Fail('rule needs one quoted line: "<rule> (the lead: \\"<his words>\\")"')
+        return rule(root, task, opts[0])
     if cmd == "stop":
         if len(opts) < 2:
             raise Fail('stop needs <TYPE> "<why>" --next "<step>" --waiting "<who>"')

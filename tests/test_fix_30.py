@@ -1,5 +1,4 @@
 """3.7.1 (item 30): the brief's effort really gets set: Command Center sets it at the start, the tab reads it."""
-import json
 import os
 import unittest
 
@@ -78,14 +77,6 @@ class TaskSizeTest(unittest.TestCase):
         size = flat(os.path.join(REF, "task-size.md"))
         self.assertNotIn("a chat cannot raise its own", size)
         self.assertIn("Claude: on the lead's click (tool map: Set a chat's effort)", size)
-
-
-class VersionTest(unittest.TestCase):
-    def test_version_3_7_1(self):
-        self.assertIn("Version: 3.7.1", load(os.path.join(SKILL_DIR, "SKILL.md")))
-        with open(os.path.join(REPO, ".claude-plugin", "plugin.json"), encoding="utf-8") as f:
-            self.assertEqual(json.load(f)["version"], "3.7.1")
-        self.assertIn("## [3.7.1] - 2026-12-15", load(os.path.join(REPO, "CHANGELOG.md")))
 
 
 if __name__ == "__main__":

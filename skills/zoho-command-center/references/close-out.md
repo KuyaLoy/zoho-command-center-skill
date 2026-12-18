@@ -18,7 +18,14 @@ from it while the fresh reader runs; nothing is shown or posted before QA 0).
   and one TEST lead per form in the portal) is in checks.md.
 - A WordPress go-live: convert-to-wordpress's Nova readiness check (`scripts/report/nova-ready.py`: REST API,
   application passwords, the user's role) is in checks.md, and the report says "Nova: <lead> connects and confirms."
-  Never "Nova connected": only the lead can tell.
+  Never "Nova connected": only the lead can tell. The build skill's go-live list (convert-to-wordpress
+  `references/launch.md`, figma-to-wordpress `references/live.md`: WebP run, LiteSpeed defaults, updates before
+  go-live, Duplicator removed) has its lines in checks.md, also when the task runs without the build skill.
+- **Read the Request Review dialog first** (a comment that hands the work over): open it on the task, read its
+  pre-filled reviewer and every required field, then cancel it, so the OK message shows those values and one "OK post"
+  posts the comment and completes Request Review. No reviewer in the dialog or the "Review values:" project rule: the
+  OK message asks for it, and the answer goes to the project rules with `board.py rule` (how-we-talk.md > A correction
+  becomes a project rule).
 
 ## The OK message (one message, in this tab)
 
@@ -49,9 +56,9 @@ not:
 
 - **Review values and style, asked once per project**: read the "Review values:" line under the project rules in
   handoff.md (e.g. "Review values: hosted=yes, reviewer=Alex Example") and use it; ask the lead only when it is missing,
-  then put the answer in report.md and your board row's Next as "Review values: ..." for Command Center to write under
-  the project rules. Draft the comment in the style of the lead's last approved one in this project (the newest
-  `tasks/*/report.md` with "## Zoho comment posted"), so fewer rounds are needed.
+  then put the answer in report.md and hand it on with `board.py rule` (as above). Draft the comment in the style of the
+  lead's last approved one in this project (the newest `tasks/*/report.md` with "## Zoho comment posted"), so fewer
+  rounds are needed.
 
 Ask: OK to post, who to add or remove, anything to add? Wait for the answer. Changes from the lead: show the new
 draft and wait again; post only the text that was OK'd. **Any other source** (no Zoho task): the

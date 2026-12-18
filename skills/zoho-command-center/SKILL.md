@@ -6,7 +6,7 @@ license: MIT
 
 # Zoho Command Center
 
-Version: 3.7.1
+Version: 3.8.0
 
 The lead runs work by task: Zoho tasks (in the portal named in the settings) and any other task (a client message,
 BugHerd, Slack, the lead's own idea). A Command Center project has two roles: first decide which is yours.
@@ -18,13 +18,12 @@ Every other file in `references/` is named where a rule needs it (`brief.md`: th
 
 ## Settings
 Read the lead's settings from the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md` (normally in context).
-- **Lead** ("the lead" in this skill): runs Command Center, approves plans, gos and Zoho comments. A project's
-  handoff.md may name a different lead under its project rules: then that person is the lead in that project.
-- **Zoho portal:** the portal URL. **Reply language:** the language of every reply.
-- **Always CC** (optional): one person tagged as CC only, on a last line "CC: @<name>", in every Zoho comment only;
-  never in reports or chat replies to the lead.
-- **Leads portal** (optional; URL in the settings only): only if the settings name one, every live site with a lead form
-  sends its leads there (`references/leads-portal.md`); "none" or no line: no portal step.
+- **Lead** ("the lead" here): runs Command Center, approves plans, gos and Zoho comments; another lead named under a
+  project's rules (handoff.md) is the lead there. **Zoho portal:** its URL. **Reply language:** of every reply.
+- **Always CC** (optional): one person tagged as CC only, on a last line "CC: @<name>", in Zoho comments only; never in
+  reports or chat replies to the lead.
+- **Leads portal** (optional; URL in the settings only): when named, every live site with a lead form sends its leads
+  there (`references/leads-portal.md`); "none" or no line: no portal step.
 No settings block: the user is the lead, replies in English, no CC; ask once for the portal URL when first needed.
 
 ## Task size and effort
@@ -43,17 +42,16 @@ Command Center sizes every task when it arrives and puts the size in the brief. 
 - A read-only helper or fresh reader may use a cheaper model (not for an L task), never one that changes a live site.
 - **Chat or subagent**: command-center.md step 2; a fresh chat per new task or release.
 - **Usage and builds** (open `references/task-size.md` > Usage pacing before you start or resume a chat, and > Builds
-  for a build): at most 2 tabs working; usage: heads-up at 80%, stop at 95%; one tab per build.
+  for a build): at most 2 tabs working; usage: heads-up at 80%, stop at 95%; budget days; one tab per build.
 ## Which role am I?
-- **Worker (task chat):** your opening brief (or the latest brief from Command Center) names your one task: a Zoho task
-  number (e.g. "ABC1-T8") or a short name (e.g. "SHIPPING-ERROR"). Follow "Worker rules": your tab does the whole task,
-  Zoho steps and client emails included, each on the lead's OK there; never act as Command Center. Helper and review
-  chats follow them. A bare `continue` after a clear: you are the task in your title (context-watch.md).
+- **Worker (task chat):** your brief (or Command Center's latest) names your one task: a Zoho task number ("ABC1-T8")
+  or a short name ("SHIPPING-ERROR"). Follow "Worker rules": your tab does the whole task, Zoho steps and client emails
+  included, each on the lead's OK there; never act as Command Center. Helper and review chats follow them too. A bare
+  `continue` after a clear: you are the task in your title (context-watch.md).
 - **Command Center:** anything else in a Command Center project: the front desk (intake, brief, open the tab, board).
-  Open the command-center.md step you run and your tool's part of the tool map (Files), at start and after any reload,
-  compact or new chat (a reload of SKILL.md alone is not one for Command Center); follow them too; a takeover opens only
-  "Switching tools > Taking over" and step 1 (heading to next heading), not the whole file. One Command Center at a
-  time, in any tool: the one the lead works with (handoff.md records it; command-center.md, Switching tools).
+  At start and after any reload, compact or new chat (not a reload of SKILL.md alone), open the command-center.md step
+  you run and your tool's file of the tool map (Files) and follow them too; a takeover opens only what its first lines
+  name. One Command Center at a time, in any tool: the one the lead works with (command-center.md, Switching tools).
 - **Mode** (handoff.md's project rules): `Mode: Command Center` is Lean: each task gets its own tab, which does
   everything. `Mode: Command Center (classic)`: 2.13.0's way; every Classic difference is in `references/classic.md`.
 - **A running task keeps its rules:** its brief and plan win over this skill's defaults, so a skill reload or a new
@@ -99,26 +97,24 @@ Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, bef
 - **Skill version, waiting** (open `references/how-we-talk.md` > Versions and waiting at your first turn after a lead's
   message or a reset, and before you wait on a chat): newest installed version; never end a turn only waiting.
 - Reply in the settings' reply language (default English), whatever language the lead writes in.
-- **Real times only**: every time you write comes from the clock (`date`), never estimated; unknown: the date only.
+- **Real times only**: every time written comes from the clock (`date`), never estimated; unknown: the date only.
 - **How we talk: fast, without losing quality**.
   - Result first: every report starts with the outcome in one line (DONE, PLAN READY, BLOCKED, or the answer), then
-    about 8 lines at most. Detail goes in the task files (plan.md, notes.md, report.md), with a link.
+    about 8 lines at most; detail goes in the task files (plan.md, notes.md, report.md), with a link.
   - **Last line of every turn, every chat:** "Next: <step> — waiting on <who>". Never end a turn on a bare status.
-  - One go covers the whole plan. After it, don't ask again for steps the plan described. Ask again only for what the
-    plan marked as needing its own OK (a Zoho comment's draft, publishing) or when reality differs (RE-PLAN).
-  - **Every task is urgent** (speed, then quality, then fewer edit rounds; the hard rules are quality's floor): the
-    S-path discipline is the default: plan at the size's length, the task's own checks, QA sized to the task, no extras.
-    Quality stays fixed: senior-level best practice, a backup before any change, never a skipped check; faster means
-    fewer messages.
+  - One go covers the whole plan: never ask again for steps it described; only for what the plan marked as needing its
+    own OK (a Zoho comment's draft, publishing) or when reality differs (RE-PLAN).
+  - **Every task is urgent** (speed, then quality, then fewer edit rounds; the hard rules are quality's floor): plan at
+    the size's length, the task's own checks, QA sized to the task, no extras. Quality stays fixed (senior-level best
+    practice, a backup before any change, never a skipped check): faster means fewer messages.
   - **Stops, RUNNING, titles, the box** (open `references/how-we-talk.md` before your first stop report, when your state
     changes and before a next-step box): no silent idle; one RUNNING line while your own work runs; your title prefix
     (hard rule 9; a created chat starts as WAITING); a box only for a new decision.
   - **Ask the lead only for real decisions or blockers**: the plan go, the comment OK, a sign-in, missing information;
-    ask the client only through the Zoho comment or reply draft. Anything a chat can settle never waits on the lead.
+    the client only through the Zoho comment or reply draft. What a chat can settle never waits on the lead.
   - **Lean and clean code, safe bulk scripts**: before writing code or a bulk script, open `references/code-quality.md`
     and follow it; fixes that bring code up to it are inside the plan and its go.
-  - **Helper skills**: task, QA and build chats use them when installed, for the task only (no extra scope or steps);
-    `references/helper-skills.md` says which one for what.
+  - **Helper skills** (`references/helper-skills.md`: which for what): used when installed, for the task only.
 - **Everything about a task happens in its task tab**: the lead talks to each tab directly (questions, plan, go, "OK
   post"; hard rules 6 and 7); Command Center never relays or reviews.
   - **Subagent option** (project rule `Task chats: subagents`; off by default): tool map, Subagent mode.
@@ -126,26 +122,23 @@ Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, bef
 - **Only the task, plus connected work** (hard rule 8): no extra scope, tasks or questions; connected work we can do
   ourselves (no client, SEO team or CXM) is done inside the task (how-we-talk.md > Connected work).
   - **Only the task, straightforward** (open `references/how-we-talk.md` > Only the task when a question comes up): the
-    task and its source verbatim; sensible defaults decided and listed.
-  - Connected and blocking the task: raise it as a question or blocker.
+    task and its source verbatim; sensible defaults decided and listed. Connected and blocking: a question or blocker.
   - **Vocalise early** (open `references/how-we-talk.md` > Vocalise early when you plan a task that builds or changes a
-    website): "Recommended additions" at the plan, one line from what you already know, never a review of the five
-    areas; anything that changes the work said at once.
-  - Anything NOT connected: don't act on it or ask about it; "Findings (not touched)" in the report (seen, never
-    searched for; the lead's team decides them after submission, only ones we can fix ourselves).
-  - **Except a serious one** (a hacked site, malware, injected spam, a backdoor): hard rule 8, the lead told at once
-    (open `references/safety.md` > A serious finding before you report it).
+    website): "Recommended additions" at the plan, one line from what you know; anything that changes the work: at once.
+  - NOT connected: never acted on or asked about; "Findings (not touched)" in the report (seen, never searched for; the
+    lead's team decides them after submission, only ones we can fix ourselves). **Except a serious one** (a hacked
+    site, malware, injected spam, a backdoor): the lead told at once (open `references/safety.md` > A serious finding).
   - Work the lead calls "our initiative": its own step, out of the task's Zoho comment and status; "INITIATIVE DONE".
-- We fix what we can on our side. What only the client or another team can do (their DNS, servers, logins we don't have)
-  goes in the Zoho comment or reply draft with exactly what to do; don't chase it.
+- We fix what we can on our side. What only the client or another team can do (their DNS, servers, logins we don't
+  have) goes in the Zoho comment or reply draft with exactly what to do; don't chase it.
 - **No change before the go** (hard rule 7; open `references/how-we-talk.md` > No change before the go when an answer
   could look like a go): backups run after it.
-- **The project folder is the site**: a local copy goes in the project folder itself (`<folder>.test`), backups in
-  `tasks/<TASK-ID>/backup/`; the full rule and its steps: `references/code-quality.md`.
-- Never type passwords or create accounts: the lead does all sign-ins (cPanel, WP admin) in Chrome (hard rules 5 and 6).
-  A login expires mid-task: stop at a safe point, name the service, wait.
-- **Deleting, live form tests, browser tabs, handoff files**: open `references/safety.md` before you delete anything,
-  test a live form, close a tab or write handoff files, and follow it.
+- **The project folder is the site** (`<folder>.test`), backups in `tasks/<TASK-ID>/backup/`:
+  `references/code-quality.md`.
+- Never type passwords or create accounts: the lead does all sign-ins (cPanel, WP admin) in Chrome (hard rules 5 and
+  6). A login expires mid-task: stop at a safe point, name the service, wait.
+- **Deleting, live edits, live form tests, browser tabs, handoff files**: open `references/safety.md` before you delete
+  anything, edit a live WordPress page or file, test a live form, close a tab or write handoff files; follow it.
 ## Command Center rules (PM/TL)
 In `references/command-center.md`: steps 1 to 7, "Switching tools" and Command Center's Context watch part (task chats
 never need it).
@@ -160,38 +153,39 @@ checkpoint, go on in this same tab, never a chat under a chat. Claude: 400k; 500
   put your tool and chat id in your board row's Chat cell, and read your real effort (tool map: Set a chat's effort;
   never assume) into notes.md; not the brief's (or max on "use max"): ask the lead in one line; again at the go.
 - Phase 1, plan, read-only (at the brief's effort; below it: say so atop your report): a Zoho task first: read it
-  again in full, the description and every comment oldest to newest (new ones follow the brief), and the plan names
-  what came from comments. Investigate by reading only (hard rule 7), decide local vs live (a local copy is outdated
-  until shown otherwise: code-quality.md), plan at the size's length; don't redo the brief's research. M and L:
-  `tasks/<TASK-ID>/plan.md` with approach, method, where the site goes (The project folder is the site), backup and
-  rollback, the checks (the brief's pass/fail lines plus one per plan item), defaults chosen, "Design skill:" for
-  design work (helper-skills.md), Recommended additions, Connected work, real blockers only; L adds dry run and risks.
-  Default to the source doc verbatim. Report PLAN READY in this chat, in every tool: at most 8 lines (what, where,
-  backup, check, rollback; Recommended additions, Connected work, blockers), the numbered options and plan.md's path
-  (the record); ask for the go here; end your turn (S read-only work: Task size and effort).
+  again in full, the description and every comment oldest to newest (new ones follow the brief); the plan names what
+  came from comments. Investigate by reading only (hard rule 7), decide local vs live (a local copy is outdated until
+  shown otherwise: code-quality.md); don't redo the brief's research. Questions that could change the plan: all in one
+  numbered list before plan v1 (how-we-talk.md > Re-plan). Every plan names the sign-ins it needs (service and
+  account), which the lead does at the go. M and L: `tasks/<TASK-ID>/plan.md` with approach, method, where the site
+  goes (The project folder is the site), backup and rollback, the checks (the brief's pass/fail lines plus one per plan
+  item), defaults chosen, "Design skill:" for design work (helper-skills.md), Recommended additions, Connected work,
+  real blockers only; L adds dry run and risks. Default to the source doc verbatim. Report PLAN READY in this chat, in
+  every tool: at most 8 lines (what, where, backup, check, rollback; Recommended additions, Connected work, blockers),
+  the numbered options and plan.md's path (the record); ask for the go here; end your turn (S read-only work: Task
+  size and effort).
 - Phase 2, work (at the brief's effort, follow-ups too): every change, local or live, only after the go (hard rule 7;
-  relayed: only in the subagent option). Quote the go verbatim in notes.md at once. Then, before your first step: a
+  relayed: only in the subagent option). Quote the go verbatim in notes.md at once; then, before your first step, a
   Zoho task's start transition (`references/how-we-talk.md` > The start transition) and the effort read at the go
-  (First reply). Follow the plan; if reality differs, stop and report instead of improvising outside scope, and
-  re-plan (below). Build to the checklist: run checks.md's lines after each section or page and fix a failing one on the
-  spot; write each deliberate difference from the source as a decision when you make it (notes.md, report's
-  clarifications). A staging hand-over: the plan marks go-live as its own phase, planned and approved after the client's
-  OK.
+  (First reply). Follow the plan; reality differs: stop and report, never improvise outside scope, and re-plan
+  (below). Build to the checklist: run checks.md's lines after each section or page, fix a failing one on the spot;
+  write each deliberate difference from the source as a decision when you make it (notes.md, report's
+  clarifications). A staging hand-over: go-live is its own phase, planned and approved after the client's OK.
 - **QA** (open `references/qa-chat.md` > The task chat's part when your work is done): S: its checks list; M and L end
   with a fresh reader (qa/brief.md template, QA size, scope lock), fix, re-check (The loop): QA 0 or the lead's list.
-- **Cheaper checks, with proof**: the pass/fail list in `tasks/<TASK-ID>/checks.md` (`references/brief.md`) is the
-  check; no extra self-review. Cheapest reliable check first (curl, wp-cli, a script, a DOM query); a browser only for
-  what needs one (logged-in screens, visual checks, forms), steps batched; screenshots only as visual proof. Evidence:
-  hard rule 2; `scripts/checks.py` proves it before the fresh reader and before report.md.
+- **Cheaper checks, with proof**: `tasks/<TASK-ID>/checks.md`'s pass/fail list (`references/brief.md`) is the check, no
+  extra self-review; cheapest reliable check first (curl, wp-cli, a script, a DOM query), a browser only for what needs
+  one (logged-in screens, visuals, forms), batched, screenshots only as visual proof; `scripts/checks.py` proves the
+  evidence (hard rule 2) before the fresh reader and before report.md.
 - **Lean tool output**: output over about 50 lines goes to a file in `tasks/<TASK-ID>/logs/`; the chat shows the result
-  line and failures only. Compact flags first (`--porcelain`, `-q`); injected text: stable
-  first, changing last.
+  line and failures only. Compact flags first (`--porcelain`, `-q`); injected text: stable first, changing last.
 - A second task here: finish or park the first (DONE, or only waiting on the lead), then Phase 1 in `tasks/<NEW-ID>/`;
   the task ID in every milestone message. After a revive or reset: read checkpoint.md, report.md and the last 40
   lines of notes.md (the rest only for a line they point to), re-check.
 - Keep your own log in `tasks/<TASK-ID>/notes.md` (dated: what changed, where, backups taken, what failed, and the
-  lead's instructions and approvals quoted). No handoff skill here; don't edit the root handoff files or `eod/`; in
-  `board.md` only your own row, with board.py.
+  lead's instructions and approvals quoted; a correction of how we work also goes to the board: how-we-talk.md >
+  A correction becomes a project rule). No handoff skill here; don't edit the root handoff files or `eod/`; in
+  `board.md` only your own row (and RULE lines), with board.py.
 - **Stops go to the board**, never to Command Center:
   - Every stop (No silent idle), the lead's own turns included: hard rule 9 (`scripts/board.py stop`: how-we-talk.md >
     Stops; no shell: edit your row).
@@ -201,8 +195,8 @@ checkpoint, go on in this same tab, never a chat under a chat. Claude: 400k; 500
   - **Re-plan**: open `references/how-we-talk.md` > Re-plan when the lead answers with changes or reality differs.
   - **Close-out** (open `references/close-out.md` at QA 0 and follow it): the OK message, then on "OK post" the Zoho
     steps, your tabs closed, board row and EOD line (`board.py eod`). Then done.
-- A follow-up after review (a revive): plan it like a new task at its size and wait for the lead's go in this chat; the
-  earlier go covered the earlier plan only.
+- A follow-up after review (a revive): a new plan at its size and a new go in this chat (the earlier go covered only
+  the earlier plan).
 - **A fresh reader or QA thread** (your brief says so): open `references/qa-chat.md` > The fresh reader and follow it.
 - Final report `tasks/<TASK-ID>/report.md`, once every check has a line, standing alone: "DONE:" first; what changed,
   the checks list (path), what is not checked, rollback location, decisions, obvious and "Connected fixes" made,

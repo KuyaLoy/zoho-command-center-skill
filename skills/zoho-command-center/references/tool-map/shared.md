@@ -70,3 +70,15 @@ Antigravity drives the lead's Chrome through the Chrome DevTools MCP, which sees
 - Open the task's pages in new tabs and close only those at close-out.
 - Live form tests stay in a browser with no AI control attached (your tool's row "Live form tests"): a controlled
   browser is scored as a bot.
+- Read Zoho and BugHerd as text first (the page text or an element search; a BugHerd card: its comment, page URL and
+  element), batch the steps, and take a screenshot only for a visual item (a layout or design card, a rendered
+  @mention, a dialog's fields before Complete); a long page goes to a file, never whole into the chat.
+
+## Known limits (every tool, with the way around)
+| Limit | Way around |
+|---|---|
+| The browser's file upload stops at 10 MB | split by folder into zips under 10 MB, upload and extract each on the server; bigger: the lead uploads it in cPanel File Manager (a step of his, named in the plan) |
+| Browser downloads never land on the computer | keep the copy on the server outside the web root (`scripts/cpanel_backup.js`), proven by size; a file needed locally: the lead downloads it |
+| A browser filter blocks returning code or file content from a page | compare inside the page (size, SHA-256 with `crypto.subtle`) and return only the result |
+| T3: "Too many server browser tabs" | close your own preview tabs once a check is done; still blocked: the lead closes other threads' tabs, or use Chrome |
+| The Zoho comment box is blocked from one IP | the approved comment goes in report.md for the lead to post from the office; Request Review after he posts |

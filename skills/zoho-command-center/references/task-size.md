@@ -36,6 +36,14 @@ SKILL.md says when to open each part.
   tells the lead (context-watch.md > Usage), after a heads-up at 80% of the 5-hour limit; he resumes it after the reset.
   A project the lead tells "don't stop" (quoted and dated in its handoff.md rules) runs on to 100%. Commit or save after
   every step, so a stop leaves a clean state.
+- **Budget days** (the lead says "budget day" or "$20 day"; or the main Claude seat is past 80% of its 5-hour or weekly
+  limit, and Command Center asks once in one line): Opus runs Command Center at high; task tabs open in Codex (S and M
+  at medium, L at high); an Opus task tab only for an L task, at high; at most 2 tabs working; a tab moves tool at 80%
+  of its 5-hour window, from its checkpoint.md; Opus used up: Codex runs Command Center at high. Until the lead says
+  "normal day" or the day ends. Before each start line Command Center reads `python <this skill's
+  folder>/scripts/tool_status.py usage` (command-center.md step 2).
+- **BugHerd**: cards are read as text first (tool map, shared.md > Browser rules). Visual-heavy cards (layout, design,
+  a screenshot only) go to the stronger model, text and link cards to the cheaper one; the brief names it.
 - **Builds** (a whole site or design from Figma, HTML, Next.js or another stack): one task chat builds it with the
   figma-to-wordpress or convert-to-wordpress skill. `references/builds.md` is retired: it is kept only for a build
   already running with builder and QA chats, and removed once that build ends.
