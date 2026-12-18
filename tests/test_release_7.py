@@ -24,7 +24,7 @@ class ConnectedWorkTest(unittest.TestCase):
         for rel in RULE_COPIES:
             text = flat(os.path.join(REPO, rel))
             for words in ("8. Only the task, plus connected work we can do ourselves (no client, SEO team or CXM)",
-                          '"Connected fixes"', "else re-plan", '"Findings (not touched)"'):
+                          '"Connected fixes"', "else re-plan", "unrelated minor findings are not reported"):  # 3.9.0
                 self.assertIn(words, text, (rel, words))
 
     def test_how_we_talk_section(self):
@@ -51,7 +51,7 @@ class LongStepContextTest(unittest.TestCase):
             self.assertIn("also after each helper and every ~10 tool calls in a long step",
                           flat(os.path.join(REPO, rel)), rel)
         text = flat(os.path.join(REF, "context-watch.md"))
-        self.assertIn("after each helper or subagent returns and about every 10 tool calls, so 80% is caught mid-step",
+        self.assertIn("after each helper or subagent returns and about every 10 tool calls, so 200k is caught mid-step",
                       text)
         self.assertIn("stop at the next safe point (mid-step too)", flat(os.path.join(SKILL, "SKILL.md")))
 

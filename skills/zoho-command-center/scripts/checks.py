@@ -3,6 +3,13 @@ reader would, so QA passes are not spent on evidence lines.
 
     python checks.py <task-dir> [--json <file>] [--allow-fail]
     python checks.py --selftest          plants each fault in a temporary task folder and must catch it
+    python checks.py run <task-dir> "<check>" [--timeout <s>] -- <command ...>
+                                         3.9.0: runs the command (stdin closed, a time limit, 600 s by default) and
+                                         writes its "Pass|Fail | <check> | ## <check>" line (by exit code) and its
+                                         "## <check>" section (the command and its output; over 30 lines: head, tail
+                                         and "full output: logs/<check>.log"); a re-run replaces both; exit 0 on Pass
+    python checks.py add <task-dir> "<check>" Pass|Fail|"not checked" "<evidence>"
+                                         a line with a file (a screenshot) or a reason as its evidence
 
 Run it before you call the fresh reader and before report.md; the reader runs it again instead of re-reading the
 evidence by eye. It checks:
@@ -15,13 +22,14 @@ evidence by eye. It checks:
   - stale: a file a section names changed after checks.md was last written (a warning: re-run that check);
   - QA passes so far (qa/qa-<n>.md) against the 1/2/3 pass ladder (a warning over 3: the lead decides);
   - length: plan.md over its size's length (the brief's "Size S|M|L": 8, 25, 45 lines) or brief.md over 12 lines
-    below the lead's quoted words (a warning: keep detail in notes.md).
+    below the lead's quoted words (a warning: keep detail in notes.md); 3.9.0: over 30 list lines for S or M.
 Prints one line per problem, then "checks.py: OK ..." (exit 0) or "checks.py: FAIL ..." (exit 1); exit 2 when it
 cannot run (no folder, no checks.md).
 """
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import time
@@ -49,9 +57,15 @@ def flat(text):
     return " ".join(re.sub(r"[`*]", "", text).split()).lower()
 
 
+def section_heads(text):
+    """The "## " headings outside code fences (a command's output may print "## main...origin", 3.9.0 QA F-4)."""
+    fences = [m.span() for m in FENCE.finditer(text)]
+    return [h for h in SECTION.finditer(text) if not any(a <= h.start() < b for a, b in fences)]
+
+
 def sections(text):
     """{flattened heading: body} for every "## " section."""
-    out, heads = {}, list(SECTION.finditer(text))
+    out, heads = {}, section_heads(text)
     for i, h in enumerate(heads):
         body = text[h.end():heads[i + 1].start() if i + 1 < len(heads) else len(text)]
         out[flat(h.group(1))] = out.get(flat(h.group(1)), "") + body
@@ -114,6 +128,7 @@ def required(task_dir):
 
 
 PLAN_LINES = {"S": 8, "M": 25, "L": 45}
+LIST_MAX = 30  # 3.9.0 (lean rule 2): checks.md list lines for an S or M task
 BRIEF_LINES = 12
 SIZE = re.compile(r"\bSize[:\s]+\**([SML])\b")
 
@@ -132,6 +147,12 @@ def length_warnings(task_dir):
         if n > PLAN_LINES[m.group(1)]:
             warnings.append("length: plan.md has %d lines, over %d for size %s: keep detail in notes.md" %
                             (n, PLAN_LINES[m.group(1)], m.group(1)))
+    checks = os.path.join(task_dir, "checks.md")
+    if m and m.group(1) in "SM" and os.path.isfile(checks):
+        n = len([ln for ln in read(checks).splitlines() if LIST_LINE.match(ln)])
+        if n > LIST_MAX:
+            warnings.append("length: checks.md has %d list lines, over %d for size %s: one line per script check"
+                            % (n, LIST_MAX, m.group(1)))
     return warnings
 
 
@@ -233,6 +254,118 @@ def report(task_dir, allow_fail=False, json_path=None):
     return 0 if ok else 1
 
 
+# ---------------------------------------------------------------- run and add (3.9.0, lean rule 2)
+
+KEEP = 30  # output lines kept in a section; the rest goes to logs/<check>.log
+
+
+def slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:60] or "check"
+
+
+def shown(cmd):
+    if len(cmd) == 1:
+        return cmd[0]
+    return " ".join('"%s"' % c if re.search(r"[\s'\"|&;<>]", c) else c for c in cmd)
+
+
+def write_entry(task_dir, name, state, evidence, section=None):
+    """Put "<state> | <name> | <evidence>" in the list (replacing that check's line) and its section, if any."""
+    path = os.path.join(task_dir, "checks.md")
+    text = read(path).replace("\r\n", "\n") if os.path.isfile(path) else "# %s checks\n\n" % os.path.basename(task_dir)
+    key = flat(name)
+    lines = [ln for ln in text.splitlines()
+             if not (LIST_LINE.match(ln) and flat(LIST_LINE.match(ln).group(2).strip().strip("|").split("|")[0]) == key)]
+    text = "\n".join(lines) + "\n"
+    heads = section_heads(text)
+    for i, h in enumerate(heads):  # drop the check's old section
+        if flat(h.group(1)) == key:
+            end = heads[i + 1].start() if i + 1 < len(heads) else len(text)
+            text = text[:h.start()] + text[end:]
+            break
+    entry = "%s | %s | %s" % (state, name, evidence)
+    first = (section_heads(text) or [None])[0]
+    head, tail = (text[:first.start()], text[first.start():]) if first else (text, "")
+    head = head.rstrip("\n")
+    last = head.splitlines()[-1] if head else ""
+    head += ("\n" if LIST_LINE.match(last) or not head else "\n\n") + entry + "\n\n"
+    text = head + tail.strip("\n") + ("\n" if tail.strip() else "")
+    if section:
+        text = text.rstrip("\n") + "\n\n" + section
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text.lstrip("\n"))
+
+
+def kill_tree(proc):
+    """Stop a command and every process it started (3.9.0 QA F-3: killing only cmd.exe or sh left the child holding
+    the pipes, so the time limit did not hold)."""
+    try:
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], stdin=subprocess.DEVNULL,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
+        else:
+            os.killpg(proc.pid, 9)
+    except (OSError, subprocess.SubprocessError):
+        pass
+    try:
+        proc.kill()
+    except OSError:
+        pass
+
+
+def run_limited(cmd, shell, timeout):
+    """(exit code, stdout + stderr) of a command with stdin closed and a time limit; 124 when the limit stopped it."""
+    extra = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {"start_new_session": True}
+    try:
+        proc = subprocess.Popen(cmd, shell=shell, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace", **extra)
+    except OSError as e:
+        return 127, str(e)
+    try:
+        out, err = proc.communicate(timeout=timeout)
+        return proc.returncode, (out or "") + (err or "")
+    except subprocess.TimeoutExpired:
+        kill_tree(proc)
+        try:
+            out, err = proc.communicate(timeout=10)
+        except subprocess.TimeoutExpired:
+            out, err = "", ""
+        return 124, (out or "") + (err or "") + "\n[stopped after %d s: time limit]" % timeout
+
+
+def run_check(task_dir, name, cmd, timeout=600):
+    if not os.path.isdir(task_dir):
+        print("checks.py: cannot run: no folder %s" % task_dir)
+        return 2
+    code, output = run_limited(cmd if len(cmd) > 1 else cmd[0], len(cmd) == 1, timeout)
+    lines = output.replace("\r\n", "\n").rstrip("\n").splitlines()
+    if len(lines) > KEEP:
+        log = os.path.join(task_dir, "logs", slug(name) + ".log")
+        os.makedirs(os.path.dirname(log), exist_ok=True)
+        with open(log, "w", encoding="utf-8") as f:
+            f.write("\n".join(lines) + "\n")
+        half = KEEP // 2
+        lines = lines[:half] + ["[... %d lines cut ...]" % (len(lines) - KEEP)] + lines[-half:] + \
+            ["full output: logs/%s.log" % slug(name)]
+    if code:
+        lines.append("[exit %d]" % code)
+    state = "Pass" if code == 0 else "Fail"
+    section = "## %s\n```\n$ %s\n%s\n```\n" % (name, shown(cmd), "\n".join(lines) or "(no output)")
+    write_entry(task_dir, name, state, "## " + name, section)
+    print("%s | %s (exit %d)" % (state, name, code))
+    return 0 if code == 0 else 1
+
+
+def add_check(task_dir, name, state, evidence):
+    states = {"pass": "Pass", "fail": "Fail", "not checked": "not checked"}
+    if state.lower() not in states or not os.path.isdir(task_dir):
+        print("checks.py: add needs a task folder and Pass, Fail or \"not checked\"")
+        return 2
+    write_entry(task_dir, name, states[state.lower()], evidence)
+    print("%s | %s | %s" % (states[state.lower()], name, evidence))
+    return 0
+
+
 GOOD = """# T checks
 
 Pass | home 200 | ## home 200
@@ -328,6 +461,16 @@ def selftest():
 
 
 def main(argv):
+    if argv[:1] == ["run"] and "--" in argv and len(argv) > argv.index("--") + 1 and argv.index("--") >= 3:
+        i = argv.index("--")
+        opts = argv[3:i]
+        limit = int(opts[opts.index("--timeout") + 1]) if "--timeout" in opts else 600
+        return run_check(os.path.abspath(argv[1]), argv[2], argv[i + 1:], limit)
+    if argv[:1] == ["add"] and len(argv) == 5:
+        return add_check(os.path.abspath(argv[1]), argv[2], argv[3], argv[4])
+    if argv[:1] in (["run"], ["add"]):
+        print(__doc__.strip())
+        return 2
     if "--selftest" in argv:
         return selftest()
     if not argv or argv[0] in ("-h", "--help"):

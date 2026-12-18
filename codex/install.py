@@ -11,7 +11,7 @@ What it installs (each piece carries the marker "zcc-managed"):
     agents/zcc-reviewer.toml       the QA subagent, read-only by its rule (name "zcc-reviewer")
     hooks/zcc/*.py and five groups in hooks.json
         SessionStart (handoff brief), PreToolUse (no secrets in .md), Stop (the evidence gate),
-        PostToolUse and UserPromptSubmit (the context watch: one line at 60%, stop and save at 80%; 3.7.0)
+        PostToolUse and UserPromptSubmit (the context watch: one line at 150k, stop and save past 200k; 3.9.0)
 
 Codex runs a new or changed hook only after you trust it once: run `codex`, open /hooks and trust the "zcc:"
 hooks. It never overwrites or deletes a file it did not install; hooks.json and AGENTS.md get a .bak first.

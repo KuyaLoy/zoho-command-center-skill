@@ -59,6 +59,7 @@ class Env:
 
 
 class ContextHookTest(unittest.TestCase):
+    # 3.9.0: the 60%/80% tests moved to test_overhaul_51.ContextAt150And200Test (150k heads-up, 200k checkpoint).
     def setUp(self):
         self.e = Env()
 
@@ -68,65 +69,11 @@ class ContextHookTest(unittest.TestCase):
     def text(self, answer):
         return answer["systemMessage"] + " " + answer["hookSpecificOutput"]["additionalContext"]
 
-    def test_silent_under_60(self):
-        self.e.write(claude_line(200000))
-        self.assertIsNone(self.e.run())
-        self.assertEqual(self.e.code, 0)
-
-    def test_60_once_then_80_once(self):
-        self.e.write(claude_line(245000))
-        a = self.e.run()
-        self.assertIn("61%", a["systemMessage"])
-        self.assertEqual(a["hookSpecificOutput"]["hookEventName"], "PostToolUse")
-        self.assertIsNone(self.e.run())  # once per threshold
-        self.e.write(claude_line(250000), claude_line(322000))
-        a = self.e.run(event="UserPromptSubmit")
-        self.assertIn("80%", a["systemMessage"])
-        self.assertIn("safe point", self.text(a))
-        self.assertEqual(a["hookSpecificOutput"]["hookEventName"], "UserPromptSubmit")
-        self.assertIsNone(self.e.run())
-
-    def test_rearms_after_a_clear_or_compact(self):
-        self.e.write(claude_line(330000))
-        self.assertIn("82%", self.e.run()["systemMessage"])
-        self.e.write(claude_line(330000), {"type": "system", "subtype": "compact_boundary"})
-        self.assertIsNone(self.e.run())  # usage before a compact boundary no longer counts
-        self.e.write(claude_line(90000))
-        self.assertIsNone(self.e.run())
-        self.e.write(claude_line(250000))
-        self.assertIn("62%", self.e.run()["systemMessage"])
-
-    def test_fast_growth_stops_from_70(self):
-        self.e.write(claude_line(240000))
-        self.e.run(event="UserPromptSubmit")  # 60%: the turn starts here
-        self.e.write(claude_line(290000))  # 72%, 12 points in one turn
-        self.assertIn("safe point", self.text(self.e.run()))
-
     def test_sidechain_and_subagent_calls_are_ignored(self):
         self.e.write(claude_line(100000), claude_line(380000, sidechain=True))
         self.assertIsNone(self.e.run())
         self.e.write(claude_line(380000))
         self.assertIsNone(self.e.run(agent_id="a1"))
-
-    def test_window_from_claude_settings(self):
-        w = Env(window=1000000)
-        try:
-            w.write(claude_line(650000))
-            self.assertIn("65%", w.run()["systemMessage"])
-        finally:
-            w.close()
-
-    def test_codex_reads_its_rollout(self):
-        self.e.write(codex_line(100000, 475000), codex_line(390000, 475000))
-        a = self.e.run(tool="codex")
-        self.assertIn("82%", a["systemMessage"])
-        c = Env()
-        try:  # Codex may not show systemMessage: at 60% the chat is told to say the line itself
-            c.write(codex_line(300000, 475000))
-            told = c.run(tool="codex")["hookSpecificOutput"]["additionalContext"]
-            self.assertIn("Give the lead the one heads-up line", told)
-        finally:
-            c.close()
 
     def test_claude_installer_stops_on_broken_settings_before_copying(self):
         home = tempfile.mkdtemp()
@@ -210,7 +157,7 @@ class SameChatResetTest(unittest.TestCase):
     def test_the_hook_is_named(self):
         self.assertIn("zcc_context_watch", flat(os.path.join(REF, "context-watch.md")))
         skill = flat(os.path.join(REPO, "skills", "zoho-command-center", "SKILL.md"))
-        self.assertIn("A hook (Claude, Codex) gives the 60% and 80% lines", skill)
+        self.assertIn("A hook (Claude, Codex) gives the 150k and 200k lines", skill)  # 3.9.0: was 60% and 80%
 
 
 if __name__ == "__main__":

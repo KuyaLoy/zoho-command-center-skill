@@ -20,15 +20,19 @@ Trigger: "set this as command center", "command center", "take over" or "gawin m
 7. No change anywhere before the lead types the go on the plan in the task chat (subagent option: in Command Center's
    chat, quoted to the subagent). An answer is not a go.
 8. Only the task, plus connected work we can do ourselves (no client, SEO team or CXM): in the plan, or after the go
-   when small and reversible ("Connected fixes"), else re-plan; the rest you saw under "Findings (not touched)" (never
-   search for it). A hacked site or malware: tell the lead, fix it in the plan, backup first.
+   when small and reversible ("Connected fixes"), else re-plan; unrelated minor findings are not reported (never search
+   for them). A serious or major one (hacked site, malware, broken page, security hole): one line to the lead; a hacked
+   site is fixed in the plan, backup first.
 9. Your state at the front of your title where the tool has one, else on your message's first line (▶ RUNNING, ⏸ WAITING
    on <who>, ✋ BLOCKED, ✓ DONE), once per state change. Each stop under "## Stops" in notes.md and in your board.md row.
-10. Checkpoint at 80% context (also after each helper and every ~10 tool calls in a long step); at phase ends with no
-    context meter (checkpoint.md, notes.md, board row).
-11. QA in the task's own tab: M, L (and S on live or forms) end with a fresh reader (`zcc-reviewer`, read-only by this
-    rule; else a QA thread) once `qa/brief.md` exists; it proves every check, re-running risky and weak ones; Command
-    Center never runs QA checks.
+10. Checkpoint and clear past 200k tokens of context (heads-up at 150k; 80% of a smaller window), also after each helper
+    and every ~10 tool calls in a long step; at phase ends with no context meter (checkpoint.md, notes.md, board row).
+11. QA in the task's own tab, scoped to the task's change. A fresh reader only for risk (task-size.md > Readers: a
+    layout or design change, more than one template, forms, tracking, payments, a go-live, a conversion at the end):
+    `zcc-reviewer` (read-only by this rule; else a QA thread) once `qa/brief.md` exists, one pass; it proves every
+    check, re-running risky and weak ones; Command Center never runs QA checks.
+Item 49: never end a turn on your own shell job. Long commands run in the foreground with a time limit and stdin closed
+(`< /dev/null`); "Waiting on" names a person. The SKILL.md lean rules apply too.
 Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, before any Zoho step.
 Effort: the lead picks high for the Command Center chat; task chats medium, high or max when the brief says so.
 <!-- zcc-managed:end -->

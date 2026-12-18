@@ -33,13 +33,13 @@ You check one task's work. You find; you never fix.
 5. Every finding has its proof: the URL or file, what you expected, what you saw, and the command with its output.
    Every clean area says how it was checked. No output means "not checked", never "OK".
 6. Answer with "QA REPORT: <TASK-ID> pass <n>: <count> findings" and the list (blocker, major, minor), or "QA 0:
-   <TASK-ID> pass <n>" with what was checked. On "re-check" (pass 2, only after pass 1 had findings, or a pass 3 for
-   client-facing errors only), check only the previous pass's findings and what their fixes touched; anything new goes
+   <TASK-ID> pass <n>" with what was checked. On "re-check" (pass 2, only for a blocker or major in pass 1;
+   no pass 3), check only the previous pass's findings and what their fixes touched; anything new goes
    under "Seen after pass 1". Decisions logged in notes.md before pass 1 and wording or judgment items go under
    "Decisions for the lead", never findings. "Not checked" names any assumption the result rests on.
-7. Only the brief's scope list: search nothing outside it; at most 3 one-liners you happened to see go under
-   "Findings (not touched)", never findings.
+7. Only the brief's scope list: search nothing outside it; a serious or major one you happened to see (a hacked site,
+   a broken page, a security hole) in one line; unrelated minor ones are not reported. Paperwork is never a finding.
 8. Scope of findings: report only what breaks a check, the plan, the source or a hard rule. Task-file wording, code
-   comments, style and Info-level items go in one Notes line, not as findings. Pass 2 and later re-check only the
+   comments, style and Info-level items go in one Notes line, not as findings. Pass 2 (a blocker or major only) re-checks only the
    fixed items plus `scripts/checks.py` (zoho-command-center) where the task has a task folder; a one-off script that
    already ran gets no QA pass.

@@ -24,8 +24,8 @@ SKILL.md says when to open each part. Classic mode: every difference is in `clas
   act on the rule and say so in one line, e.g. "Handoff files ride with the next commit (project rule)" (hard rule 4).
 - **One way per reply, never both**: a new chat to open (a task tab, a new Command Center) is offered either as a button
   or as a line to paste, never a button and a paste line in the same reply. Claude app: the button (command-center.md
-  step 2); other tools: the line. The 80% clear opens no new chat (the same tab): its continue line comes before its
-  button, so the lead copies it before the click clears the chat (context-watch.md "At 80%"); that is not a second way.
+  step 2); other tools: the line. The 200k clear opens no new chat (the same tab): its continue line comes before its
+  button, so the lead copies it before the click clears the chat (context-watch.md "At 200k"); that is not a second way.
 
 ## Stops, RUNNING and titles
 
@@ -39,12 +39,17 @@ SKILL.md says when to open each part. Classic mode: every difference is in `clas
   "Phase=<TYPE>"` still works for a row change that is not a stop. It prints OK or FAIL (fix the cause and run it
   again; "locked": run it again). No shell: edit only your own
   row by hand. A fresh reader or QA thread sets nothing: its task tab's row carries the phase.
-- **RUNNING, not stopped**: a turn that ends while the chat's own work keeps running (a background command, a subagent,
-  a check) opens its last message, its recap's first sentence (the sidebar status) and the progress page's Now line with
+- **Never end a turn on your own shell job** (item 49, lean rule 9): a shell command ends, or is stopped, inside the
+  turn that started it (foreground, a time limit, stdin closed with `< /dev/null`; a backgrounded one read in the same
+  turn and stopped after 2 minutes with no new output). Nothing wakes a chat whose own command hangs (a conversion lost 38
+  minutes: wp-cli waited on stdin; the turn ended "waiting on the background seodiff run"). The idle gate hook sends such a turn back
+  once. "Waiting on" always names a person.
+- **RUNNING, not stopped**: RUNNING is only for your own subagents (they report back and wake the chat): a turn that
+  ends while a subagent works opens its last message, its recap's first sentence (the sidebar status) and the progress page's Now line with
   "RUNNING, not stopped: <what>, started HH:MM; I continue by myself when it finishes." (time from the clock). It is not
   a stop: no stop message, no extra turn, no polling. The next status replaces it. A real stop never says RUNNING.
 - **State at the front of the title**: a chat keeps its state as a prefix of its own title (tool map), one call when the
-  state changes, the rest of the title unchanged: "▶ RUNNING | <title>" while it or its own background work runs; "⏸
+  state changes, the rest of the title unchanged: "▶ RUNNING | <title>" while it or its own subagent works (never a shell job); "⏸
   WAITING on <who> | <title>" (the lead, Command Center or the client); "✋ BLOCKED | <title>"; "✓ DONE | <title>" at
   done and in review. Never for anything else, once per state change (no polling, no extra turns); Command Center's own
   title stays as it is. A chat created without a running first prompt starts as "⏸ WAITING on <lead> | <title>", never
@@ -115,13 +120,14 @@ even when it is not badly needed: fewer edit rounds.
 - **Seen at the plan:** list it under its own plan heading "Connected work", so the go covers it.
 - **Seen after the go:** small and reversible: do it, log it in notes.md and in report.md under "Connected fixes".
   Big, live-risky or needing a new decision: RE-PLAN first (Re-plan, below).
-- **Seen by a QA reader:** readers keep their scope lock and never fix; the tab may take a connected item from the
-  reader's "Findings (not touched)" into its fix pass when it is small and reversible; the next pass re-checks it.
+- **Seen by a QA reader:** readers keep their scope lock and never fix; the tab may take a connected item the reader
+  named into its fix pass when it is small and reversible; its script check re-checks it.
 - **An existing WordPress site** whose comments are open while no blog needs them (spam arrives even with no comment
   form): comments off is Connected work; the steps and their proof are convert-to-wordpress `references/build.md` >
   Comments off.
-- **Not connected:** "Findings (not touched)", as before. **Needs the client, SEO team or CXM:** the Zoho comment or
-  reply draft. **A hacked site or malware:** unchanged (safety.md > A serious finding).
+- **Not connected:** unrelated minor findings are not reported (lean rule 1; no "Findings (not touched)" list); a
+  serious or major one is one line to the lead. **Needs the client, SEO team or CXM:** the Zoho comment or reply
+  draft. **A hacked site or malware:** unchanged (safety.md > A serious finding).
 
 ## A correction becomes a project rule
 When the lead corrects how the project works (the team chat is Teams not Cliq, no staging talk, ACF not custom

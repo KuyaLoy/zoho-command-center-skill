@@ -12,7 +12,7 @@ import sys
 import tempfile
 import unittest
 
-from zcc_testlib import REPO, load, load_module, save
+from zcc_testlib import CC_MAX_BYTES, REPO, SKILL_MAX_BYTES, SKILL_MAX_LINES, load, load_module, save
 
 SKILL_DIR = os.path.join(REPO, "skills", "zoho-command-center")
 REF = os.path.join(SKILL_DIR, "references")
@@ -55,9 +55,9 @@ class TrimAndDryKissSolidTest(unittest.TestCase):  # item 31
 
     def test_skill_and_command_center_are_smaller(self):
         skill = os.path.join(SKILL_DIR, "SKILL.md")
-        self.assertLessEqual(os.path.getsize(skill), 19900)  # plan target 18,500 not reached: notes.md 2026-12-18
-        self.assertLessEqual(len(load(skill).splitlines()), 205)
-        self.assertLessEqual(os.path.getsize(os.path.join(REF, "command-center.md")), 24500)
+        self.assertLessEqual(os.path.getsize(skill), SKILL_MAX_BYTES)  # 3.9.0: the shared cap (lean rules block)
+        self.assertLessEqual(len(load(skill).splitlines()), SKILL_MAX_LINES)
+        self.assertLessEqual(os.path.getsize(os.path.join(REF, "command-center.md")), CC_MAX_BYTES)  # 3.9.0
 
     def test_dup_check_finds_a_repeated_block_and_passes_a_clean_tree(self):
         self.assertEqual(run([DUP_CHECK, "--selftest"]).returncode, 0)
@@ -359,9 +359,7 @@ class CommentsOffTest(unittest.TestCase):  # item 44
 
 class VersionTest(unittest.TestCase):
     def test_version_3_8_0(self):
-        self.assertIn("Version: 3.8.0", load(os.path.join(SKILL_DIR, "SKILL.md")))
-        with open(os.path.join(REPO, ".claude-plugin", "plugin.json"), encoding="utf-8") as f:
-            self.assertEqual(json.load(f)["version"], "3.8.0")
+        # 3.9.0: the version moved on; the 3.8.0 entry stays in the changelog
         self.assertRegex(load(os.path.join(REPO, "CHANGELOG.md")), r"## \[3\.8\.0\] - 2026-12-\d\d")
 
     def test_a_single_test_module_runs_on_its_own(self):  # connected: 3.7.1 QA finding

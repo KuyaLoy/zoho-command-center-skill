@@ -86,12 +86,12 @@ class ChatChoiceAndMoveTest(unittest.TestCase):
         cc = flat(os.path.join(REF, "command-center.md"))
         # 3.0.0: stateless and short-lived; 3.7.0 (item 29): it clears itself only on the lead's click, at 80%
         self.assertIn("Stateless and short-lived", cc)
-        self.assertIn("you clear yourself only on his click (Full at 80%)", cc)
+        self.assertIn("you clear yourself only on his click (Full at 200k)", cc)
         self.assertNotIn("Reset yourself only when it is safe", cc)
         tool_map = tool_map_text()
         self.assertFalse(any(l.startswith("| Reset Command Center") for l in tool_map.splitlines()))
         self.assertFalse(any(l.startswith("| Move Command Center") for l in tool_map.splitlines()))
-        cells = row(tool_map, "Command Center at 80% (same chat")  # 3.7.0: replaced "Replace Command Center"
+        cells = row(tool_map, "Command Center at 200k (same chat")  # 3.7.0: replaced "Replace Command Center"
         self.assertEqual(len(cells), 6)
         self.assertIn('[Clear and continue here]; on the lead\'s click `clear_session` ("self")', cells[1])
         self.assertIn("`/clear` in the same chat", cells[5])

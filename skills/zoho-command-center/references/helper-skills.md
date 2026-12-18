@@ -1,7 +1,7 @@
 # Helper skills
 
 Used by task, QA and build chats when installed; otherwise the current checks. They serve the task: no extra scope,
-steps or approval flow of their own; findings outside the task go to "Findings (not touched)".
+steps or approval flow of their own; findings outside the task are not reported, unless serious or major (lean rule 1).
 
 | Helper | When |
 |---|---|

@@ -240,8 +240,12 @@ FENCE = re.compile(r"```[^\n]*\n(.*?)```", re.S)
 
 
 def last_message(tool, payload):
+    if payload.get("last_assistant_message"):
+        return payload["last_assistant_message"]
     if tool == "codex":
-        return payload.get("last_assistant_message") or ""
+        return ""
+    if tool == "claude":
+        return claude_last_text(payload.get("transcript_path"))
     path = payload.get("transcriptPath")
     if not path or not os.path.isfile(path):
         return ""
@@ -368,7 +372,7 @@ def gate_problem(tool, payload):
 
 
 def gate_answer(tool, payload):
-    reason = gate_problem(tool, payload)
+    reason = gate_problem(tool, payload) or idle_problem(tool, payload)
     if reason is None:
         # Antigravity: any decision but "continue" lets the chat stop; say so explicitly (2.10.1).
         return {"decision": "stop"} if tool == "antigravity" else {}
@@ -377,7 +381,86 @@ def gate_answer(tool, payload):
     return {"decision": "continue", "reason": reason}
 
 
-# ---------------------------------------------------------------- the context watch (3.7.0)
+# ---------------------------------------------------------------- the idle gate (3.9.0, item 49)
+
+# A wait ("waiting on/for[:] <target>") or a RUNNING stop line ("RUNNING, not stopped: <target>"); the target runs to the
+# line's end, a ";" or a sentence end (a "." before a space), so file names like checks.py stay whole (3.9.0 QA F-2).
+WAIT = re.compile(r"(?<!\bwas )(?<!\bwere )\bwait(?:ing)?\s+(?:on|for|till|until)\b\s*:?\s*((?:[^\n.;]|\.(?=\S)){0,160})", re.I)
+RUNNING = re.compile(r"\bRUNNING\b[^:\n]{0,40}:\s*((?:[^\n.;]|\.(?=\S)){0,160})")
+JOB = re.compile(r"\b(background|bg|shell|bash|command|cmd|script|process|job|run|build|output|wp-cli|npm|npx|"
+                 r"composer|curl|seodiff|download|upload|deploy|export|import|log|server|watcher)\b"
+                 r"|\b[\w-]+\.(?:py|sh|js|mjs|php|ps1)\b", re.I)
+PERSON = re.compile(r"\b(lead|lead's|robin|robin's|client|client's|cxm|you|your|yours|user|team|designer|developer|"
+                    r"manager|command center|reader|helper|subagents?|subagent's|agents?|sessions?|tab|chat|"
+                    r"approval|go|ok|okay|answer|reply|review|decision|feedback|input|access|sign-?in|support|provider|"
+                    r"registrar|nobody)\b", re.I)
+# A target that names a subagent is never the chat's own shell job ("P3 background builder agent", QA P2-1).
+SUBAGENT = re.compile(r"\b(sub-?agents?|agents?|readers?|helpers?|subagent's)\b", re.I)
+STATE_LINE = re.compile(r"^\W*(?:waiting|running|parked|blocked|paused|next|stopped)\b", re.I)
+
+
+def own_job(target):
+    """True when a wait's target is the chat's own job: a job word comes before any person word (3.9.0 QA F-1/F-2:
+    "your go to run the deploy" is a person; "the background seodiff run in this tab" is a job)."""
+    if SUBAGENT.search(target):
+        return False
+    job, person = JOB.search(target), PERSON.search(target)
+    return bool(job) and (person is None or job.start() < person.start())
+
+
+def stop_lines(msg):
+    """The lines a stop is judged on: the last 4 non-empty lines and every state line (WAITING, RUNNING, Next: ...),
+    so a plain answer that only mentions a wait in its body passes (3.9.0 QA F-1)."""
+    lines = [ln for ln in msg.splitlines() if ln.strip()]
+    keep = [ln for ln in lines[:-4] if STATE_LINE.match(ln)]
+    return keep + lines[-4:]
+
+
+def claude_last_text(path):
+    """The text of the main chat's last answer in a Claude transcript."""
+    if not path or not os.path.isfile(path):
+        return ""
+    text = ""
+    for d in json_lines(path):
+        m = d.get("message")
+        if d.get("type") != "assistant" or d.get("isSidechain") or not isinstance(m, dict):
+            continue
+        parts = [c.get("text") or "" for c in m.get("content") or [] if isinstance(c, dict) and c.get("type") == "text"]
+        if any(p.strip() for p in parts):
+            text = "\n".join(parts)
+    return text
+
+
+def idle_problem(tool, payload):
+    """None when the stop may go ahead; else why the chat must not end its turn waiting on its own job (item 49).
+
+    A turn that ends "waiting on" a run, script, command or background job never wakes up when that job hangs, so the
+    chat is sent back once to read the job's output itself. A person, a subagent or a session is a fair wait."""
+    if payload.get("stop_hook_active") or payload.get("continuationActive") or (payload.get("executionNum") or 0) > 0:
+        return None
+    msg = last_message(tool, payload) or ""
+    for line in stop_lines(msg):
+        for m in list(WAIT.finditer(line)) + list(RUNNING.finditer(line)):
+            target = m.group(1)
+            if own_job(target):
+                return ("Idle gate (zoho-command-center, item 49): this turn ends waiting on \"%s\", your own job. "
+                        "Nothing wakes this chat if it hangs. Read its output now (a long command runs in the "
+                        "foreground with a time limit and `< /dev/null`) and stop it if it shows no new output for 2 "
+                        "minutes. Do only what the go already covers; then end the turn with \"Waiting on\" naming a "
+                        "person (RUNNING is only for your own subagents)." % target.strip())
+    return None
+
+
+def idle_answer(tool, payload):
+    reason = idle_problem(tool, payload)
+    if reason is None:
+        return {"decision": "stop"} if tool == "antigravity" else {}
+    if tool == "antigravity":
+        return {"decision": "continue", "reason": reason}
+    return {"decision": "block", "reason": reason}
+
+
+# ---------------------------------------------------------------- the context watch (3.7.0; 150k/200k in 3.9.0)
 
 DEFAULT_WINDOW = 400000  # the skill's default auto-compact window (context-watch.md > The window)
 TAIL_BYTES = 8 * 1024 * 1024  # only the transcript's end is read
@@ -444,15 +527,29 @@ def codex_context(path):
     return found
 
 
-def context_percent(tool, payload):
+HEADS_UP, CHECKPOINT = 150000, 200000  # 3.9.0 (SKILLS-OVERHAUL-51): absolute, in any window
+
+
+def context_tokens(tool, payload):
+    """(context tokens, window) of the main chat, or None."""
     path = payload.get("transcript_path")
     if not path or not os.path.isfile(path):
         return None
     if tool == "codex":
         found = codex_context(path)
-        return int(100 * found[0] / found[1]) if found and found[0] else None
+        return found if found and found[0] else None
     found = claude_context(path)
-    return int(100 * found[0] / claude_window(found[1])) if found else None
+    return (found[0], claude_window(found[1])) if found else None
+
+
+def context_percent(tool, payload):
+    found = context_tokens(tool, payload)
+    return int(100 * found[0] / found[1]) if found else None
+
+
+def thresholds(window):
+    """Heads-up and checkpoint in tokens: 150k and 200k, or 60% and 80% of a smaller window."""
+    return min(HEADS_UP, int(0.6 * window)), min(CHECKPOINT, int(0.8 * window))
 
 
 def state_file(payload):
@@ -462,30 +559,33 @@ def state_file(payload):
     return os.path.join(folder, name + ".json")
 
 
-def context_message(pct, level, event, tool="claude"):
-    if level == 60:
-        shown = "Context %d%% (zcc context watch): this chat stops and saves at 80%%." % pct
-        told = ("zcc context watch: this chat's context is %d%%. The lead already saw the 60%% heads-up line, so "
-                "do not repeat it; keep working." % pct)
+def context_message(tokens, level, event, tool="claude", stop_at=CHECKPOINT):
+    k, at = "%dk" % (tokens // 1000), "%dk" % (stop_at // 1000)
+    if level == 1:
+        shown = "Context %s (zcc context watch): this chat checkpoints and clears past %s." % (k, at)
+        told = ("zcc context watch: this chat's context is %s. The lead already saw the heads-up line, so do not "
+                "repeat it; keep working, and checkpoint at the next safe point past %s." % (k, at))
         if tool == "codex":  # Codex may not show systemMessage to the lead [unverified]: the chat says it
-            told = ("zcc context watch: this chat's context is %d%%. Give the lead the one heads-up line, \"Context "
-                    "%d%%: I stop and save at 80%%.\", then keep working." % (pct, pct))
+            told = ("zcc context watch: this chat's context is %s. Give the lead the one heads-up line, \"Context %s: "
+                    "I checkpoint and clear past %s.\", then keep working." % (k, k, at))
     else:
-        shown = "\u26a0 Context %d%% (zcc context watch): this chat stops at the next safe point and saves." % pct
-        told = ("zcc context watch: this chat's context is %d%%. Stop at the next safe point (no half-done edit, "
-                "upload or deploy; your subagents finished) and save before any new work: a task tab follows "
-                "context-watch.md (checkpoint, then One task, one tab); Command Center follows command-center.md, "
-                "Full at 80%%." % pct)
+        shown = "\u26a0 Context %s (zcc context watch): this chat stops at the next safe point, checkpoints and clears." % k
+        told = ("zcc context watch: this chat's context is %s (past %s). Stop at the next safe point (no half-done "
+                "edit, upload or deploy; your subagents finished), write the checkpoint and clear before any new work: "
+                "a task tab follows context-watch.md (checkpoint, then clear in this same tab); Command Center follows "
+                "command-center.md, Full." % (k, at))
     return {"systemMessage": shown, "hookSpecificOutput": {"hookEventName": event, "additionalContext": told}}
 
 
 def context_answer(tool, payload):
-    """60%: one line, once; 80% (70% after 10 points in one turn): stop and save, once; re-armed below 60%."""
+    """150k: one line, once; 200k: checkpoint and clear, once (60% and 80% of a smaller window); re-armed below."""
     if payload.get("agent_id"):
         return None  # a subagent's tool call: the parent chat gets the line
-    pct = context_percent(tool, payload)
-    if pct is None:
+    found = context_tokens(tool, payload)
+    if found is None:
         return None
+    tokens, window = found
+    heads_up, stop_at = thresholds(window)
     event = payload.get("hook_event_name") or "PostToolUse"
     path = state_file(payload)
     try:
@@ -493,16 +593,13 @@ def context_answer(tool, payload):
             state = json.load(f)
     except (OSError, ValueError):
         state = {}
-    level, turn = state.get("level") or 0, state.get("turn")
-    if pct < 60:
+    level = state.get("level") or 0
+    if level > 2 or tokens < heads_up:  # level > 2: a state file from 3.8.0 (60/80); below the heads-up: re-armed
         level = 0
-    target = 80 if pct >= 80 or (pct >= 70 and turn is not None and pct - turn >= 10) else 60 if pct >= 60 else 0
-    answer = context_message(pct, target, event, tool) if target > level else None
-    level = max(level, target)
-    if event == "UserPromptSubmit" or turn is None:
-        turn = pct
+    target = 2 if tokens >= stop_at else 1 if tokens >= heads_up else 0
+    answer = context_message(tokens, target, event, tool, stop_at) if target > level else None
     with open(path, "w", encoding="utf-8") as f:
-        json.dump({"level": level, "turn": turn}, f)
+        json.dump({"level": max(level, target)}, f)
     return answer
 
 

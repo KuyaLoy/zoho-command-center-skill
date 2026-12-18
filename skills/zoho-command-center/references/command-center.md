@@ -16,17 +16,21 @@ the 2.13.0 way, `classic.md`.
   `ai-handoff-summary.md` and the board through its filter (`python <this skill's folder>/scripts/board.py show
   <project> --open`) only, never the whole board and never `cat`; open other files only for what a check needs. The
   lead may clear this chat, or open a new one with "take over", any time; you clear yourself only on his click
-  (Full at 80%).
-  **Full at 80%**: no percentages and no heads-up (the context hook, where installed, shows the lead its own lines). At
-  80% context (the hook's line or your meter; no meter: when the chat is clearly long), at a safe point: bring the
+  (Full at 200k).
+  **Full at 200k**: no percentages and no heads-up (the context hook, where installed, shows the lead its own lines). At
+  200k context (80% of a window under 250k; the hook's line or your meter; no meter: when the chat is clearly long), at a safe point: bring the
   board and ai-handoff-summary.md up to date, write the holder line, then clear and continue as a tab does
-  (context-watch.md > At 80%; tool map: Command Center at 80%) with "Continue as Command Center: read
+  (context-watch.md > At 200k; tool map: Command Center at 200k) with "Continue as Command Center: read
   ai-handoff-summary.md and the board, then carry on." as its line and, in the Claude app, one button
   [Clear and continue here]; never in a turn that shows him something to read (a report gets its own turn first).
   The cleared chat (that line or a bare `continue`) runs Catch up from the board (step 1); no new chat. A model or
   tool change (e.g. in T3) is a new chat and "take over"; a switch inside the same thread is not relied on (another
   provider may not get the history) [unverified].
 - **One or two turns per task:** intake and the task tab (step 2); the rest happens in the tab.
+- **Lean per task** (SKILLS-OVERHAUL-51): Command Center clears itself after each intake when nothing is open (the
+  board current, the summary only at a milestone or the day's end; then the Full at 200k line and button; about a third of its tokens); one board call per
+  state change (row and title together); no root handoff write per task (board.md is the live state; step 7); no
+  relays; skill updates wait (step 3).
 - **No hallucination:** answer from files and checks made now, never from memory. Unknown means check first (the
   board, task files, the chat's session info, the live page), or say "not checked". Keep the lead's open requests in
   board.md (`## Open requests`: his words verbatim, dated, with a status), read them first after any compact, reload
@@ -170,19 +174,20 @@ the 2.13.0 way, `classic.md`.
      only on "full board"), the task's notes.md "## Stops" and the day's `eod/` file (the handoff skill's EOD shape),
      never from memory or transcripts. A row whose Updated time is old and whose Phase is not IN REVIEW or ARCHIVED:
      check its notes.md, and its state by the id in the board's Chat cell where the tool can read it, before you call
-     it stopped; a RUNNING title means it waits on its own work.
+     it stopped; a RUNNING title means its own subagent works.
    - **A stuck tab** (the lead asks; you are not linked to it): read its board row, checkpoint.md and notes.md, say in
      one line what it waits on and the exact line to unblock it (an answer in that tab, a sign-in, or the continue
      line from context-watch.md, in that same tab after a clear). Never do its work here.
-   - **A skill update for a running task** (only on the lead's word; SKILL.md "A running task keeps its rules"): one
-     line for that tab with the boundary where it applies, its next phase end, never inside a QA run.
+   - **Skill updates wait**: a running task keeps its version (SKILL.md "A running task keeps its rules"); the update
+     applies from its next task or its go-live. "Now" only on the lead's word, with the cost said (a reload mid-task
+     cost 29 min once): one line for that tab with the boundary, its next phase end, never inside a QA run.
    - A tab of the lead's that runs Classic or 2.13 rules and still sends stops: answer as classic.md step 3 says.
 
 ### Step 4: The plan and the go
 4. **The plan and the go happen in the task tab** (Worker rules, Phase 1 and 2): you are not involved.
 
 ### Step 5: QA
-5. **QA happens in the task tab** (qa-chat.md: its own checks, then a fresh reader; QA 0, or the lead's word on the
+5. **QA happens in the task tab** (qa-chat.md: its own checks, plus a fresh reader only for risk, task-size.md > Readers; QA 0, or the lead's word on the
    list left, before every Zoho post). Command Center never runs QA checks.
 
 ### Step 6: The close-out
@@ -191,9 +196,8 @@ the 2.13.0 way, `classic.md`.
 
 ### Step 7: Command Center handoff
 7. **Command Center handoff (so the next Command Center chat can pick up cold).** Keep the root handoff files current
-   after the lead's first command at each start (step 1, catch up from the board) and when you take a task in, with the
-   handoff skill's stop script run without `--task`; rewrite the summary in full when a task starts or reaches IN
-   REVIEW. The board is `board.md` at the project root (Classic: handoff.md's `## Task chats`): `## Open requests`
+   at milestones and at the day's end (EOD), with the handoff skill's stop script run without `--task`; no root handoff
+   write per task: board.md is the live state between milestones. The board is `board.md` at the project root (Classic: handoff.md's `## Task chats`): `## Open requests`
    first, then the task rows (a chat that takes a second task gets a second row). Task tabs change only their own row
    and add their own EOD lines, with `board.py stop`, `board.py set` and `board.py eod`; the rest is yours:
 
@@ -262,4 +266,4 @@ ceremony.
 
 ## Context watch: Command Center's part
 Task tabs watch their own context and usage and warn the lead themselves (context-watch.md); you send them nothing.
-Your own chat: Full at 80% (above). Classic: classic.md.
+Your own chat: Full at 200k (above). Classic: classic.md.

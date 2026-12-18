@@ -31,7 +31,7 @@ HARD_RULE_PHRASES = (
     "7. No change anywhere before the lead types the go on the plan",
     "8. Only the task, plus connected work",
     "9. Your state at the front of your title",
-    "10. Checkpoint at",
+    "10. Checkpoint",  # 3.9.0: "past 200k tokens" (was "at 80% context")
     "11. QA in the task's own tab",
 )
 SKILL_SECTIONS = ("## Settings", "## Task size and effort", "## Which role am I?",

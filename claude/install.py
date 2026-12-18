@@ -1,13 +1,15 @@
-"""Install the zoho-command-center context watch hook into Claude (~/.claude, or $CLAUDE_CONFIG_DIR). 3.7.0.
+"""Install the zoho-command-center context watch and idle gate hooks into Claude (~/.claude, or $CLAUDE_CONFIG_DIR).
+3.9.0.
 
     python claude/install.py --dry-run     show what would change, change nothing
     python claude/install.py               install or update (safe to run again)
     python claude/install.py --uninstall   remove only what this script installed
 
 For a skill linked or copied into ~/.claude/skills. The plugin install needs none of this: the plugin's
-hooks/hooks.json brings the same hook. What it installs (each piece marked "zcc-managed" or "zcc:"):
-    hooks/zcc/zcc_hooklib.py, hooks/zcc/zcc_context_watch.py
-    two groups in settings.json: PostToolUse and UserPromptSubmit, running zcc_context_watch.py
+hooks/hooks.json brings the same hooks. What it installs (each piece marked "zcc-managed" or "zcc:"):
+    hooks/zcc/zcc_hooklib.py, hooks/zcc/zcc_context_watch.py, hooks/zcc/zcc_idle_gate.py
+    groups in settings.json: PostToolUse and UserPromptSubmit running zcc_context_watch.py (150k heads-up, 200k
+    checkpoint), Stop running zcc_idle_gate.py (item 49: never end a turn waiting on your own job)
 It keeps every other setting and hook, writes settings.json.bak first and never touches a file it did not install.
 """
 import argparse
@@ -21,19 +23,21 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "shared"))
 import setup_lib as lib  # noqa: E402
 
 SCRIPT = "zcc_context_watch.py"
-FILES = {os.path.join(lib.HOOKS, f): "hooks/zcc/" + f for f in ("zcc_hooklib.py", SCRIPT)}
-EVENTS = ("PostToolUse", "UserPromptSubmit")
+IDLE = "zcc_idle_gate.py"
+FILES = {os.path.join(lib.HOOKS, f): "hooks/zcc/" + f for f in ("zcc_hooklib.py", SCRIPT, IDLE)}
+EVENTS = {"PostToolUse": SCRIPT, "UserPromptSubmit": SCRIPT, "Stop": IDLE}
 
 
-def group(py, home):
-    path = os.path.join(home, "hooks", "zcc", SCRIPT)
+def group(py, home, script=SCRIPT):
+    path = os.path.join(home, "hooks", "zcc", script)
     return {"matcher": "", "hooks": [{"type": "command", "command": '%s "%s" --tool claude' % (py, path),
-                                      "timeout": 5}]}  # no statusMessage: it would flash on every tool call
+                                      "timeout": 10 if script == IDLE else 5}]}  # no statusMessage: it would flash
 
 
 def is_ours(g):
-    return isinstance(g, dict) and any(str(h.get("statusMessage", "")).startswith("zcc:") or SCRIPT in
-                                       str(h.get("command", "")) for h in g.get("hooks", []) if isinstance(h, dict))
+    return isinstance(g, dict) and any(str(h.get("statusMessage", "")).startswith("zcc:") or
+                                       any(s in str(h.get("command", "")) for s in (SCRIPT, IDLE))
+                                       for h in g.get("hooks", []) if isinstance(h, dict))
 
 
 def merged(settings, py, home):
@@ -44,8 +48,8 @@ def merged(settings, py, home):
         if not events[event]:
             del events[event]
     if py is not None:
-        for event in EVENTS:
-            events.setdefault(event, []).append(group(py, home))
+        for event, script in EVENTS.items():
+            events.setdefault(event, []).append(group(py, home, script))
     if events:
         data["hooks"] = events
     else:
@@ -63,8 +67,8 @@ def apply(home, dry, py):
     new = merged(settings, py, home)
     state = "unchanged" if new == settings else "update" if settings else "add"
     print("%-9s %s (%s)" % (state, os.path.normpath(path),
-                            "remove the zcc context watch groups" if py is None else "PostToolUse, UserPromptSubmit "
-                            "groups for the zcc context watch; hooks run with: %s" % py))
+                            "remove the zcc hook groups" if py is None else "PostToolUse, UserPromptSubmit "
+                            "(context watch) and Stop (idle gate) groups; hooks run with: %s" % py))
     if state != "unchanged":
         lib.save_json(path, new, dry)
     return 0

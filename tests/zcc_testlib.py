@@ -51,14 +51,15 @@ def frontmatter(path):
 
 
 # 3.4.0 (item 18, slim the skill): one cap for SKILL.md, its size after the slim plus about 1% headroom.
-# 3.7.0: SKILL.md +10 (the context hook named in Context watch, item 29); command-center.md +195 (Full at 80% resets
+# 3.7.0: SKILL.md +10 (the context hook named in Context watch, item 29); command-center.md +195 (Full at 200k resets
 # in the same chat, item 29).
 # 3.7.1: SKILL.md +15 (First reply reads the real effort, item 30); command-center.md +70 (Command Center sets the
 # tab's effort right after the start, item 30).
-SKILL_MAX_BYTES = 19885  # 3.8.0: the KISS/DRY trim (item 31), lowered from 20185 with items 35, 39 added
-SKILL_MAX_LINES = 205  # 3.8.0: lowered from 210 (item 31)
+# 3.9.0 (SKILLS-OVERHAUL-51): + the lean rules block (2.6 KB, the same in every skill); wave 2 slims the core.
+SKILL_MAX_BYTES = 23000  # 3.9.0: from 19885 (3.8.0) with the lean rules block
+SKILL_MAX_LINES = 235  # 3.9.0: from 205 (3.8.0)
 # command-center.md after the slim (29,513 bytes before it), plus about 1% headroom.
-CC_MAX_BYTES = 24485  # 3.8.0: the KISS/DRY trim (item 31), lowered from 27380 with items 36, 40, 42 added
+CC_MAX_BYTES = 25200  # 3.9.0: + the lean-per-task line (SKILLS-OVERHAUL-51); wave 2 slims the core. Was 24485: 3.8.0: the KISS/DRY trim (item 31), lowered from 27380 with items 36, 40, 42 added
 
 # A dated history tag in rule text, as 3.4.0 moved them to CHANGELOG.md: a whole parenthesis that starts with one
 # ("(learned 18 Nov 2026: ...)", "(the lead's rule, 27 Nov 2026)", "(10 and 11 Nov 2026)", "(3.1.0, the lead, 11 Dec

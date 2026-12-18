@@ -35,7 +35,7 @@ class WindowTest(unittest.TestCase):
                       "read `contextWindow` from `get_usage`",
                       '"Context window is <n>k: run /autocompact 400000 (skill rule: 400k default)"', "set it back with /autocompact 400000",  # 3.4.0 item 24
                       "A chat cannot set it itself", "(`get_usage`'s `autoCompactsAtPercent`; 92% at 400k)",
-                      "**60%:**", "**80%** (the lead's limit)", "from 70%"):
+                      "**150k:**", "**200k** (the lead's limit)", "Never work on past 250k"):  # 3.9.0
             self.assertIn(words, cw)
         for rel in ("context-watch.md", "classic.md"):
             self.assertNotIn("about 97%", flat(os.path.join(REF, rel)), rel)
@@ -77,10 +77,10 @@ class QaTest(unittest.TestCase):
 
     def test_scope_lock(self):
         for words in ("**Scope lock**", "the exact pages, files or posts the task changed or named",
-                      "The fresh reader checks only that list", '"Findings (not touched)" in report.md',
-                      "never into a fix pass", 'No "A or B" option that adds scope',
+                      "The fresh reader checks only that list", "unrelated minor ones are not reported (lean rule 1)",  # 3.9.0
+                      "never a fix item", 'No "A or B" option that adds scope',
                       "A fix pass may not add pages to the list", "Scope list (locked before pass 1",
-                      "a pass 3 only for client-facing errors"):
+                      "A second reader only for a blocker or major"):  # 3.9.0: one pass
             self.assertIn(words, self.qa)
 
     def test_tiers_budget_and_cheapest_proof(self):
@@ -105,27 +105,27 @@ class OneTaskOneTabTest(unittest.TestCase):
         self.cw = flat(os.path.join(REF, "context-watch.md"))
 
     def test_order_and_clear_and_continue(self):
-        for words in ("**Stay under 80%:**", "run as this tab's own subagents (inside the tab, no sidebar row)",
-                      "**At 80%, clear and continue in the same tab**", "[Clear and continue here]",
+        for words in ("**Stay under 200k:**", "run as this tab's own subagents (inside the tab, no sidebar row)",
+                      "**At 200k, clear and continue in the same tab**", "[Clear and continue here]",
                       '"Continue task <ID>: read tasks/<ID>/checkpoint.md, then carry on."',
                       'call `clear_session` ("self")', '"Resume previous session"',
                       "**Only if the clear is refused or the tool has none:**"):
             self.assertIn(words, self.cw)
-        self.assertLess(self.cw.index("**Stay under 80%:**"), self.cw.index("**At 80%, clear and continue"))
-        self.assertLess(self.cw.index("**At 80%, clear and continue"), self.cw.index("**Only if the clear"))
+        self.assertLess(self.cw.index("**Stay under 200k:**"), self.cw.index("**At 200k, clear and continue"))
+        self.assertLess(self.cw.index("**At 200k, clear and continue"), self.cw.index("**Only if the clear"))
 
     def test_no_side_session_continuation(self):
         self.assertIn("Never a side session, nested tab or chat started by a chat for a continuation", self.cw)
         self.assertIn('never a "(3)" under a "(2)"', self.cw)
         self.assertNotIn("[Open continuation tab]", self.cw)
         claude = load(os.path.join(TM, "claude.md"))
-        row = next(l for l in claude.splitlines() if l.startswith("| Continue after an 80% checkpoint"))
+        row = next(l for l in claude.splitlines() if l.startswith("| Continue after a 200k checkpoint"))
         self.assertNotIn("detach_session", row)
         self.assertIn("Never `start_session`, a side session or a nested chat for a continuation", row)
 
     def test_checkpoint_is_the_one_start_file(self):
         for words in ("checkpoint.md is the one start file", "at most about 60 lines", '"Read next:"',
-                      "Update it at every phase end and at 80%", "notes.md and report.md never whole",
+                      "Update it at every phase end and at 200k", "notes.md and report.md never whole",
                       "re-run only the last finished step's check", "its own reads stay small"):
             self.assertIn(words, self.cw)
 

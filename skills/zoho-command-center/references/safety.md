@@ -14,6 +14,9 @@ SKILL.md says when to open each part.
   or Update on a live page, count the form's inputs (`document.querySelectorAll('#post [name]').length`) against
   `max_input_vars` (cPanel > MultiPHP INI Editor); over it: disable the clone templates' inputs first (`.acf-clone
   [name]`, `.clones [name]`), or make the change locally or through WP-CLI and push it.
+- **Backups scoped to the change** (lean rule 7): a post export and its revision ID for a page edit, a copy of each
+  file the task changes; a database dump only for global or bulk work (options, search-replace, many posts). A
+  full-site backup is never a step of an S or M task.
 - **Backups are exact copies**: before any live file or database change, run `scripts/cpanel_backup.js` in the lead's
   cPanel tab (it checks the account, copies on the server to `~/aiims-backups/<TASK-ID>/<time>/`, compares sizes and
   returns only a Pass/Fail table for checks.md) or, with SSH, `cp -a` plus `sha256sum` of both; never a backup through

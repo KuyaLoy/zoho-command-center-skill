@@ -198,6 +198,55 @@ themselves are unchanged.
 
 ## [Unreleased]
 
+## [3.9.0] - 2026-12-18
+
+SKILLS-OVERHAUL-51 wave 1 (items 51 + 49): every task type at about half today's time and tokens, with the same
+quality floor. Evidence: a study of one 12-page conversion and a sweep of 478 chats since 12-08 (35.1 B cache-read tokens). A running
+task keeps its brief and plan.
+
+### Added
+- The lean rules block (SKILL.md, between `lean-rules:start` / `lean-rules:end`): the same 9 rules in zoho,
+  convert-to-wordpress, figma-to-wordpress and landing-page; a test pins its sha256 in every repo.
+- Item 49: `shared/hooks/zcc_idle_gate.py`, a Claude Stop hook (plugin hooks.json and `claude/install.py`): a turn that
+  ends "waiting on" its own run, script, command or background job is sent back once; a person, a subagent or a
+  session passes; fails open. Codex and Antigravity get the same check inside the evidence gate.
+- `scripts/checks.py run <task> "<check>" -- <cmd>` (stdin closed, a time limit; writes the Pass/Fail line by exit
+  code and the "## <check>" section, long output to `logs/`; a re-run replaces both) and `checks.py add`; a warning
+  over 30 list lines for S and M.
+- `scripts/task_times.py` (minutes and tokens per part of a tab, subagents included) and `scripts/budget.py` (each
+  task against its type's budget, from the transcripts or a tasks.csv).
+- task-size.md > Readers (who checks, by task type) and > Budgets (per type, with today's medians).
+- Tool maps: a "Shell commands (item 49)" row (foreground, a time limit, `< /dev/null`).
+
+### Changed
+- Context watch: heads-up at 150k tokens, checkpoint and clear at 200k, absolute in any window (60% and 80% of a
+  window under 250k); the hook, hard rule 10, context-watch.md and the tool maps.
+- QA: scope is the task's change; a fresh reader only for risk (hard rule 11, task-size.md > Readers), one pass, its
+  fixes re-checked by scripts, a second reader only for a blocker or major; the look is shown to the lead before QA;
+  paperwork is never a finding.
+- Unrelated minor findings are not reported (hard rule 8, how-we-talk.md, the reader prompts); a serious or major one
+  is one line to the lead. No "Findings (not touched)" list.
+- brief.md: ask once, at the start (access, end target, design reference). safety.md: backups scoped to the change.
+  close-out.md: one batch after "OK post". command-center.md: clears itself after each intake when nothing is open,
+  one board call per state change, no root handoff write per task, skill updates wait.
+
+### Fixed (QA pass 1 of the release)
+- Idle gate: judged only on the stop lines (the last 4 lines and every WAITING, RUNNING or Next line), so a plain
+  answer that mentions a wait passes; "your go", an OK, access and other person words pass when they come before the
+  job word; RUNNING lines on a shell job, "in this tab", file names (checks.py) and "waiting on:" are caught; the bounce
+  says "do only what the go already covers" instead of "finish the step".
+- checks.py run: the time limit also stops a single-string command's children (taskkill /T on Windows, a process
+  group elsewhere) and keeps stderr; a "## " line inside a check's output is no longer read as a section on a re-run.
+- Docs: the QA loop rows of the four tool maps, wp-qa.md and zcc-reviewer.toml (fixes re-checked by scripts, a second
+  reader only for a blocker or major, no pass 3); command-center.md step 5 (a reader only for risk); "Full at 200k"
+  and "Command Center at 200k" instead of 80% (command-center.md, tool maps, context-watch.md, how-we-talk.md); the
+  per-intake clear keeps the board current, the summary only at a milestone or the day's end; RUNNING only while a
+  subagent works (SKILL.md, claude.md).
+- QA pass 2: a RUNNING or wait line that names a subagent, agent, reader or helper always passes the idle gate; hosting
+  support, a provider or a registrar is a person; "waiting until/till" is a wait. The subagent-mode workers
+  (task-worker.md, zcc-task-worker.toml) checkpoint past 200k, not at 80%; a RUNNING title means a subagent works
+  (how-we-talk.md, command-center.md); "Pass 2 (a blocker or major only)" in wp-qa.md and zcc-reviewer.toml.
+
 ## [3.8.0] - 2026-12-18
 
 The weekly release, zoho part (items 31-44, from a scan of this week's 29 task chats). A running task keeps its brief

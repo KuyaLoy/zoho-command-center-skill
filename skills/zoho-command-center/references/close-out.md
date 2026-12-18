@@ -5,9 +5,9 @@ from it while the fresh reader runs; nothing is shown or posted before QA 0).
 
 ## Before the OK message
 
-- **QA 0 first, every size**: M and L after the fresh reader's 0 (qa-chat.md), or after the last pass on the lead's word
-  on its list (pass 1, a pass 2 only for its fixes, a pass 3 only for client-facing errors); S when every check in
-  checks.md is Pass. No comment, email or status change before that. The fresh reader's "Decisions for the lead" go in
+- **QA 0 first, every size**: after the fresh reader's 0 where the task has one (qa-chat.md), or after its one pass on
+  the lead's word on the list left (a pass 2 only for a blocker or major); without a reader (task-size.md > Readers)
+  when every check in checks.md is Pass. No comment, email or status change before that. The fresh reader's "Decisions for the lead" go in
   the OK message, one line each, for the lead to confirm or overrule.
 - **Re-check the task's Zoho comments** as text, only those newer than your last check (also a new attachment or a
   changed description); log "comments to <date time>" in notes.md. Something new: the comment answers it; a new request
@@ -66,6 +66,9 @@ draft and wait again; post only the text that was OK'd. **Any other source** (no
 reply or report for the lead to send (what we found, what we did, what they need to do); nothing in Zoho.
 
 ## After "OK post"
+
+**One batch** (lean rules): after "OK post" the post, the read-back, Request Review, the tabs, the board row and the
+EOD line go in one run of calls with no message between them; one closing line to the lead at the end.
 
 - **Post** with the agreed tags (type "@" + name in the Zoho editor and pick the person from the list, then check the
   mention rendered), at the task's own link only (hard rule 6). Read the comment back and save its exact text with the

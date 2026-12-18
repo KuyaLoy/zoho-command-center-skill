@@ -47,3 +47,44 @@ SKILL.md says when to open each part.
 - **Builds** (a whole site or design from Figma, HTML, Next.js or another stack): one task chat builds it with the
   figma-to-wordpress or convert-to-wordpress skill. `references/builds.md` is retired: it is kept only for a build
   already running with builder and QA chats, and removed once that build ends.
+
+## Readers
+
+Who checks, by task type (lean rule 3). A task's own checks list (checks.md, script checks run while building) is
+always its QA; a fresh reader is added only for risk, one pass, its fixes re-checked by scripts, a second reader only
+for a blocker or major. QA scope is the task's change. The plan names the row it uses.
+| Task | Reader |
+|---|---|
+| Content S | none: the checks list |
+| Content M (a new layout or more than one page) | 1 pass |
+| Verbatim page on an existing template | none: the checks list (doc_check.py) |
+| Follow-on page from a proven kit | none: the checks list |
+| SEO S (meta, schema, links, redirects) | none: the checks list |
+| SEO M pilot (a new design) | 1 pass, a re-check by scripts |
+| SEO or location batch on a known template | 1 for the batch |
+| Location pages at scale (one template) | 1 for a sample, a script over all pages |
+| Landing page | 1 pass after the build (never per phase) |
+| Tracking add-on | 1 pass (the form and its event) |
+| BugHerd S (1-5 cards) | none, or 1 when a form or CSS changes |
+| BugHerd M (6-20 cards) | 1 pass on the cards |
+| Conversion (15 templates or fewer) | 1 at the end |
+| Conversion (bigger) | 1 after wave 1, 1 at the end |
+| Go-live, payments | 1 pass, full run |
+
+## Budgets
+
+Active minutes / cache-read millions (cr_M) per task, from the go to the Zoho draft (SKILLS-OVERHAUL-51; today's
+median in brackets). Over budget twice in a row: the lead hears it in one line with why. `scripts/budget.py` compares
+each task with its type, `scripts/task_times.py` splits one tab by part (plan, build, QA, fixes, close-out).
+| Type | Budget | Today |
+|---|---|---|
+| Content S ; M | 15 / 15 ; 25 / 25 | 28.5 / 30.8 |
+| SEO S ; M follow-on ; M pilot | 15 / 15 ; 40 / 45 ; 90 / 90 | - ; 54.5 / 63.7 ; 147 / 114 |
+| SEO or location batch of N pages | 15 + 3-10 per page / 10 + 2.5-10 per page | 44 / 32.7 |
+| Landing S ; M | 60 / 45 ; 150 / 110 | 269 / 189 |
+| Tracking add-on | 45 / 35 | 118 / 99 |
+| BugHerd S ; M | 20 / 20 ; 40 + 3 per card / 30 + 3 per card | 94 / 55 |
+| Conversion (15 templates or fewer) | 150-180 / 200 | 395-418 / 330-532 |
+| Conversion (bigger), per wave of 15 templates | 120 / 110; generated pages 60 / 30; final QA 100 / 60 | 2,578 / 1,840 |
+| Command Center per task (all-in) | 25 calls, 4 M | 67 calls, 12.9 M |
+| Task tab fixed overhead | first reply 4 calls; close-out 10 calls, 1.5 M | 11-12 + 24 calls |

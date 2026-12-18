@@ -25,6 +25,9 @@ Task: <TASK-ID> <title>. Size <S|M|L>, effort <medium|high|max for the plan> (<w
 - Goal in one line: <one sentence>. Load the zoho-command-center skill and follow its Worker rules.
 ```
 
+- **Ask once, at the start** (lean rule 5): access (cPanel, WP admin, SSH), the end target (staging or live) and the
+  design reference go in the one list of questions at intake (or the task tab's first reply when the brief lacks
+  them), never later mid-build.
 - **Where and access** (command-center.md step 2, from the lead's answers to the one list of questions): names what
   exists, never a password, key or login link. "cPanel: no" puts the plan in careful mode (safety.md > No cPanel).
 - **From the comments** (often the real details are only in the Zoho comments): a Zoho task's brief always has this

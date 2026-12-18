@@ -1,7 +1,8 @@
 """Context watch hook (zcc-managed: zoho-command-center setup), 3.7.0.
 
-After each tool call and each message of the lead, it reads the chat's context % from the transcript: one line at
-60%, "stop at the next safe point and save" at 80% (70% after 10 points in one turn), each once, re-armed below 60%.
+After each tool call and each message of the lead, it reads the chat's context from the transcript (3.9.0): one line at
+150k tokens, "stop at the next safe point, checkpoint and clear" at 200k (60% and 80% of a smaller window), each
+once, re-armed below the heads-up.
 Claude: the last answer's usage against the auto-compact window in settings.json (default 400k); Codex: the rollout's
 last token_count. Any error: no output (logged in the temp folder's zcc-context/errors.log), never a blocked turn.
 
