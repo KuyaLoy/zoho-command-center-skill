@@ -118,7 +118,8 @@ even when it is not badly needed: fewer edit rounds.
 - **Seen by a QA reader:** readers keep their scope lock and never fix; the tab may take a connected item from the
   reader's "Findings (not touched)" into its fix pass when it is small and reversible; the next pass re-checks it.
 - **An existing WordPress site** whose comments are open while no blog needs them (spam arrives even with no comment
-  form): comments off is Connected work; the steps and their proof are convert-to-wordpress `references/build.md`.
+  form): comments off is Connected work; the steps and their proof are convert-to-wordpress `references/build.md` >
+  Comments off.
 - **Not connected:** "Findings (not touched)", as before. **Needs the client, SEO team or CXM:** the Zoho comment or
   reply draft. **A hacked site or malware:** unchanged (safety.md > A serious finding).
 

@@ -10,7 +10,8 @@ What it does:
    get_file_content or a File Manager save: they can change the file (charset, line endings).
 4. The database, when named: cPanel's getsqlbackup download, uploaded into the same folder (UAPI upload_files).
 5. Compares each copy's size with the original (UAPI list_files).
-It returns {ok, account, dir, lines}: one "Pass|Fail | <what> | <evidence>" line each, for checks.md. It never returns
+A task, path or database name that could leave the backup folder ("..", a slash in the task) stops it
+first. It returns {ok, account, dir, lines}: one "Pass|Fail | <what> | <evidence>" line each, for checks.md. It never returns
 file contents or the page's session token. A folder in `files` is copied whole; its sizes are not compared.
 Its calls are the ones real tasks used by hand (API2 mkdir and fileop copy, getsqlbackup, upload_files); the script
 itself was first tested against a mocked cPanel (tests/test_release_8a.py), so its first live run is its live proof. */
@@ -23,6 +24,13 @@ async function zccBackup(opts) {
   if (!sess) { fail("page", "not a signed-in cPanel page: nothing written"); return done(null, null); }
   if (!o.task || !o.user || !((o.files && o.files.length) || o.db)) {
     fail("options", "needs task, user and files or db: nothing written"); return done(null, null);
+  }
+  const bad = [String(o.task)].concat(o.files || []).filter((x, i) =>
+    (i === 0 && !/^[A-Za-z0-9._-]+$/.test(x)) || String(x).split("/").includes(".."));
+  if (bad.length || (o.db && !/^[A-Za-z0-9_]+$/.test(o.db))) {
+    fail("options", "a task, path or database name that could leave the backup folder (" +
+      bad.concat(o.db && !/^[A-Za-z0-9_]+$/.test(o.db) ? [o.db] : []).join(", ") + "): nothing written");
+    return done(null, null);
   }
   const base = location.origin + sess;
   const uapi = async (mod, fn, params, init) => {

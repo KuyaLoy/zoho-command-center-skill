@@ -19,8 +19,9 @@ from it while the fresh reader runs; nothing is shown or posted before QA 0).
 - A WordPress go-live: convert-to-wordpress's Nova readiness check (`scripts/report/nova-ready.py`: REST API,
   application passwords, the user's role) is in checks.md, and the report says "Nova: <lead> connects and confirms."
   Never "Nova connected": only the lead can tell. The build skill's go-live list (convert-to-wordpress
-  `references/launch.md`, figma-to-wordpress `references/live.md`: WebP run, LiteSpeed defaults, updates before
-  go-live, Duplicator removed) has its lines in checks.md, also when the task runs without the build skill.
+  `references/launch.md` > Go-live finish, which figma-to-wordpress `references/live.md` points to: updates first,
+  WebP run, LiteSpeed defaults, Duplicator removed) has its lines in checks.md, also when the task runs without the
+  build skill.
 - **Read the Request Review dialog first** (a comment that hands the work over): open it on the task, read its
   pre-filled reviewer and every required field, then cancel it, so the OK message shows those values and one "OK post"
   posts the comment and completes Request Review. No reviewer in the dialog or the "Review values:" project rule: the

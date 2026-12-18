@@ -262,7 +262,7 @@ const sizes = {"/home/good/public_html": {"wp-config.php": 3000, ".htaccess": 12
 function reply(o) { return {ok: true, status: 200, json: async () => o, text: async () => JSON.stringify(o),
   blob: async () => new Blob(["x".repeat(5000)])}; }
 global.location = {origin: "https://cp.example:2083", pathname: "/cpsess0123456789/frontend/jupiter/index.html"};
-let user = process.argv[3], badCopy = process.argv[4] === "bad";
+let user = process.argv[3], badCopy = process.argv[4] === "bad", mode = process.argv[4];
 global.fetch = async (url, init) => {
   url = String(url); calls.push(url + (init && init.method ? " " + init.method : ""));
   if (url.includes("/execute/Variables/get_user_information")) return reply({status: 1, data: {user: user, home: "/home/" + user, domain: "good.example"}});
@@ -279,7 +279,11 @@ global.fetch = async (url, init) => {
   return reply({status: 0, errors: ["unexpected " + url]});
 };
 (async () => {
-  const r = await mod.zccBackup({task: "ABC1-T8", user: "good", files: ["public_html/wp-config.php", "public_html/.htaccess", "public_html/wp-content/themes/t/footer.php"], db: "good_wp"});
+  const files = ["public_html/wp-config.php", "public_html/.htaccess", "public_html/wp-content/themes/t/footer.php"];
+  const opts = {task: "ABC1-T8", user: "good", files: files, db: "good_wp"};
+  if (mode === "task") opts.task = "../../public_html";
+  if (mode === "path") opts.files = files.concat(["public_html/../../etc/x"]);
+  const r = await mod.zccBackup(opts);
   console.log(JSON.stringify({result: r, calls}));
 })();
 """
@@ -303,6 +307,11 @@ global.fetch = async (url, init) => {
             self.assertFalse(wrong["result"]["ok"])
             self.assertIn("nothing written", " ".join(wrong["result"]["lines"]))
             self.assertFalse(any("mkdir" in c or "fileop" in c or "upload_files" in c for c in wrong["calls"]))
+            for mode in ("task", "path"):  # QA pass 1: nothing written outside ~/aiims-backups/<task>/
+                out = go("good", mode)
+                self.assertFalse(out["result"]["ok"], mode)
+                self.assertIn("nothing written", " ".join(out["result"]["lines"]), mode)
+                self.assertFalse(any("mkdir" in c or "fileop" in c or "upload_files" in c for c in out["calls"]), mode)
             bad = go("good", "bad")
             self.assertFalse(bad["result"]["ok"])
             self.assertTrue(any(x.startswith("Fail | ") and "footer.php" in x for x in bad["result"]["lines"]))
