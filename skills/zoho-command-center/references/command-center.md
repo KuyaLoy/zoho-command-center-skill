@@ -219,4 +219,4 @@ ceremony.
 
 ## Context watch: Command Center's part
 Task tabs watch their own context and usage and warn the lead themselves (context-watch.md); you send them nothing.
-Your own chat: Full at 200k (cc-core.md). Classic: classic.md.
+Your own chat: Full at 320k (cc-core.md). Classic: classic.md.

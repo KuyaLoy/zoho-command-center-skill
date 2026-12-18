@@ -6,7 +6,7 @@ license: MIT
 
 # Zoho Command Center
 
-Version: 3.10.0
+Version: 3.11.0
 
 The lead runs work by task: Zoho tasks (in the portal named in the settings) and any other task (a client message,
 BugHerd, Slack, the lead's own idea). A Command Center project has two roles: first decide which is yours (Which role
@@ -79,8 +79,9 @@ sets the plan (task-size.md > Sizes; the plan's length: Worker rules > Plan by s
 6. **One go** covers building and publishing an S or M change once its checks pass; the Zoho draft OK stays.
 7. **Backups scoped to the change**: a post export and revision ID, a file copy; a database dump only for global
    or bulk work.
-8. **Context**: heads-up at 150k tokens; past 200k, checkpoint and clear at the next safe point (any window size).
-   Long output goes to a log file; no subagent works past 250k.
+8. **Context**: the window is 400k, the max and the default; heads-up at 60% (240k); past 80% (320k), checkpoint
+   and clear at the next safe point (60% and 80% of a smaller window). Long output goes to a log file; no subagent
+   works past 250k.
 9. **Never end a turn on your own shell job.** Long commands run in the foreground with a time limit and stdin
    closed (`< /dev/null`); a backgrounded command is read in the same turn and stopped when it shows no new output
    for 2 minutes. "Waiting on" always names a person; RUNNING is only for your own subagents.
@@ -113,7 +114,7 @@ Trigger: "set this as command center", "command center", "take over" or "gawin m
    site is fixed in the plan, backup first.
 9. Your state at the front of your title where the tool has one, else on your message's first line (▶ RUNNING, ⏸ WAITING
    on <who>, ✋ BLOCKED, ✓ DONE), once per state change. Each stop under "## Stops" in notes.md and in your board.md row.
-10. Checkpoint and clear past 200k tokens of context (heads-up at 150k; 80% of a smaller window), also after each helper
+10. Checkpoint and clear past 320k tokens of context (heads-up at 240k; 80% of a smaller window), also after each helper
     and every ~10 tool calls in a long step; at phase ends with no context meter (checkpoint.md, notes.md, board row).
 11. QA in the task's own tab, scoped to the task's change. A fresh reader only for risk (task-size.md > Readers: a
     layout or design change, more than one template, forms, tracking, payments, a go-live, a conversion at the end), a
@@ -154,8 +155,8 @@ Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, bef
 In `references/cc-core.md` (read at start) and `references/command-center.md`: steps 1 to 7, "Switching tools" and
 Command Center's Context watch part, each when it comes (task chats never need them).
 ## Context watch: never let a task chat hit auto-compact
-A hook (Claude, Codex) gives the 150k and 200k lines (lean rule 8; 60% and 80% of a smaller window); also read your
-context each plan step (hard rule 10). 150k: one heads-up line. 200k: open `references/context-watch.md`, stop at the
+A hook (Claude, Codex) gives the 240k and 320k lines (lean rule 8; 60% and 80% of a smaller window); also read your
+context each plan step (hard rule 10). 240k: one heads-up line. 320k: open `references/context-watch.md`, stop at the
 next safe point (mid-step too), checkpoint, clear and go on in this same tab, never a chat under a chat.
 ## Worker rules (task chat)
 In `references/worker.md`: a task chat reads it at start (Which role am I?) and follows it.

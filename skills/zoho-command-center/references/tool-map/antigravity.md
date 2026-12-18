@@ -28,7 +28,7 @@ Three tables, read only yours: a task chat (or fresh reader) reads "Every chat" 
 | The fresh reader (QA at the end; it proves every check itself) | `invoke_subagent` with `wp-qa`, only after qa/brief.md exists; read-only by its tools, the sandbox and the rule |
 | A task tab messages Command Center | never: every stop goes on the board (`board.py stop`) and under "## Stops" in notes.md; the lead talks to the tab itself; its title prefix shows its state |
 | Long tool output (Worker rules: Lean tool output) | `run_command` with the same redirect into `tasks/<TASK-ID>/logs/`, then the result line and the failures (PowerShell: `Select-Object -Last 5`, `Select-String -Pattern fail,error`); `read_file` the log only when needed |
-| Continue after a 200k checkpoint (one task, one tab) | the tab stops at 200k, writes the checkpoint and gives the lead the continue line in its own code block, so it copies in one click (context-watch.md); the lead opens a new conversation with it, which renames itself "<TASK-ID> (2)"; the lead archives the old one |
+| Continue after a 320k checkpoint (one task, one tab) | the tab stops at 320k, writes the checkpoint and gives the lead the continue line in its own code block, so it copies in one click (context-watch.md); the lead opens a new conversation with it, which renames itself "<TASK-ID> (2)"; the lead archives the old one |
 | Read-only helper (branch review, QA second read, release check, research, facts) | `invoke_subagent` with a read-only prompt |
 | The QA loop (fresh reader, or a QA thread) | the tab writes each returned list to qa/qa-<pass>.md, pass 1 finds 0: QA 0; else it fixes every item in one pass and re-checks each fix by its script (`checks.py run`); a second reader only for a blocker or major, on those items and what their fixes touched; then the lead's list (qa-chat.md > The loop) |
 | Rename your own chat | on its first reply a task tab names itself "<TASK-ID> <short title>" (a continue tab "<TASK-ID> (2)", a QA thread "<TASK-ID> QA"), with its state prefix; CS `UpdateConversation` with `conversationId` $ANTIGRAVITY_CONVERSATION_ID and `annotations.title` |
@@ -54,7 +54,7 @@ Three tables, read only yours: a task chat (or fresh reader) reads "Every chat" 
 | A chat's stop reaches Command Center | the board (`board.py show`) and the task's notes.md, when the lead asks ("board", "check <TASK-ID>"); Command Center is never woken |
 | A chat's state and effort | CS `GetConversation`: `runState` (IDLE, RUNNING) and the title prefix; its notes.md |
 | List the task tabs | the board; CS `ListConversations` with `projectId` and `tags` ["<TASK-ID>"] where the tab tagged itself |
-| Command Center at 200k (same chat; cc-core.md, Full at 200k) | files current, then "Continue as Command Center: read ai-handoff-summary.md and the board, then carry on." in its own code block; the lead opens a new conversation with it and archives the old one |
+| Command Center at 320k (same chat; cc-core.md, Full at 320k) | files current, then "Continue as Command Center: read ai-handoff-summary.md and the board, then carry on." in its own code block; the lead opens a new conversation with it and archives the old one |
 | Open a chat beside Command Center (only when the lead asks) | the lead opens it |
 | Wait for a chat to go idle | CS `GetConversation` `runState` now; never end a turn only waiting: the lead says "check <TASK-ID>" when it stops |
 | Record a stop | the stop script through `run_command` |

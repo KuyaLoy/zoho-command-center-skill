@@ -198,6 +198,44 @@ themselves are unchanged.
 
 ## [Unreleased]
 
+## [3.11.0] - 2026-12-19
+
+SKILLS-RELEASE-52 (item 52): room for complex tasks. The window is 400k, the max and the default for every task; the
+heads-up comes at 60% (240k) and the checkpoint and clear at 80% (320k). The clear keeps the lead's click. The idle
+gate judges only the turn's own state lines. A running task keeps its brief and plan.
+
+### Changed
+- Lean rule 8 (the same block in zoho, cwp, figma and landing; new sha256 75462f20...): "the window is 400k, the max
+  and the default; heads-up at 60% (240k); past 80% (320k), checkpoint and clear at the next safe point (60% and 80%
+  of a smaller window)". Subagents keep the 250k cap.
+- Hard rule 10 (shared/hard-rules.md, SKILL.md, codex/AGENTS-block.md, antigravity/rules): past 320k, heads-up at
+  240k. SKILL.md Context watch, worker.md, how-we-talk.md, command-center.md and cc-core.md ("Full at 320k"), the
+  Codex and Antigravity task-worker copies and the tool-map rows ("Continue after a 320k checkpoint", "Command Center
+  at 320k") follow.
+- context-watch.md > The window: 400k only (the 500k and 1M options removed; room comes from the clear, not a bigger
+  window); a window over 400k gets one line, "run /autocompact 400000 (skill rule: 400k max)".
+- The context hook (zcc_hooklib.thresholds): 60% and 80% of the window, a window over 400k counted as 400k, so 240k and
+  320k at 400k or more, 120k and 160k at 200k (Claude and Codex). Its stop line names "Full at 320k".
+- The clear keeps the button: `clear_session`'s own contract says "Call it only when the user asks", so a tab never
+  clears itself without the lead's click, even where the app would not ask (bypass mode). context-watch.md and the
+  Claude tool-map row say so.
+
+### Fixed
+- The idle gate (item 49) blocked two Command Center turns on 2026-12-19 that only quoted "waiting on" in an
+  explanation. It now judges each line that starts with a state (WAITING, RUNNING, PAUSED, BLOCKED, PARKED,
+  STOPPED), the text from the turn's last "Next:" on (also "**Next**:", "Next step:" and a "Next:" inside a stop
+  report line) and the last line; a turn with no "Next:" gets its last two lines judged. Text in double quotes is
+  removed; code spans stay (they name the job). Codex and Antigravity share the check.
+- A Claude model with no auto-compact window set counts as 250k in the context hook (it may be a smaller model), so
+  it warns early; context-watch.md asks for /autocompact 400000 for that model. classic.md's "about 200K" is 320k.
+
+### Tests
+- tests/test_release_52.py: lean rule 8's text and hash, the 240k/320k hook lines (Claude, Codex, a 500k and 1M window
+  capped, a 200k window at 60/80%), the two real quotes pass and real waits still block, no 150k/200k left in the
+  skill, its hooks and installers, the tool-map rows, and the QA inputs (code spans, a "Next:" inside a line, bold
+  and "Next step:", no "Next:" line, "Status:" as a last line but not in the body, an unset model). Older tests that
+  pinned 150k/200k now pin 240k/320k.
+
 ## [3.10.0] - 2026-12-18
 
 SKILLS-OVERHAUL-51 wave 2. Core files slimmed: Worker core 7.1 KB, Command Center core 5.7 KB; moved: the Worker

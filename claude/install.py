@@ -8,7 +8,7 @@
 For a skill linked or copied into ~/.claude/skills. The plugin install needs none of this: the plugin's
 hooks/hooks.json brings the same hooks. What it installs (each piece marked "zcc-managed" or "zcc:"):
     hooks/zcc/zcc_hooklib.py, hooks/zcc/zcc_context_watch.py, hooks/zcc/zcc_idle_gate.py
-    groups in settings.json: PostToolUse and UserPromptSubmit running zcc_context_watch.py (150k heads-up, 200k
+    groups in settings.json: PostToolUse and UserPromptSubmit running zcc_context_watch.py (240k heads-up, 320k
     checkpoint), Stop running zcc_idle_gate.py (item 49: never end a turn waiting on your own job)
 It keeps every other setting and hook, writes settings.json.bak first and never touches a file it did not install.
 """

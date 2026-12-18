@@ -26,7 +26,7 @@ chat. A project can have many Command Center chats over time; they hand off thro
 - **Move to a fresh chat at milestones; never clear yourself** (the lead's rule, 27 Nov 2026; replaces the 19 Nov
   self-reset: every stop re-sends the whole chat, and a cleared Command Center lost what the lead saw). Move (tool
   map: move Command Center) at a milestone (a task in review or archived, a release done, the first turn of a new
-  day) when the chat is about 200K tokens or more, and only when ALL of these hold:
+  day) when the chat is about 320k tokens or more, and only when ALL of these hold:
   - no task, QA or helper chat of this project is mid-turn on something you must answer;
   - no lead message is unanswered (one answered in this turn counts as answered), and no OK or answer you asked the
     lead for is pending; no resume at a set time is scheduled (step 3, usage pause);

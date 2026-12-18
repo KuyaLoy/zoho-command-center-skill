@@ -31,7 +31,7 @@ Trigger: "set this as command center", "command center", "take over" or "gawin m
    site is fixed in the plan, backup first.
 9. Your state at the front of your title where the tool has one, else on your message's first line (▶ RUNNING, ⏸ WAITING
    on <who>, ✋ BLOCKED, ✓ DONE), once per state change. Each stop under "## Stops" in notes.md and in your board.md row.
-10. Checkpoint and clear past 200k tokens of context (heads-up at 150k; 80% of a smaller window), also after each helper
+10. Checkpoint and clear past 320k tokens of context (heads-up at 240k; 80% of a smaller window), also after each helper
     and every ~10 tool calls in a long step; at phase ends with no context meter (checkpoint.md, notes.md, board row).
 11. QA in the task's own tab, scoped to the task's change. A fresh reader only for risk (task-size.md > Readers: a
     layout or design change, more than one template, forms, tracking, payments, a go-live, a conversion at the end):

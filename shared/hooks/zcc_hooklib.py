@@ -396,7 +396,12 @@ PERSON = re.compile(r"\b(lead|lead's|robin|robin's|client|client's|cxm|you|your|
                     r"registrar|nobody)\b", re.I)
 # A target that names a subagent is never the chat's own shell job ("P3 background builder agent", QA P2-1).
 SUBAGENT = re.compile(r"\b(sub-?agents?|agents?|readers?|helpers?|subagent's)\b", re.I)
-STATE_LINE = re.compile(r"^\W*(?:waiting|running|parked|blocked|paused|next|stopped)\b", re.I)
+STATE_LINE = re.compile(r"^\W*(?:waiting|running|parked|blocked|paused|stopped)\b", re.I)
+# "Next:", "**Next**:", "Next step:", also inside a stop report ("<TYPE>: <ID> <why>. Next: <step> — waiting on <who>").
+NEXT_AT = re.compile(r"\bnext(?:\s+step)?\**\s*:", re.I)
+# Quoted text is never the turn's own wait (3.11.0, item 52: an explanation that quoted "waiting on" was blocked);
+# code spans stay, they name the job (`python seodiff.py`).
+QUOTED = re.compile(r"\"[^\"\n]*\"|\u201c[^\u201d\n]*\u201d")
 
 
 def own_job(target):
@@ -409,11 +414,21 @@ def own_job(target):
 
 
 def stop_lines(msg):
-    """The lines a stop is judged on: the last 4 non-empty lines and every state line (WAITING, RUNNING, Next: ...),
-    so a plain answer that only mentions a wait in its body passes (3.9.0 QA F-1)."""
-    lines = [ln for ln in msg.splitlines() if ln.strip()]
-    keep = [ln for ln in lines[:-4] if STATE_LINE.match(ln)]
-    return keep + lines[-4:]
+    """The lines a stop is judged on, the turn's own (3.11.0, item 52): each line that starts with a state (WAITING,
+    RUNNING, PAUSED ...), the text from the turn's last "Next:" on, and its last line (with no "Next:" at all,
+    its last two lines); quoted text removed. A wait that the body only explains or quotes passes (two Command Center
+    turns on 2026-12-19 were blocked for a quote in the body)."""
+    lines = [QUOTED.sub('""', ln) for ln in msg.splitlines() if ln.strip()]
+    if not lines:
+        return []
+    keep = [ln for ln in lines if STATE_LINE.match(ln)]
+    nexts = [ln for ln in lines if NEXT_AT.search(ln)]
+    if nexts:
+        keep.append(nexts[-1][list(NEXT_AT.finditer(nexts[-1]))[-1].start():])
+        keep += lines[-1:]
+    else:
+        keep += lines[-2:]
+    return list(dict.fromkeys(keep))
 
 
 def claude_last_text(path):
@@ -460,9 +475,9 @@ def idle_answer(tool, payload):
     return {"decision": "block", "reason": reason}
 
 
-# ---------------------------------------------------------------- the context watch (3.7.0; 150k/200k in 3.9.0)
+# ---------------------------------------------------------------- the context watch (3.7.0; 240k/320k in 3.11.0)
 
-DEFAULT_WINDOW = 400000  # the skill's default auto-compact window (context-watch.md > The window)
+DEFAULT_WINDOW = 400000  # the skill's window, the max and the default (context-watch.md > The window; 3.11.0)
 TAIL_BYTES = 8 * 1024 * 1024  # only the transcript's end is read
 
 
@@ -504,15 +519,18 @@ def claude_context(path):
     return found
 
 
+UNSET_WINDOW = 250000  # 3.11.0 QA F-4: a model with no window set may be smaller than 400k: warn early
+
+
 def claude_window(model):
-    """The auto-compact window the lead set for this model (settings.json modelSettings), else the default."""
+    """The auto-compact window the lead set for this model (settings.json modelSettings); not set: UNSET_WINDOW."""
     home = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.join(os.path.expanduser("~"), ".claude")
     try:
         with open(os.path.join(home, "settings.json"), encoding="utf-8") as f:
             per_model = (json.load(f).get("modelSettings") or {}).get(model) or {}
-        return int(per_model.get("autoCompactWindow") or DEFAULT_WINDOW)
+        return int(per_model.get("autoCompactWindow") or UNSET_WINDOW)
     except (OSError, ValueError, TypeError, AttributeError):
-        return DEFAULT_WINDOW
+        return UNSET_WINDOW
 
 
 def codex_context(path):
@@ -527,7 +545,7 @@ def codex_context(path):
     return found
 
 
-HEADS_UP, CHECKPOINT = 150000, 200000  # 3.9.0 (SKILLS-OVERHAUL-51): absolute, in any window
+HEADS_UP, CHECKPOINT = 0.6, 0.8  # 3.11.0 (item 52): 60% and 80% of the window, capped at 400k (240k and 320k)
 
 
 def context_tokens(tool, payload):
@@ -548,8 +566,9 @@ def context_percent(tool, payload):
 
 
 def thresholds(window):
-    """Heads-up and checkpoint in tokens: 150k and 200k, or 60% and 80% of a smaller window."""
-    return min(HEADS_UP, int(0.6 * window)), min(CHECKPOINT, int(0.8 * window))
+    """Heads-up and checkpoint in tokens: 60% and 80% of the window, a window over 400k counted as 400k."""
+    window = min(window or DEFAULT_WINDOW, DEFAULT_WINDOW)
+    return int(HEADS_UP * window), int(CHECKPOINT * window)
 
 
 def state_file(payload):
@@ -559,7 +578,7 @@ def state_file(payload):
     return os.path.join(folder, name + ".json")
 
 
-def context_message(tokens, level, event, tool="claude", stop_at=CHECKPOINT):
+def context_message(tokens, level, event, tool="claude", stop_at=int(CHECKPOINT * DEFAULT_WINDOW)):
     k, at = "%dk" % (tokens // 1000), "%dk" % (stop_at // 1000)
     if level == 1:
         shown = "Context %s (zcc context watch): this chat checkpoints and clears past %s." % (k, at)
@@ -573,12 +592,12 @@ def context_message(tokens, level, event, tool="claude", stop_at=CHECKPOINT):
         told = ("zcc context watch: this chat's context is %s (past %s). Stop at the next safe point (no half-done "
                 "edit, upload or deploy; your subagents finished), write the checkpoint and clear before any new work: "
                 "a task tab follows context-watch.md (checkpoint, then clear in this same tab); Command Center follows "
-                "cc-core.md, Full at 200k." % (k, at))
+                "cc-core.md, Full at 320k." % (k, at))
     return {"systemMessage": shown, "hookSpecificOutput": {"hookEventName": event, "additionalContext": told}}
 
 
 def context_answer(tool, payload):
-    """150k: one line, once; 200k: checkpoint and clear, once (60% and 80% of a smaller window); re-armed below."""
+    """240k: one line, once; 320k: checkpoint and clear, once (60% and 80% of a smaller window); re-armed below."""
     if payload.get("agent_id"):
         return None  # a subagent's tool call: the parent chat gets the line
     found = context_tokens(tool, payload)
@@ -594,7 +613,7 @@ def context_answer(tool, payload):
     except (OSError, ValueError):
         state = {}
     level = state.get("level") or 0
-    if level > 2 or tokens < heads_up:  # level > 2: a state file from 3.8.0 (60/80); below the heads-up: re-armed
+    if level > 2 or tokens < heads_up:  # level > 2: an old state file; below the heads-up: re-armed
         level = 0
     target = 2 if tokens >= stop_at else 1 if tokens >= heads_up else 0
     answer = context_message(tokens, target, event, tool, stop_at) if target > level else None

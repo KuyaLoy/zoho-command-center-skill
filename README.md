@@ -117,7 +117,7 @@ this to `~/.claude/settings.json`:
 }
 ```
 
-Then set the context window once in Claude (the skill runs Claude chats at 400k by default; a task's plan may ask for 500k or 1M and to set it back): `/autocompact 400000`
+Then set the context window once in Claude (400k is the skill's max and default for every task; the chat clears itself at 320k on the lead's click): `/autocompact 400000`
 
 Without the plugin system, or for another AI tool: clone this repository once and link (or copy)
 `skills/zoho-command-center/` into the tool's skills folder (`~/.claude/skills/`, `~/.agents/skills/`, or the folder

@@ -59,7 +59,7 @@ class Env:
 
 
 class ContextHookTest(unittest.TestCase):
-    # 3.9.0: the 60%/80% tests moved to test_overhaul_51.ContextAt150And200Test (150k heads-up, 200k checkpoint).
+    # 3.9.0: the 60%/80% tests moved to test_overhaul_51; 3.11.0: test_release_52.ContextAt240And320Test.
     def setUp(self):
         self.e = Env()
 
@@ -157,7 +157,7 @@ class SameChatResetTest(unittest.TestCase):
     def test_the_hook_is_named(self):
         self.assertIn("zcc_context_watch", flat(os.path.join(REF, "context-watch.md")))
         skill = flat(os.path.join(REPO, "skills", "zoho-command-center", "SKILL.md"))
-        self.assertIn("A hook (Claude, Codex) gives the 150k and 200k lines", skill)  # 3.9.0: was 60% and 80%
+        self.assertIn("A hook (Claude, Codex) gives the 240k and 320k lines", skill)  # 3.9.0: was 60% and 80%
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 {
-  "description": "zcc-managed: zoho-command-center context watch (3.9.0): heads-up at 150k, checkpoint at 200k; idle gate (item 49) on Stop",
+  "description": "zcc-managed: zoho-command-center context watch (3.11.0): heads-up at 240k, checkpoint at 320k; idle gate (item 49) on Stop",
   "hooks": {
     "PostToolUse": [
       {"matcher": "", "hooks": [{"type": "command", "command": "python \"${CLAUDE_PLUGIN_ROOT}/shared/hooks/zcc_context_watch.py\" --tool claude || python3 \"${CLAUDE_PLUGIN_ROOT}/shared/hooks/zcc_context_watch.py\" --tool claude", "timeout": 5}]}

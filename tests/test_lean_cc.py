@@ -235,7 +235,7 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
 
     def test_command_center_full_line_and_quiet_archiving(self):  # re-plan 3b
         cc = flat_all(CC_FILES)
-        for words in ("**Full at 200k**", "no percentages and no heads-up",
+        for words in ("**Full at 320k**", "no percentages and no heads-up",
                       '"Continue as Command Center: read ai-handoff-summary.md and the board, then carry on."',
                       "**Archive finished tabs quietly**", "Never a tab that is working or waiting on the lead",
                       "archive the old Command Center chat named on the holder line", "do nothing and say nothing"):
@@ -248,12 +248,12 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
 
     def test_context_warning_60_80(self):
         cw = flat(os.path.join(REF, "context-watch.md"))
-        for words in ("**150k:** one heads-up line", "**200k** (the lead's limit)",  # 3.9.0: was 60% / 80%
-                      "⚠ Context 200k: checkpoint saved. Open a new tab and paste: Continue task <ID>: read "
+        for words in ("**240k:** one heads-up line", "**320k** (the lead's limit)",  # 3.11.0: 240k / 320k (3.9.0: 150k / 200k)
+                      "⚠ Context 320k: checkpoint saved. Open a new tab and paste: Continue task <ID>: read "
                       "tasks/<ID>/checkpoint.md, then carry on.", "**No meter**",
                       "**80% of the 5-hour limit:**", "**95% of the 5-hour or the weekly limit:**"):
             self.assertIn(words, cw)
-        self.assertIn("past 200k tokens of context", flat(os.path.join(REPO, "shared", "hard-rules.md")))
+        self.assertIn("past 320k tokens of context", flat(os.path.join(REPO, "shared", "hard-rules.md")))
 
 
 class EodTest(unittest.TestCase):

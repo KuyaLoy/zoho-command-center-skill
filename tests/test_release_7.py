@@ -51,7 +51,7 @@ class LongStepContextTest(unittest.TestCase):
             self.assertIn("also after each helper and every ~10 tool calls in a long step",
                           flat(os.path.join(REPO, rel)), rel)
         text = flat(os.path.join(REF, "context-watch.md"))
-        self.assertIn("after each helper or subagent returns and about every 10 tool calls, so 200k is caught mid-step",
+        self.assertIn("after each helper or subagent returns and about every 10 tool calls, so 320k is caught mid-step",
                       text)
         self.assertIn("stop at the next safe point (mid-step too)", flat_all(WORKER_FILES))
 

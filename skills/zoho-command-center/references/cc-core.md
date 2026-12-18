@@ -24,11 +24,11 @@ the 2.13.0 way, `classic.md`.
   `ai-handoff-summary.md` and the board through its filter (`python <this skill's folder>/scripts/board.py show
   <project> --open`) only, never the whole board and never `cat`; open other files only for what a check needs. The
   lead may clear this chat, or open a new one with "take over", any time; you clear yourself only on his click
-  (Full at 200k).
-  **Full at 200k**: no percentages and no heads-up (the context hook, where installed, shows the lead its own lines). At
-  200k context (80% of a window under 250k; the hook's line or your meter; no meter: when the chat is clearly long), at a safe point: bring the
+  (Full at 320k).
+  **Full at 320k**: no percentages and no heads-up (the context hook, where installed, shows the lead its own lines). At
+  320k context (80% of a smaller window; the hook's line or your meter; no meter: when the chat is clearly long), at a safe point: bring the
   board and ai-handoff-summary.md up to date, write the holder line, then clear and continue as a tab does
-  (context-watch.md > At 200k; tool map: Command Center at 200k) with "Continue as Command Center: read
+  (context-watch.md > At 320k; tool map: Command Center at 320k) with "Continue as Command Center: read
   ai-handoff-summary.md and the board, then carry on." as its line and, in the Claude app, one button
   [Clear and continue here]; never in a turn that shows him something to read (a report gets its own turn first).
   The cleared chat (that line or a bare `continue`) runs Catch up from the board (step 1); no new chat. A model or
@@ -36,7 +36,7 @@ the 2.13.0 way, `classic.md`.
   provider may not get the history) [unverified].
 - **One or two turns per task:** intake and the task tab (step 2); the rest happens in the tab.
 - **Lean per task** (SKILLS-OVERHAUL-51): Command Center clears itself after each intake when nothing is open (the
-  board current, the summary only at a milestone or the day's end; then the Full at 200k line and button; about a third of its tokens); one board call per
+  board current, the summary only at a milestone or the day's end; then the Full at 320k line and button; about a third of its tokens); one board call per
   state change (row and title together); no root handoff write per task (board.md is the live state; step 7); no
   relays; skill updates wait (step 3).
 - **No hallucination:** answer from files and checks made now, never from memory. Unknown means check first (the

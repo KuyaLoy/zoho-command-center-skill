@@ -14,7 +14,7 @@ never starts, links or messages a task tab): `<ID> <short title>. Load the zoho-
 Read ai-handoff-summary.md and tasks/<ID>/brief.md. Plan first, show it in the chat, wait for my go.` In Codex it starts
 with `$zoho-command-center `, in Antigravity with `/zoho-command-center `. Where a tool has no subagents, a QA thread
 gets `QA for <ID>. Load the zoho-command-center skill (QA thread rules). Read tasks/<ID>/qa/brief.md and follow it.`
-(qa-chat.md). After a 200k checkpoint the tab gives the continue line itself, in a code block (Claude app: before its
+(qa-chat.md). After a 320k checkpoint the tab gives the continue line itself, in a code block (Claude app: before its
 [Clear and continue here] button, with no new-tab paste line; the click only clears; context-watch.md).
 
 ## Start-line mode (every tool but the Claude app; was one-chat mode)
@@ -30,7 +30,7 @@ gets `QA for <ID>. Load the zoho-command-center skill (QA thread rules). Read ta
   QA thread the lead opens with the QA line (qa-chat.md); the loop runs through the files (your tool's row "The QA
   loop").
 - Every stop goes on the board (`board.py stop`) and into the task's notes.md ("## Stops" at the top).
-- Context comes from the tool's own meter: one heads-up line at 150k, a checkpoint at 200k (60% and 80% of a smaller window; read
+- Context comes from the tool's own meter: one heads-up line at 240k, a checkpoint at 320k (60% and 80% of a smaller window; read
   it also after each helper and every ~10 tool calls in a long step), then the same chat continues (context-watch.md);
   a tool with no meter checkpoints at every phase end.
 - Close-out: the task tab does it (close-out.md); the lead closes or archives the chat.

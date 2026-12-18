@@ -23,8 +23,8 @@ SKILL.md says when to open each part. Classic mode: every difference is in `clas
   act on the rule and say so in one line, e.g. "Handoff files ride with the next commit (project rule)" (hard rule 4).
 - **One way per reply, never both**: a new chat to open (a task tab, a new Command Center) is offered either as a button
   or as a line to paste, never a button and a paste line in the same reply. Claude app: the button (command-center.md
-  step 2); other tools: the line. The 200k clear opens no new chat (the same tab): its continue line comes before its
-  button, so the lead copies it before the click clears the chat (context-watch.md "At 200k"); that is not a second way.
+  step 2); other tools: the line. The 320k clear opens no new chat (the same tab): its continue line comes before its
+  button, so the lead copies it before the click clears the chat (context-watch.md "At 320k"); that is not a second way.
 
 ## Stops, RUNNING and titles
 

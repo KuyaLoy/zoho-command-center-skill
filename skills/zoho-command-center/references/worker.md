@@ -13,7 +13,7 @@ other file only when its row says (and SKILL.md's Files):
 | `qa-chat.md` > The task chat's part | your work is done |
 | `qa-chat.md` > The fresh reader | your brief makes you a fresh reader or QA thread |
 | `close-out.md` | at QA 0 |
-| `context-watch.md` | at 200k context (lean rule 8), a usage stop, a continue after a clear |
+| `context-watch.md` | at 320k context (lean rule 8), a usage stop, a continue after a clear |
 
 - **First reply** (your first message is the start line): name this chat "<TASK-ID> <short title>" with your state
   prefix (a continue tab "<TASK-ID> (2)"; tool map: Rename your own chat; else your first line names it for the lead),

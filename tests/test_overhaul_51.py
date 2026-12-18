@@ -1,4 +1,4 @@
-"""3.9.0 (SKILLS-OVERHAUL-51, items 51 + 49): the lean rules block, the idle gate, the 150k/200k context watch,
+"""3.9.0 (SKILLS-OVERHAUL-51, items 51 + 49): the lean rules block, the idle gate, the context watch (240k/320k since 3.11.0),
 checks.py run/add, task_times.py, budget.py and the docs that carry them."""
 import hashlib
 import json
@@ -17,7 +17,7 @@ SKILL = os.path.join(REPO, "skills", "zoho-command-center")
 REF = os.path.join(SKILL, "references")
 SCRIPTS = os.path.join(SKILL, "scripts")
 # The lean rules block is the same in zoho, cwp, figma and landing; this hash pins it in every repo.
-LEAN_SHA = "6de0a37e946ac6c76f5cea32a5d8a8bcaa1a8f403de9eb813bfd6160305b7e17"
+LEAN_SHA = "75462f200e96a32124497f32ac70d96a5ca14825f7c62eb6ddb2279e3ab49786"  # 3.11.0: rule 8 = 240k/320k
 BLOCK = re.compile(r"<!-- lean-rules:start.*?<!-- lean-rules:end -->", re.S)
 
 
@@ -186,72 +186,27 @@ def said(a):
     return a["systemMessage"] + " " + a["hookSpecificOutput"]["additionalContext"]
 
 
-class ContextAt150And200Test(unittest.TestCase):
+class ContextRearmTest(unittest.TestCase):
+    # 3.11.0: the 150k/200k tests moved to test_release_52.ContextAt240And320Test (240k heads-up, 320k checkpoint).
     def setUp(self):
-        self.e = Ctx()
+        self.e = Ctx(window=400000)  # 3.11.0: an unset model counts as 250k (QA F-4)
 
     def tearDown(self):
         self.e.close()
 
-    def test_silent_under_150k(self):
-        self.e.write(claude_line(149000))
-        self.assertIsNone(self.e.run())
-
-    def test_150k_once_then_200k_once(self):
-        self.e.write(claude_line(152000))
-        a = self.e.run()
-        self.assertIn("152k", a["systemMessage"])
-        self.assertIn("200k", said(a))
-        self.assertIsNone(self.e.run())
-        self.e.write(claude_line(205000))
-        a = self.e.run(event="UserPromptSubmit")
-        self.assertIn("205k", a["systemMessage"])
-        self.assertIn("safe point", said(a))
-        self.assertIn("checkpoint", said(a))
-        self.assertIsNone(self.e.run())
-
-    def test_absolute_in_a_big_window(self):
-        w = Ctx(window=1000000)
-        try:
-            w.write(claude_line(210000))
-            self.assertIn("safe point", said(w.run()))
-        finally:
-            w.close()
-
-    def test_small_window_keeps_its_percent(self):
-        w = Ctx(window=200000)
-        try:
-            w.write(claude_line(125000))  # 62% of 200k: the heads-up comes before 150k
-            self.assertIn("125k", w.run()["systemMessage"])
-            w.write(claude_line(165000))  # 82%
-            self.assertIn("safe point", said(w.run()))
-        finally:
-            w.close()
-
     def test_rearms_after_a_clear(self):
-        self.e.write(claude_line(205000))
+        self.e.write(claude_line(325000))
         self.assertIn("safe point", said(self.e.run()))
-        self.e.write(claude_line(205000), {"type": "system", "subtype": "compact_boundary"}, claude_line(90000))
+        self.e.write(claude_line(325000), {"type": "system", "subtype": "compact_boundary"}, claude_line(90000))
         self.assertIsNone(self.e.run())
-        self.e.write(claude_line(160000))
-        self.assertIn("160k", self.e.run()["systemMessage"])
+        self.e.write(claude_line(250000))
+        self.assertIn("250k", self.e.run()["systemMessage"])
 
     def test_subagent_calls_are_ignored(self):
         self.e.write(claude_line(100000), claude_line(380000, sidechain=True))
         self.assertIsNone(self.e.run())
         self.e.write(claude_line(380000))
         self.assertIsNone(self.e.run(agent_id="a1"))
-
-    def test_codex(self):
-        self.e.write(codex_line(205000, 475000))
-        self.assertIn("safe point", said(self.e.run(tool="codex")))
-        c = Ctx()
-        try:
-            c.write(codex_line(155000, 475000))
-            self.assertIn("Give the lead the one heads-up line", c.run(tool="codex")["hookSpecificOutput"]
-                          ["additionalContext"])
-        finally:
-            c.close()
 
 
 class ChecksRunTest(unittest.TestCase):
@@ -412,7 +367,7 @@ class DocsTest(unittest.TestCase):
         for phrase in ("clears itself after each intake", "one board call per state change",
                        "no root handoff write per task", "skill updates wait"):
             self.assertIn(phrase, cc)
-        self.assertIn("200k", flat(os.path.join(REF, "context-watch.md")))
+        self.assertIn("320k", flat(os.path.join(REF, "context-watch.md")))  # 3.11.0: was 200k
 
 
 if __name__ == "__main__":
