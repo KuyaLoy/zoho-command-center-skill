@@ -16,6 +16,9 @@ MARKER = "zcc-managed"
 SHARED = os.path.dirname(os.path.abspath(__file__))
 HOOKS = os.path.join(SHARED, "hooks")
 HOOK_FILES = ["zcc_hooklib.py", "zcc_session_start.py", "zcc_secrets_guard.py", "zcc_evidence_gate.py"]
+# 3.12.0 (finding 17): the done-gate runs the skill's checks.py, installed beside the hooks as zcc_checks.py (one source).
+CHECKS = os.path.join(os.path.dirname(SHARED), "skills", "zoho-command-center", "scripts", "checks.py")
+CHECKS_AS = "hooks/zcc/zcc_checks.py"
 
 
 def read(path):

@@ -198,6 +198,34 @@ themselves are unchanged.
 
 ## [Unreleased]
 
+## [3.12.0] - 2026-12-19
+
+SKILLS-RELEASE-53 (item 53): no DONE without passing checks, no false idle-gate blocks.
+
+### Added
+- The done-gate (review finding 17), a Stop hook in Claude (`shared/hooks/zcc_done_gate.py`, installed by
+  `claude/install.py` and the plugin's `hooks/hooks.json`) and the same check inside the Codex and Antigravity evidence
+  gate. A turn that reports "DONE: <TASK-ID>" while `tasks/<TASK-ID>/report.md` says DONE runs `scripts/checks.py` on
+  that folder (imported, one source; the installers copy it beside the hooks as `zcc_checks.py`). Any FAIL line (an
+  open Fail, missing evidence, a "Checks required:" check with no line; no checks.md while the brief names required
+  checks) sends the chat back once with at most 8 of those lines. Warnings never block; PLAN READY, PART DONE, QA
+  reports, a DONE quoted, blockquoted or fenced, and a DONE whose report.md does not say DONE all pass; once per stop;
+  any error: no decision. Muse Code: not wired until tested. brief.md, README and the Codex, Antigravity and Claude
+  tool maps name it.
+
+### Fixed
+- The idle gate (item 49), its third false positive: "Next: your call on finding 17 (wait for the data or build it
+  now), then the item 50 tab's plan — waiting on Robin" was blocked for "build", the other choice. A wait's target
+  now ends at a dash, a closing parenthesis, a comma or an "or" (a leading dash or colon is skipped). The two 3.11.0
+  samples and this one are test samples; a wait on your own job (the background seodiff run, a wp-cli command, RUNNING
+  on a script, one inside parentheses) still blocks.
+- The hooks read stdin as UTF-8 bytes (Windows read them as cp1252, so a dash arrived as "â€”" and a
+  "✓ DONE:" line was missed), and write ASCII JSON (a dash is `\u2014`).
+- Codex and Antigravity: the evidence gate, the done-gate and the idle check give every reason in one send-back (the
+  chat is sent back once per turn, so a reason left out was lost).
+- checks.py and the evidence gate: a "Checks required:" line counts only with a list, heading, bold or quote mark
+  before it, never quoted inside a sentence.
+
 ## [3.11.0] - 2026-12-19
 
 SKILLS-RELEASE-52 (item 52): room for complex tasks. The window is 400k, the max and the default for every task; the

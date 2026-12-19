@@ -33,6 +33,7 @@ FILES = {
     os.path.join(HERE, "agents", "zcc-reviewer.toml"): "agents/zcc-reviewer.toml",
 }
 FILES.update({os.path.join(lib.HOOKS, f): "hooks/zcc/" + f for f in lib.HOOK_FILES + ["zcc_context_watch.py"]})
+FILES[lib.CHECKS] = lib.CHECKS_AS  # the done-gate's checks.py (3.12.0)
 WRITE_TOOLS = "apply_patch|Bash|shell|Edit|Write"
 SCRIPTS = ("zcc_session_start.py", "zcc_secrets_guard.py", "zcc_evidence_gate.py", "zcc_context_watch.py")
 

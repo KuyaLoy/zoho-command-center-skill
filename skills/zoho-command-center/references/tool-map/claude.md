@@ -64,5 +64,5 @@ Three tables, read only yours: a task chat (or fresh reader) reads "Every chat" 
 The same skills, plugins and `~/.claude/CLAUDE.md` as the desktop app, but no session tools: it runs in start-line mode.
 Command Center and each task chat are separate chats (VS Code: a new chat tab; terminal: a new `claude` in the project
 folder, or `/clear` first) opened with the start line; `/context` shows a chat's context %, `/usage` the limits,
-`/model` and the effort setting are the lead's. Hooks, the handoff brief and the evidence gate work as in the app.
+`/model` and the effort setting are the lead's. Hooks (the idle gate and the done-gate at Stop), the handoff brief and the evidence gate work as in the app.
 `opusplan` (plan on Opus, build on Sonnet) is the lead's choice per chat.

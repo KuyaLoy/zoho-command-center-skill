@@ -1,5 +1,7 @@
 """The pre-QA evidence gate (3.5.0), any tool with Python 3, read-only: it checks a task's checks.md the way the fresh
 reader would, so QA passes are not spent on evidence lines.
+The done-gate hook (3.12.0) runs this same file, which the setup installs beside the hooks as zcc_checks.py
+(zcc-managed: zoho-command-center setup).
 
     python checks.py <task-dir> [--json <file>] [--allow-fail]
     python checks.py --selftest          plants each fault in a temporary task folder and must catch it
@@ -41,7 +43,9 @@ LABEL = re.compile(r"(?:phase|step|pass|part|item|items|qa|tab|round)\s*$", re.I
 SECTION = re.compile(r"^##+\s+(.+?)\s*$", re.M)
 FENCE = re.compile(r"```[^\n]*\n(.*?)```", re.S)
 COUNT = re.compile(r"(?<![\w/.:-])(\d+)\s*(?:/|\bof\b)\s*(\d+)(?![\w/.:-])")
-REQUIRED_LINE = re.compile(r"^[\W_]*Checks required\s*:\s*(.+)$", re.M | re.I)
+# Only a list, heading, bold or quote mark may stand before it (3.12.0 QA M3: a "Checks required:" quoted in a
+# sentence is not the brief's list).
+REQUIRED_LINE = re.compile(r"^[\s>*_#+\u2022-]*Checks required\s*:\s*(.+)$", re.M | re.I)
 PATHISH = re.compile(r"(?:full output:\s*)?((?:[\w.-]+/)*[\w.-]+\.(?:log|txt|json|png|jpe?g|webp|md|csv|tsv|html|xml|diff|patch))\b")
 MAX_PASSES = 3
 # The task's own documents change all the time: they are never evidence that went stale.

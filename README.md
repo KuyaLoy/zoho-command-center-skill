@@ -283,6 +283,12 @@ Every DONE, PART DONE, READY FOR QA and QA report lists its checks in a "Checks:
 hook sends a report back once (Antigravity: continue; Codex: block) when a named check has no output there; it never
 loops.
 
+The done-gate (3.12.0, Claude, Codex and Antigravity): a turn that reports "DONE: <TASK-ID>" while
+`tasks/<TASK-ID>/report.md` says DONE runs `scripts/checks.py` on that task folder. Any FAIL line (an open Fail, missing
+evidence, a "Checks required:" check with no line) sends the chat back once with those lines; warnings never block and
+every other turn passes. Claude runs it as its own Stop hook (`zcc_done_gate.py`), Codex and Antigravity inside the
+evidence gate; the installers copy `checks.py` beside the hooks as `zcc_checks.py`.
+
 Hooks are a second line; the always-on rules are the first. A forum report says some Antigravity hooks never fire on
 Windows 11, so check them on your machine before relying on them:
 
@@ -473,7 +479,8 @@ antigravity/install.py             installs the Antigravity setup (rules, agents
 antigravity/rules, agents          the files it installs
 codex/install.py                   installs the Codex setup (AGENTS.md block, agents, hooks) into ~/.codex
 codex/AGENTS-block.md, agents      the files it installs
-shared/hooks/                      the hooks both install (handoff brief, secrets guard, evidence gate)
+shared/hooks/                      the hooks the installers copy (handoff brief, secrets guard, evidence gate,
+                                   idle gate, done-gate, context watch)
 shared/hook_selftest.py            shows whether hooks fire on this machine
 tests/                             tests for the setups and hooks (run by the check workflow)
 CHANGELOG.md                       what changed in each version

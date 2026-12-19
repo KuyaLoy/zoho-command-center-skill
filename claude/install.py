@@ -1,5 +1,5 @@
-"""Install the zoho-command-center context watch and idle gate hooks into Claude (~/.claude, or $CLAUDE_CONFIG_DIR).
-3.9.0.
+"""Install the zoho-command-center context watch, idle gate and done-gate hooks into Claude (~/.claude, or
+$CLAUDE_CONFIG_DIR). 3.9.0; the done-gate 3.12.0.
 
     python claude/install.py --dry-run     show what would change, change nothing
     python claude/install.py               install or update (safe to run again)
@@ -7,9 +7,11 @@
 
 For a skill linked or copied into ~/.claude/skills. The plugin install needs none of this: the plugin's
 hooks/hooks.json brings the same hooks. What it installs (each piece marked "zcc-managed" or "zcc:"):
-    hooks/zcc/zcc_hooklib.py, hooks/zcc/zcc_context_watch.py, hooks/zcc/zcc_idle_gate.py
+    hooks/zcc/zcc_hooklib.py, hooks/zcc/zcc_context_watch.py, hooks/zcc/zcc_idle_gate.py,
+    hooks/zcc/zcc_done_gate.py and hooks/zcc/zcc_checks.py (the skill's checks.py)
     groups in settings.json: PostToolUse and UserPromptSubmit running zcc_context_watch.py (240k heads-up, 320k
-    checkpoint), Stop running zcc_idle_gate.py (item 49: never end a turn waiting on your own job)
+    checkpoint), Stop running zcc_idle_gate.py (item 49: never end a turn waiting on your own job) and
+    zcc_done_gate.py (finding 17: no DONE while checks.py fails)
 It keeps every other setting and hook, writes settings.json.bak first and never touches a file it did not install.
 """
 import argparse
@@ -24,19 +26,21 @@ import setup_lib as lib  # noqa: E402
 
 SCRIPT = "zcc_context_watch.py"
 IDLE = "zcc_idle_gate.py"
-FILES = {os.path.join(lib.HOOKS, f): "hooks/zcc/" + f for f in ("zcc_hooklib.py", SCRIPT, IDLE)}
-EVENTS = {"PostToolUse": SCRIPT, "UserPromptSubmit": SCRIPT, "Stop": IDLE}
+DONE = "zcc_done_gate.py"
+FILES = {os.path.join(lib.HOOKS, f): "hooks/zcc/" + f for f in ("zcc_hooklib.py", SCRIPT, IDLE, DONE)}
+FILES[lib.CHECKS] = lib.CHECKS_AS
+EVENTS = {"PostToolUse": [SCRIPT], "UserPromptSubmit": [SCRIPT], "Stop": [IDLE, DONE]}
 
 
 def group(py, home, script=SCRIPT):
     path = os.path.join(home, "hooks", "zcc", script)
     return {"matcher": "", "hooks": [{"type": "command", "command": '%s "%s" --tool claude' % (py, path),
-                                      "timeout": 10 if script == IDLE else 5}]}  # no statusMessage: it would flash
+                                      "timeout": 5 if script == SCRIPT else 10}]}  # no statusMessage: it would flash
 
 
 def is_ours(g):
     return isinstance(g, dict) and any(str(h.get("statusMessage", "")).startswith("zcc:") or
-                                       any(s in str(h.get("command", "")) for s in (SCRIPT, IDLE))
+                                       any(s in str(h.get("command", "")) for s in (SCRIPT, IDLE, DONE))
                                        for h in g.get("hooks", []) if isinstance(h, dict))
 
 
@@ -48,8 +52,9 @@ def merged(settings, py, home):
         if not events[event]:
             del events[event]
     if py is not None:
-        for event, script in EVENTS.items():
-            events.setdefault(event, []).append(group(py, home, script))
+        for event, scripts in EVENTS.items():
+            for script in scripts:
+                events.setdefault(event, []).append(group(py, home, script))
     if events:
         data["hooks"] = events
     else:
@@ -68,7 +73,7 @@ def apply(home, dry, py):
     state = "unchanged" if new == settings else "update" if settings else "add"
     print("%-9s %s (%s)" % (state, os.path.normpath(path),
                             "remove the zcc hook groups" if py is None else "PostToolUse, UserPromptSubmit "
-                            "(context watch) and Stop (idle gate) groups; hooks run with: %s" % py))
+                            "(context watch) and Stop (idle gate, done-gate) groups; hooks run with: %s" % py))
     if state != "unchanged":
         lib.save_json(path, new, dry)
     return 0

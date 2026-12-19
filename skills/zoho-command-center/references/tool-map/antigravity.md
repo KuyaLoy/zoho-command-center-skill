@@ -93,7 +93,8 @@ report checks it has not run or open the wrong Zoho page. This mode makes those 
   lead names it. Agent tool names are the ones seen in real transcripts (a wrong name can hang a subagent):
   `read_file`, `edit_file`, `write_file`, `run_command`, `manage_task`, `update_steps`, `webview_browser`.
 - **Evidence gate**: a Stop hook sends a chat back once when its DONE, PART DONE, READY FOR QA or QA report names a
-  check with no command output in `tasks/<TASK-ID>/checks.md` (Worker rules: "Cheaper checks, with proof").
+  check with no command output in `tasks/<TASK-ID>/checks.md` (Worker rules: "Cheaper checks, with proof"), and a DONE
+  whose task fails `scripts/checks.py` (the done-gate, 3.12.0).
 - Not verified yet (check on the first task): that a custom agent's `tools` list hides the write tools, that the
   secrets guard's empty answer leaves the app's own permission prompt as it is, how the App shows a subagent's card,
   and what a subagent costs against the lead's quota.

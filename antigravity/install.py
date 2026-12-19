@@ -35,6 +35,7 @@ FILES = {
     os.path.join(HERE, "agents", "wp-qa.md"): "agents/wp-qa.md",
 }
 FILES.update({os.path.join(lib.HOOKS, f): "hooks/zcc/" + f for f in lib.HOOK_FILES})
+FILES[lib.CHECKS] = lib.CHECKS_AS  # the done-gate's checks.py (3.12.0)
 WRITE_TOOLS = "write_file|edit_file|write_to_file|replace_file_content|multi_replace_file_content"
 HOOK_KEYS = ("zcc-session-start", "zcc-secrets-guard", "zcc-evidence-gate")
 CHROME_KEY = "chrome-devtools"

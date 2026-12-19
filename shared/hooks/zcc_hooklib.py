@@ -3,6 +3,7 @@
 Each hook script runs as `python <script> --tool antigravity|codex`, reads the event as JSON on stdin and prints the
 answer in that tool's format. Any error inside a hook means "no decision": a hook must never break the session.
 """
+import importlib.util
 import json
 import os
 import re
@@ -24,7 +25,10 @@ def tool_arg(argv=None):
 
 
 def read_payload():
-    raw = sys.stdin.read()
+    # UTF-8 bytes, whatever the console's code page (3.12.0 QA M1: Windows read them as cp1252, so a dash arrived as
+    # "\u00e2\u20ac\u201d" and a "\u2713 DONE:" line was missed).
+    stream = getattr(sys.stdin, "buffer", None)
+    raw = stream.read().decode("utf-8-sig", "replace") if stream is not None else sys.stdin.read()
     try:
         data = json.loads(raw or "{}")
     except ValueError:
@@ -33,8 +37,8 @@ def read_payload():
 
 
 def emit(obj):
-    if obj is not None:
-        print(json.dumps(obj, ensure_ascii=False))
+    if obj is not None:  # ASCII JSON (3.12.0): no reader's code page can turn a dash into mojibake
+        print(json.dumps(obj, ensure_ascii=True))
 
 
 def workspace_dirs(payload):
@@ -305,7 +309,9 @@ def evidence_sources(folder):
 
 
 NOT_CHECKED = re.compile(r"\bnot checked\b|^(none|n/?a)$", re.I)
-REQUIRED_LINE = re.compile(r"^[\W_]*Checks required\s*:\s*(.+)$", re.M | re.I)
+# Only a list, heading, bold or quote mark may stand before it (3.12.0 QA M3: a "Checks required:" quoted in a
+# sentence is not the brief's list).
+REQUIRED_LINE = re.compile(r"^[\s>*_#+\u2022-]*Checks required\s*:\s*(.+)$", re.M | re.I)
 
 
 def split_names(text):
@@ -372,7 +378,9 @@ def gate_problem(tool, payload):
 
 
 def gate_answer(tool, payload):
-    reason = gate_problem(tool, payload) or idle_problem(tool, payload)
+    # Every reason in one answer (3.12.0 QA M2): the chat is sent back once per turn, so a reason left out is lost.
+    reasons = [r for r in (gate_problem(tool, payload), done_problem(tool, payload), idle_problem(tool, payload)) if r]
+    reason = "\n\n".join(reasons) or None
     if reason is None:
         # Antigravity: any decision but "continue" lets the chat stop; say so explicitly (2.10.1).
         return {"decision": "stop"} if tool == "antigravity" else {}
@@ -402,6 +410,9 @@ NEXT_AT = re.compile(r"\bnext(?:\s+step)?\**\s*:", re.I)
 # Quoted text is never the turn's own wait (3.11.0, item 52: an explanation that quoted "waiting on" was blocked);
 # code spans stay, they name the job (`python seodiff.py`).
 QUOTED = re.compile(r"\"[^\"\n]*\"|\u201c[^\u201d\n]*\u201d")
+# A wait's target ends at a dash, a closing parenthesis, a comma or an "or" (3.12.0, item 53: "Next: your call (wait
+# for the data or build it now), then ... \u2014 waiting on Robin" was blocked for "build", the other choice).
+TARGET_END = re.compile(r"\s*[\u2014\u2013),]|\s-{1,2}\s|\s+or\s+", re.I)
 
 
 def own_job(target):
@@ -456,7 +467,7 @@ def idle_problem(tool, payload):
     msg = last_message(tool, payload) or ""
     for line in stop_lines(msg):
         for m in list(WAIT.finditer(line)) + list(RUNNING.finditer(line)):
-            target = m.group(1)
+            target = TARGET_END.split(m.group(1).lstrip(" :\u2014\u2013-"), 1)[0]
             if own_job(target):
                 return ("Idle gate (zoho-command-center, item 49): this turn ends waiting on \"%s\", your own job. "
                         "Nothing wakes this chat if it hangs. Read its output now (a long command runs in the "
@@ -467,12 +478,99 @@ def idle_problem(tool, payload):
 
 
 def idle_answer(tool, payload):
-    reason = idle_problem(tool, payload)
+    return stop_answer(tool, idle_problem(tool, payload))
+
+
+def stop_answer(tool, reason):
+    """A Stop hook's answer: send the chat back once (Antigravity: continue; Claude, Codex: block), or let it stop."""
     if reason is None:
         return {"decision": "stop"} if tool == "antigravity" else {}
     if tool == "antigravity":
         return {"decision": "continue", "reason": reason}
     return {"decision": "block", "reason": reason}
+
+
+# ---------------------------------------------------------------- the done-gate (3.12.0, finding 17)
+
+# A line that starts "DONE:" (a state mark, bold or a heading mark before it is fine); quoted ("> ", "\"") and fenced
+# text never counts. PART DONE never matches.
+DONE_AT = re.compile(r"^[\s#*_~\u2713\u2714\u2705\u2611\ufe0f]*DONE\s*:\s*(.*)$")
+TOKEN = re.compile(r"[A-Za-z0-9][\w.-]*")
+FAILS_SHOWN = 8
+
+
+def done_line(text):
+    """The rest of the message's first "DONE:" line, or None."""
+    for ln in FENCE.sub("", text or "").splitlines():
+        m = DONE_AT.match(ln)
+        if m:
+            return m.group(1)
+    return None
+
+
+def report_says_done(folder):
+    """True when report.md's first line under its heading starts "DONE:"."""
+    path = os.path.join(folder, "report.md")
+    if not os.path.isfile(path):
+        return False
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for ln in f:
+            if ln.strip() and not ln.lstrip().startswith("#"):
+                return bool(DONE_AT.match(ln.rstrip("\n")))
+    return False
+
+
+def load_checks():
+    """checks.py, one source: the installed copy beside this file (zcc_checks.py), else the skill's own (plugin, repo)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    for path in (os.path.join(here, "zcc_checks.py"),
+                 os.path.join(here, "..", "..", "skills", "zoho-command-center", "scripts", "checks.py")):
+        if os.path.isfile(path):
+            spec = importlib.util.spec_from_file_location("zcc_checks", path)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            return mod
+    return None
+
+
+def done_problem(tool, payload):
+    """None when the stop may go ahead; else why a DONE must go back (finding 17). Only a turn that reports "DONE:
+    <TASK-ID>" while tasks/<TASK-ID>/report.md says DONE is judged: checks.py's FAIL lines (an open Fail, missing
+    evidence, a "Checks required:" check with no line) send it back once; its warnings never do."""
+    if payload.get("stop_hook_active") or payload.get("continuationActive") or (payload.get("executionNum") or 0) > 0:
+        return None
+    line = done_line(last_message(tool, payload))
+    if line is None:
+        return None
+    task_id = folder = None
+    for token in TOKEN.findall(line)[:6]:
+        folder = task_dir(payload, token)
+        if folder:
+            task_id = token
+            break
+    if not folder or not report_says_done(folder):
+        return None
+    checks = load_checks()
+    if checks is None:
+        return None
+    if os.path.isfile(os.path.join(folder, "checks.md")):
+        problems = checks.check(folder)[0]  # an empty checks.md blocks only through the brief's required checks
+    else:
+        required = checks.required(folder)
+        problems = ["no checks.md, but brief.md \"Checks required:\" names: %s" % ", ".join(required)] if required else []
+    if not problems:
+        return None
+    shown = problems[:FAILS_SHOWN] + (["... and %d more" % (len(problems) - FAILS_SHOWN)]
+                                      if len(problems) > FAILS_SHOWN else [])
+    return ("Done-gate (zoho-command-center, finding 17): report.md for %s says DONE, but checks.py fails:\n%s\n"
+            "Fix each one (a Fail: fix it, then run that check again with `checks.py run`; a check you could not run: "
+            "\"not checked\" with why), run `python checks.py tasks/%s` until it says OK, then send the DONE again. A "
+            "check that stays Fail is reported as PART DONE or BLOCKED, never DONE." %
+            (task_id, "\n".join("- " + p for p in shown), task_id))
+
+
+def done_answer(tool, payload):
+    return stop_answer(tool, done_problem(tool, payload))
 
 
 # ---------------------------------------------------------------- the context watch (3.7.0; 240k/320k in 3.11.0)

@@ -79,7 +79,8 @@ Fail | LCP under 2.5 s | ## speed (3.1 s on mobile)
   project.
 - **The evidence gate**: `python <this skill's folder>/scripts/checks.py tasks/<TASK-ID>` checks this file the way the
   fresh reader would (format, sections with output, counts, required checks, stale evidence, QA passes); run it before
-  the fresh reader and before report.md (qa-chat.md > The task chat's part).
+  the fresh reader and before report.md (qa-chat.md > The task chat's part). A DONE while it fails is sent back once by
+  the done-gate hook (Claude, Codex, Antigravity), with its FAIL lines.
 - **Lessons from earlier tasks:** at the plan, copy the lines of `tasks/qa-lessons.md` (the project's, if any) that
   fit this task into checks.md.
 - **Content from a source doc** (doc -> page, copy edits): check it with the shared checker, not a checks.py of your
