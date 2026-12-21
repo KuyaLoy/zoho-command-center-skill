@@ -47,12 +47,15 @@ Command Center sizes every task when it arrives (SKILL.md, Task size and effort)
   tells the lead (context-watch.md > Usage), after a heads-up at 80% of the 5-hour limit; he resumes it after the reset.
   A project the lead tells "don't stop" (quoted and dated in its handoff.md rules) runs on to 100%. Commit or save after
   every step, so a stop leaves a clean state.
-- **Budget days** (the lead says "budget day" or "$20 day"; or the main Claude seat is past 80% of its 5-hour or weekly
-  limit, and Command Center asks once in one line): Opus runs Command Center at high; task tabs open in Codex (S and M
-  at medium, L at high); an Opus task tab only for an L task, at high; at most 2 tabs working; a tab moves tool at 80%
-  of its 5-hour window, from its checkpoint.md; Opus used up: Codex runs Command Center at high. Until the lead says
-  "normal day" or the day ends. Before each start line Command Center reads `python <this skill's
-  folder>/scripts/tool_status.py usage` (command-center.md step 2).
+- **Budget days** (the lead says "budget day" or "$20 day"; or Command Center runs on the $20 Claude seat:
+  `tool_status.py usage` prints "budget day: yes (seat)" for the CLI seat team_standard, which T3 Code and the Claude
+  CLI use, and Command Center says "$20 seat: budget-day routing" once in one line, no question; or the main Claude
+  seat is past 80% of its 5-hour or weekly limit, and Command Center asks once in one line; the Claude app is its own
+  seat): Opus runs Command Center at high; task tabs open in Codex (S and M at medium, L at high), the start line names
+  the tool; an Opus task tab only for an L task, at high; at most 2 tabs working; a tab moves tool at 80% of its 5-hour
+  window, from its checkpoint.md; Opus used up: Codex runs Command Center at high. Until the lead says "normal day" or
+  the day ends. Before each start line Command Center reads `python <this skill's folder>/scripts/tool_status.py
+  usage` (command-center.md step 2).
 - **BugHerd**: cards are read as text first (tool map, shared.md > Browser rules). Visual-heavy cards (layout, design,
   a screenshot only) go to the stronger model, text and link cards to the cheaper one; the brief names it.
 - **Builds** (a whole site or design from Figma, HTML, Next.js or another stack): one task chat builds it with the

@@ -9,9 +9,10 @@ effort: Claude reads the session file named by CLAUDE_CODE_SESSION_ID (~/.claude
 turn_context "effort"). With neither set, the newest transcript of either tool for this folder, marked unverified.
 Exit 2 when nothing is readable: then ask the lead.
 usage: ~/.claude.json oauthAccount seatTier and organizationType (the seat this computer's Claude CLI and T3 use; the
-Claude app's own usage is get_usage there); Codex: the newest token_count rate_limits (plan_type, 5-hour and weekly
-used_percent, resets_at) with the time it was read. The company Codex account is shared: read it again before each
-start line. Only those fields are read out: never an email, a name, an id, a key or a token.
+Claude app's own usage is get_usage there; the $20 seat, team_standard or a claude_pro login, prints "budget day: yes
+(seat)" and its usage at claude.ai > Settings > Usage, 3.12.2); Codex: the newest token_count rate_limits (plan_type,
+5-hour and weekly used_percent, resets_at) with the time it was read. The company Codex account is shared: read it
+again before each start line. Only those fields are read out: never an email, a name, an id, a key or a token.
 """
 import datetime
 import glob
@@ -20,6 +21,10 @@ import os
 import re
 import sys
 import tempfile
+
+# the $20 Claude seats (3.12.2, item 55): a Command Center on one of them is a budget day (task-size.md > Budget days)
+BUDGET_SEATS = ("team_standard",)
+BUDGET_ORGS = ("claude_pro",)
 
 
 def lines(path):
@@ -122,9 +127,18 @@ def usage(home, now):
     if isinstance(seat, str) and seat:
         org = account.get("organizationType")
         out.append("Claude CLI seat: %s%s" % (seat, " (%s)" % org if isinstance(org, str) and org else ""))
+    elif account.get("organizationType") in BUDGET_ORGS:
+        out.append("Claude CLI seat: %s" % account["organizationType"])
     else:
         out.append("Claude CLI seat: not found (~/.claude.json has no oauthAccount seatTier)")
-    out.append("Claude app usage: get_usage in the Claude app (not in a file)")
+    if seat in BUDGET_SEATS or account.get("organizationType") in BUDGET_ORGS:
+        out[-1] += " = the $20 seat"
+        out.append("Claude CLI seat usage: claude.ai > Settings > Usage, signed in to that account (the Claude app is "
+                   "another seat)")
+        out.append('budget day: yes (seat): a Command Center on this seat (T3 Code, Claude CLI) routes like a budget '
+                   'day until the lead says "normal day"')
+    else:
+        out.append("Claude app usage: get_usage in the Claude app (not in a file)")
     best = None
     for path in sorted(codex_files(home), key=os.path.getmtime, reverse=True):
         for o in lines(path):
@@ -163,7 +177,11 @@ def selftest():
             effort(home, "/elsewhere", {})[1] == 2,
             "Claude CLI seat: t1" in usage(home, 0),
             "e@x.test" not in usage(home, 0) and "secret" not in usage(home, 0),
+            "budget day" not in usage(home, 0),
         ]
+        with open(os.path.join(home, ".claude.json"), "w", encoding="utf-8") as f:
+            json.dump({"oauthAccount": {"seatTier": "team_standard", "organizationType": "claude_team"}}, f)
+        checks += ["budget day: yes (seat)" in usage(home, 0) and "Claude app usage" not in usage(home, 0)]
     print("selftest: %s (%d of %d)" % ("OK" if all(checks) else "FAIL", sum(checks), len(checks)))
     return 0 if all(checks) else 1
 

@@ -198,6 +198,21 @@ themselves are unchanged.
 
 ## [Unreleased]
 
+## [3.12.2] - 2026-12-21
+
+SKILLS-FIX-55 (item 55, urgent fix alone): on the $20 Claude seat, Command Center routes like a budget day without
+being told.
+
+### Fixed
+- A Command Center in T3 Code on the Claude CLI seat team_standard (the $20 seat) opened an S task as a Claude tab at
+  high: `references/task-size.md` > Budget days fired only on "budget day"/"$20 day" or the main seat past 80%. Now
+  that seat is a budget day by itself: Command Center says "$20 seat: budget-day routing" once, task tabs go to Codex
+  (S and M at medium, L at high), the start line names the tool, until the lead says "normal day".
+- `scripts/tool_status.py usage` pointed every seat to "get_usage in the Claude app", which is the company seat. For
+  seatTier team_standard (or a claude_pro login) it now prints "= the $20 seat", its usage at claude.ai > Settings >
+  Usage (signed in to that account) and "budget day: yes (seat)"; the main seat prints as before. Same fields read, no
+  email or token. Plain Python, the same in Claude, Codex, Antigravity and T3 Code. Test: `tests/test_fix_55.py`.
+
 ## [3.12.1] - 2026-12-21
 
 SKILLS-FIX-54 (item 54, urgent fix alone): a takeover never offers to block files that are already blocked, and names
