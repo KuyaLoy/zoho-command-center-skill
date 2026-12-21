@@ -198,6 +198,23 @@ themselves are unchanged.
 
 ## [Unreleased]
 
+## [3.12.6] - 2026-12-21
+
+SKILLS-FIX-56 (item 56, urgent fix alone): the Zoho status moves once, at done (the lead's rule, 21 Dec 2026).
+
+### Changed
+- No start transition at the go anywhere: `how-we-talk.md` > The start transition becomes > Zoho status: once, at done;
+  `worker.md`, `close-out.md`, `classic.md`, `tool-map/shared.md`, README and hard rule 6 (all copies) follow. Request
+  Review at done after QA 0 and the approved comment; a start transition back to back before it only when Zoho needs one.
+- Development Review = finished on our side: board row Phase IN REVIEW (name kept for `board.py archive --review`),
+  Waiting on nobody; the lead sees "done (Development Review)" (board, EOD line, report top line, stop reports). Edits
+  come back as a new round in the same tab or a new task; no reminders, no Zoho checks meanwhile.
+
+### Added
+- `close-out.md` > A clarification: a drafted question comment, on the lead's OK posted and the task moved to
+  Development Review; it comes back as an answer or edits.
+- `tests/test_fix_56.py` (fails on 3.12.5).
+
 ## [3.12.5] - 2026-12-21
 
 SKILLS-FIX-55 follow-up (item 55, Command Center's decision for the lead): the same thinking level per size.

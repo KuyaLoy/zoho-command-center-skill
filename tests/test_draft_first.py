@@ -1,6 +1,6 @@
 """3.0.3: draft first, always. Every Zoho comment, client email and Request Review is shown to the lead as a draft
 (comment, tags, Request Review values) and done only on the lead's OK to that draft, in that tab. No standing, blanket
-or earlier OK skips the draft; only the start transition at the go needs none (status only)."""
+or earlier OK skips the draft; 3.12.6: the status changes once, at done."""
 import glob
 import os
 import re
@@ -26,7 +26,7 @@ def ref(name):
 class HardRuleTest(unittest.TestCase):
     def test_rule_6_says_draft_first_in_every_copy(self):
         words = ("each on its draft (comment, tags, Request Review values) shown there first",
-                 "no standing or earlier OK skips it; the start transition at the go needs none")
+                 "no standing or earlier OK skips it; the status changes once, at done (Request Review), never at the go")
         copies = {"source": load(hr.SOURCE), "skill": load(hr.SKILL_FILE), "antigravity": load(hr.AG_FILE),
                   "codex": load(hr.CODEX_FILE)}
         for name, text in copies.items():
@@ -48,9 +48,9 @@ class CloseOutTest(unittest.TestCase):
                   "Review values and any email",
                   "no standing, blanket or earlier OK skips the draft",
                   "it only lets you go straight to the draft at QA 0 without first asking whether to prepare it",
-                  "Only the start transition at the go needs no draft (status only)",
+                  "The status changes once, at done (how-we-talk.md > Zoho status: once, at done)",
                   "Changes from the lead: show the new draft and wait again; post only the text that was OK'd",
-                  "Request Review right after a hand-over comment is posted, with the values in the OK'd draft"):
+                  "before), with the values in the OK'd draft"):
             self.assertIn(w, co)
         # The draft comes before every post, email or status change in the file.
         self.assertLess(co.index("**Draft first, always**"), co.index('## After "OK post"'))

@@ -8,8 +8,8 @@ text below, the lead's choice for every project on 30 Nov 2026). The parts below
 otherwise; each replaces the
 3.0.0 text of the same place.
 
-- Classic at the go (moved from SKILL.md): the task chat sends "GO: <TASK-ID>" to Command Center instead of
-  the start transition (Command Center moves the status at it); every stop goes to Command Center, not only the board.
+- Classic at the go (moved from SKILL.md): the task chat sends "GO: <TASK-ID>" to Command Center (no Zoho status
+  change at the go: the status moves once, at done); every stop goes to Command Center, not only the board.
 - Still from 3.0.0 in Classic: the intake (command-center.md step 1 "Look first", step 2 "Where and access",
   safety.md "No cPanel", code-quality.md "A local copy is outdated until shown otherwise"), PLAN READY shown in the
   task chat in at most 8 lines with numbered options, and the hard rules (rules 6 and 11 name Classic's way).
@@ -98,19 +98,11 @@ chat. A project can have many Command Center chats over time; they hand off thro
      when the lead asks.
    - Whether the lead gave a task chat its go: read its notes.md, where the chat quotes it. Never read transcripts for
      it (costly, and a summary can mislead); no quote there means no go yet.
-   - **"GO: <TASK-ID>" means status at the go** (the lead's rule, 19 Nov 2026: the team only saw the work once it was
-     done; replaces "the lead's go starts the work, NOT the Zoho status"). It is not a stop to report. Check the quoted
-     go in its notes.md, then, for a Zoho task, click the start transition the task offers (standing permission,
-     status only): usually "Start Development", sometimes "Start Development Edits" or a tracking one such as
-     "+Start Installing Tracking Codes"; read the real button, they differ by task type. On that page, re-check the
-     task's comments (step 4; the intake and the plan read every comment, command-center.md step 2 and Worker rules >
-     Phase 1). A chat that planned at max: set it to its work effort now (high for an L or live work, else medium),
-     before its first work step (no approval needed), and confirm it from its session info. Its dialog may ask for the
-     site or GitHub URL (use the site URL), Task Type and Web Task Type: fill them from the task and the project. Read
-     the status back, update its board row (Source / status, Phase IMPLEMENTING; no EOD line), and tell the lead in one
-     line: "<TASK-ID> in development (<status>)". Already in a development status (a re-plan's go): record only. No
-     quoted go in notes.md: don't click; tell the task chat in one line to quote it. A task blocked after the start: the
-     status stays; tell the lead; Stop Developing only on his word. Other sources: record only.
+   - **"GO: <TASK-ID>" records the go, no status** (the lead's rule, 21 Dec 2026: the status changes once, at done;
+     replaces 19 Nov's status at the go). It is not a stop to report. Check the quoted go in its notes.md and update
+     its board row (Phase IMPLEMENTING; no EOD line). A chat that planned at max: set it to its work effort now (high
+     for an L or live work, else medium), before its first work step (no approval needed), and confirm it from its
+     session info. No quoted go in notes.md: tell the task chat in one line to quote it.
    - **Record the stop in one call** (learned 18 Nov 2026: 3 or 4 edits per stop): the handoff skill's stop script
      (`scripts/record-stop.sh`, run from the project root as the handoff skill describes it) with the EOD line (format
      from the handoff skill, written at the moment, never recalled later), the summary's Last change and Next action,
@@ -121,7 +113,7 @@ chat. A project can have many Command Center chats over time; they hand off thro
    - **EOD in the handoff skill's shape** (the lead's rule, 18 Nov 2026): one log line per stop in the handoff skill's
      format. The EOD answer is the handoff skill's summary block exactly: one block per task worked on that day, with
      its links (the staging magic link already shared with the client included). Status words as the handoff skill
-     says: in review once the work waits on a reviewer or the client (it is not done until the review passes).
+     says; Development Review is "done (Development Review)": finished on our side, waiting on nobody.
    - **Usage pause** (chats stopped at a usage limit): set the resume time (the limit's reset date and time from the
      usage check), tell the lead once, in one message for all the paused chats, and resume on your own at that time
      (tool map: resume at a set time; if it did not fire, resume at the lead's next message). No box while waiting,
@@ -192,27 +184,28 @@ chat. A project can have many Command Center chats over time; they hand off thro
         only** in every Zoho comment, on a last line "CC: @<name>" (learned 10 Nov 2026). Only in Zoho comments:
         reports and chat replies to the lead have no CC line (learned 18 Nov 2026).
      3. **Request Review** whenever the comment hands the work to someone for review (staging for the client, or
-        done), with its dialog's values (below); the start transition was done at the go (step 3). A comment that
-        only asks or informs moves no status, and says so.
+        done), with its dialog's values (below); the status changes once, at done. A clarification may go to
+        Development Review too (close-out.md > A clarification); a comment that only informs moves no status.
      Ask: OK to post, who to add or remove, anything to add? Wait for the answer. Several tasks finishing together:
      all drafts in that one message.
    - **Post** only after the lead's OK, with the agreed tags (type "@" + name in the Zoho editor and pick the person
      from the list, then check the mention rendered). Read the comment back after posting, and save its exact text
      with the date and time in `tasks/<TASK-ID>/report.md` ("## Zoho comment posted").
-   - **Status follows the work** (learned 9, 18 and 19 Nov 2026): the start transition happens at the go (step 3);
-     Request Review only after QA 0 and the approved comment is posted. Right after a hand-over comment is posted, do
+   - **The status changes once, at done** (the lead's rule, 21 Dec 2026): Request Review only after QA 0 and the
+     approved comment is posted (a start transition back to back before it only when Zoho needs one). Right after a hand-over comment is posted, do
      Request Review from the OK message, without asking again. Its dialog usually pre-fills the task's reviewer; when
      it doesn't, use the reviewer named in the task or its last review (named in the OK message). Fill any other
      required field (e.g. Site URL, "Hosted by us"); a mandatory comment field gets the text proposed in the OK
-     message. Click Complete; the status becomes the review status (e.g. "Review Implementation"). Read the status
-     back. A task whose go is quoted in notes.md but still shows its waiting status: do the start transition first.
+     message. Click Complete; the status becomes the review status (e.g. "Development Review"). Read the status
+     back.
    - **Close tabs and archive, without asking** (the lead's rule, 18 Nov 2026: in review, the reviewer and the client
      take it from here): close your tabs for the task and send the task chat and the QA chat "The task is in review:
      close every browser tab you opened for <TASK-ID> (Chrome tabs and any automation browser), then reply in one
      line." Their replies are not stops to report. Once the task and QA chats are idle, archive both (not where the
-     project's rules say never), mark the row ARCHIVED, add the EOD line with IN REVIEW, rewrite handoff.md's Current
-     State and Next Steps (the summary alone is not enough), and tell the lead in one line: "<TASK-ID> in review
-     (<status>), tabs closed, chats archived". No reminders and no Zoho checks on a task in review: the lead messages
+     project's rules say never), mark the row ARCHIVED, add the EOD line "done (Development Review)", rewrite handoff.md's Current
+     State and Next Steps (the summary alone is not enough), and tell the lead in one line: "<TASK-ID> done
+     (Development Review), tabs closed, chats archived". Finished on our side, waiting on nobody; no reminders and no
+     Zoho checks on it: the lead messages
      Command Center when a reviewer or the client comes back, and step 2 revives the same chats.
    - Ask the lead first for anything unusual: Stop Developing, reassigning, or editing task fields.
 

@@ -104,7 +104,7 @@ class ClassicAndEffortTest(unittest.TestCase):
     def test_classic_lives_in_classic_md(self):
         self.assertNotIn("Classic:", load(os.path.join(SKILL, "SKILL.md")))
         self.assertNotIn("Classic:", load(os.path.join(REF, "how-we-talk.md")))
-        self.assertIn('sends "GO: <TASK-ID>" to Command Center instead of the start transition',
+        self.assertIn('sends "GO: <TASK-ID>" to Command Center (no Zoho status',
                       flat(os.path.join(REF, "classic.md")))
         claude = load(os.path.join(REF, "tool-map", "claude.md"))
         self.assertEqual(claude.count("(subagent option)"), 0)

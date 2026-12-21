@@ -34,7 +34,8 @@ from it while the fresh reader runs; nothing is shown or posted before QA 0).
 without the lead's OK typed in this tab ("OK post") on the draft shown here: the comment, the tags, the Request Review
 values and any email. A relayed or quoted OK is not one, and no standing, blanket or earlier OK skips the draft (e.g.
 "if task done comment and close please ok"): it only lets you go straight to the draft at QA 0 without first asking
-whether to prepare it. Only the start transition at the go needs no draft (status only). Show the lead, in one message,
+whether to prepare it. The status changes once, at done (how-we-talk.md > Zoho status: once, at done).
+Show the lead, in one message,
 opening with "QA 0 after <n> passes, <m> items fixed" (S: "every check Pass, no fresh reader") and what is verified vs
 not:
 
@@ -73,20 +74,28 @@ EOD line go in one run of calls with no message between them; one closing line t
 - **Post** with the agreed tags (type "@" + name in the Zoho editor and pick the person from the list, then check the
   mention rendered), at the task's own link only (hard rule 6). Read the comment back and save its exact text with the
   date and time in `tasks/<TASK-ID>/report.md` ("## Zoho comment posted").
-- **Status follows the work**: the start transition was done at the go (how-we-talk.md > The start transition); Request
-  Review right after a hand-over comment is posted, with the values in the OK'd draft, without asking again. Its dialog
+- **The status changes once, at done** (how-we-talk.md > Zoho status: once, at done): Request Review right after
+  the hand-over comment is posted (a start transition first, back to back, only when Zoho needs it before), with the values in the OK'd draft, without asking again. Its dialog
   usually pre-fills the task's reviewer; when it doesn't, use the reviewer named in the task or its last review (named
   in the OK message). Fill any other required field (e.g. Site URL, "Hosted by us"); a mandatory comment field gets the
-  text proposed in the OK message. Click Complete; read the status back (e.g. "Review Implementation"). A task that
-  still shows its waiting status: do the start transition first.
+  text proposed in the OK message. Click Complete; read the status back (e.g. "Development Review").
 - **The email** (when the OK covered one): send it through the connector, or leave the draft for the lead; log it in
   notes.md.
 - **Close your browser tabs** for the task (Chrome tabs and any automation browser; tabs out of reach: name them), log
   "tabs closed: <ids>" in notes.md.
-- **Record it:** your board row (Phase IN REVIEW, Waiting on the reviewer or the client, Next "follow-up in this
-  tab"), your EOD line with IN REVIEW and "QA pass 1: <n> findings" (`board.py eod`), report.md's top line "IN REVIEW
-  (<status>)" and its line "QA pass 1: <n> findings" (qa-chat.md > Lessons for the next task). Then one line to
-  the lead: "<TASK-ID> in review (<status>), comment posted, tabs closed." This tab is done; Command Center archives
-  it once it is idle, where the tool allows (else the lead or the app). A reviewer's or the client's reply later comes
-  back to this same tab.
+- **Record it** (Development Review = finished on our side): your board row (Phase IN REVIEW, Waiting on nobody, Next
+  "none; edits come back to this tab"), your EOD line "done (Development Review)" with "QA pass 1: <n> findings"
+  (`board.py eod`), report.md's top line "DONE (Development Review)" and its line "QA pass 1: <n> findings"
+  (qa-chat.md > Lessons for the next task). Then one line to the lead: "<TASK-ID> done (Development Review), comment
+  posted, tabs closed." This tab is done; Command Center archives it once it is idle, where the tool allows (else the
+  lead or the app). Mostly the team closes it; edits come back to this same tab (a new round) or as a new task. No
+  reminders and no Zoho checks meanwhile.
 - Ask the lead first for anything unusual: Stop Developing, reassigning, or editing task fields.
+
+## A clarification
+
+When the task needs an answer from the team or the client before it can go on: write the question comment as a draft
+(question, tags, CC line) and show it here, as for every comment. Only on the lead's OK typed in this tab: post it,
+read it back, move the task to Development Review (Request Review, as at done) so they see it on their side, and
+record it (board row Phase IN REVIEW, Waiting on nobody, Next "the answer comes back to this tab"; one line to the
+lead "<TASK-ID> clarification posted (Development Review)"). It comes back as an answer or as edits, to this tab.

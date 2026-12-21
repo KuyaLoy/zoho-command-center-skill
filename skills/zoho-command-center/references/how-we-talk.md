@@ -54,22 +54,21 @@ SKILL.md says when to open each part. Classic mode: every difference is in `clas
   title stays as it is. A chat created without a running first prompt starts as "⏸ WAITING on <lead> | <title>", never
   RUNNING.
 
-## The start transition
+## Zoho status: once, at done
 
-- **At the go, a Zoho task's own chat moves its status**. Right
-  after quoting the go in notes.md, before the first work step: open the task by its own link (hard rule 6; in the
-  lead's Chrome, list the pages first), read it as text and the comments newer than the last check, opening collapsed or
-  paged ones (the plan already read every comment: Worker rules > Phase 1; something that changes the task: re-plan
-  before any work). Then click the start transition the task offers (standing permission, status only, the one Zoho step
-  with no draft): usually "Start Development", sometimes "Start Development Edits" or a tracking one such as "+Start
-  Installing Tracking Codes"; read the real button, they differ by task type. Its dialog may ask for the site or GitHub
-  URL (the site URL), Task Type and Web Task Type: fill them from the task and the project. Read the status back, log
-  "status: <status> at <time>; comments to <time>" in notes.md and set your board row (Source / status, Phase
-  IMPLEMENTING). Already in a development status (a re-plan's go): record only. Other sources: nothing to do.
-- A tool that cannot drive the lead's Chrome (tool map): give the lead the task's link and the button name in one
-  line and start the work; record the status when he says it is done.
-- Comments, Request Review and client emails: `references/close-out.md`. Blocked after the start: the status stays;
-  Stop Developing only on the lead's word.
+- **No status change at the go**: the go starts the work only; the task's Zoho status
+  stays as it is until done, so the team sees it once we are finished.
+- **At done** (close-out.md): Request Review right after QA 0 and the approved comment is posted, with the values in
+  the OK'd draft. A task that offers Request Review only after a start transition ("Start Development", "Start
+  Development Edits" or a tracking one such as "+Start Installing Tracking Codes"; read the real button): click both
+  back to back at done. Read the status back and log it in notes.md.
+- **Development Review means finished on our side**, not waiting on a reviewer: board row Phase IN REVIEW, Waiting on
+  nobody; the words shown to the lead (board, EOD line, report top line, stop reports) are "done (Development
+  Review)"; title "✓ DONE". Mostly the team closes it; when edits are needed it comes back as edits (a new round in
+  this same tab, or a new task). No reminders and no Zoho checks while it is there.
+- **A clarification** can go there too, after its drafted, approved comment: close-out.md > A clarification.
+- A tool that cannot drive the lead's Chrome (tool map): give the lead the task's link and the button names in one
+  line; record the status when he says it is done.
 
 ## Gos and messages
 

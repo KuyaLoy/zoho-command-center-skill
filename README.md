@@ -237,7 +237,7 @@ Before 3.0.0, task work in Antigravity and Codex ran as subagents of the one Com
 result flowed through Command Center's chat, which then re-read them on every turn. 3.0.0 makes task chats the default
 everywhere (you open them with the start line). Subagents stay available with the project rule `Task chats:
 subagents`: Command Center briefs each task and starts it as a subagent (`task-worker` / `zcc-task-worker`), shows you
-its plan with choices, quotes your go to it and does the task's Zoho steps (start transition, comment, Request
+its plan with choices, quotes your go to it and does the task's Zoho steps at done (comment, Request
 Review); QA is its own subagent (`wp-qa` / `zcc-reviewer`). The 11 hard rules are the same in every tool, from one
 source (`shared/hard-rules.md`, written into all copies by `python shared/hard_rules.py --write`).
 

@@ -8,7 +8,7 @@ other file only when its row says (and SKILL.md's Files):
 | `context-watch.md` | first reply: read your context window and % (`get_usage`), then at each step |
 | `brief.md` > The checks list | at the plan (its checks) |
 | `how-we-talk.md` > Re-plan | the lead answers with changes, or reality differs |
-| `how-we-talk.md` > The start transition | at the go of a Zoho task |
+| `how-we-talk.md` > Zoho status: once, at done | at QA 0 of a Zoho task, and before a clarification comment |
 | `task-size.md` > Readers | at the plan (the reader row) and at QA |
 | `qa-chat.md` > The task chat's part | your work is done |
 | `qa-chat.md` > The fresh reader | your brief makes you a fresh reader or QA thread |
@@ -36,9 +36,8 @@ other file only when its row says (and SKILL.md's Files):
   where, backup, check, rollback; Recommended additions, Connected work, blockers), the numbered options and plan.md's
   path (the record); ask for the go here; end your turn.
 - Phase 2, work (at the brief's effort, follow-ups too): every change, local or live, only after the go (hard rule 7;
-  relayed: only in the subagent option). Quote the go verbatim in notes.md at once; then, before your first step, a
-  Zoho task's start transition (`references/how-we-talk.md` > The start transition) and the effort read at the go
-  (First reply). Follow the plan; reality differs: stop and report, never improvise outside scope, and re-plan
+  relayed: only in the subagent option). Quote the go verbatim in notes.md at once; then, before your first step, the effort
+  read at the go (First reply); no Zoho status change at the go (how-we-talk.md > Zoho status: once, at done). Follow the plan; reality differs: stop and report, never improvise outside scope, and re-plan
   (below). Build to the checklist: run checks.md's lines (`scripts/checks.py run`) after each section or page, fix a
   failing one on the spot; write each deliberate difference from the source as a decision when you make it (notes.md,
   report's clarifications). A staging hand-over: go-live is its own phase, planned and approved after the client's OK.

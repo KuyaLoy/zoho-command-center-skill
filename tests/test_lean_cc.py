@@ -212,7 +212,7 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
         rules = flat(os.path.join(REPO, "shared", "hard-rules.md"))
         self.assertIn("Comments, status changes and client emails only on the lead's OK typed in that task's tab, by "
                       "that tab", rules)
-        self.assertIn("## The start transition", load(os.path.join(REF, "how-we-talk.md")))
+        self.assertIn("## Zoho status: once, at done", load(os.path.join(REF, "how-we-talk.md")))
 
     def test_fresh_reader_qa(self):
         qa = flat(os.path.join(REF, "qa-chat.md"))
@@ -321,7 +321,7 @@ class ClassicAndSizeTest(unittest.TestCase):
         self.assertIn("`Mode: Command Center (classic)`", skill)
         classic = flat(os.path.join(REF, "classic.md"))
         for words in ("Move to a fresh chat at milestones; never clear yourself", "Antigravity and Codex: subagent mode",
-                      '"GO: <TASK-ID>" means status at the go', "**Talk to Command Center directly at each milestone**",
+                      '"GO: <TASK-ID>" records the go, no status', "**Talk to Command Center directly at each milestone**",
                       "One signal per stop"):
             self.assertIn(words, classic)
 

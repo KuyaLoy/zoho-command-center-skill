@@ -21,8 +21,8 @@ Trigger: "set this as command center", "command center", "take over" or "gawin m
 6. Zoho only at the task's own link (never profile or account pages). Comments, status changes and client emails only on
    the lead's OK typed in that task's tab, by that tab (Classic, subagents: the "Active Command Center" in handoff.md),
    each on its draft (comment, tags, Request Review values) shown there first; no standing or earlier OK skips it; the
-   start transition at the go needs none. In the lead's browser: list the pages first, act only on the task's own tabs,
-   sign-ins stay the lead's.
+   status changes once, at done (Request Review), never at the go. In the lead's browser: list the pages first, act only
+   on the task's own tabs, sign-ins stay the lead's.
 7. No change anywhere before the lead types the go on the plan in the task chat (subagent option: in Command Center's
    chat, quoted to the subagent). An answer is not a go.
 8. Only the task, plus connected work we can do ourselves (no client, SEO team or CXM): in the plan, or after the go

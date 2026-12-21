@@ -55,8 +55,8 @@ turn. On with the project rule `Task chats: subagents`.
   briefs it and reads its report. In Codex its read-only state rests on the rule.
 - **The board** lists each task's subagent (tool, agent, id) and its state; Command Center writes its rows (a
   subagent has no board call) and keeps its own title prefix.
-- **The start transition:** the go is typed in Command Center's chat, so Command Center does it there (how-we-talk.md
-  > The start transition), and sets the subagent's effort at the go.
+- **Zoho status:** Command Center does the task's Zoho steps in its chat, once, at done (how-we-talk.md > Zoho
+  status: once, at done), never at the go; it sets the subagent's effort at the go.
 - **Report once per state change**: one RUNNING line when a subagent starts working, then nothing until its state
   changes; never a repeat while waiting on the same subagent. Details live in the task files, not in the chat.
 - **A separate task chat** instead: the lead opens it with the start line (your tool's "Start a task tab" row).
