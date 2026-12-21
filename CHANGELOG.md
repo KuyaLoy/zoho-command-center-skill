@@ -198,6 +198,17 @@ themselves are unchanged.
 
 ## [Unreleased]
 
+## [3.12.5] - 2026-12-21
+
+SKILLS-FIX-55 follow-up (item 55, Command Center's decision for the lead): the same thinking level per size.
+
+### Changed
+- `references/task-size.md` > Effort > Thinking per model: S medium / medium, M medium / medium, L high / high (Codex
+  Sol / Claude Opus); suggested: Codex - Sol for S and M, Claude - Opus for L. Benchmarks: Opus leads only at xhigh or
+  max; at high and below Sol matches it and is cheaper and faster. 3.12.4's per-model bump (Sol high for M) is gone. A
+  live site, a hard-to-undo step or a hard point still raises either one. The M examples in Budget days and
+  `references/command-center.md` read "1. Codex - Sol - medium (suggested)" / "2. Claude - Opus - medium".
+
 ## [3.12.4] - 2026-12-21
 
 SKILLS-FIX-55 follow-up (item 55, the lead, 11:3x-11:4x): the lead picks the tool from two options.

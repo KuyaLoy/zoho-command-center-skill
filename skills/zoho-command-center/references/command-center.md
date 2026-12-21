@@ -106,8 +106,8 @@ Center's core, read at start) says, each heading to the next heading (a takeover
        for it (e.g. for another tool) or as that row's fallback. Its effort: set and confirmed at once (cc-core.md >
        Effort).
      - **Every other tool**: give the lead the line for a new chat in the project folder (T3: never "New worktree");
-       he opens it himself (app default effort): two numbered options (task-size.md > Budget days), "AI - model -
-       thinking" and headroom, then the line; he picks: "1. Codex - Sol - high (suggested; 22% left, resets 14:44)" /
+       he opens it himself (app default): two numbered options (task-size.md > Budget days), "AI - model -
+       thinking" and headroom, then the line; he picks: "1. Codex - Sol - medium (suggested; 22% left, resets 14:44)" /
        "2. Claude - Opus - medium". Before each start line, and at a takeover, run `python <this skill's
        folder>/scripts/tool_status.py usage` (the shared company Codex account: read it fresh each time). A plan at
        max adds "After the go: set <high|medium>" (its work effort).

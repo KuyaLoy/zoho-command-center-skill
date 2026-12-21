@@ -176,7 +176,7 @@ class UsageTest(unittest.TestCase):  # item 40
             self.assertIn(words, ts)
         cc = flat_all(CC_FILES)
         self.assertIn("scripts/tool_status.py usage", cc)
-        self.assertIn("\"1. Codex - Sol - high (suggested; 22% left, resets 14:44)\"", cc)  # 3.12.4: two options
+        self.assertIn("\"1. Codex - Sol - medium (suggested; 22% left, resets 14:44)\"", cc)  # 3.12.4: two options
         self.assertIn("read it fresh", cc)
 
 

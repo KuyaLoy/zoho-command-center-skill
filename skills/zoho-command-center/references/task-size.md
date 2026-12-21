@@ -39,13 +39,14 @@ Command Center sizes every task when it arrives (SKILL.md, Task size and effort)
     the brief's level says how deep to go. Codex's agent files set it (`zcc-task-worker` medium, `zcc-reviewer`
     high); a task needing high or max says so in its brief and runs as its own session at that level.
 
-- **Thinking per model** (3.12.4): each option of a start line takes its own level, never one level copied to both.
-  Opus is the stronger model in the lead's use, so it needs less. Tune the levels here only. A live site, a
+- **Thinking per model** (3.12.5): the same level per size for both options (benchmarks: Opus leads only at xhigh or
+  max; at high and below Sol matches it and is cheaper and faster). Suggested: Codex - Sol for S and M, Claude - Opus
+  for L ("1. Claude - Opus - high (suggested)" / "2. Codex - Sol - high"). Tune the levels here only. A live site, a
   hard-to-undo step or a hard point still raises either one (above).
   | Size | Codex - Sol | Claude - Opus | Another model the lead names |
   |---|---|---|---|
   | S | medium | medium | the lead says |
-  | M | high | medium | the lead says |
+  | M | medium | medium | the lead says |
   | L | high | high | the lead says |
 
 ## Usage pacing and builds
@@ -64,11 +65,11 @@ Command Center sizes every task when it arrives (SKILL.md, Task size and effort)
   for an L task; at most 2 tabs working; a tab moves tool at 80% of its 5-hour window, from its checkpoint.md; Opus
   used up: Codex runs Command Center at high. Until the lead says "normal day" or the day ends. Before each start line
   Command Center reads `python <this skill's folder>/scripts/tool_status.py usage` (command-center.md step 2). Every
-  start line comes as two numbered options (command-center.md step 2), the suggested one first, each with its own
-  thinking level from Effort > Thinking per model, and the lead picks, e.g. for an M task:
-  "1. Codex - Sol - high (suggested)" / "2. Claude - Opus - medium", then the same start line once. The same two-option
-  form on a normal day, the suggested tool first. Models only from what the lead has (Claude Opus, Codex Sol, others
-  such as Astra when the lead names them), never invented. No Codex that day: the lead picks option 2.
+  start line comes as two numbered options (command-center.md step 2), the suggested one first, each with its
+  thinking level from Effort > Thinking per model, and the lead picks, e.g. for an M task: "1. Codex - Sol - medium
+  (suggested)" / "2. Claude - Opus - medium", then the same start line once. The same two-option form on a normal
+  day, the suggested tool first. Models only from what the lead has (Claude Opus, Codex Sol, others such as Astra when
+  the lead names them), never invented. No Codex that day: the lead picks option 2.
 - **BugHerd**: cards are read as text first (tool map, shared.md > Browser rules). Visual-heavy cards (layout, design,
   a screenshot only) go to the stronger model, text and link cards to the cheaper one; the brief names it.
 - **Builds** (a whole site or design from Figma, HTML, Next.js or another stack): one task chat builds it with the

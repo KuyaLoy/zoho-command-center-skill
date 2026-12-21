@@ -55,7 +55,7 @@ class RuleTest(unittest.TestCase):
     def test_two_options_replace_the_codex_question(self):
         # 3.12.4, Robin 2026-12-21 11:3x-11:4x: two options, suggested first, "AI - model - thinking", Robin picks
         text = load(os.path.join(SKILL, "references", "task-size.md"))
-        rule = text[text.index("- **Budget days**"):text.index("- **BugHerd**")]
+        rule = " ".join(text[text.index("- **Budget days**"):text.index("- **BugHerd**")].split())
         self.assertNotIn("Codex available?", text)
         for phrase in ("two numbered options", "Codex - Sol", "Claude - Opus", "(suggested)", "the lead picks",
                        "normal day, the suggested tool first", "never invented"):
@@ -70,7 +70,15 @@ class RuleTest(unittest.TestCase):
         self.assertIn("| Size | Codex - Sol | Claude - Opus | Another model the lead names |", effort)
         rows = {r.split("|")[1].strip(): [c.strip() for c in r.split("|")[2:4]]
                 for r in map(str.strip, effort.splitlines()) if r[:4] in ("| S ", "| M ", "| L ")}
-        self.assertEqual(rows, {"S": ["medium", "medium"], "M": ["high", "medium"], "L": ["high", "high"]})
+        # 3.12.5: the same level per size (Opus leads only at xhigh/max), Opus suggested only for L
+        self.assertEqual(rows, {"S": ["medium", "medium"], "M": ["medium", "medium"], "L": ["high", "high"]})
+        self.assertNotIn("Opus is the stronger", effort)
+        self.assertIn("same level per size", effort)
+        self.assertIn("1. Claude - Opus - high (suggested)", effort)
+        for name in ("task-size.md", "command-center.md"):
+            flat = " ".join(load(os.path.join(SKILL, "references", name)).split())
+            self.assertIn('"1. Codex - Sol - medium (suggested', flat, name)
+            self.assertNotIn("Codex - Sol - high (suggested", flat, name)
 
 if __name__ == "__main__":
     unittest.main()
