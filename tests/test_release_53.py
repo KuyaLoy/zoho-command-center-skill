@@ -285,8 +285,7 @@ class IdleGateSample3Test(unittest.TestCase):
 class Release53DocsTest(unittest.TestCase):
     def test_version_and_docs(self):
         skill = os.path.join(REPO, "skills", "zoho-command-center")
-        self.assertIn("Version: 3.12.0", load(os.path.join(skill, "SKILL.md")))
-        self.assertEqual(json.loads(load(os.path.join(REPO, ".claude-plugin", "plugin.json")))["version"], "3.12.0")
+        # the version itself: test_lean_cc (SKILL.md follows plugin.json); 3.12.1 moved on
         self.assertIn("## [3.12.0]", load(os.path.join(REPO, "CHANGELOG.md")))
         self.assertIn("done-gate hook", load(os.path.join(skill, "references", "brief.md")))
         for tool in ("claude", "codex", "antigravity"):

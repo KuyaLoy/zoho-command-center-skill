@@ -8,11 +8,21 @@ Writes nothing. The brief is a draft from the files only, so the open tasks are 
 re-checked": a takeover reads no Zoho page (command-center.md, Taking over, steps 1 and 3; option 1 re-checks them,
 and each task tab re-reads its Zoho task when it starts). Anything the files do not say is "unverified".
 A standing close-out OK under the project rules (3.0.3) adds one line: drafts are still shown first (hard rule 6).
+
+3.12.1 (item 54), the same in every tool (plain Python, no tool call), still writing nothing:
+- "Old Command Center:" from the holder line (read before Taking over, step 2 overwrites it): its tool and the one step
+  that archives it there, for when this Command Center runs in another tool.
+- "Board files:" when the folder is a web root (index.php or index.html): "blocked" or "served, not blocked", from the
+  folder's .htaccess and, run from the command line, one HEAD request per file where http://<folder>.test answers (the
+  answer wins). Taking over, step 3 lists option 2 (block them) only on "served, not blocked". No web root: no line.
 """
+import fnmatch
 import glob
 import os
 import re
 import sys
+import urllib.error
+import urllib.request
 
 MAX_LINES = 10
 WIDTH = 118
@@ -99,7 +109,111 @@ def standing_ok(handoff):
     return any(STANDING_OK.search(b) for b in bullets(rules))
 
 
-def brief(project):
+BOARD_FILES = ("board.md", "handoff-archive.md")
+DENY = re.compile(r"^\s*(Require\s+all\s+denied|Deny\s+from\s+all)\b", re.I)
+# the tool named on the holder line -> (its name, the one step there that archives the old Command Center)
+OLD_CC_STEPS = (
+    (re.compile(r"\bT3\b", re.I), "T3 Code", "archive the thread in T3 Code"),
+    (re.compile(r"\bcodex\b", re.I), "Codex", "archive the chat in Codex"),
+    (re.compile(r"\b(?i:antigravity)\b|\bAG\b"), "Antigravity", "archive the conversation in Antigravity"),
+    (re.compile(r"\bclaude\b", re.I), "Claude", "archive it in the Claude app"),
+)
+
+
+def old_cc_line(holder):
+    """The old Command Center's tool and the step that archives it there (from the holder line, before step 2)."""
+    if not holder:
+        return None
+    chat = (re.search(r"\((?:chat|thread|conversation|session):\s*([^)]+)\)", holder)
+            or re.search(r"\b(local_[\w-]+)", holder))
+    chat = chat.group(1).strip() if chat else "chat unverified"
+    for pattern, tool, step in OLD_CC_STEPS:
+        if pattern.search(holder):
+            chat = re.sub(r"^(claude|codex|antigravity|t3 code|t3)\s*:\s*", "", chat, flags=re.I)
+            return "Old Command Center in %s; from another tool: %s (%s)" % (tool, step, chat)
+    return "Old Command Center: %s (tool unverified): the lead archives it in its own tool." % holder.strip()
+
+
+def htaccess_denies(text, name):
+    """True when the .htaccess denies `name` (Files, FilesMatch, a folder-wide rule, RedirectMatch 403)."""
+    stack = []  # open containers: ("files", match function) or ("other", None)
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        opened = re.match(r"^<(\w+)\s*(.*?)>$", line)
+        if opened:
+            kind, arg = opened.group(1).lower(), opened.group(2).strip().strip('"\'')
+            if kind == "files":
+                if arg.startswith("~"):
+                    pat = arg[1:].strip().strip('"\'')
+                    stack.append(("files", lambda n, p=pat: bool(re.search(p, n))))
+                else:
+                    stack.append(("files", lambda n, p=arg: fnmatch.fnmatchcase(n, p)))
+            elif kind == "filesmatch":
+                stack.append(("files", lambda n, p=arg: bool(re.search(p, n))))
+            elif kind in ("ifmodule", "ifdefine", "ifversion", "requireall", "requireany"):
+                stack.append(("pass", None))
+            else:
+                stack.append(("other", None))
+            continue
+        if line.startswith("</"):
+            if stack:
+                stack.pop()
+            continue
+        redirect = re.match(r"^RedirectMatch\s+(?:403|404|410|gone)\s+(\S+)", line, re.I)
+        if redirect and not any(k == "other" for k, _ in stack):
+            try:
+                if re.search(redirect.group(1).strip('"\''), "/" + name):
+                    return True
+            except re.error:
+                pass
+            continue
+        if DENY.match(line):
+            if any(k == "other" for k, _ in stack):
+                continue
+            files = [f for k, f in stack if k == "files"]
+            try:
+                if not files or all(f(name) for f in files):
+                    return True
+            except re.error:
+                continue
+    return False
+
+
+def head_status(url):
+    """The HTTP status of a HEAD request (no proxy, 3 s), or None when the site does not answer."""
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    try:
+        with opener.open(urllib.request.Request(url, method="HEAD"), timeout=3) as r:
+            return r.status
+    except urllib.error.HTTPError as e:
+        return e.code
+    except (urllib.error.URLError, OSError, ValueError):
+        return None
+
+
+def board_files_line(project, http=False):
+    """'Board files: ...' for a web root (index.php or index.html), else None. Read only."""
+    if not any(os.path.isfile(os.path.join(project, f)) for f in ("index.php", "index.html")):
+        return None
+    text = read(os.path.join(project, ".htaccess"))
+    open_files = [n for n in BOARD_FILES if not htaccess_denies(text, n)]
+    if http:
+        base = "http://%s.test/" % os.path.basename(os.path.abspath(project)).lower()
+        codes = {n: head_status(base + n) for n in BOARD_FILES if os.path.isfile(os.path.join(project, n))}
+        if codes and all(c is not None for c in codes.values()):
+            shown = ", ".join("%s %s" % (n, c) for n, c in codes.items())
+            if any(c == 200 for c in codes.values()):
+                return short("Board files: served, not blocked (HEAD %s: %s)" % (base, shown))
+            if all(c in (401, 403, 404, 410) for c in codes.values()):
+                return short("Board files: blocked (HEAD %s: %s)" % (base, shown))
+    if open_files:
+        return short("Board files: served, not blocked (.htaccess has no deny for %s)" % ", ".join(open_files))
+    return "Board files: blocked (.htaccess)"
+
+
+def brief(project, http=False):
     handoff = read(os.path.join(project, "handoff.md"))
     summary = read(os.path.join(project, "ai-handoff-summary.md"))
     title = re.search(r"^# (?:Handoff:\s*)?(.+)$", handoff, re.M)
@@ -114,6 +228,9 @@ def brief(project):
         holder.group(1).strip() if holder else "none yet (write it)"))]
     if standing_ok(handoff):
         lines.append(STANDING_LINE)
+    for extra in (old_cc_line(holder.group(1) if holder else None), board_files_line(project, http)):
+        if extra:
+            lines.append(short(extra))
     lines.append("Last jobs:")
     jobs = last_jobs(project, handoff)
     lines += [short("- %s %s" % j) for j in jobs] or ["- unverified (no eod/ files or Changes Made)"]
@@ -143,7 +260,7 @@ def main(argv=None):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except AttributeError:
         pass
-    print("\n".join(brief(project)))
+    print("\n".join(brief(project, http=True)))
     return 0
 
 

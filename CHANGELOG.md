@@ -198,6 +198,25 @@ themselves are unchanged.
 
 ## [Unreleased]
 
+## [3.12.1] - 2026-12-21
+
+SKILLS-FIX-54 (item 54, urgent fix alone): a takeover never offers to block files that are already blocked, and names
+the old Command Center's tool when the lead moves between tools.
+
+### Fixed
+- Taking over, step 3, option 2 ("Block board.md and handoff-archive.md from the web") was offered in a web root whose
+  .htaccess already denied them. `scripts/takeover_brief.py` now prints a read-only "Board files:" line in a web root
+  (index.php or index.html): "blocked" or "served, not blocked", from the .htaccess (Files, FilesMatch, a folder-wide
+  `Require all denied` or `Deny from all`, `RedirectMatch 403`) and, run from the command line, one HEAD request per
+  file where http://<folder>.test answers (the answer wins; no answer: the .htaccess result). Option 2 is listed only
+  on "served, not blocked"; no web root: no line. Plain Python, the same in Claude, Codex, Antigravity and T3 Code.
+
+### Added
+- The takeover brief's "Old Command Center" line, read from the holder line before step 2 overwrites it: the old
+  chat's tool (Claude, Codex, Antigravity, T3 Code) and the one step that archives it there, given to the lead when the
+  takeover runs in another tool. command-center.md (Taking over, step 3) and the four tool maps ("The old Command
+  Center in another tool") say so.
+
 ## [3.12.0] - 2026-12-19
 
 SKILLS-RELEASE-53 (item 53): no DONE without passing checks, no false idle-gate blocks.

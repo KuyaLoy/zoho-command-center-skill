@@ -49,10 +49,12 @@ class TakeoverBriefTest(unittest.TestCase):
         self.assertLessEqual(len(lines), 10)
         self.assertTrue(lines[0].startswith("Project: example-shop"))
         self.assertIn("holder Claude since 2026-11-20 09:00", lines[0])
-        self.assertEqual(lines[1], "Last jobs:")
-        self.assertTrue(lines[2].startswith("- 2026-11-21 16:10 ABC1-T7 PART DONE"), lines[2])
-        self.assertTrue(lines[3].startswith("- 2026-11-21 14:30 ABC1-T9 plan ready"), lines[3])
-        self.assertEqual(lines[4], "Open now (from the files, not re-checked):")  # 3.0.1
+        self.assertTrue(lines[1].startswith("Old Command Center in Claude"), lines[1])  # 3.12.1
+        j = lines.index("Last jobs:")
+        self.assertEqual(j, 2)
+        self.assertTrue(lines[j + 1].startswith("- 2026-11-21 16:10 ABC1-T7 PART DONE"), lines[j + 1])
+        self.assertTrue(lines[j + 2].startswith("- 2026-11-21 14:30 ABC1-T9 plan ready"), lines[j + 2])
+        self.assertEqual(lines[j + 3], "Open now (from the files, not re-checked):")  # 3.0.1
         self.assertIn("- ABC1-T7 Shipping: IMPLEMENTING; waiting on the client's OK", lines)
         self.assertIn("- ABC1-T9 Speed: PLAN READY; waiting on lead go", lines)
         self.assertFalse(any("ABC1-T5 Footer" in l for l in lines))  # archived
@@ -67,8 +69,9 @@ class TakeoverBriefTest(unittest.TestCase):
     def test_changes_made_count_when_eod_is_older(self):
         os.remove(os.path.join(self.p, "eod", "2026-11-21.md"))
         lines = tb.brief(self.p)
-        self.assertTrue(lines[2].startswith("- 2026-11-20 ABC1-T7 shipping page copy"), lines[2])
-        self.assertTrue(lines[3].startswith("- 2026-11-19 10:05 ABC1-T6 menu fix DONE"), lines[3])
+        j = lines.index("Last jobs:")
+        self.assertTrue(lines[j + 1].startswith("- 2026-11-20 ABC1-T7 shipping page copy"), lines[j + 1])
+        self.assertTrue(lines[j + 2].startswith("- 2026-11-19 10:05 ABC1-T6 menu fix DONE"), lines[j + 2])
 
     def test_many_open_tasks_still_fit_in_10_lines(self):
         rows = "".join("| T%d | Zoho | example.com | Claude: t / x | S | IMPLEMENTING | lead | p |\n" % i

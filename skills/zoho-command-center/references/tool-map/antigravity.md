@@ -17,6 +17,7 @@ Three tables, read only yours: a task chat (or fresh reader) reads "Every chat" 
 | Set a chat's effort | no effort setting: every conversation and subagent keeps the lead's current model and setting (Command Center's chat: high, the lead picks it); the brief names the level, a plan that needs more depth gets it from the brief (read the source in full, plan at the L length), and a different model only when the lead names it; the first reply cannot read it: a brief at high or max gets one line asking the lead to confirm the setting |
 | Stop a chat | the lead stops it |
 | Archive or revive a chat | Command Center archives finished idle tabs (board DONE or IN REVIEW) and, by the id on the board; refused or failed (a chat it did not start may be refused [unverified]): nothing, silently. The old Command Center after a takeover: automatically, once, right after the takeover brief, once it is idle; refused or failed: one line with its link for the lead, no retry. CS `UpdateConversation` `annotations.archived` true (false to revive) |
+| The old Command Center in another tool (takeover) | the takeover brief's "Old Command Center" line (takeover_brief.py: its tool and the one step there), given to the lead once; this tool cannot archive another tool's chat |
 | The next-step box | a last line "Decide: <question> (<option 1> / <option 2>)" |
 | What is on the lead's screen | ask the lead |
 | Resume at a set time | tell the lead the time (or the lead sets `/schedule`); resume on the lead's next message |

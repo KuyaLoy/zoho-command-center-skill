@@ -26,7 +26,8 @@ Center's core, read at start) says, each heading to the next heading (a takeover
        in the project rules: drafts are still shown first (hard rule 6)." Record any new one there as "(draft still
        shown first)".
      A script drafts it from the project's files and writes nothing: `python <this skill's
-     folder>/scripts/takeover_brief.py <project folder>`. Below it, the numbered options (Taking over, step 3), then
+     folder>/scripts/takeover_brief.py <project folder>` (any tool, before step 2 overwrites the holder line; its "Old
+     Command Center" and "Board files" lines verbatim). Below it, the numbered options (Taking over, step 3), then
      wait for the lead's command.
    - New empty folder: also create the handoff files, put `Mode: Command Center` and the holder line (Switching tools)
      under the project rules in handoff.md, create the board with `board.py migrate <project>` (step 7), and save a
@@ -179,8 +180,8 @@ ceremony.
   lead's command**:
   1. Read light and read only: takeover_brief.py's draft, ai-handoff-summary.md, board.md through `board.py show
      <project> --open` (an old layout: the board in handoff.md), the holder line and `tool_status.py usage`; for each
-     open task, its report.md or notes.md "## Stops" for the last thing done. No Zoho page reads (option 1 re-checks them; the task tab re-reads
-     its Zoho task when it starts). Of this file, only this section and step 1. Nothing else before the lead's command:
+     open task, its report.md or notes.md "## Stops" for the last thing done. No Zoho page reads (option 1 re-checks
+     them). Of this file, only this section and step 1. Nothing else before the lead's command:
      no other site or file checks, no edits (step 2's writes aside), no subagents.
   2. Without asking: overwrite the holder line with this tool and chat; a project with no board.md (not Classic):
      `board.py migrate <project>` (it backs up handoff.md first and moves the board verbatim); then, when the board
@@ -196,14 +197,15 @@ ceremony.
      - Each Open now line from the files (the assignee as the board has it): "from the files, not re-checked".
      Below it, the numbered options that apply, each done only when the lead picks it:
      1. Re-check the open tasks' Zoho pages, files and site (checkpoint.md, the live or local page; read only).
-     2. Block board.md and handoff-archive.md from the web, when the folder is a web root and they are served
-        (backup first, each checked for 403; step 1).
+     2. Block board.md and handoff-archive.md from the web: only when the brief's "Board files" line says "served,
+        not blocked", never offered from a guess (backup first, each checked for 403).
      Right after the brief, without asking: archive the old Command Center chat named on the holder line, once it is
      idle (tool map: Archive or revive); housekeeping, not task work. Its reason quotes the lead's own takeover words
      and, when his settings have one, the line that a takeover archives the old chat too; never words he did not type.
-     Try once. Refused or blocked (e.g. by auto mode): in the Claude app, one button [Archive old Command Center] (the
-     click is the lead's word: archive once); that fails too, or another tool: one line with the old chat's link for
-     the lead. No retry; whether auto mode needs the click is the app's call.
+     Try once. Refused or blocked (auto mode): in the Claude app, one button [Archive old Command Center] (the
+     click is the lead's word: archive once); that fails too: its link for the lead. In another tool: the brief's "Old
+     Command Center" step for the lead (archive it there: T3 Code thread, Codex chat, Antigravity conversation, Claude
+     app session). No retry; auto mode's click is the app's call.
   4. Wait for the lead's command: an option's number, a task or a question. Do nothing else until then.
   5. After the lead's first command, with Board hygiene (housekeeping, backup first): a handoff.md over 30 KB is
      archived once (handoff skill).
