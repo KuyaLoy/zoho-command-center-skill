@@ -52,6 +52,14 @@ class RuleTest(unittest.TestCase):
         for phrase in ("team_standard", "$20 seat: budget-day routing", "budget day: yes (seat)", "normal day"):
             self.assertIn(phrase, rule)
 
+    def test_no_codex_fallback(self):
+        # 3.12.3, Robin 2026-12-21: "opus lang no codex"
+        text = load(os.path.join(SKILL, "references", "task-size.md"))
+        rule = text[text.index("- **Budget days**"):text.index("- **BugHerd**")]
+        for phrase in ("No Codex", '"Codex available?"', "Opus at medium for S and M", "short risky step",
+                       "tool and the effort"):
+            self.assertIn(phrase, rule)
+
 
 if __name__ == "__main__":
     unittest.main()

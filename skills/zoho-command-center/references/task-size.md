@@ -55,7 +55,10 @@ Command Center sizes every task when it arrives (SKILL.md, Task size and effort)
   the tool; an Opus task tab only for an L task, at high; at most 2 tabs working; a tab moves tool at 80% of its 5-hour
   window, from its checkpoint.md; Opus used up: Codex runs Command Center at high. Until the lead says "normal day" or
   the day ends. Before each start line Command Center reads `python <this skill's folder>/scripts/tool_status.py
-  usage` (command-center.md step 2).
+  usage` (command-center.md step 2). No Codex that day: task tabs run on Opus at medium for S and M (high only for L or
+  a short risky step, set back after it); when Command Center doesn't know, it asks "Codex available?" once in one line
+  and keeps the answer for the day. Every start line names the tool and the effort ("Open in T3 Claude (Opus) at
+  medium and paste:").
 - **BugHerd**: cards are read as text first (tool map, shared.md > Browser rules). Visual-heavy cards (layout, design,
   a screenshot only) go to the stronger model, text and link cards to the cheaper one; the brief names it.
 - **Builds** (a whole site or design from Figma, HTML, Next.js or another stack): one task chat builds it with the

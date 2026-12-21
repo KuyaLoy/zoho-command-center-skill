@@ -198,6 +198,17 @@ themselves are unchanged.
 
 ## [Unreleased]
 
+## [3.12.3] - 2026-12-21
+
+SKILLS-FIX-55 follow-up (item 55, the lead: "opus lang no codex"): a budget day with no Codex.
+
+### Fixed
+- `references/task-size.md` > Budget days sent every S and M task tab to Codex, with no rule for a day without it.
+  Now: no Codex that day = task tabs on Opus at medium for S and M (high only for L or a short risky step, set back
+  after it); Command Center asks "Codex available?" once when it doesn't know and keeps the answer for the day; every
+  start line names the tool and the effort. Same in Claude, Codex, Antigravity and T3 Code. Test:
+  `tests/test_fix_55.py`.
+
 ## [3.12.2] - 2026-12-21
 
 SKILLS-FIX-55 (item 55, urgent fix alone): on the $20 Claude seat, Command Center routes like a budget day without
