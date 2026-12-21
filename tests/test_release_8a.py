@@ -171,12 +171,12 @@ class UsageTest(unittest.TestCase):  # item 40
 
     def test_budget_days_and_the_usage_aware_start_line(self):
         ts = flat(os.path.join(REF, "task-size.md"))
-        for words in ("**Budget days**", "\"budget day\"", "task tabs open in Codex (S and M at medium, L at high)",
+        for words in ("**Budget days**", "\"budget day\"", "Codex is the suggested tool for task tabs",  # 3.12.4
                       "at most 2 tabs working", "scripts/tool_status.py usage"):
             self.assertIn(words, ts)
         cc = flat_all(CC_FILES)
         self.assertIn("scripts/tool_status.py usage", cc)
-        self.assertIn("\"Open in Codex at high (22% left, resets 14:44) and paste:\"", cc)
+        self.assertIn("\"1. Codex - Sol - high (suggested; 22% left, resets 14:44)\"", cc)  # 3.12.4: two options
         self.assertIn("read it fresh", cc)
 
 

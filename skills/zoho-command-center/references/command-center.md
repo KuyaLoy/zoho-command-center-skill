@@ -105,12 +105,12 @@ Center's core, read at start) says, each heading to the next heading (a takeover
        "Not now": nothing; when the lead later says "open it", the same step. The start line only when the lead asks
        for it (e.g. for another tool) or as that row's fallback. Its effort: set and confirmed at once (cc-core.md >
        Effort).
-     - **Every other tool**: give the lead one line to paste into a new chat in the project folder (T3: never "New
-       worktree"); he opens it himself (it starts at the app's default), so the line names the tool, the brief's
-       effort and the headroom: "Open in Codex at high (22% left, resets 14:44) and paste:" and the line. Before each
-       start line, and at a takeover, run `python <this skill's folder>/scripts/tool_status.py usage` (the company
-       Codex account is shared: read it fresh each time). A plan at max adds "After the go: set <high|medium>" (its
-       work effort). Budget days: task-size.md > Usage pacing.
+     - **Every other tool**: give the lead the line for a new chat in the project folder (T3: never "New worktree");
+       he opens it himself (app default effort): two numbered options (task-size.md > Budget days), "AI - model -
+       thinking" and headroom, then the line; he picks: "1. Codex - Sol - high (suggested; 22% left, resets 14:44)" /
+       "2. Claude - Opus - medium". Before each start line, and at a takeover, run `python <this skill's
+       folder>/scripts/tool_status.py usage` (the shared company Codex account: read it fresh each time). A plan at
+       max adds "After the go: set <high|medium>" (its work effort).
      `<ID> <short title>. Load the zoho-command-center skill (Worker rules). Read ai-handoff-summary.md and tasks/<ID>/brief.md. Plan first, show it in the chat, wait for my go.`
      In Codex it starts with `$zoho-command-center `, in Antigravity with `/zoho-command-center `. The task ID and
      title come first: the tab names itself from them. The subagent option (project rule `Task chats: subagents`,

@@ -39,6 +39,15 @@ Command Center sizes every task when it arrives (SKILL.md, Task size and effort)
     the brief's level says how deep to go. Codex's agent files set it (`zcc-task-worker` medium, `zcc-reviewer`
     high); a task needing high or max says so in its brief and runs as its own session at that level.
 
+- **Thinking per model** (3.12.4): each option of a start line takes its own level, never one level copied to both.
+  Opus is the stronger model in the lead's use, so it needs less. Tune the levels here only. A live site, a
+  hard-to-undo step or a hard point still raises either one (above).
+  | Size | Codex - Sol | Claude - Opus | Another model the lead names |
+  |---|---|---|---|
+  | S | medium | medium | the lead says |
+  | M | high | medium | the lead says |
+  | L | high | high | the lead says |
+
 ## Usage pacing and builds
 
 - **Usage pacing**: at most 2 chats working at once (review chats count; a fresh reader runs in its tab's slot); more
@@ -51,14 +60,15 @@ Command Center sizes every task when it arrives (SKILL.md, Task size and effort)
   `tool_status.py usage` prints "budget day: yes (seat)" for the CLI seat team_standard, which T3 Code and the Claude
   CLI use, and Command Center says "$20 seat: budget-day routing" once in one line, no question; or the main Claude
   seat is past 80% of its 5-hour or weekly limit, and Command Center asks once in one line; the Claude app is its own
-  seat): Opus runs Command Center at high; task tabs open in Codex (S and M at medium, L at high), the start line names
-  the tool; an Opus task tab only for an L task, at high; at most 2 tabs working; a tab moves tool at 80% of its 5-hour
-  window, from its checkpoint.md; Opus used up: Codex runs Command Center at high. Until the lead says "normal day" or
-  the day ends. Before each start line Command Center reads `python <this skill's folder>/scripts/tool_status.py
-  usage` (command-center.md step 2). No Codex that day: task tabs run on Opus at medium for S and M (high only for L or
-  a short risky step, set back after it); when Command Center doesn't know, it asks "Codex available?" once in one line
-  and keeps the answer for the day. Every start line names the tool and the effort ("Open in T3 Claude (Opus) at
-  medium and paste:").
+  seat): Opus runs Command Center at high; Codex is the suggested tool for task tabs; an Opus task tab is suggested only
+  for an L task; at most 2 tabs working; a tab moves tool at 80% of its 5-hour window, from its checkpoint.md; Opus
+  used up: Codex runs Command Center at high. Until the lead says "normal day" or the day ends. Before each start line
+  Command Center reads `python <this skill's folder>/scripts/tool_status.py usage` (command-center.md step 2). Every
+  start line comes as two numbered options (command-center.md step 2), the suggested one first, each with its own
+  thinking level from Effort > Thinking per model, and the lead picks, e.g. for an M task:
+  "1. Codex - Sol - high (suggested)" / "2. Claude - Opus - medium", then the same start line once. The same two-option
+  form on a normal day, the suggested tool first. Models only from what the lead has (Claude Opus, Codex Sol, others
+  such as Astra when the lead names them), never invented. No Codex that day: the lead picks option 2.
 - **BugHerd**: cards are read as text first (tool map, shared.md > Browser rules). Visual-heavy cards (layout, design,
   a screenshot only) go to the stronger model, text and link cards to the cheaper one; the brief names it.
 - **Builds** (a whole site or design from Figma, HTML, Next.js or another stack): one task chat builds it with the

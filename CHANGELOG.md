@@ -198,6 +198,21 @@ themselves are unchanged.
 
 ## [Unreleased]
 
+## [3.12.4] - 2026-12-21
+
+SKILLS-FIX-55 follow-up (item 55, the lead, 11:3x-11:4x): the lead picks the tool from two options.
+
+### Changed
+- Every start line Command Center gives comes as two numbered options, the suggested one first, each "AI - model -
+  thinking" (e.g. "1. Codex - Sol - high (suggested)" / "2. Claude - Opus - medium"), then the same line once; the lead
+  picks. This replaces 3.12.3's "Codex available?" question (`references/command-center.md` step 2,
+  `references/task-size.md` > Budget days: Codex suggested, Opus suggested only for L). Models only from what the lead
+  has, never invented.
+- New `references/task-size.md` > Effort > Thinking per model: one table (S/M/L x Codex Sol, Claude Opus, another
+  model the lead names) so each option has its own level: Sol S medium, M high, L high; Opus S medium, M medium, L
+  high. Same in Claude, Codex, Antigravity and T3 Code. Test: `tests/test_fix_55.py`; `tests/test_release_8a.py` follows the
+  new start line.
+
 ## [3.12.3] - 2026-12-21
 
 SKILLS-FIX-55 follow-up (item 55, the lead: "opus lang no codex"): a budget day with no Codex.
