@@ -198,6 +198,16 @@ themselves are unchanged.
 
 ## [Unreleased]
 
+## [3.12.7] - 2026-12-22
+
+SKILLS-FIX-57 (item 58): a tab left on max says so at the go.
+
+### Changed
+- `references/worker.md` > Still above: a real effort above the brief's at the go, and after every clear, gets one
+  visible line plus a button, "Still on max, switch to high?" (no buttons: the line alone); a line in notes.md alone does
+  not count. Max allowed for a plan ends with the plan, unless the lead says max for the build.
+- `references/context-watch.md` > The continuing chat and `references/tool-map/claude.md` > Set a chat's effort follow.
+
 ## [3.12.6] - 2026-12-21
 
 SKILLS-FIX-56 (item 56, urgent fix alone): the Zoho status moves once, at done (the lead's rule, 21 Dec 2026).

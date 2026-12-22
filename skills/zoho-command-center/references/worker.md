@@ -19,6 +19,9 @@ other file only when its row says (and SKILL.md's Files):
   prefix (a continue tab "<TASK-ID> (2)"; tool map: Rename your own chat; else your first line names it for the lead),
   put your tool and chat id in your board row's Chat cell, and read your real effort (tool map: Set a chat's effort;
   never assume) into notes.md; not the brief's (or max on "use max"): ask the lead in one line; again at the go.
+- **Still above** the brief's effort at the go or after a clear: before the first step, one visible line plus a button
+  (no buttons: the line alone), "Still on <max>, switch to <high>?". A line in notes.md alone does not count. Max
+  allowed for a plan ends with the plan, unless the lead says max for the build.
 - **Plan by size** (the brief's): S: about 5 lines in the first reply (what, where, backup, how it is checked), copied
   to plan.md; M: plan.md of about 20 lines; L: plan.md of about 40 lines, its fresh reader at high on the main model.
   **Lean plans**: keep to the size's length; no hour or time estimates; detail goes in notes.md. S work that only
@@ -37,7 +40,7 @@ other file only when its row says (and SKILL.md's Files):
   path (the record); ask for the go here; end your turn.
 - Phase 2, work (at the brief's effort, follow-ups too): every change, local or live, only after the go (hard rule 7;
   relayed: only in the subagent option). Quote the go verbatim in notes.md at once; then, before your first step, the effort
-  read at the go (First reply); no Zoho status change at the go (how-we-talk.md > Zoho status: once, at done). Follow the plan; reality differs: stop and report, never improvise outside scope, and re-plan
+  read at the go (Still above); no Zoho status change at the go (how-we-talk.md > Zoho status: once, at done). Follow the plan; reality differs: stop and report, never improvise outside scope, and re-plan
   (below). Build to the checklist: run checks.md's lines (`scripts/checks.py run`) after each section or page, fix a
   failing one on the spot; write each deliberate difference from the source as a decision when you make it (notes.md,
   report's clarifications). A staging hand-over: go-live is its own phase, planned and approved after the client's OK.
