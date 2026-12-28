@@ -2,8 +2,8 @@
 
 After each tool call and each message of the lead, it reads the chat's context from the transcript (3.11.0): one line at
 240k tokens, "stop at the next safe point, checkpoint and clear" at 320k (60% and 80% of the window, capped at 400k),
-each once, re-armed below the heads-up.
-Claude: the last answer's usage against the auto-compact window in settings.json (default 400k); Codex: the rollout's
+the stop again every 20k (3.13.0), re-armed below the heads-up.
+Claude: the last answer's usage against the auto-compact window in settings.json ("auto" or none: 400k); Codex: the rollout's
 last token_count. Any error: no output (logged in the temp folder's zcc-context/errors.log), never a blocked turn.
 
     python zcc_context_watch.py --tool claude|codex

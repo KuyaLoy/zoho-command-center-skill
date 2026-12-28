@@ -77,7 +77,7 @@ Antigravity drives the lead's Chrome through the Chrome DevTools MCP, which sees
 ## Known limits (every tool, with the way around)
 | Limit | Way around |
 |---|---|
-| The browser's file upload stops at 10 MB | split by folder into zips under 10 MB, upload and extract each on the server; bigger: the lead uploads it in cPanel File Manager (a step of his, named in the plan) |
+| The browser's file upload stops at 10 MB | the way by size, chosen in the plan: convert-to-wordpress `references/launch.md` > The move |
 | Browser downloads never land on the computer | keep the copy on the server outside the web root (`scripts/cpanel_backup.js`), proven by size; a file needed locally: the lead downloads it |
 | A browser filter blocks returning code or file content from a page | compare inside the page (size, SHA-256 with `crypto.subtle`) and return only the result |
 | T3: "Too many server browser tabs" | close your own preview tabs once a check is done; still blocked: the lead closes other threads' tabs, or use Chrome |

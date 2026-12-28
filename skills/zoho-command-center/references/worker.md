@@ -16,7 +16,7 @@ other file only when its row says (and SKILL.md's Files):
 | `context-watch.md` | at 320k context (lean rule 8), a usage stop, a continue after a clear |
 
 - **First reply** (your first message is the start line): name this chat "<TASK-ID> <short title>" with your state
-  prefix (a continue tab "<TASK-ID> (2)"; tool map: Rename your own chat; else your first line names it for the lead),
+  prefix (tool map: Rename your own chat; else your first line names it for the lead),
   put your tool and chat id in your board row's Chat cell, and read your real effort (tool map: Set a chat's effort;
   never assume) into notes.md; not the brief's (or max on "use max"): ask the lead in one line; again at the go.
 - **Still above** the brief's effort at the go or after a clear: before the first step, one visible line plus a button

@@ -617,18 +617,16 @@ def claude_context(path):
     return found
 
 
-UNSET_WINDOW = 250000  # 3.11.0 QA F-4: a model with no window set may be smaller than 400k: warn early
-
-
 def claude_window(model):
-    """The auto-compact window the lead set for this model (settings.json modelSettings); not set: UNSET_WINDOW."""
+    """The auto-compact window the lead set for this model (settings.json modelSettings); "auto" or not set: 400k (3.13.0:
+    a smaller guess gave the one stop line far too early, and none at 320k)."""
     home = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.join(os.path.expanduser("~"), ".claude")
     try:
         with open(os.path.join(home, "settings.json"), encoding="utf-8") as f:
             per_model = (json.load(f).get("modelSettings") or {}).get(model) or {}
-        return int(per_model.get("autoCompactWindow") or UNSET_WINDOW)
+        return int(per_model.get("autoCompactWindow") or DEFAULT_WINDOW)
     except (OSError, ValueError, TypeError, AttributeError):
-        return UNSET_WINDOW
+        return DEFAULT_WINDOW
 
 
 def codex_context(path):
@@ -644,6 +642,7 @@ def codex_context(path):
 
 
 HEADS_UP, CHECKPOINT = 0.6, 0.8  # 3.11.0 (item 52): 60% and 80% of the window, capped at 400k (240k and 320k)
+REPEAT = 20000  # 3.13.0: past the stop, its line comes again every 20k until the chat clears
 
 
 def context_tokens(tool, payload):
@@ -681,7 +680,8 @@ def context_message(tokens, level, event, tool="claude", stop_at=int(CHECKPOINT 
     if level == 1:
         shown = "Context %s (zcc context watch): this chat checkpoints and clears past %s." % (k, at)
         told = ("zcc context watch: this chat's context is %s. The lead already saw the heads-up line, so do not "
-                "repeat it; keep working, and checkpoint at the next safe point past %s." % (k, at))
+                "repeat it; keep working. While work remains, offer the clear with the next answer the lead gives anyway "
+                "(context-watch.md, 240k); past %s checkpoint at the next safe point." % (k, at))
         if tool == "codex":  # Codex may not show systemMessage to the lead [unverified]: the chat says it
             told = ("zcc context watch: this chat's context is %s. Give the lead the one heads-up line, \"Context %s: "
                     "I checkpoint and clear past %s.\", then keep working." % (k, k, at))
@@ -695,7 +695,7 @@ def context_message(tokens, level, event, tool="claude", stop_at=int(CHECKPOINT 
 
 
 def context_answer(tool, payload):
-    """240k: one line, once; 320k: checkpoint and clear, once (60% and 80% of a smaller window); re-armed below."""
+    """240k: one line, once; 320k: checkpoint and clear, again every REPEAT (60% and 80% of a smaller window)."""
     if payload.get("agent_id"):
         return None  # a subagent's tool call: the parent chat gets the line
     found = context_tokens(tool, payload)
@@ -710,13 +710,15 @@ def context_answer(tool, payload):
             state = json.load(f)
     except (OSError, ValueError):
         state = {}
-    level = state.get("level") or 0
+    level, said_at = state.get("level") or 0, state.get("at") or 0
     if level > 2 or tokens < heads_up:  # level > 2: an old state file; below the heads-up: re-armed
         level = 0
+    level = min(level, 1) if tokens < stop_at else level  # back under the stop: it speaks again at the next crossing
     target = 2 if tokens >= stop_at else 1 if tokens >= heads_up else 0
-    answer = context_message(tokens, target, event, tool, stop_at) if target > level else None
+    again = target == level == 2 and tokens >= said_at + REPEAT
+    answer = context_message(tokens, target, event, tool, stop_at) if target > level or again else None
     with open(path, "w", encoding="utf-8") as f:
-        json.dump({"level": max(level, target)}, f)
+        json.dump({"level": max(level, target), "at": tokens if answer else said_at}, f)
     return answer
 
 

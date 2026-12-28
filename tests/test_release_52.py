@@ -13,7 +13,7 @@ from zcc_testlib import REPO, hook, load
 
 SKILL = os.path.join(REPO, "skills", "zoho-command-center")
 REF = os.path.join(SKILL, "references")
-LEAN_SHA = "75462f200e96a32124497f32ac70d96a5ca14825f7c62eb6ddb2279e3ab49786"
+LEAN_SHA = "21608e7468112b23098bc8166ced102ff9412ff987a599d29be7a22ef8da16bc"
 
 
 def flat(path):
@@ -159,12 +159,12 @@ class IdleGateOwnLineTest(unittest.TestCase):
 
 
 class UnsetWindowTest(unittest.TestCase):
-    def test_qa1_f4_a_model_without_a_window_setting_warns_early(self):
-        w = Ctx(window=400000)  # set for claude-opus-5-5 only
+    def test_a_model_without_a_window_setting_counts_as_400k(self):
+        w = Ctx(window=400000)  # set for claude-opus-5-5 only; 3.13.0: was a 250k guess (test_release_59)
         try:
-            w.write(claude_line(155000, model="claude-sonnet-5-5"))  # not set: counted as 250k (60% = 150k)
-            self.assertIn("155k", w.run()["systemMessage"])
-            w.write(claude_line(205000, model="claude-sonnet-5-5"))  # 80% of 250k = 200k
+            w.write(claude_line(205000, model="claude-sonnet-5-5"))
+            self.assertIsNone(w.run())
+            w.write(claude_line(321000, model="claude-sonnet-5-5"))
             self.assertIn("safe point", said(w.run()))
         finally:
             w.close()

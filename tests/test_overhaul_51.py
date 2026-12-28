@@ -17,7 +17,7 @@ SKILL = os.path.join(REPO, "skills", "zoho-command-center")
 REF = os.path.join(SKILL, "references")
 SCRIPTS = os.path.join(SKILL, "scripts")
 # The lean rules block is the same in zoho, cwp, figma and landing; this hash pins it in every repo.
-LEAN_SHA = "75462f200e96a32124497f32ac70d96a5ca14825f7c62eb6ddb2279e3ab49786"  # 3.11.0: rule 8 = 240k/320k
+LEAN_SHA = "21608e7468112b23098bc8166ced102ff9412ff987a599d29be7a22ef8da16bc"  # 3.11.0: rule 8 = 240k/320k
 BLOCK = re.compile(r"<!-- lean-rules:start.*?<!-- lean-rules:end -->", re.S)
 
 
@@ -189,7 +189,7 @@ def said(a):
 class ContextRearmTest(unittest.TestCase):
     # 3.11.0: the 150k/200k tests moved to test_release_52.ContextAt240And320Test (240k heads-up, 320k checkpoint).
     def setUp(self):
-        self.e = Ctx(window=400000)  # 3.11.0: an unset model counts as 250k (QA F-4)
+        self.e = Ctx(window=400000)
 
     def tearDown(self):
         self.e.close()

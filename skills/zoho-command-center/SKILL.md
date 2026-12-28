@@ -6,7 +6,7 @@ license: MIT
 
 # Zoho Command Center
 
-Version: 3.12.7
+Version: 3.13.0
 
 The lead runs work by task: Zoho tasks (in the portal named in the settings) and any other task (a client message,
 BugHerd, Slack, the lead's own idea). A Command Center project has two roles: first decide which is yours (Which role
@@ -62,8 +62,8 @@ sets the plan (task-size.md > Sizes; the plan's length: Worker rules > Plan by s
   standing close-out OK as "(draft still shown first)".
 
 
-<!-- lean-rules:start (SKILLS-OVERHAUL-51, the same block in every skill; tests keep the copies equal) -->
-## Lean rules (every task type; they win over this skill's older, longer steps)
+<!-- lean-rules:start (same block in every skill; tests keep the copies equal) -->
+## Lean rules (every task type; they win over this skill's longer steps)
 1. **QA scope = the task's change.** Fix only findings connected to the task. Never report unrelated minor
    findings to the lead (no "Findings (not touched)" list); a serious or major one (hacked site, broken page,
    security hole) still goes to the lead in one line. Paperwork (wording, file layout, log style) is never a finding.
@@ -72,16 +72,16 @@ sets the plan (task-size.md > Sizes; the plan's length: Worker rules > Plan by s
 3. **A fresh reader only for risk**: a layout, CSS or design change, more than one template, forms, tracking or
    payments, a go-live, a conversion (once, at the end). None for text, image, embed or verbatim copy on an existing
    template, a follow-on page from a proven kit, or an S task. One pass; its fixes are re-checked by scripts; a
-   second reader only for a blocker or major. A batch or series of pages gets one reader for the batch.
+   second reader only for a blocker or major. A batch of pages gets one reader.
 4. **Show the look before QA**: when the look changes, the lead gets the 1440/390 screenshot pair (and the brief's
    reference page) before QA, not with the Zoho draft.
 5. **Ask once, at the start**: access (cPanel, WP admin), the end target (staging or live), the design reference.
 6. **One go** covers building and publishing an S or M change once its checks pass; the Zoho draft OK stays.
 7. **Backups scoped to the change**: a post export and revision ID, a file copy; a database dump only for global
    or bulk work.
-8. **Context**: the window is 400k, the max and the default; heads-up at 60% (240k); past 80% (320k), checkpoint
-   and clear at the next safe point (60% and 80% of a smaller window). Long output goes to a log file; no subagent
-   works past 250k.
+8. **Context**: the window is 400k, the max and the default; heads-up at 60% (240k), then the clear is
+   offered with the lead's next answer; past 80% (320k), checkpoint and clear at the next safe point (60% and 80% of a
+   smaller window). Long output goes to a log; no subagent works past 250k.
 9. **Never end a turn on your own shell job.** Long commands run in the foreground with a time limit and stdin
    closed (`< /dev/null`); a backgrounded command is read in the same turn and stopped when it shows no new output
    for 2 minutes. "Waiting on" always names a person; RUNNING is only for your own subagents.
@@ -123,7 +123,7 @@ Trigger: "set this as command center", "command center", "take over" or "gawin m
 Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, before any Zoho step.
 
 ## Shared rules (both roles)
-- Reply in the settings' reply language (default English), whatever language the lead writes in.
+- Reply in the settings' reply language, whatever language the lead writes in.
 - **Real times only**: every time written comes from the clock (`date`), never estimated; unknown: the date only.
 - **How we talk: fast, without losing quality**.
   - Result first: every report starts with the outcome in one line (DONE, PLAN READY, BLOCKED, or the answer), then
@@ -146,7 +146,8 @@ Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, bef
   - NOT connected: never acted on, asked about or reported (lean rule 1). **Except a serious or major one** (a hacked
     site, malware, injected spam, a backdoor, a broken page): the lead told at once in one line (safety.md > A serious
     finding).
-  - Work the lead calls "our initiative": its own step, out of the task's Zoho comment and status; "INITIATIVE DONE".
+  - After the task's checks pass, an initiative or a serious unconnected finding gets a fresh tab on the lead's yes
+    (short brief), out of the task's Zoho comment. A hacked site stays in the task.
 - We fix what we can on our side. What only the client or another team can do (their DNS, servers, logins we don't
   have) goes in the Zoho comment or reply draft with exactly what to do; don't chase it.
 - Never type passwords or create accounts: the lead does all sign-ins (cPanel, WP admin) in Chrome (hard rules 5 and
@@ -155,8 +156,8 @@ Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, bef
 In `references/cc-core.md` (read at start) and `references/command-center.md`: steps 1 to 7, "Switching tools" and
 Command Center's Context watch part, each when it comes (task chats never need them).
 ## Context watch: never let a task chat hit auto-compact
-A hook (Claude, Codex) gives the 240k and 320k lines (lean rule 8; 60% and 80% of a smaller window); also read your
-context each plan step (hard rule 10). 240k: one heads-up line. 320k: open `references/context-watch.md`, stop at the
-next safe point (mid-step too), checkpoint, clear and go on in this same tab, never a chat under a chat.
+A hook (Claude, Codex) gives the 240k and 320k lines (lean rule 8); also read your context each plan step (hard rule
+10). At either line open `references/context-watch.md`. 320k: stop at the next safe point (mid-step too), checkpoint,
+clear and go on in this same tab.
 ## Worker rules (task chat)
 In `references/worker.md`: a task chat reads it at start (Which role am I?) and follows it.

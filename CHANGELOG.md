@@ -198,6 +198,25 @@ themselves are unchanged.
 
 ## [Unreleased]
 
+## [3.13.0] - 2026-12-28
+
+SKILLS-RELEASE-59 (items 59 to 61): leaner chats. Of 69 chats that passed 320k in a week, 62 got their only stop line at
+200k and none at 320k: the hook guessed a 250k window when the setting was "auto" or the model had no entry.
+
+### Fixed
+- `shared/hooks/zcc_hooklib.py`: "auto" or no window setting counts as 400k (a number set there still wins); past the stop
+  the line comes again every 20k tokens until the chat clears (was once). A chat the old hook stopped at 200k gets the
+  real stop too.
+
+### Changed
+- `references/context-watch.md`, `SKILL.md` (lean rule 8, Context watch): from 240k the clear is offered with an answer the
+  lead gives anyway ([Go, clear first] beside [Go]); 320k is firm. `references/tool-map/claude.md`: the same, in a word.
+- `SKILL.md` > Only the task: after a task's checks pass, an initiative or a serious unconnected finding gets a
+  fresh tab with a short brief on the lead's yes; a hacked site stays in the task.
+- `references/tool-map/shared.md`: the 10 MB upload row points to convert-to-wordpress `references/launch.md` > The move.
+- Doubled wording cut: `SKILL.md`, `references/worker.md`, `references/cc-core.md` and `references/context-watch.md` are each
+  smaller than in 3.12.7. No check or hard rule removed.
+
 ## [3.12.7] - 2026-12-22
 
 SKILLS-FIX-57 (item 58): a tab left on max says so at the go.

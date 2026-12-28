@@ -5,35 +5,35 @@ chat: one task, one tab; the tab continues in itself.
 
 ## The window (Claude)
 
-- **400k is the max and the default** (item 52): Claude chats (the app and Claude Code) run with
-  an auto-compact window of 400k for every task, L tasks and long builds included (every turn re-reads the whole
-  chat, so a bigger window only costs more). Room for a big task comes from the clear at 320k, never from a bigger
-  window.
+- **400k is the max and the default**: Claude chats (the app and Claude Code) run with
+  an auto-compact window of 400k for every task, L tasks and long builds included. Room comes from the clear.
 - Command Center's first turn and a task tab's first reply read `contextWindow` from `get_usage` (tool map: The
   context window). A chat cannot set it itself: the setting is per model, for every chat on it. Above 400k: one line,
   "Context window is <n>k: run /autocompact 400000 (skill rule: 400k max)"; the hook already counts it as 400k.
-  Smaller: the thresholds are 60% and 80% of it. Not set for the chat's model: the hook counts 250k and warns early;
-  "run /autocompact 400000" for that model. Other tools: their own setting, unchanged.
+  Smaller: the thresholds are 60% and 80% of it ("auto" or not set counts as 400k: a smaller one needs its number set). Other tools: their own setting, unchanged.
 
 ## Context watch (task chat)
 
 Why: a task chat that ran to 100% auto-compacted mid-work, lost track and broke a website. So the tab stops early, at a
-safe point, from a checkpoint on disk, and carries on from it. Auto-compact starts at the tool's auto-compact point
+safe point, with a checkpoint on disk. Auto-compact starts at the tool's auto-compact point
 (`get_usage`'s `autoCompactsAtPercent`; about 92% at 400k); the 320k stop always comes first.
 
-Thresholds (lean rule 8, 3.11.0: 60% and 80% of the window, a window over 400k counted as 400k; every call re-reads
-the whole chat, so the stop is never at 400k itself). Read your context before each step of the plan and after any big
-step (tool map); inside one long step too, after each helper or subagent returns and about every 10 tool calls, so
+Thresholds (lean rule 8; a window over 400k counts as 400k). Read your context before each step of the plan and after
+any big step (tool map); inside one long step too, after each helper or subagent returns and about every 10 tool calls, so
 320k is caught mid-step, where your helpers first reach a safe point:
 - **Under 240k:** keep working. Never checkpoint earlier "to have room for the next step".
-- **240k:** one heads-up line to the lead, then keep working: "Context <n>k: I checkpoint and clear past 320k."
-- **320k** (the lead's limit): stop at the next safe point (a phase end where possible), write the checkpoint (below)
+- **240k:** one heads-up line to the lead, "Context <n>k: I checkpoint and clear past 320k.", then keep working. While
+  work remains, the clear comes with the next answer he gives anyway (the go, the go-live go, a draft OK), never as a
+  stop of its own or inside a hard part: checkpoint and continue line first (below), then [Go] and
+  [Go, clear first]. That click is his go and his ask to clear: quote it in checkpoint.md, post an approved draft, then
+  `clear_session` ("self"); the approved work starts after it. No such tool: he types `/clear`, then the line.
+- **320k** (the lead's limit): firm. Stop at the next safe point, write the checkpoint (below)
   and continue as "One task, one tab" says. Never run into auto-compact; no subagent works past 250k (its long output
   goes to `logs/`).
 **The hook** (`zcc_context_watch`; Claude: the plugin or `claude/install.py`; Codex: its installer; Antigravity has no
 meter, so none): after each tool call and each message of the lead it reads the tokens from the chat's transcript and
-shows the 240k line and the 320k stop itself, once each, re-armed after a clear. Its 240k line is the heads-up
-(Codex: the chat also says it); act on its 320k line at once. It fails open (no line, never a blocked turn), so the
+shows the 240k line once (the heads-up; Codex: the chat also says it) and the 320k stop every 20k until the clear: act
+on it at once. It fails open (no line, never a blocked turn), so the
 reads above stay.
 A safe point = no half-done edit, upload, import, migration or deploy; files saved; the site in a working state; and
 no subagent the tab started is still working (a fresh start knows nothing of them).
@@ -48,8 +48,7 @@ no subagent the tab started is still working (a fresh start knows nothing of the
    tasks/<ID>/checkpoint.md, then carry on.", and only after it one button, [Clear and continue here]. **The line comes
    before the button** (a line said after the click is cleared with the chat before the lead can copy it). The click is
    the lead's ask: call `clear_session` ("self") (tool map: Continue after a 320k checkpoint), with nothing new to copy.
-   **Never without the click** (item 52): the tool's own contract says "Call it only when the user
-   asks", so a tab never clears itself, even where the app would not ask (bypass mode); the button stays.
+   **Never without the click**: the tool's own contract says "Call it only when the user asks", in bypass mode too.
    The clear happens when the turn ends: the same sidebar row, title, folder and settings, and the old chat stays
    reachable through "Resume previous session". The lead pastes that line in the same tab, or types a bare `continue`
    (The continuing chat), and it resumes from checkpoint.md. Claude Code in an IDE or terminal: the same line in a code

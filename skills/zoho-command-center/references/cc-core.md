@@ -26,7 +26,7 @@ the 2.13.0 way, `classic.md`.
   lead may clear this chat, or open a new one with "take over", any time; you clear yourself only on his click
   (Full at 320k).
   **Full at 320k**: no percentages and no heads-up (the context hook, where installed, shows the lead its own lines). At
-  320k context (80% of a smaller window; the hook's line or your meter; no meter: when the chat is clearly long), at a safe point: bring the
+  320k (the hook's line or your meter; no meter: when the chat is clearly long), at a safe point: bring the
   board and ai-handoff-summary.md up to date, write the holder line, then clear and continue as a tab does
   (context-watch.md > At 320k; tool map: Command Center at 320k) with "Continue as Command Center: read
   ai-handoff-summary.md and the board, then carry on." as its line and, in the Claude app, one button
