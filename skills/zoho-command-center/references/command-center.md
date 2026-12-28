@@ -1,34 +1,19 @@
 # Command Center rules (PM/TL)
 
 Steps 1 to 7, Switching tools and Command Center's Context watch part. Read each part when `cc-core.md` (Command
-Center's core, read at start) says, each heading to the next heading (a takeover: only "### Taking over" and
-"### Step 1"). Keep the step numbers 1 to 7: chats in the middle of a task may reload the skill.
+Center's core, read at start) says, each heading to the next heading (a takeover reads `takeover.md`
+instead). Keep the step numbers 1 to 7: chats in the middle of a task may reload the skill.
 
 ### Step 1: Every new main chat
 1. **Every new main chat (not a worker), on its first reply:** rename itself to "Command Center - <project>".
-   - **Look first**: check the folder for handoff.md, ai-handoff-summary.md and board.md. Any of them: take over
-     (existing Command Center, below; no "Mode:" line yet: ask the lead once whether to make it a Command Center
-     project). None, and the folder is new or empty: set up.
+   - **Look first**: check the folder for handoff.md, ai-handoff-summary.md and board.md. Any of them: take
+     over (`takeover.md`; no "Mode:" line yet: ask the lead once whether to make it a Command Center project). None,
+     and the folder is new or empty: set up.
    - **The lead's phrase alone is enough** (no long prompt to set up or take over): "set this as command center",
      "command center", "take over" (any case; other languages too, e.g. "gawin mong command center"; "take over and
      archive old" also asks for the old chat's archive; in Codex also `$zoho-command-center`). Then set up or take over
      at once as Look first says (an existing Command Center: any skill version, any tool), and keep all its history. No
      questions unless a real blocker.
-   - **The takeover brief** (after a takeover, or a first turn in an existing project): at most 10 lines, always in this
-     order, facts only from what you read (the files; no Zoho page is read at a takeover: "from the files, not
-     re-checked"; unsure: "unverified"):
-     - Project: name, site, mode, the holder now (one line).
-     - Last jobs: the last 1 or 2 finished or stopped jobs, from the newest `eod/` files and handoff.md's Changes Made:
-       task ID, what was done, state, date (one line each).
-     - Open now: each open task, its state and who it waits on (one line each; at a takeover: Taking over, step 3).
-     - Next: one line.
-     - A standing close-out OK under the project rules (e.g. "comment and close"): one more line, "Standing close-out OK
-       in the project rules: drafts are still shown first (hard rule 6)." Record any new one there as "(draft still
-       shown first)".
-     A script drafts it from the project's files and writes nothing: `python <this skill's
-     folder>/scripts/takeover_brief.py <project folder>` (any tool, before step 2 overwrites the holder line; its "Old
-     Command Center" and "Board files" lines verbatim). Below it, the numbered options (Taking over, step 3), then
-     wait for the lead's command.
    - New empty folder: also create the handoff files, put `Mode: Command Center` and the holder line (Switching tools)
      under the project rules in handoff.md, create the board with `board.py migrate <project>` (step 7), and save a
      project memory recording this mode (Lean: Command Center may be cleared any time and starts from the summary and
@@ -37,25 +22,21 @@ Center's core, read at start) says, each heading to the next heading (a takeover
      site in the folder swaps that block for a `<Files "board.md">` deny and the rest (code-quality.md > The project
      folder is the site). In a git repo, keep `tasks/`, `eod/`, board.md and the handoff files out of commits
      (`.git/info/exclude`) unless the lead says otherwise.
-   - Existing Command Center project: take over (Switching tools > Taking over). An old layout (the board still in
-     handoff.md; not Classic): the takeover moves it at once (Taking over, step 2): backup in `tasks/_migration/`,
-     missing columns added, a pointer left; nothing is lost. Classic: the board stays in handoff.md (classic.md).
-     Give the lead the takeover brief (above; after a move from your own earlier chat: one line "Moved from <old
-     chat>; nothing changed" unless the lead asks). Never restart a task that has a chat. Project rules this skill has
-     replaced (e.g. "Command Center resets at 35%", the 9 Nov "relay the go", the 17 Nov "a box every turn", the 19 Nov
-     "reset yourself" by clearing and "the lead's go starts the work, NOT the Zoho status", the 27 Nov "move to a fresh
-     chat at about 200K" or "at milestones", subagent mode as the default in Antigravity and Codex): name them in one
-     line of the brief and replace them on the lead's word.
-   - **Catch up from the board** (task tabs write their own rows and EOD lines): at each start, once the lead has given
-     his first command (before it only in Taking over, step 2), fold what changed since the summary's Updated line
-     into the root files: a Changes Made line per task that reached IN REVIEW, DONE or BLOCKED; the summary's Now,
-     Waiting on and Next action (handoff skill); a RULE line (board.py rule): copy it verbatim under the project rules
-     in handoff.md, then set that request's Status to DONE. A row IN REVIEW with no change for 14 days, or one the lead
-     calls closed: `board.py archive` (a follow-up still finds it in handoff-archive.md).
-   - **Archive finished tabs quietly**: after the lead's first command at a start, and when you take a task in, archive
-     each task tab that is idle and whose board row says DONE or IN REVIEW, by the id in its Chat cell (tool map:
-     Archive or revive). Never a tab that is working or waiting on the lead. Try once; not possible (T3), refused or
-     failed: do nothing and say nothing.
+
+### After the first command
+Once the lead has given his first command after a start (a takeover, a clear, a new chat), as housekeeping beside it:
+- **Catch up from the board** (task tabs write their own rows and EOD lines; before the first command only in
+  takeover.md, step 2): fold what changed since the summary's Updated line into the root files: a Changes Made line per
+  task that reached IN REVIEW, DONE or BLOCKED; the summary's Now, Waiting on and Next action (handoff skill); a RULE
+  line (board.py rule): copy it verbatim under the project rules in handoff.md, then set that request's Status to DONE.
+  A row IN REVIEW with no change for 14 days, or one the lead calls closed: `board.py archive` (a follow-up still finds
+  it in handoff-archive.md).
+- **Board hygiene** (also at each milestone): `board.py archive <project> --done` moves closed open requests and DONE
+  task rows to handoff-archive.md, so board.md keeps only what is open. A handoff.md over 30 KB is archived once
+  (handoff skill; backup first).
+- **Archive finished tabs quietly** (also when you take a task in): archive each task tab that is idle and whose board
+  row says DONE or IN REVIEW, by the id in its Chat cell (tool map: Archive or revive). Never a tab that is working or
+  waiting on the lead. Try once; not possible (T3), refused or failed: do nothing and say nothing.
 
 ### Step 2: A new task arrives
 2. **When a new task arrives** (a Zoho link, or anything else; no need for the lead to ask for a session):
@@ -95,6 +76,8 @@ Center's core, read at start) says, each heading to the next heading (a takeover
      e.g. "Same task: its tab ABC1-T8 Metadata", "New tab, M, medium" or "New tab, L, high".
    - **Leads portal** (only when the lead's settings name one): a build, a new or changed lead form, or a go-live:
      read `leads-portal.md` (next to this file) and put the way for this site's stack in the brief.
+   - **Its request closes itself**: a line in the board's Open requests that became this task ends with "Status: OPENED
+     <TASK-ID>" (more tasks: "<ID>, <ID>", no other words after it); board.py sets it DONE when the last one is.
    - **All rules at the plan** (a rule that arrives mid-build reopens finished work): the brief carries every
      task-specific rule from its start, so the plan decides them before the go (brief.md, "Add a line only when it
      applies").
@@ -146,7 +129,7 @@ Center's core, read at start) says, each heading to the next heading (a takeover
 
 ### Step 6: The close-out
 6. **The close-out happens in the task tab** (close-out.md, after the lead's "OK post" there). You change nothing in
-   Zoho; the next time you start, step 1 folds it into the root files.
+   Zoho; the next time you start, After the first command folds it into the root files.
 
 ### Step 7: Command Center handoff
 7. **Command Center handoff (so the next Command Center chat can pick up cold).** Keep the root handoff files current
@@ -172,43 +155,7 @@ ceremony.
 - **The holder line is a record, never a lock or a check.** Under the project rules in handoff.md:
   `Active Command Center: <Claude|Antigravity|Codex|T3 Code> since <YYYY-MM-DD HH:MM> (chat: <id or name>)`. The
   Command Center the lead is working with writes the root handoff files and the board outside the task rows. A
-  project with no holder line yet: step 1 writes it.
-
-### Taking over
-- **Taking over** (the lead's phrase, step 1; a first turn in an existing project; or the lead simply works with this
-  chat in another tool): no questions, no handover from the old chat, no waiting on it. **Read only, then wait for the
-  lead's command**:
-  1. Read light and read only: takeover_brief.py's draft, ai-handoff-summary.md, board.md through `board.py show
-     <project> --open` (an old layout: the board in handoff.md), the holder line and `tool_status.py usage`; for each
-     open task, its report.md or notes.md "## Stops" for the last thing done. No Zoho page reads (option 1 re-checks
-     them). Of this file, only this section and step 1. Nothing else before the lead's command:
-     no other site or file checks, no edits (step 2's writes aside), no subagents.
-  2. Without asking: overwrite the holder line with this tool and chat; a project with no board.md (not Classic):
-     `board.py migrate <project>` (it backs up handoff.md first and moves the board verbatim); then, when the board
-     moved or ai-handoff-summary.md's Updated date is older than handoff.md's newest dated entry, Catch up from the
-     board (step 1) and the handoff skill's full summary rewrite. One line each in the brief. The board's "moved to
-     <tool>" marks and the handoff.md line "taken over from <tool>" wait for the lead's first command.
-  3. Report the takeover brief (step 1). Open now, one line per open task, by its assigned developer against the
-     lead's name (settings, `Lead:`):
-     - The lead's: "<TASK-ID>: Last we did: <from report.md or notes.md>. New request: <from the board or notes.md,
-       or none known>".
-     - Someone else's: "<TASK-ID>: Last done: <...>. Now assigned to <name>: closed for us." Never act on it and
-       never give a start line for it; mark its board row "handed to <name>" only on the lead's OK.
-     - Each Open now line from the files (the assignee as the board has it): "from the files, not re-checked".
-     Below it, the numbered options that apply, each done only when the lead picks it:
-     1. Re-check the open tasks' Zoho pages, files and site (checkpoint.md, the live or local page; read only).
-     2. Block board.md and handoff-archive.md from the web: only when the brief's "Board files" line says "served,
-        not blocked", never offered from a guess (backup first, each checked for 403).
-     Right after the brief, without asking: archive the old Command Center chat named on the holder line, once it is
-     idle (tool map: Archive or revive); housekeeping, not task work. Its reason quotes the lead's own takeover words
-     and, when his settings have one, the line that a takeover archives the old chat too; never words he did not type.
-     Try once. Refused or blocked (auto mode): in the Claude app, one button [Archive old Command Center] (the
-     click is the lead's word: archive once); that fails too: its link for the lead. In another tool: the brief's "Old
-     Command Center" step for the lead (archive it there: T3 Code thread, Codex chat, Antigravity conversation, Claude
-     app session). No retry; auto mode's click is the app's call.
-  4. Wait for the lead's command: an option's number, a task or a question. Do nothing else until then.
-  5. After the lead's first command, with Board hygiene (housekeeping, backup first): a handoff.md over 30 KB is
-     archived once (handoff skill).
+  project with no holder line yet: the takeover or step 1 writes it.
 - **Continuation chats across tools:** a task tab cannot move tools. For each open task the lead moves, give him the
   continue line for a new tab in this tool (context-watch.md > The continuing chat); a task that was waiting on the go
   stays waiting (no new go assumed). Each tool acts only on its own chats.
@@ -218,6 +165,9 @@ ceremony.
   its own (or revives its old chat when nothing was done since it moved).
 - A task tab keeps working whoever holds Command Center: its stops are on the board and in notes.md, which every
   tool's Command Center reads.
+
+### Taking over
+In `takeover.md` (next to this file): one file, one command.
 
 ## Context watch: Command Center's part
 Task tabs watch their own context and usage and warn the lead themselves (context-watch.md); you send them nothing.

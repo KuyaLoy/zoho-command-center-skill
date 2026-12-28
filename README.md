@@ -51,8 +51,8 @@ terminal), Codex, Antigravity and T3 Code:
   own subagents, so it rarely gets there. Tools without a meter warn at every phase end (approximate). Command Center
   at 80% brings its files up to date and resets in its own chat on your click ([Clear and continue here]); a hook
   gives every chat its 60% and 80% lines (Claude, Codex).
-  "take over" in a new chat moves it to any tool or model: it reads only the summary, the board, the holder line,
-  each open task's notes and the Taking over section of its rules (no Zoho page reads; each task tab re-reads its task),
+  "take over" in a new chat moves it to any tool or model: it reads one short file and the output of one
+  command (the summary, the open board, each open task's last stop, the old chat's id; no Zoho page reads; each task tab re-reads its task),
   gives a short brief (your tasks: what was done last; tasks now assigned to someone else: closed for us) with numbered
   options (re-check Zoho, files and site, web-block the board files), moves an old board to board.md itself (backup
   first), archives the old Command Center once by itself (refused: one
@@ -465,6 +465,7 @@ git.
 skills/zoho-command-center/SKILL.md the router (Files: Read | When), the shared rules, the lean and hard rules
 skills/zoho-command-center/references/worker.md  the task chat (Worker) rules, read at a task chat's start
 skills/zoho-command-center/references/cc-core.md  Command Center's core, read at its start
+skills/zoho-command-center/references/takeover.md  a takeover: one file, one command
 skills/zoho-command-center/references/command-center.md  Command Center's steps 1 to 7, each read when it comes
 skills/zoho-command-center/references/tool-map.md  the index: each tool reads only its own file in tool-map/
 skills/zoho-command-center/references/tool-map/   claude.md, codex.md, antigravity.md, t3.md, shared.md

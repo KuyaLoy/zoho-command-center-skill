@@ -9,8 +9,8 @@ from test_overhaul_51 import Ctx, claude_line, said
 from zcc_testlib import REPO, load
 
 SKILL = os.path.join(REPO, "skills", "zoho-command-center")
-SIZE_3127 = {"SKILL.md": 15074, "references/worker.md": 7511, "references/cc-core.md": 5679,
-             "references/context-watch.md": 9020}
+# worker.md: 3.14.0 holds the window check itself, so context-watch.md (9 KB) is not read at start (test_core_size)
+SIZE_3127 = {"SKILL.md": 15074, "references/cc-core.md": 5679, "references/context-watch.md": 9020}
 
 
 def flat(rel):

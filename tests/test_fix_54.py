@@ -141,11 +141,11 @@ class OldCommandCenterTest(unittest.TestCase):
 
 class DocsTest(unittest.TestCase):
     def test_command_center_rules(self):
-        text = " ".join(load(os.path.join(SKILL, "references", "command-center.md")).split())
-        self.assertIn('only when the brief\'s "Board files" line says "served, not blocked"', text)
+        text = " ".join(load(os.path.join(SKILL, "references", "takeover.md")).split())
+        self.assertIn('only when the output\'s "Board files" line says "served, not blocked"', text)
         self.assertIn("never offered from a guess", text)
-        self.assertIn("(any tool, before step 2 overwrites the holder line;", text)
-        self.assertIn('In another tool: the brief\'s "Old Command Center" step for the lead (archive it there: T3 Code '
+        self.assertIn("before step 2 overwrites the holder line", text)
+        self.assertIn('It lives in another tool: the output\'s "Old Command Center" step for the lead (archive it there: T3 Code '
                       'thread, Codex chat, Antigravity conversation, Claude app session)', text)
         self.assertNotIn("when the folder is a web root and they are served", text)  # the 3.12.0 guess
 

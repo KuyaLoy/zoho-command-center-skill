@@ -60,7 +60,7 @@ Three tables, read only yours: a task chat (or fresh reader) reads "Every chat" 
 | Wait for a chat to go idle | the lead says "check <TASK-ID>" when that session has stopped | `wait_threads` |
 | Record a stop | the stop script in the shell | the stop script in the shell |
 | Link a chat for the lead | its task ID and folder | its thread title and task ID |
-| Take over as Command Center (command-center.md, Switching tools) | the same steps; holder line "Active Command Center: Codex since <time> (chat: <session name>)" | the same steps; holder line "Active Command Center: Codex since <time> (chat: <thread title>)"; set your own title |
+| Take over as Command Center (takeover.md) | the same steps; holder line "Active Command Center: Codex since <time> (chat: <session name>)" | the same steps; holder line "Active Command Center: Codex since <time> (chat: <thread title>)"; set your own title |
 | Hand over to another tool | the same | the same |
 
 ## Codex mode

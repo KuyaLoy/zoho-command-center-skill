@@ -198,6 +198,24 @@ themselves are unchanged.
 
 ## [Unreleased]
 
+## [3.14.0] - 2026-12-28
+
+A lighter start (SKILLS-RELEASE-63): one real takeover took 65k tokens, more than half of it the chat looking around.
+
+### Added
+- references/takeover.md: a takeover is one file and one command. command-center.md > Taking over points to it; its
+  housekeeping after the lead's first command (Catch up, Board hygiene, finished tabs) is one section there.
+- takeover_brief.py `--full`: the draft, the old chat's full id (it was cut short), summary current or stale, project
+  rules this skill has replaced, each open task's last stop, the open board, the summary and the usage. Writes nothing.
+- board.py: a request with "Status: OPENED <TASK-ID>" is set DONE by itself once every task it names is DONE.
+- Tests: test_release_63.py (one case per hard rule in SKILL.md among them); lower size caps for every start file.
+
+### Changed
+- A task tab checks its context window from worker.md; context-watch.md (9 KB) opens at 240k, at a usage stop or after a
+  clear, no longer at start.
+- SKILL.md: repeats of the lean and hard rules are out of Shared rules and Context watch. No check or hard rule removed.
+- The old Command Center is archived by its id, never looked up in a list of chats.
+
 ## [3.13.0] - 2026-12-28
 
 SKILLS-RELEASE-59 (items 59 to 61): leaner chats. Of 69 chats that passed 320k in a week, 62 got their only stop line at

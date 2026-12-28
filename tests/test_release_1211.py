@@ -275,7 +275,7 @@ class BoardOpenAndDoneTest(unittest.TestCase):
 
     def test_command_center_reads_the_filter(self):
         cc = flat_all(CC_FILES)
-        for words in ("**Lean Command Center**", "A takeover reads only what Switching tools > Taking over, step 1, names", "`board.py show <project> --open`", "never the whole board and "
+        for words in ("**Lean Command Center**", "A takeover reads only its one command's output (takeover.md, step 1)", "`board.py show <project> --open`", "never the whole board and "
                       "never `cat`", "one read-only subagent that returns at most 10 lines",
                       "deep research belongs in the task tab", "`board.py archive <project> --done`"):
             self.assertIn(words, cc)

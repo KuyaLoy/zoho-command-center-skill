@@ -38,7 +38,7 @@ chat. A project can have many Command Center chats over time; they hand off thro
   sends each open task or QA chat one line: "Command Center moved: send your stops to <its id>".
 - Keep the root handoff files current at every stop (steps 3 and 7): they are what a reset or a new chat starts from.
 
-## Archive idle task chats (command-center.md step 1)
+## Archive idle task chats (command-center.md > After the first command)
 
    - **Archive idle task chats** (the lead's rule, 18 Nov 2026): archive every task, QA or review chat of this
      Command Center idle 2 days or more (list your own chats; board rows the list misses: check them by id); never a
@@ -254,7 +254,7 @@ SKILL.md has the thresholds, the safe point and the Worker part.
     on in a continuation chat, named "<task>-2" (then -3), the same title plus "(cont.)", the same effort and settings,
     with the resume message above (the lead's go quoted), started as the next bullet says. Update the board row (both
     chats, the new one live), tell the lead in one line "<TASK-ID> continues in [<task>-2](#local_...)", and archive
-    the old chat later, once it is idle and no longer on screen (step 1's sweep or the close-out).
+    the old chat later, once it is idle and no longer on screen (the sweep (command-center.md > After the first command) or the close-out).
   - **Start it only in a turn the lead typed** (learned 20 Nov 2026: at 01:25 a refused clear in a turn started by a
     chat's CHECKPOINT; the start waited 7 hours for the lead's click, the whole turn was blocked and its timers never
     fired). The app starts a chat at once only in a turn the lead typed; in any other turn (a chat's message, a wake
@@ -266,7 +266,7 @@ SKILL.md has the thresholds, the safe point and the Worker part.
     reset that is due (a CHECKPOINT sent: clear it, or start the continuation chat now, while it is his turn), check
     his screen (tool map: What is on the lead's screen), and ask him in one line to leave this chat on screen with no task chat
     open beside it or in its own window, so the clears work while he is away.
-  - An archive: leave it for step 1's sweep or the close-out, and say "archive pending" in that one line.
+  - An archive: leave it for the sweep (command-center.md > After the first command) or the close-out, and say "archive pending" in that one line.
   Never leave a checkpointed chat idle without telling the lead.
 - Log each reset in handoff.md (date, task, % at reset), and tell the lead in one line with the chat link.
 

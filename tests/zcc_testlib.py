@@ -55,6 +55,7 @@ def frontmatter(path):
 SKILL_DIR = os.path.join(REPO, "skills", "zoho-command-center")
 WORKER_FILES = [os.path.join(SKILL_DIR, "SKILL.md"), os.path.join(SKILL_DIR, "references", "worker.md")]
 CC_FILES = [os.path.join(SKILL_DIR, "references", "cc-core.md"),
+            os.path.join(SKILL_DIR, "references", "takeover.md"),
             os.path.join(SKILL_DIR, "references", "command-center.md")]
 
 
@@ -73,12 +74,13 @@ def flat_all(paths):
 # rules and the lean and hard rules; the Worker rules moved to references/worker.md and Command Center's core (the
 # head of command-center.md) to references/cc-core.md. Caps: each file's size after the slim plus about 1%; the two
 # role cores at the lead's targets. tests/test_core_size.py measures what each role loads at start.
-SKILL_MAX_BYTES = 15130  # 3.10.0: 14,980 after the slim (22,551 in 3.9.0); was 23000
+SKILL_MAX_BYTES = 14650  # 3.14.0: 14,526 (repeats of the lean and hard rules out); 3.10.0: 15130
 SKILL_MAX_LINES = 163  # 3.10.0: 161 after the slim (232 in 3.9.0); was 235
-WORKER_CORE_MAX_BYTES = 8000  # 3.10.0: references/worker.md, the Worker core a task chat reads at start
-CC_CORE_MAX_BYTES = 6000  # 3.10.0: references/cc-core.md, the core Command Center reads at start
+WORKER_CORE_MAX_BYTES = 7700  # 3.14.0: 7,602, context-watch.md no longer read at start; 3.10.0 (8000): references/worker.md, the Worker core a task chat reads at start
+TAKEOVER_MAX_BYTES = 5350  # 3.14.0: references/takeover.md, all a takeover reads after the core
+CC_CORE_MAX_BYTES = 5550  # 3.14.0: 5,455; 3.10.0 (6000): references/cc-core.md, the core Command Center reads at start
 # command-center.md: the steps, read each when it comes. 3.10.0: 20,216 after its head moved to cc-core.md, plus 1%.
-CC_MAX_BYTES = 20420  # 3.10.0: was 25200 (3.9.0: + the lean-per-task line; 3.8.0: 24485, the KISS/DRY trim)
+CC_MAX_BYTES = 15400  # 3.14.0: the takeover moved to takeover.md (20,414 before); 3.10.0: was 25200 (3.9.0: + the lean-per-task line; 3.8.0: 24485, the KISS/DRY trim)
 
 # A dated history tag in rule text, as 3.4.0 moved them to CHANGELOG.md: a whole parenthesis that starts with one
 # ("(learned 18 Nov 2026: ...)", "(the lead's rule, 27 Nov 2026)", "(10 and 11 Nov 2026)", "(3.1.0, the lead, 11 Dec

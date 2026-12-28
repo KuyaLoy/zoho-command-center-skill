@@ -97,8 +97,9 @@ class LoadOnDemandTest(unittest.TestCase):
         self.assertIn("names your tool's file in `tool-map/`: read only that one", skill)  # 3.1.0: one file per tool
 
     def test_takeover_reads_light(self):
-        text = load(os.path.join(REPO, "skills", "zoho-command-center", "references", "command-center.md"))
-        self.assertIn("Read light", text)
+        text = load(os.path.join(REPO, "skills", "zoho-command-center", "references", "takeover.md"))
+        self.assertIn("**Read light: one command**", text)
+        self.assertIn("a list of chats", text)
 
     def test_usage_row_for_every_tool(self):
         text = tool_map_text()

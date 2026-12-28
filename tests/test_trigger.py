@@ -9,6 +9,7 @@ ag = load_module("ag_install_trigger", "antigravity/install.py")
 PHRASES = ('"set this as command center"', '"command center"', '"take over"', '"gawin mong command center"')
 SKILL = os.path.join(REPO, "skills", "zoho-command-center", "SKILL.md")
 CC = os.path.join(REPO, "skills", "zoho-command-center", "references", "command-center.md")
+TAKEOVER = os.path.join(REPO, "skills", "zoho-command-center", "references", "takeover.md")
 
 
 def flat(text):
@@ -42,14 +43,12 @@ class TakeoverBriefTest(unittest.TestCase):
         self.assertIn("keep all its history", text)
 
     def test_the_brief_template_in_order(self):
-        text = flat(load(CC))
-        self.assertIn("**The takeover brief**", text)
+        text = flat(load(TAKEOVER))
+        self.assertIn("3. **The takeover brief**", text)
         self.assertIn("at most 10 lines, always in this order", text)
         order = [text.index(label) for label in ("- Project: name, site, mode", "- Last jobs: the last 1 or 2",
                                                  "- Open now: each open task", "- Next: one line")]
         self.assertEqual(order, sorted(order))
-        self.assertIn("the newest `eod/` files and handoff.md's Changes Made", text)
-        self.assertIn("3. Report the takeover brief (step 1", text)  # 3.0.1: after read only and the holder line
 
 
 if __name__ == "__main__":

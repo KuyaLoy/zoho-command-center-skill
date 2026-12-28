@@ -22,7 +22,8 @@
 
 A task chat changes only its own row and adds its own EOD and RULE lines; Command Center owns the rest of the file. "Updated"
 is set from the clock on every set. An open request is a "- " line in "## Open requests" with its indented lines; its
-state is the first word after its last "Status:". A lock file (board.md.lock) keeps two chats from writing at once.
+state is the first word after its last "Status:". One that ends with "Status: OPENED <TASK-ID>" (more ids: joined by
+"," or "and", nothing else after them) gets "Status: DONE (...)" when the last of them turns DONE (3.14.0). A lock file (board.md.lock) keeps two chats from writing at once.
 Prints one line: "OK ..." or "FAIL ..." (exit 1, nothing written); show prints the board part.
 """
 import datetime
@@ -245,6 +246,7 @@ def set_row(root, task, sets, row):
         text, span, lines, h = load_board(root)
         names = cells(lines[h])
         idx = [i for i, ln in enumerate(lines) if task_of(ln) == task]
+        old = lines[idx[0]] if idx else ""
         if row is not None:
             c = cells(row)
             if c is None or len(c) != len(names) or task_of(row) != task:
@@ -273,8 +275,12 @@ def set_row(root, task, sets, row):
                 c[names.index("Updated")] = now()
             lines[idx[0]] = row_line(c)
             what = ", ".join(sets) or "touched"
-        write(os.path.join(root, BOARD), text[:span[0]] + "\n".join(lines) + text[span[1]:])
-    return "OK board %s: %s" % (task, what)
+        board = text[:span[0]] + "\n".join(lines) + text[span[1]:]
+        closed = 0
+        if is_phase(phase_of(names, row_line(c)), "DONE") and not (idx and is_phase(phase_of(names, old), "DONE")):
+            board, closed = close_opened(root, board, task)
+        write(os.path.join(root, BOARD), board)
+    return "OK board %s: %s%s" % (task, what, "; %d open request(s) set DONE" % closed if closed else "")
 
 
 def archive(root, task):
@@ -331,6 +337,38 @@ def is_phase(phase, *words):
     """A phase is closed when it starts with one of the words, after any state symbol ("DONE", "\u2713 DONE",
     "DONE 12 Dec"); "PART DONE" or "NOT DONE YET" stay open."""
     return bool(re.match(r"[^\w]*(%s)\b" % "|".join(words), phase.strip(), re.I))
+
+
+# the whole text after "Status: OPENED": task ids joined by "," or "and", nothing else (other words: never closed here)
+OPENED = re.compile(r"Status:\W*OPENED\s+([\w-]+(?:(?:\s*,\s*|\s+and\s+)[\w-]+)*)\s*\.?\s*$")
+
+
+def done_tasks(text):
+    """{task ID: True when every row it has is DONE}, from board.md's or handoff-archive.md's text."""
+    ids, names = {}, None
+    for line in (text or "").split("\n"):
+        c = cells(line)
+        if c and c[0] == "Task":
+            names = c
+        elif names and task_of(line):
+            ids[task_of(line)] = is_phase(phase_of(names, line), "DONE") and ids.get(task_of(line), True)
+    return ids
+
+
+def close_opened(root, board, task):
+    """(board text, how many) after `task` turned DONE: its "Status: OPENED <TASK-ID>" requests are set DONE when every
+    other task they name is DONE too."""
+    req = requests(board)
+    ids = done_tasks(read(os.path.join(root, ARCHIVE)))
+    ids.update(done_tasks(board))  # the board's rows win over archived ones (a task that came back)
+    lines, n = (req[1], 0) if req else ([], 0)
+    for idx, shut in (req[2] if req else []):
+        m = None if shut else OPENED.search(" ".join(lines[i].strip() for i in idx))
+        named = re.split(r"\s*,\s*|\s+and\s+", m.group(1)) if m else []
+        if task in named and all(ids.get(t) for t in named):
+            lines[idx[-1]] = "%s Status: DONE (%s, %s)" % (lines[idx[-1]].rstrip(), ", ".join(named), now())
+            n += 1
+    return (board[:req[0][0]] + "\n".join(lines) + board[req[0][1]:], n) if n else (board, 0)
 
 
 def archive_done(root, dry, review=False):

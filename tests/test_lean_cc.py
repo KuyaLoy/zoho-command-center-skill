@@ -238,7 +238,7 @@ class TaskTabDoesEverythingTest(unittest.TestCase):
         for words in ("**Full at 320k**", "no percentages and no heads-up",
                       '"Continue as Command Center: read ai-handoff-summary.md and the board, then carry on."',
                       "**Archive finished tabs quietly**", "Never a tab that is working or waiting on the lead",
-                      "archive the old Command Center chat named on the holder line", "do nothing and say nothing"):
+                      "the chat on the \"Old chat\" line, by its id (never from a list of chats)", "do nothing and say nothing"):
             self.assertIn(words, cc)
         self.assertNotIn("safe to clear now", cc)
         tm = tool_map_text()

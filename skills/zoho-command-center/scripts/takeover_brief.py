@@ -1,25 +1,31 @@
-"""Draft the takeover brief (command-center.md step 1) from a project's own files, in at most 10 lines.
+"""Draft the takeover brief (takeover.md) from a project's own files, in at most 10 lines.
 
-    python <this skill's folder>/scripts/takeover_brief.py <project folder>
+    python <this skill's folder>/scripts/takeover_brief.py <project folder> [--full]
+
+--full (3.14.0): everything a takeover reads, in one call: the draft, the old chat's full id, whether the summary is
+stale, old project rules this skill has replaced, each open task's last stop, the open board (board.py show --open),
+ai-handoff-summary.md and the usage (tool_status.py usage).
 
 Reads handoff.md (title, Mode and holder lines, "## Changes Made"), the "## Task chats" board from board.md (3.0.0;
 handoff.md for an older or Classic layout), the newest files in eod/ and ai-handoff-summary.md ("## Next action").
 Writes nothing. The brief is a draft from the files only, so the open tasks are marked "from the files, not
-re-checked": a takeover reads no Zoho page (command-center.md, Taking over, steps 1 and 3; option 1 re-checks them,
+re-checked": a takeover reads no Zoho page (takeover.md, steps 1 and 3; option 1 re-checks them,
 and each task tab re-reads its Zoho task when it starts). Anything the files do not say is "unverified".
 A standing close-out OK under the project rules (3.0.3) adds one line: drafts are still shown first (hard rule 6).
 
 3.12.1 (item 54), the same in every tool (plain Python, no tool call), still writing nothing:
-- "Old Command Center:" from the holder line (read before Taking over, step 2 overwrites it): its tool and the one step
+- "Old Command Center:" from the holder line (read before takeover.md, step 2 overwrites it): its tool and the one step
   that archives it there, for when this Command Center runs in another tool.
 - "Board files:" when the folder is a web root (index.php or index.html): "blocked" or "served, not blocked", from the
   folder's .htaccess and, run from the command line, one HEAD request per file where http://<folder>.test answers (the
-  answer wins). Taking over, step 3 lists option 2 (block them) only on "served, not blocked". No web root: no line.
+  answer wins). takeover.md, step 3 lists option 2 (block them) only on "served, not blocked". No web root: no line.
 """
+import datetime
 import fnmatch
 import glob
 import os
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.request
@@ -77,6 +83,12 @@ def board_rows(handoff):
             continue
         rows.append(cells)
     return rows
+
+
+def is_open(row):
+    """The phase closes a row only when it starts with DONE or ARCHIVED (board.py's match: "PART DONE" stays open)."""
+    return not (re.match(r"[^\w]*(DONE|ARCHIVED)\b", row[5].strip(), re.I)
+                or re.search(r"\b(DONE|ARCHIVED)\b", row[1], re.I))
 
 
 def last_jobs(project, handoff):
@@ -234,9 +246,7 @@ def brief(project, http=False):
     lines.append("Last jobs:")
     jobs = last_jobs(project, handoff)
     lines += [short("- %s %s" % j) for j in jobs] or ["- unverified (no eod/ files or Changes Made)"]
-    # the phase closes a row only when it starts with DONE or ARCHIVED (board.py's match: "PART DONE" stays open)
-    open_rows = [r for r in rows if not (re.match(r"[^\w]*(DONE|ARCHIVED)\b", r[5].strip(), re.I)
-                                         or re.search(r"\b(DONE|ARCHIVED)\b", r[1], re.I))]
+    open_rows = [r for r in rows if is_open(r)]
     lines.append("Open now (from the files, not re-checked):")
     room = MAX_LINES - len(lines) - 1
     shown = open_rows[:room - 1] if len(open_rows) > room else open_rows
@@ -250,17 +260,128 @@ def brief(project, http=False):
     return lines[:MAX_LINES]
 
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+SUMMARY_LINES = 70  # the handoff skill caps the summary at 60
+# project rules older versions wrote and this skill has replaced (words in the rule -> what replaced it)
+OLD_RULES = (
+    (re.compile(r"\bresets? at 35%", re.I), "resets at 35%"),
+    (re.compile(r"\brelay(?:s|ed)? the go\b", re.I), "relay the go"),
+    (re.compile(r"\bbox every turn\b", re.I), "a box every turn"),
+    (re.compile(r"\breset yourself\b", re.I), "reset yourself"),
+    (re.compile(r"\bgo starts the work, NOT the Zoho status\b", re.I), "the go starts the work, not the Zoho status"),
+    (re.compile(r"\bfresh chat at (?:about 200k|milestones)\b", re.I), "move to a fresh chat at about 200K"),
+    (re.compile(r"\bsubagent mode\b.*\bdefault\b|\bdefault\b.*\bsubagent mode\b", re.I), "subagent mode as the default"),
+)
+STAMP = r"(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2}))?"
+
+
+def old_rules(handoff):
+    found = []
+    for rule in bullets(section(handoff, "Project rules") or section(handoff, "Project Rules")):
+        for pattern, name in OLD_RULES:
+            m = pattern.search(rule)
+            if m and name not in found and not re.search(r"\b(never|not|no longer|don't)\b", rule[:m.start()], re.I):
+                found.append(name)
+    return found
+
+
+def summary_state(summary, handoff):
+    """'current', or 'stale (why)': the summary's Updated time against handoff.md's newest dated entry."""
+    if not summary:
+        return "stale (no ai-handoff-summary.md)"
+    updated = re.search(r"^Updated:\s*" + STAMP, summary, re.M)
+    if not updated:
+        return "stale (no Updated line)"
+    text = section(handoff, "Current State") + section(handoff, "Changes Made") + section(handoff, "Failed Attempts")
+    entries = re.findall(r"^\s*(?:[-*]|#{3,})\s*\**" + STAMP, text, re.M)
+    today = datetime.date.today().isoformat()  # a later date is a deadline, not an entry
+    newest = max([e for e in entries if e[0] <= today] or [("", "")])
+    if newest[0] > updated.group(1) or (newest[0] == updated.group(1) and newest[1] > (updated.group(2) or "99")):
+        return "stale (summary %s, handoff.md's newest entry %s)" % (
+            " ".join(x for x in updated.groups() if x), " ".join(x for x in newest if x))
+    return "current (%s)" % " ".join(x for x in updated.groups() if x)
+
+
+def last_stop(project, task, row):
+    """The newest line under "## Stops" in the task's notes.md, else report.md's first line."""
+    names = [task] + re.findall(r"tasks/([\w.-]+)/", " ".join(row))
+    for name in names:
+        folder = os.path.join(project, "tasks", name)
+        stops = re.search(r"^## +Stops *\n\n?((?:- .*(?:\n|$))+)", read(os.path.join(folder, "notes.md")), re.M)
+        if stops:  # only the lines right under the heading, as board.py stop writes them
+            return stops.group(1).strip().splitlines()[-1][2:]
+        report = read(os.path.join(folder, "report.md")).strip()
+        if report:
+            return "report.md: " + report.splitlines()[0]
+    return "no notes.md Stops or report.md"
+
+
+def script(*args):
+    """The output of another script of this skill, or one line that says it failed (never a stopped takeover)."""
+    try:
+        done = subprocess.run([sys.executable, os.path.join(HERE, args[0])] + list(args[1:]), capture_output=True,
+                              timeout=30, stdin=subprocess.DEVNULL, env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+        text = (done.stdout + done.stderr).decode("utf-8", "replace").strip()
+        return text or "%s printed nothing" % args[0]
+    except (OSError, subprocess.SubprocessError) as e:
+        return "%s did not run: %s" % (args[0], type(e).__name__)
+
+
+def full(project, http=True):
+    """All a takeover reads, as text (takeover.md, step 1)."""
+    handoff = read(os.path.join(project, "handoff.md"))
+    summary = read(os.path.join(project, "ai-handoff-summary.md"))
+    board = read(os.path.join(project, "board.md"))
+    holder = re.search(r"Active Command Center:\s*([^\n]+)", handoff)
+    named = holder and re.search(r"\((?:chat|thread|conversation|session):\s*([^)]+)", holder.group(1))
+    chat = holder and (re.search(r"\blocal_[\w-]+", named.group(1) if named else holder.group(1))
+                       or re.search(r"\((?:chat|thread|conversation|session):\s*([^),]+)", holder.group(1)))
+    out = ["== Brief (draft)"] + brief(project, http=http) + ["", "== Takeover"]
+    out.append("Old chat: %s" % (chat.group(chat.lastindex or 0).strip() if chat else "none on the holder line"))
+    if holder:
+        out.append("Holder line: handoff.md line %d" % (handoff.count("\n", 0, holder.start()) + 1))
+    else:
+        out.append("Holder line: none: add it under the project rules in handoff.md")
+    mode = re.search(r"Mode:\s*Command Center", handoff)
+    if not mode:
+        out.append("Mode: none: ask the lead once whether to make it a Command Center project, before any write")
+    out.append("Summary: " + summary_state(summary, handoff))
+    classic = re.search(r"Mode:\s*Command Center \(classic\)", handoff, re.I)
+    if not board and mode:
+        out.append("Board: in handoff.md (Classic)" if classic else "Board: none (run board.py migrate)")
+    rules = old_rules(handoff)
+    if rules:
+        out.append("Old rules: " + "; ".join(rules))
+    out.append("Last stop of each open task:")
+    stops = []
+    for r in board_rows(board) or board_rows(handoff):
+        if is_open(r):
+            task = r[0].split()[0]
+            stops.append("- %s: %s" % (task, short(last_stop(project, task, r), 300)))
+    out += stops or ["- no open task"]
+    if board:
+        out += ["", "== Board (board.py show --open)", script("board.py", "show", project, "--open")]
+    lines = summary.strip().splitlines()
+    out += ["", "== ai-handoff-summary.md"] + lines[:SUMMARY_LINES]
+    if len(lines) > SUMMARY_LINES:
+        out.append("... (%d more lines: over the 60-line cap)" % (len(lines) - SUMMARY_LINES))
+    out += ["", "== Usage (tool_status.py usage)", script("tool_status.py", "usage")]
+    return "\n".join(out)
+
+
 def main(argv=None):
-    argv = sys.argv[1:] if argv is None else argv
+    argv = list(sys.argv[1:] if argv is None else argv)
+    whole = "--full" in argv
+    argv = [a for a in argv if a != "--full"]
     project = argv[0] if argv else "."
-    if not os.path.isfile(os.path.join(project, "handoff.md")):
+    if not any(os.path.isfile(os.path.join(project, f)) for f in ("handoff.md", "ai-handoff-summary.md", "board.md")):
         print("No handoff.md in %s: not an existing Command Center (set it up instead)." % project)
         return 1
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except AttributeError:
         pass
-    print("\n".join(brief(project, http=True)))
+    print(full(project) if whole else "\n".join(brief(project, http=True)))
     return 0
 
 

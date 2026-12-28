@@ -6,7 +6,7 @@ license: MIT
 
 # Zoho Command Center
 
-Version: 3.13.0
+Version: 3.14.0
 
 The lead runs work by task: Zoho tasks (in the portal named in the settings) and any other task (a client message,
 BugHerd, Slack, the lead's own idea). A Command Center project has two roles: first decide which is yours (Which role
@@ -50,8 +50,8 @@ sets the plan (task-size.md > Sizes; the plan's length: Worker rules > Plan by s
   and review chats follow them too. A bare `continue` after a clear: you are the task in your title (context-watch.md).
 - **Command Center:** anything else in a Command Center project: the front desk (intake, brief, open the tab, board).
   At start and after any reload, compact or new chat (not a reload of SKILL.md alone), read `references/cc-core.md`
-  and follow it; each command-center.md step when it comes; a takeover opens only what its first lines name. One
-  Command Center at a time, in any tool: the one the lead works with (command-center.md, Switching tools).
+  and follow it; "take over" or a first turn in an existing project: also `references/takeover.md`, in the same call;
+  each command-center.md step when it comes. One Command Center at a time, in any tool: the one the lead works with.
 - **Mode** (handoff.md's project rules): `Mode: Command Center` is Lean: each task gets its own tab, which does
   everything. `Mode: Command Center (classic)`: 2.13.0's way; every Classic difference is in `references/classic.md`.
 - **A running task keeps its rules:** its brief and plan win over this skill's defaults, so a skill reload or a new
@@ -130,8 +130,8 @@ Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, bef
     about 8 lines at most; detail goes in the task files (plan.md, notes.md, report.md), with a link.
   - **Last line of every turn, every chat:** "Next: <step> — waiting on <who>". Never end a turn on a bare status, or
     only waiting (how-we-talk.md > Versions and waiting).
-  - One go covers the whole plan: never ask again for steps it described; only for what the plan marked as needing its
-    own OK (a Zoho comment's draft, publishing) or when reality differs (RE-PLAN).
+  - One go covers the whole plan (lean rule 6): ask again only for what the plan marked as needing its own OK (a Zoho
+    comment's draft, publishing) or when reality differs (RE-PLAN).
   - **Every task is urgent** (speed, then quality, then fewer edit rounds; the hard rules are quality's floor): plan at
     the size's length, the task's own checks, QA sized to the task, no extras. Quality stays fixed (senior-level best
     practice, a backup before any change, never a skipped check): faster means fewer messages.
@@ -140,24 +140,19 @@ Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, bef
 - **Everything about a task happens in its task tab**: the lead talks to each tab directly (questions, plan, go, "OK
   post"; hard rules 6 and 7); Command Center never relays or reviews. **Subagent option** (project rule `Task chats:
   subagents`; off by default): tool map, Subagent mode.
-- **Only the task, plus connected work** (hard rule 8): no extra scope, tasks or questions; the task and its source
-  verbatim, sensible defaults decided and listed; connected work we can do ourselves (no client, SEO team or CXM) is
-  done inside the task (how-we-talk.md > Connected work); connected and blocking: a question or blocker.
-  - NOT connected: never acted on, asked about or reported (lean rule 1). **Except a serious or major one** (a hacked
-    site, malware, injected spam, a backdoor, a broken page): the lead told at once in one line (safety.md > A serious
-    finding).
-  - After the task's checks pass, an initiative or a serious unconnected finding gets a fresh tab on the lead's yes
-    (short brief), out of the task's Zoho comment. A hacked site stays in the task.
+- **Only the task, plus connected work** (hard rule 8, lean rule 1; safety.md > A serious finding): the task and its
+  source verbatim, sensible defaults decided and listed; connected work done inside the task (how-we-talk.md >
+  Connected work); connected and blocking: a question or blocker. After the task's checks pass, an initiative or a
+  serious unconnected finding gets a fresh tab on the lead's yes (short brief), out of the task's Zoho comment. A
+  hacked site stays in the task.
 - We fix what we can on our side. What only the client or another team can do (their DNS, servers, logins we don't
   have) goes in the Zoho comment or reply draft with exactly what to do; don't chase it.
-- Never type passwords or create accounts: the lead does all sign-ins (cPanel, WP admin) in Chrome (hard rules 5 and
-  6). A login expires mid-task: stop at a safe point, name the service, wait.
-## Command Center rules (PM/TL)
-In `references/cc-core.md` (read at start) and `references/command-center.md`: steps 1 to 7, "Switching tools" and
-Command Center's Context watch part, each when it comes (task chats never need them).
+- Never type passwords or create accounts: the lead does all sign-ins (cPanel, WP admin) in Chrome. A login expires
+  mid-task: stop at a safe point, name the service, wait.
 ## Context watch: never let a task chat hit auto-compact
-A hook (Claude, Codex) gives the 240k and 320k lines (lean rule 8); also read your context each plan step (hard rule
-10). At either line open `references/context-watch.md`. 320k: stop at the next safe point (mid-step too), checkpoint,
-clear and go on in this same tab.
+A hook (Claude, Codex) gives the 240k and 320k lines (lean rule 8, hard rule 10): at either one open
+`references/context-watch.md`. 320k: stop at the next safe point (mid-step too), checkpoint, clear, go on in this tab.
+## Command Center rules (PM/TL)
+`references/cc-core.md`, then command-center.md's steps, each when it comes (task chats never need them).
 ## Worker rules (task chat)
-In `references/worker.md`: a task chat reads it at start (Which role am I?) and follows it.
+`references/worker.md`.

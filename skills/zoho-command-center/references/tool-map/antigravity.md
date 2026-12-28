@@ -60,7 +60,7 @@ Three tables, read only yours: a task chat (or fresh reader) reads "Every chat" 
 | Wait for a chat to go idle | CS `GetConversation` `runState` now; never end a turn only waiting: the lead says "check <TASK-ID>" when it stops |
 | Record a stop | the stop script through `run_command` |
 | Link a chat for the lead | its title and task ID |
-| Take over as Command Center (command-center.md, Switching tools) | the same steps; holder line "Active Command Center: Antigravity since <time> (chat: <conversation id>)" |
+| Take over as Command Center (takeover.md) | the same steps; holder line "Active Command Center: Antigravity since <time> (chat: <conversation id>)" |
 | Hand over to another tool | the same |
 
 ## Antigravity mode

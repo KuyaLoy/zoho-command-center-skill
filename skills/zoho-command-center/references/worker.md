@@ -5,7 +5,6 @@ other file only when its row says (and SKILL.md's Files):
 | Read | When |
 |---|---|
 | your tool's file of `tool-map/`, only the rows named | first reply (Rename your own chat, Set a chat's effort); your context % (A chat's context %) |
-| `context-watch.md` | first reply: read your context window and % (`get_usage`), then at each step |
 | `brief.md` > The checks list | at the plan (its checks) |
 | `how-we-talk.md` > Re-plan | the lead answers with changes, or reality differs |
 | `how-we-talk.md` > Zoho status: once, at done | at QA 0 of a Zoho task, and before a clarification comment |
@@ -13,12 +12,14 @@ other file only when its row says (and SKILL.md's Files):
 | `qa-chat.md` > The task chat's part | your work is done |
 | `qa-chat.md` > The fresh reader | your brief makes you a fresh reader or QA thread |
 | `close-out.md` | at QA 0 |
-| `context-watch.md` | at 320k context (lean rule 8), a usage stop, a continue after a clear |
+| `context-watch.md` | at 240k and 320k context (lean rule 8), 80% or 95% usage, a continue after a clear, each phase end with no meter |
 
 - **First reply** (your first message is the start line): name this chat "<TASK-ID> <short title>" with your state
   prefix (tool map: Rename your own chat; else your first line names it for the lead),
   put your tool and chat id in your board row's Chat cell, and read your real effort (tool map: Set a chat's effort;
-  never assume) into notes.md; not the brief's (or max on "use max"): ask the lead in one line; again at the go.
+  never assume) into notes.md; not the brief's (or max on "use max"): ask the lead in one line; again at the go. Read your context window and % (Claude: `get_usage`; no usage
+  meter: ask the lead for the level), then before each step. Window above
+  400k: one line, "Context window is <n>k: run /autocompact 400000 (skill rule: 400k max)".
 - **Still above** the brief's effort at the go or after a clear: before the first step, one visible line plus a button
   (no buttons: the line alone), "Still on <max>, switch to <high>?". A line in notes.md alone does not count. Max
   allowed for a plan ends with the plan, unless the lead says max for the build.

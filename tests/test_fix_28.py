@@ -17,15 +17,12 @@ class TakeoverMigratesTest(unittest.TestCase):
         self.cc = flat_all(CC_FILES)
 
     def test_step_2_migrates_and_rewrites_a_stale_summary(self):
-        for words in ("a project with no board.md (not Classic): `board.py migrate <project>` (it backs up handoff.md "
-                      "first and moves the board verbatim)",
-                      "then, when the board moved or ai-handoff-summary.md's Updated date is older than handoff.md's "
-                      "newest dated entry, Catch up from the board (step 1) and the handoff skill's full summary "
-                      "rewrite",
-                      "his first command (before it only in Taking over, step 2), fold",
-                      "no edits (step 2's writes aside)",
-                      "the takeover moves it at once (Taking over, step 2)",
-                      "the takeover itself writes only Taking over, step 2"):
+        for words in ('"Board: none" in the output (never in Classic, whose board stays in handoff.md): `board.py '
+                      "migrate <project>` (it backs up handoff.md first and moves the board verbatim)",
+                      '"Summary: stale", or the board just moved: Catch up from the board (command-center.md > After the '
+                      "first command) and the handoff skill's full summary rewrite",
+                      "before the first command only in takeover.md, step 2): fold",
+                      "**Read only, then wait for the lead's command**, but for step 2's writes"):
             self.assertIn(words, self.cc)
 
     def test_no_migrate_option_left(self):
@@ -36,8 +33,8 @@ class TakeoverMigratesTest(unittest.TestCase):
     def test_restated_copies(self):
         row = [l for l in load(os.path.join(REF, "tool-map", "claude.md")).splitlines()
                if l.startswith("| Take over as Command Center")][0]
-        self.assertIn("`board.py migrate` when there is no board.md (not Classic) and Catch up plus the summary's full rewrite when "
-                      "it is stale (Taking over, step 2)", row)
+        self.assertIn("(takeover.md)", row)
+        self.assertNotIn("migrate", row)  # 3.14.0: one place, takeover.md
         readme = flat(os.path.join(REPO, "README.md"))
         self.assertIn("moves an old board to board.md itself (backup first)", readme)
         self.assertNotIn("migrate an old board", readme)

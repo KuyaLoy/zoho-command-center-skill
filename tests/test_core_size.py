@@ -8,7 +8,7 @@ import os
 import re
 import unittest
 
-from zcc_testlib import (CC_CORE_MAX_BYTES, SKILL_DIR, SKILL_MAX_BYTES, WORKER_CORE_MAX_BYTES, load)
+from zcc_testlib import (CC_CORE_MAX_BYTES, SKILL_DIR, TAKEOVER_MAX_BYTES, SKILL_MAX_BYTES, WORKER_CORE_MAX_BYTES, load)
 
 SKILL = os.path.join(SKILL_DIR, "SKILL.md")
 
@@ -59,12 +59,13 @@ class CoreSizeTest(unittest.TestCase):
     def test_command_center_core(self):
         files = start_files("Command Center")
         self.assertEqual([os.path.relpath(f, SKILL_DIR).replace(os.sep, "/") for f in files],
-                         ["SKILL.md", "references/cc-core.md"])
-        self.assertLessEqual(size(files[1:]), CC_CORE_MAX_BYTES)  # Command Center's core: 6 KB
-        self.assertLessEqual(size(files), SKILL_MAX_BYTES + CC_CORE_MAX_BYTES)  # what Command Center loads at start
+                         ["SKILL.md", "references/cc-core.md", "references/takeover.md"])
+        self.assertLessEqual(size(files[1:2]), CC_CORE_MAX_BYTES)
+        self.assertLessEqual(size(files[2:]), TAKEOVER_MAX_BYTES)
+        self.assertLessEqual(size(files), 25500)  # all a takeover reads of this skill (3.13.0: about 33 KB)
 
     def test_nothing_else_is_read_at_start(self):
-        for core in ("worker.md", "cc-core.md"):
+        for core in ("worker.md", "cc-core.md"):  # noqa: takeover.md has no table
             rows = read_when_rows(os.path.join(SKILL_DIR, "references", core))
             self.assertGreater(len(rows), 5, core)
             for read, when in rows:

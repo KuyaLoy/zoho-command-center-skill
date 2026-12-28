@@ -116,10 +116,9 @@ class TakeoverStandingOkTest(unittest.TestCase):
             self.assertNotIn(tb.STANDING_LINE, self.brief(rule), rule)
 
     def test_command_center_says_so_at_a_takeover(self):
-        cc = ref("command-center.md")
-        self.assertIn('A standing close-out OK under the project rules (e.g. "comment and close"): one more line, '
-                      '"Standing close-out OK in the project rules: drafts are still shown first (hard rule 6)."', cc)
-        self.assertIn('Record any new one there as "(draft still shown first)"', cc)
+        cc = ref("takeover.md")
+        self.assertIn('The output\'s "Standing close-out OK" line, when there is one, as it is', cc)
+        self.assertIn('record any new one as "(draft still shown first)"', cc)
 
 
 if __name__ == "__main__":
