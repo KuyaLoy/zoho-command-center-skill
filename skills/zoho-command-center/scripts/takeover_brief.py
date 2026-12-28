@@ -91,6 +91,12 @@ def is_open(row):
                 or re.search(r"\b(DONE|ARCHIVED)\b", row[1], re.I))
 
 
+def clock(text):
+    """The "HH:MM" an entry starts with ("09:19 ...", also "08:5x"); "" when it has none."""
+    m = re.match(r"\d{2}:\d[\dx]", text)
+    return m.group(0) if m else ""
+
+
 def last_jobs(project, handoff):
     """(date, text) of the newest finished or stopped jobs: eod/ lines first, then handoff.md's Changes Made."""
     jobs = []
@@ -98,11 +104,15 @@ def last_jobs(project, handoff):
         date = os.path.splitext(os.path.basename(path))[0]
         for b in bullets(read(path)):
             jobs.append((date, b))
+    changes = []
     for b in bullets(section(handoff, "Changes Made")):
         m = re.match(r"^(\d{4}-\d{2}-\d{2})\b[\s:,-]*(.*)$", b)
-        jobs.append((m.group(1), m.group(2)) if m else ("undated", b))
-    dated = [j for j in jobs if j[0] != "undated"]
-    dated.sort(key=lambda j: j[0])  # stable: within a day, file order
+        if m:
+            changes.append((m.group(1), m.group(2)))
+    if changes and changes[0][0] >= changes[-1][0]:  # written newest first: turn it, so the newest comes last as in eod/
+        changes.reverse()
+    dated = jobs + changes
+    dated.sort(key=lambda j: (j[0], clock(j[1])))  # stable: the day, then the entry's clock time, then file order
     seen, out = set(), []
     for date, text in reversed(dated):
         key = text.lower()[:60]

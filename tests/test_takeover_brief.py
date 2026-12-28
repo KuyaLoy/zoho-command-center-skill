@@ -73,6 +73,23 @@ class TakeoverBriefTest(unittest.TestCase):
         self.assertTrue(lines[j + 1].startswith("- 2026-11-20 ABC1-T7 shipping page copy"), lines[j + 1])
         self.assertTrue(lines[j + 2].startswith("- 2026-11-19 10:05 ABC1-T6 menu fix DONE"), lines[j + 2])
 
+    def test_a_day_with_several_entries_shows_its_newest_two(self):  # 3.14.1
+        save(os.path.join(self.p, "eod", "2026-11-21.md"), "# EOD 2026-11-21\n- 09:48 ABC1-T9 released.\n")
+        save(os.path.join(self.p, "handoff.md"), HANDOFF.replace("- 2026-11-18: ABC1-T5", "- 2026-11-21 09:24 CC: T8 opened.\n"
+             "- 2026-11-21 09:16 CC: board cleaned.\n- 2026-11-21 08:5x: T4 recorded.\n- 2026-11-18: ABC1-T5"))
+        lines = tb.brief(self.p)
+        j = lines.index("Last jobs:")
+        self.assertTrue(lines[j + 1].startswith("- 2026-11-21 09:48 ABC1-T9 released"), lines[j + 1])
+        self.assertTrue(lines[j + 2].startswith("- 2026-11-21 09:24 CC: T8 opened"), lines[j + 2])
+
+    def test_a_day_without_clock_times_follows_the_file_order(self):  # 3.14.1
+        os.remove(os.path.join(self.p, "eod", "2026-11-21.md"))
+        for text in ("- 2026-11-22: third.\n- 2026-11-22: second.\n- 2026-11-20: first.\n",
+                     "- 2026-11-20: first.\n- 2026-11-22: second.\n- 2026-11-22: third.\n"):
+            save(os.path.join(self.p, "handoff.md"), "# Handoff: x\n\n## Changes Made\n" + text)
+            self.assertEqual([j[1] for j in tb.last_jobs(self.p, tb.read(os.path.join(self.p, "handoff.md")))],
+                             ["third.", "second."])
+
     def test_many_open_tasks_still_fit_in_10_lines(self):
         rows = "".join("| T%d | Zoho | example.com | Claude: t / x | S | IMPLEMENTING | lead | p |\n" % i
                        for i in range(12))

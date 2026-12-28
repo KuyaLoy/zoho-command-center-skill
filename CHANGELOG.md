@@ -198,6 +198,13 @@ themselves are unchanged.
 
 ## [Unreleased]
 
+## [3.14.1] - 2026-12-28
+
+### Fixed
+- takeover_brief.py: "Last jobs" showed the oldest entries of a day with several, because handoff.md's Changes Made is
+  written newest first. It now goes by the entry's date and clock time.
+- Test: test_takeover_brief.py, a day with several entries in eod/ and in Changes Made.
+
 ## [3.14.0] - 2026-12-28
 
 A lighter start (SKILLS-RELEASE-63): one real takeover took 65k tokens, more than half of it the chat looking around.
