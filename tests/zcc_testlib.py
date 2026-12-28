@@ -74,7 +74,7 @@ def flat_all(paths):
 # rules and the lean and hard rules; the Worker rules moved to references/worker.md and Command Center's core (the
 # head of command-center.md) to references/cc-core.md. Caps: each file's size after the slim plus about 1%; the two
 # role cores at the lead's targets. tests/test_core_size.py measures what each role loads at start.
-SKILL_MAX_BYTES = 14650  # 3.14.0: 14,526 (repeats of the lean and hard rules out); 3.10.0: 15130
+SKILL_MAX_BYTES = 15050  # 3.15.0: 15,001 (hard rules 3, 6 and 8 carry the three rules of release 64); 3.14.0: 14,526 (repeats of the lean and hard rules out); 3.10.0: 15130
 SKILL_MAX_LINES = 163  # 3.10.0: 161 after the slim (232 in 3.9.0); was 235
 WORKER_CORE_MAX_BYTES = 7700  # 3.14.0: 7,602, context-watch.md no longer read at start; 3.10.0 (8000): references/worker.md, the Worker core a task chat reads at start
 TAKEOVER_MAX_BYTES = 5350  # 3.14.0: references/takeover.md, all a takeover reads after the core

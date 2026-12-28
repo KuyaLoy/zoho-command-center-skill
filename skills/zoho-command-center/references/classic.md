@@ -175,9 +175,9 @@ chat. A project can have many Command Center chats over time; they hand off thro
         nothing more: the greeting to the task people, who are exactly the tags ("Hi @Alex Example,"); one line on
         what is ready and where; the links (staging or live, with one line on how to open them, e.g. a magic link
         first); "Done:" numbered, one line per item in the task's own order; one line on live or staging ("Live stays
-        unchanged until the client approves."); a question or a to-do for the client only when truly needed (what only
-        they can do, exactly); one line "Also fixed: ..." for a serious fix; the CC line. No methods, counts that aren't
-        the item, backup names, side notes or "please confirm" lists: those stay in report.md. Attachments (screenshots,
+        unchanged until the client approves."); a task item we could not finish, said plainly; no question and no to-do
+        (close-out.md > Done means done, its draft check too); one line "Also fixed: ..." for a serious fix; the CC line. No methods, counts that aren't
+        the item, backup names or side notes: those stay in report.md. Attachments (screenshots,
         reports) listed with their paths; uploading them needs Chrome in front, so ask the lead to bring it forward.
      2. The tags, read from the task itself: the task owner or SEO analyst, the account manager and the reviewer, and
         anyone else named in the task or its comments. **If the settings name an "Always CC" person, tag them as CC

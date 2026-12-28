@@ -97,6 +97,8 @@ Load the zoho-command-center skill and follow its fresh reader rules.
 
 ## The fresh reader (and a QA thread)
 
+- **Supplied content**: compared with its source only; its length or wording is never a finding (how-we-talk.md > Only the
+  task).
 - **Read-only**: never fixes, posts or changes a status. Check every item of the source doc against the real result (the
   site, staging or live, and the files) and the claims in report.md and checks.md; also links, forms, mobile and console
   errors where the task touches them, with the cheapest reliable check (worker.md "Cheaper checks"). A full run also

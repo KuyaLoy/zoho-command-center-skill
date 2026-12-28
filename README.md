@@ -472,6 +472,7 @@ skills/zoho-command-center/references/tool-map/   claude.md, codex.md, antigravi
 skills/zoho-command-center/references/classic.md  Classic mode: the 2.13.0 parts, for projects that keep them
 skills/zoho-command-center/scripts/board.py  the board (board.md): migrate, show (--open), set a row, stop (one call
                                    per stop), archive (--done, --review)
+skills/zoho-command-center/scripts/draft_check.py  warns about asks, SEO to-dos and length remarks in a comment draft
 skills/zoho-command-center/scripts/checks.py  the pre-QA evidence gate for tasks/<TASK-ID>/checks.md (--selftest)
 skills/zoho-command-center/references/leads-portal.md  the leads portal, only when the settings name one: way, proof
 skills/zoho-command-center/references/helper-skills.md  the helper skills: which one for what

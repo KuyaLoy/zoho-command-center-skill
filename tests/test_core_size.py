@@ -62,7 +62,7 @@ class CoreSizeTest(unittest.TestCase):
                          ["SKILL.md", "references/cc-core.md", "references/takeover.md"])
         self.assertLessEqual(size(files[1:2]), CC_CORE_MAX_BYTES)
         self.assertLessEqual(size(files[2:]), TAKEOVER_MAX_BYTES)
-        self.assertLessEqual(size(files), 25500)  # all a takeover reads of this skill (3.13.0: about 33 KB)
+        self.assertLessEqual(size(files), 25900)  # 3.15.0: 25,816 (hard rules 3, 6 and 8, release 64); all a takeover reads of this skill (3.13.0: about 33 KB)
 
     def test_nothing_else_is_read_at_start(self):
         for core in ("worker.md", "cc-core.md"):  # noqa: takeover.md has no table

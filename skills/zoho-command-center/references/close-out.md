@@ -42,20 +42,31 @@ not:
 1. **The comment**, short, in this shape and nothing more: the greeting to the task people, who are exactly the tags
    ("Hi @Alex Example,"); one line on what is ready and where; the links (staging or live, with one line on how to open
    them, e.g. a magic link first); "Done:" numbered, one line per item in the task's own order; one line on live or
-   staging ("Live stays unchanged until the client approves."); a question or a to-do for the client only when truly
-   needed (what only they can do, exactly); one line "Also fixed: ..." for a serious fix; the CC line. No methods,
-   counts that aren't the item, backup names, side notes or "please confirm" lists: those stay in report.md. Attachments
+   staging ("Live stays unchanged until the client approves."); a task item we could not finish, said plainly; no question and no to-do
+   (Done means done, below); one line "Also fixed: ..." for a serious fix; the CC line. No methods,
+   counts that aren't the item, backup names or side notes: those stay in report.md. Attachments
    (screenshots, reports) listed with their paths; uploading them needs Chrome in front, so ask the lead to bring it
    forward.
 2. **The tags**, read from the task itself: the task owner or SEO analyst, the account manager and the reviewer, and
    anyone else named in the task or its comments. If the settings name an "Always CC" person, tag them as CC only, on a
    last line "CC: @<name>", in Zoho comments only.
 3. **Request Review** whenever the comment hands the work to someone for review (staging for the client, or done),
-   with its dialog's values (below). A comment that only asks or informs moves no status, and says so.
+   with its dialog's values (below). A comment that only informs moves no status, and says so (a
+   question that blocks the task: A clarification, below).
 4. **A client email**, only when the task needs one (the source was an email, or the client must act): to, subject and
    body, short, in the comment's shape. Sent through the tool's mail connector only on the OK; without one it is a
    draft for the lead to send.
 
+- **Done means done**: we are the developers and the task is already approved, so when our part is done and checked,
+  the comment says it is done.
+  - No questions, no "please confirm" or "please verify", no to-do list for the SEO team. Search Console (indexing
+    requests, sitemaps, checks) and ranking checks are the SEO team's own routine: never ask for them, offer them or
+    claim them as done by us. The task itself lists one: one plain line ("Indexing is on the SEO side").
+  - Ask only when the task can't be finished without their answer or access (what only they can do, exactly): that is
+    A clarification, below. A task item we could not finish is still said plainly.
+  - Supplied content gets no remark on its length or wording (how-we-talk.md > Only the task).
+  - Before you show a draft, run `python <this skill's folder>/scripts/draft_check.py <draft file>`: take out what each
+    WARN names; keep it only for a real blocker or a false alarm on a true done line (it warns, it never blocks).
 - **Review values and style, asked once per project**: read the "Review values:" line under the project rules in
   handoff.md (e.g. "Review values: hosted=yes, reviewer=Alex Example") and use it; ask the lead only when it is missing,
   then put the answer in report.md and hand it on with `board.py rule` (as above). Draft the comment in the style of the
@@ -94,7 +105,8 @@ EOD line go in one run of calls with no message between them; one closing line t
 
 ## A clarification
 
-When the task needs an answer from the team or the client before it can go on: write the question comment as a draft
+Only when the task can't be finished without an answer or access from the team or the client (never a routine check:
+Done means done, above): write the question comment as a draft
 (question, tags, CC line) and show it here, as for every comment. Only on the lead's OK typed in this tab: post it,
 read it back, move the task to Development Review (Request Review, as at done) so they see it on their side, and
 record it (board row Phase IN REVIEW, Waiting on nobody, Next "the answer comes back to this tab"; one line to the

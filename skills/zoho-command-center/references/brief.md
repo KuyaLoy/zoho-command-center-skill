@@ -86,7 +86,8 @@ Fail | LCP under 2.5 s | ## speed (3.1 s on mobile)
 - **Content from a source doc** (doc -> page, copy edits): check it with the shared checker, not a checks.py of your
   own: `python <this skill's folder>/scripts/doc_check.py <source doc> <URL or .html> [--links] [--json <file>]`
   (title, meta, H1, every heading, paragraph, list and FAQ verbatim, slug, cache header, internal links 200; exit 1
-  on any miss; `--selftest` proves it catches planted faults). Its table goes in the check's section.
+  on any miss; `--selftest` proves it catches planted faults). Its table goes in the check's section. Supplied content is
+  compared with its source only: no length check (how-we-talk.md > Only the task).
 - **Evidence that can fail**: the output shows the value it compares (the header, the count, the text), so the fresh
   reader can trust it without re-running it; a check that cannot fail, or strips what it compares, is weak evidence and
   gets re-run (qa-chat.md > The fresh reader).

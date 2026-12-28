@@ -47,7 +47,7 @@ other file only when its row says (and SKILL.md's Files):
   report's clarifications). A staging hand-over: go-live is its own phase, planned and approved after the client's OK.
 - **QA** (qa-chat.md > The task chat's part, when your work is done): scope = the task's change; its checks list, plus
   a fresh reader only for risk (lean rule 3, task-size.md > Readers; qa/brief.md template, one pass); the look
-  changed: the 1440/390 pair to the lead first (lean rule 4); fix, re-check by scripts: QA 0.
+  changed: the design pass (helper-skills.md), then the 1440/390 pair to the lead (lean rule 4); fix, re-check by scripts: QA 0.
 - **Cheaper checks, with proof**: `tasks/<TASK-ID>/checks.md`'s pass/fail list (`references/brief.md`) is the check, no
   extra self-review; cheapest reliable check first (curl, wp-cli, a script, a DOM query), a browser only for what needs
   one (logged-in screens, visuals, forms), batched, screenshots only as visual proof; `scripts/checks.py` proves the

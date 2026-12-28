@@ -198,6 +198,26 @@ themselves are unchanged.
 
 ## [Unreleased]
 
+## [3.15.0] - 2026-12-28
+
+Three rules for every tool (SKILLS-RELEASE-64): done means done, the SEO team's content is final, think as a designer.
+
+### Added
+- close-out.md > Done means done: a finished task's comment says done, with no questions, "please confirm" or SEO to-dos
+  (Search Console, indexing, sitemaps, rankings), none of them claimed as ours; an unfinished item is still said.
+- how-we-talk.md > Only the task: the SEO team's content goes in exactly as given, with no length or wording remarks (an
+  SEO audit excepted); a blocker in it is one line to the lead.
+- helper-skills.md > The design pass: every look change, before the lead sees the screenshots; worker.md points to it.
+- scripts/draft_check.py: warns about asks, SEO to-dos and length remarks in a comment draft; it never blocks.
+- Hard rules 3, 6 and 8 carry the three rules in short, so the Codex and Antigravity setups have them.
+
+### Changed
+- close-out.md > Request Review: a clarification does move the status, as A clarification already said.
+- close-out.md, classic.md: the comment shape no longer has a place for a question or a to-do; a question that blocks the
+  task goes through A clarification, unchanged.
+- brief.md, qa-chat.md: supplied content is compared with its source only, no length check.
+- Tests: test_release_64.py; the size caps of SKILL.md and the two rule files raised for the three rules.
+
 ## [3.14.1] - 2026-12-28
 
 ### Fixed

@@ -108,9 +108,14 @@ SKILL.md says when to open each part. Classic mode: every difference is in `clas
 - **Only the task, straightforward**. Follow the task and its source doc exactly, verbatim (icons, emoji and long titles
   included, no rewording). A question with a sensible default: decide it and list the decision in the report. An obvious
   fix inside the task that we can make on our side: make it and list it. Ask the lead only about real blockers
-  (something missing, broken or impossible, or outside the scope); ask the client only when really needed, through the
-  Zoho comment or reply draft. Other clarifications go in the report, without holding up the work; the Zoho comment only
-  carries what the client must act on.
+  (something missing, broken or impossible, or outside the scope); ask the client only when the task can't be
+  finished without it, through the Zoho comment or reply draft (close-out.md > Done means done). Other clarifications go
+  in the report, without holding up the work.
+- **The SEO team's content is final**: they write it, we implement it. Titles, descriptions, headings and copy from their
+  file go in exactly as given. Never judge, shorten, lengthen or reword it, and never report or check its length (too
+  long, too short, Yoast bars) in the plan, checks, report or Zoho comment, unless the task is an SEO audit. Small
+  improvements to our own part of the task (layout, code, links) are fine. Only a blocker (a missing piece, a leftover
+  placeholder, another client's name or phone number) gets one line to the lead.
 
 ## Connected work
 Work connected to the task that we can do ourselves (no client, SEO team or CXM needed) is done inside the task,
@@ -125,7 +130,7 @@ even when it is not badly needed: fewer edit rounds.
   Comments off.
 - **Not connected:** unrelated minor findings are not reported (lean rule 1; no "Findings (not touched)" list); a
   serious or major one is one line to the lead. **Needs the client, SEO team or CXM:** the Zoho comment or reply
-  draft. **A hacked site or malware:** unchanged (safety.md > A serious finding).
+  draft, within close-out.md > Done means done. **A hacked site or malware:** unchanged (safety.md > A serious finding).
 
 ## A correction becomes a project rule
 When the lead corrects how the project works (the team chat is Teams not Cliq, no staging talk, ACF not custom

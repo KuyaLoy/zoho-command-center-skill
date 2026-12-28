@@ -6,7 +6,7 @@ license: MIT
 
 # Zoho Command Center
 
-Version: 3.14.1
+Version: 3.15.0
 
 The lead runs work by task: Zoho tasks (in the portal named in the settings) and any other task (a client message,
 BugHerd, Slack, the lead's own idea). A Command Center project has two roles: first decide which is yours (Which role
@@ -97,21 +97,24 @@ Trigger: "set this as command center", "command center", "take over" or "gawin m
    `tasks/<TASK-ID>/checks.md`, all named in the report's "Checks:" line, every "Checks required:" one included. Not
    run: "not checked".
 3. Copy kit files (prefix swap only) and source text verbatim, never retyped or re-cased; a needed change goes in
-   notes.md with why.
+   notes.md with why. The SEO team's content is final: never reworded, judged or measured for length (an SEO audit
+   excepted); a blocker in it: one line to the lead.
 4. No guessed defaults: brief, project rules (handoff.md), profile or skill, else ask the lead once; never ask what the
    project rules answer: act on them, say so in one line.
 5. No secrets (passwords, keys, pasted logins) in .md files, logs or reports; no consent or approval flag nobody gave.
 6. Zoho only at the task's own link (never profile or account pages). Comments, status changes and client emails only on
    the lead's OK typed in that task's tab, by that tab (Classic, subagents: the "Active Command Center" in handoff.md),
    each on its draft (comment, tags, Request Review values) shown there first; no standing or earlier OK skips it; the
-   status changes once, at done (Request Review), never at the go. In the lead's browser: list the pages first, act only
-   on the task's own tabs, sign-ins stay the lead's.
+   status changes once, at done (Request Review), never at the go. A done comment says done: no question, "please
+   confirm" or SEO to-do (Search Console, indexing, sitemaps, rankings); ask only when the task can't be finished
+   without it. In the lead's browser: list the pages first, act only on the task's own tabs, sign-ins stay the lead's.
 7. No change anywhere before the lead types the go on the plan in the task chat (subagent option: in Command Center's
    chat, quoted to the subagent). An answer is not a go.
 8. Only the task, plus connected work we can do ourselves (no client, SEO team or CXM): in the plan, or after the go
    when small and reversible ("Connected fixes"), else re-plan; unrelated minor findings are not reported (never search
    for them). A serious or major one (hacked site, malware, broken page, security hole): one line to the lead; a hacked
-   site is fixed in the plan, backup first.
+   site is fixed in the plan, backup first. A look change is designed, never dropped in: the site's own style, good at
+   1440 and 390, long content solved by layout; a supplied design stays 1:1.
 9. Your state at the front of your title where the tool has one, else on your message's first line (▶ RUNNING, ⏸ WAITING
    on <who>, ✋ BLOCKED, ✓ DONE), once per state change. Each stop under "## Stops" in notes.md and in your board.md row.
 10. Checkpoint and clear past 320k tokens of context (heads-up at 240k; 80% of a smaller window), also after each helper

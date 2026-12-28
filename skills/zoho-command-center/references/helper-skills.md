@@ -27,7 +27,21 @@ steps or approval flow of their own; findings outside the task are not reported,
 | security-check.md (this skill's reference, not a skill) | "is the site compromised?": outside checks first, evidence per finding, cleanup only on the go |
 
 **1:1 guard**: impeccable, unslop-anything and hallmark never run on a 1:1 build (Figma, designer code, an existing
-site's look); there the design is the spec.
+site's look); there the design is the spec. A look change on an existing site gets the design pass
+(below) instead, with accessibility for its interactive parts.
+
+## The design pass
+
+Every task that changes how something looks: think as a designer and choose the best UI/UX for it, never just drop it in.
+Do it while building and again on the 1440/390 screenshots, and fix what looks off before the lead sees them (lean rule 4).
+- **The site's own style:** its fonts, colours, spacing, buttons and components; reuse a section it already has before
+  making a new one.
+- **Hierarchy:** one clear focus, headings that lead the eye, related things together; easy to read and to tap.
+- **States:** hover, focus, open, error and empty, where the part has them.
+- **1440 and 390:** both look intended, nothing awkward (a lone card on a row, uneven heights, a cramped or stretched
+  block).
+- **Long content:** solved with layout (columns, an accordion, tabs, a wider measure), never by cutting the words.
+- **A supplied design** (Figma, the designer's page) is still followed 1:1; the pass only checks that it was.
 
 ## Design skill
 
