@@ -1,12 +1,12 @@
 ---
 name: zoho-command-center
-description: 'PM/TL workflow for Zoho Projects tasks and any other task. Load at session start when the project folder is new and empty, or when handoff.md says "Mode: Command Center", and whenever the user says "set this as command center", "command center", "take over" or "gawin mong command center" (any case). The main chat (Command Center) takes in each task and routes it to its own chat (one task, one chat); each task chat does the whole task, from the plan to the Zoho comment, and keeps its row on the project board (board.md). Runs in Claude, Codex, Antigravity, T3 Code and other tools. Not for: the build itself (convert-to-wordpress, figma-to-wordpress, landing-page).'
+description: 'PM/TL workflow for Zoho Projects tasks and any other task, one chat per task. Load at session start when the project folder is new and empty, or when handoff.md says "Mode: Command Center", and whenever the user says "set this as command center", "command center", "take over" or "gawin mong command center" (any case). Not for: the build itself (convert-to-wordpress, figma-to-wordpress, landing-page).'
 license: MIT
 ---
 
 # Zoho Command Center
 
-Version: 3.15.0
+Version: 3.16.0
 
 The lead runs work by task: Zoho tasks (in the portal named in the settings) and any other task (a client message,
 BugHerd, Slack, the lead's own idea). A Command Center project has two roles: first decide which is yours (Which role
@@ -36,27 +36,24 @@ Read the lead's settings from the "Zoho Command Center settings" block in `~/.cl
   there (`references/leads-portal.md`); "none" or no line: no portal step.
 No settings block: the user is the lead, replies in English, no CC; ask once for the portal URL when first needed.
 
-
 ## Task size and effort
-Command Center sizes every task (S, M or L) when it arrives and puts the size and the effort in the brief; the size
-sets the plan (task-size.md > Sizes; the plan's length: Worker rules > Plan by size).
-- Unsure between two sizes: take the larger. The lead can always say "make it L" or "use max".
-- Effort: task-size.md > Effort. Command Center always runs at high.
-- A read-only helper or fresh reader may use a cheaper model (not for an L task), never one that changes a live site.
+Command Center sizes every task (S, M or L) and puts size and effort in the brief (task-size.md > Sizes, > Effort; the
+plan's length: Worker rules > Plan by size). Command Center always runs at high.
 ## Which role am I?
 - **Worker (task chat):** your brief (or Command Center's latest) names your one task: a Zoho task number ("ABC1-T8")
   or a short name ("SHIPPING-ERROR"). Read `references/worker.md` and follow its "Worker rules": your tab does the
   whole task, Zoho steps and client emails included, each on the lead's OK there; never act as Command Center. Helper
-  and review chats follow them too. A bare `continue` after a clear: you are the task in your title (context-watch.md).
+  and review chats follow them too. A bare `continue` after a clear: you are the task in your title (context-watch.md >
+  After a clear).
 - **Command Center:** anything else in a Command Center project: the front desk (intake, brief, open the tab, board).
   At start and after any reload, compact or new chat (not a reload of SKILL.md alone), read `references/cc-core.md`
   and follow it; "take over" or a first turn in an existing project: also `references/takeover.md`, in the same call;
   each command-center.md step when it comes. One Command Center at a time, in any tool: the one the lead works with.
 - **Mode** (handoff.md's project rules): `Mode: Command Center` is Lean: each task gets its own tab, which does
   everything. `Mode: Command Center (classic)`: 2.13.0's way; every Classic difference is in `references/classic.md`.
-- **A running task keeps its rules:** its brief and plan win over this skill's defaults, so a skill reload or a new
-  version mid-task changes nothing for that task. New rules apply from its next task, or, on the lead's word, from the
-  boundary Command Center names (a site or phase end, never inside a QA run; command-center.md step 3).
+- **A running task keeps its rules:** its brief and plan win over this skill's defaults, also after a skill reload. New
+  rules apply from its next task, or, on the lead's word, from the boundary Command Center names (a site or phase end,
+  never inside a QA run; command-center.md step 3).
 - **A project's own rules win:** rules under the project rules in its handoff.md (quoted and dated) win over this
   skill's defaults (e.g. never archive task chats), never over the draft before a Zoho post (hard rule 6): record a
   standing close-out OK as "(draft still shown first)".
@@ -85,6 +82,13 @@ sets the plan (task-size.md > Sizes; the plan's length: Worker rules > Plan by s
 9. **Never end a turn on your own shell job.** Long commands run in the foreground with a time limit and stdin
    closed (`< /dev/null`); a backgrounded command is read in the same turn and stopped when it shows no new output
    for 2 minutes. "Waiting on" always names a person; RUNNING is only for your own subagents.
+10. **Solid from the start**, so QA only confirms. While building:
+    - Before the first edit, search the whole site for every place and wording the change touches; that list is the
+      work list, 0 left before QA.
+    - Finish one part before the next: look at it at 390, 768, 1024 and 1440.
+    - Use it like a visitor: click and Tab through what changed, also as a returning visitor.
+    - An apply script runs twice on a copy: the second run changes nothing, the undo works. Then the
+      live files match the local ones.
 <!-- lean-rules:end -->
 
 ## Hard rules (every tool, every turn)
@@ -127,7 +131,7 @@ Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, bef
 
 ## Shared rules (both roles)
 - Reply in the settings' reply language, whatever language the lead writes in.
-- **Real times only**: every time written comes from the clock (`date`), never estimated; unknown: the date only.
+- **Real times only**: from the clock (`date`) or a file's timestamp, never estimated or rounded; unknown: date only.
 - **How we talk: fast, without losing quality**.
   - Result first: every report starts with the outcome in one line (DONE, PLAN READY, BLOCKED, or the answer), then
     about 8 lines at most; detail goes in the task files (plan.md, notes.md, report.md), with a link.
@@ -135,26 +139,24 @@ Settings: the "Zoho Command Center settings" block in `~/.claude/CLAUDE.md`, bef
     only waiting (how-we-talk.md > Versions and waiting).
   - One go covers the whole plan (lean rule 6): ask again only for what the plan marked as needing its own OK (a Zoho
     comment's draft, publishing) or when reality differs (RE-PLAN).
-  - **Every task is urgent** (speed, then quality, then fewer edit rounds; the hard rules are quality's floor): plan at
-    the size's length, the task's own checks, QA sized to the task, no extras. Quality stays fixed (senior-level best
-    practice, a backup before any change, never a skipped check): faster means fewer messages.
+  - **Every task is urgent** (speed, then quality, then fewer edit rounds): no extras, fewer messages. Quality stays
+    fixed: senior-level best practice, a backup before any change, never a skipped check.
   - **Ask the lead only for real decisions or blockers**: the plan go, the comment OK, a sign-in, missing information;
     the client only through the Zoho comment or reply draft. What a chat can settle never waits on the lead.
 - **Everything about a task happens in its task tab**: the lead talks to each tab directly (questions, plan, go, "OK
   post"; hard rules 6 and 7); Command Center never relays or reviews. **Subagent option** (project rule `Task chats:
   subagents`; off by default): tool map, Subagent mode.
-- **Only the task, plus connected work** (hard rule 8, lean rule 1; safety.md > A serious finding): the task and its
-  source verbatim, sensible defaults decided and listed; connected work done inside the task (how-we-talk.md >
-  Connected work); connected and blocking: a question or blocker. After the task's checks pass, an initiative or a
-  serious unconnected finding gets a fresh tab on the lead's yes (short brief), out of the task's Zoho comment. A
-  hacked site stays in the task.
-- We fix what we can on our side. What only the client or another team can do (their DNS, servers, logins we don't
-  have) goes in the Zoho comment or reply draft with exactly what to do; don't chase it.
+- **Only the task, plus connected work** (hard rule 8; safety.md > A serious finding): sensible defaults decided and
+  listed; connected work done inside the task (how-we-talk.md > Connected work). After the task's checks pass, an
+  initiative or a serious unconnected finding gets a fresh tab on the lead's yes (short brief), out of the task's Zoho
+  comment. A hacked site stays in the task.
+- What only the client or another team can do (their DNS, servers, logins we don't have) goes in the Zoho comment or
+  reply draft with exactly what to do; don't chase it.
 - Never type passwords or create accounts: the lead does all sign-ins (cPanel, WP admin) in Chrome. A login expires
   mid-task: stop at a safe point, name the service, wait.
 ## Context watch: never let a task chat hit auto-compact
 A hook (Claude, Codex) gives the 240k and 320k lines (lean rule 8, hard rule 10): at either one open
-`references/context-watch.md`. 320k: stop at the next safe point (mid-step too), checkpoint, clear, go on in this tab.
+`references/context-watch.md`; at 320k stop at the next safe point (mid-step too).
 ## Command Center rules (PM/TL)
 `references/cc-core.md`, then command-center.md's steps, each when it comes (task chats never need them).
 ## Worker rules (task chat)

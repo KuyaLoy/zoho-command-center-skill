@@ -4,8 +4,8 @@ SKILL.md says when to open each part.
 
 ## Sizes
 
-Command Center sizes every task when it arrives (SKILL.md, Task size and effort); the tab plans at the size's length
-(Worker rules > Plan by size).
+Command Center sizes every task when it arrives; the tab plans at the size's length (Worker rules > Plan by size).
+Unsure between two sizes: take the larger. The lead can always say "make it L" or "use max".
 | Size | When | Effort |
 |---|---|---|
 | S | one small, reversible change (a text, a setting, a redirect, one section), a check, an investigation, local-only work | medium (high for live work) |
@@ -80,7 +80,8 @@ Command Center sizes every task when it arrives (SKILL.md, Task size and effort)
 
 Who checks, by task type (lean rule 3). A task's own checks list (checks.md, script checks run while building) is
 always its QA; a fresh reader is added only for risk, one pass, its fixes re-checked by scripts, a second reader only
-for a blocker or major. QA scope is the task's change. The plan names the row it uses.
+for a blocker or major. The plan names the row it uses. A read-only helper or fresh reader may use a cheaper model
+(not for an L task), never one that changes a live site.
 | Task | Reader |
 |---|---|
 | Content S | none: the checks list |

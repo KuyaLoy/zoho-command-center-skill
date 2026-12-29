@@ -1,65 +1,79 @@
 # Context watch (task chat)
 
 The task tab watches its own context and usage and warns the lead itself (Classic: `classic.md`). Never a chat under a
-chat: one task, one tab; the tab continues in itself.
+chat: one task, one tab; the tab continues in itself. **Your first message is a continue line or a bare `continue`:
+at that start read only > After a clear; the rest at 240k, 320k or a usage limit.**
+
+## After a clear
+
+- **A bare `continue`** (Claude app; any case, with or without a full stop): read your own title with `get_session`
+  ("self"), take the task ID from it (the title is "<state> | <TASK-ID> <short title>"; a continue tab "<TASK-ID> (2)")
+  and go on as the continuing chat below. No task ID in the title in a Command Center project: you are Command Center,
+  so Catch up (cc-core.md, Full at 320k). No checkpoint.md for the ID, or no `get_session` (other tools): ask in one
+  line, "Which task ID do I continue?", and wait.
+- **The continuing chat** (after a clear or in a new tab): load the zoho-command-center skill (Worker rules), read
+  `tasks/<ID>/checkpoint.md` and only the skill and task-file sections it names (notes.md and report.md never whole),
+  re-run only the last finished step's check (output to `logs/`) and report any difference, then carry on from the next
+  step. The lead's go quoted in notes.md still covers the plan. On its first reply it reads its real effort (above the
+  brief's: worker.md > Still above, the visible line and button again) and logs `get_usage`'s percent in notes.md (its
+  own reads stay small: a new Claude chat's base is about 25% of 400k,
+  the light start about 30%). A new tab also names itself "<TASK-ID> (2)"
+  (tool map: Rename your own chat) and puts its tool and id in the board row's Chat cell.
 
 ## The window (Claude)
 
-- **400k is the max and the default**: Claude chats (the app and Claude Code) run with
-  an auto-compact window of 400k for every task, L tasks and long builds included. Room comes from the clear.
+- **400k is the max and the default**: Claude chats run with an auto-compact window of 400k for every task, L tasks and
+  long builds included. Room comes from the clear.
 - Command Center's first turn and a task tab's first reply read `contextWindow` from `get_usage` (tool map: The
   context window). A chat cannot set it itself: the setting is per model, for every chat on it. Above 400k: one line,
   "Context window is <n>k: run /autocompact 400000 (skill rule: 400k max)"; the hook already counts it as 400k.
-  Smaller: the thresholds are 60% and 80% of it ("auto" or not set counts as 400k: a smaller one needs its number set). Other tools: their own setting, unchanged.
+  Smaller: the thresholds are 60% and 80% of it ("auto" or not set counts as 400k: a smaller one needs its number set).
+  Other tools: their own setting, unchanged.
 
 ## Context watch (task chat)
 
-Why: a task chat that ran to 100% auto-compacted mid-work, lost track and broke a website. So the tab stops early, at a
-safe point, with a checkpoint on disk. Auto-compact starts at the tool's auto-compact point
-(`get_usage`'s `autoCompactsAtPercent`; about 92% at 400k); the 320k stop always comes first.
+Why: a task chat that ran to 100% auto-compacted mid-work, lost track and broke a website. Auto-compact starts at the
+tool's auto-compact point (`get_usage`'s `autoCompactsAtPercent`; about 92% at 400k); the 320k stop always comes first.
 
-Thresholds (lean rule 8; a window over 400k counts as 400k). Read your context before each step of the plan and after
-any big step (tool map); inside one long step too, after each helper or subagent returns and about every 10 tool calls, so
-320k is caught mid-step, where your helpers first reach a safe point:
+Thresholds (lean rule 8). Read your context before each step of the plan and after any big step (tool map); inside one
+long step too, after each helper or subagent returns and about every 10 tool calls, so 320k is caught mid-step:
 - **Under 240k:** keep working. Never checkpoint earlier "to have room for the next step".
 - **240k:** one heads-up line to the lead, "Context <n>k: I checkpoint and clear past 320k.", then keep working. While
   work remains, the clear comes with the next answer he gives anyway (the go, the go-live go, a draft OK), never as a
   stop of its own or inside a hard part: checkpoint and continue line first (below), then [Go] and
   [Go, clear first]. That click is his go and his ask to clear: quote it in checkpoint.md, post an approved draft, then
   `clear_session` ("self"); the approved work starts after it. No such tool: he types `/clear`, then the line.
-- **320k** (the lead's limit): firm. Stop at the next safe point, write the checkpoint (below)
-  and continue as "One task, one tab" says. Never run into auto-compact; no subagent works past 250k (its long output
-  goes to `logs/`).
+- **320k** (the lead's limit): firm. Stop at the next safe point, write the checkpoint and continue as "One task, one
+  tab" says. Never run into auto-compact; no subagent works past 250k.
 **The hook** (`zcc_context_watch`; Claude: the plugin or `claude/install.py`; Codex: its installer; Antigravity has no
-meter, so none): after each tool call and each message of the lead it reads the tokens from the chat's transcript and
-shows the 240k line once (the heads-up; Codex: the chat also says it) and the 320k stop every 20k until the clear: act
-on it at once. It fails open (no line, never a blocked turn), so the
-reads above stay.
+meter, so none) reads the tokens from the chat's transcript and shows the 240k line once (the heads-up; Codex: the chat
+also says it) and the 320k stop every 20k until the clear: act on it at once. It fails open (no line), so the reads
+above stay.
 A safe point = no half-done edit, upload, import, migration or deploy; files saved; the site in a working state; and
 no subagent the tab started is still working (a fresh start knows nothing of them).
 
-**One task, one tab** (no continuation tab the chat starts and detaches). The order:
+**One task, one tab**. The order:
 1. **Stay under 320k:** heavy reading, research, long build steps and every QA pass run as this tab's own subagents
-   (inside the tab, no sidebar row), each returning a short answer; output over about 50 lines goes to `logs/`
-   (Worker rules: Lean tool output).
+   (inside the tab, no sidebar row), each returning a short answer; long output goes to `logs/` (Worker rules: Lean tool
+   output).
 2. **At 320k, clear and continue in the same tab** (Claude app and Claude Code): write the checkpoint (below), then in
    the Claude app, with no new-tab paste line, say "⚠ Context 320k: checkpoint saved. Copy this first, then click Clear
    and continue here.", then the continue line in its own code block (it gets a copy button), "Continue task <ID>: read
    tasks/<ID>/checkpoint.md, then carry on.", and only after it one button, [Clear and continue here]. **The line comes
-   before the button** (a line said after the click is cleared with the chat before the lead can copy it). The click is
-   the lead's ask: call `clear_session` ("self") (tool map: Continue after a 320k checkpoint), with nothing new to copy.
+   before the button** (a line said after the click is cleared before the lead can copy it). The click is the lead's
+   ask: call `clear_session` ("self") (tool map: Continue after a 320k checkpoint), with nothing new to copy.
    **Never without the click**: the tool's own contract says "Call it only when the user asks", in bypass mode too.
    The clear happens when the turn ends: the same sidebar row, title, folder and settings, and the old chat stays
-   reachable through "Resume previous session". The lead pastes that line in the same tab, or types a bare `continue`
-   (The continuing chat), and it resumes from checkpoint.md. Claude Code in an IDE or terminal: the same line in a code
-   block; the lead types `/clear` in the same chat, then the line.
+   reachable through "Resume previous session". The lead pastes that line in the same tab, or types a bare `continue`,
+   and it resumes from checkpoint.md. Claude Code in an IDE or terminal: the same line in a code block; the lead types
+   `/clear` in the same chat, then the line.
 3. **Only if the clear is refused or the tool has none:** the paste line below, which the lead uses to open one new
    top-level tab "<TASK-ID> (2)" himself. Never a side session, nested tab or chat started by a chat for a
    continuation. A later continuation stays in that tab the same way, never a "(3)" under a "(2)".
 
 **No meter** (Antigravity, T3 Code, sometimes Claude Code in an IDE): warn at every phase end and whenever the chat is
-clearly long (many big outputs, a long build phase), and say it is approximate: "Context: no meter here, about <n>%
-(approximate)". A phase end is always a checkpoint there.
+clearly long (many big outputs, a long build phase): "Context: no meter here, about <n>% (approximate)". A phase end is
+always a checkpoint there.
 
 **The checkpoint** (checkpoint.md is the one start file):
 - Write `tasks/<TASK-ID>/checkpoint.md`, self-contained and at most about 60 lines: task ID and scope; the lead's go
@@ -67,28 +81,12 @@ clearly long (many big outputs, a long build phase), and say it is approximate: 
   backups); the exact next step; open questions; anything not yet verified; and "Read next:" the exact skill sections
   and task-file sections the next step needs (e.g. "qa-chat.md > The fresh reader; plan.md steps 5 to 7"). Update it
   at every phase end and at 320k. First let your subagents reach a safe point (list their unfinished work). Facts
-  only: unsure means "unverified".
-- **Real times in the checkpoint**: run `date` when you write it and use that time; every time in it comes from the
-  clock or a file's own timestamp, never estimated, rounded or marked "~" (Shared rules: Real times only).
-- Bring `notes.md` and your board row (Phase CHECKPOINT, Next: the continue line itself, "Continue task <ID>: read
-  tasks/<ID>/checkpoint.md, then carry on.", so the lead can copy it from the board too) up to date, then continue as
-  "One task, one tab" says (no new work after it). The paste line, where step 3 needs it: `⚠ Context 320k: checkpoint
-  saved. Open a new tab and paste: Continue task <ID>: read tasks/<ID>/checkpoint.md, then carry on.` (In Codex the
-  pasted part starts with `$zoho-command-center `, in Antigravity with `/zoho-command-center `.) In every tool the part
-  to paste also stands alone in its own code block, so it copies in one click.
-- **A bare `continue`** (Claude app): a tab whose first message after a clear is only `continue` (any case, with or
-  without a full stop) reads its own title with `get_session` ("self"), takes the task ID from it (the title is "<state>
-  | <TASK-ID> <short title>"; a continue tab "<TASK-ID> (2)") and opens `tasks/<ID>/checkpoint.md`, then goes on as the
-  continuing chat below. No task ID in the title in a Command Center project: you are Command Center, so Catch up
-  (cc-core.md, Full at 320k). No checkpoint.md for the ID, or no `get_session` (other tools): ask in one line,
-  "Which task ID do I continue?", and wait.
-- **The continuing chat** (its first message is a continue line or a bare `continue`, after a clear or in a new tab):
-  load the zoho-command-center skill (Worker rules), read checkpoint.md and only the skill and task-file sections it
-  names (notes.md and report.md never whole), re-run only the last finished step's check (output to `logs/`) and report
-  any difference, then carry on from the next step. The lead's go quoted in notes.md still covers the plan. On its first
-  reply it reads its real effort (above the brief's: worker.md > Still above, the visible line and button again) and logs `get_usage`'s percent in notes.md (its own reads stay small: a new Claude chat's base is about 25% of
-  400k before its reads, the light start about 30%). A new tab also names itself "<TASK-ID> (2)" (tool map: Rename your
-  own chat) and puts its tool and id in the board row's Chat cell.
+  only: unsure means "unverified"; every time in it is real (Shared rules: Real times only).
+- Bring `notes.md` and your board row (Phase CHECKPOINT, Next: the continue line itself, so the lead can copy it from
+  the board too) up to date, then continue as "One task, one tab" says (no new work after it). The paste line, where
+  step 3 needs it: `⚠ Context 320k: checkpoint saved. Open a new tab and paste: Continue task <ID>: read
+  tasks/<ID>/checkpoint.md, then carry on.` (In Codex the pasted part starts with `$zoho-command-center `, in
+  Antigravity with `/zoho-command-center `.) The part to paste also stands alone in its own code block.
 
 ## Usage (5-hour and weekly limits)
 

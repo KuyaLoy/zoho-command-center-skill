@@ -198,6 +198,19 @@ themselves are unchanged.
 
 ## [Unreleased]
 
+## [3.16.0] - 2026-12-29
+
+### Added
+- Lean rules (the shared block), rule 10 "Solid from the start": before the first edit, search every place and wording
+  the change touches; finish one part at 390, 768, 1024 and 1440; click and Tab through it like a visitor; an apply
+  script runs twice and its undo works, then live files match the local ones. The final QA only confirms.
+
+### Changed
+- `references/context-watch.md`: what a chat needs after a clear stands first, in its own section (> After a clear); a
+  continued task chat reads only that. Repeats out.
+- `SKILL.md`, `references/worker.md`: a shorter description; repeats of the lean and hard rules out. The size tie-break
+  and the cheaper-model line moved to `references/task-size.md`. The hard rules are unchanged.
+
 ## [3.15.0] - 2026-12-28
 
 Three rules for every tool (SKILLS-RELEASE-64): done means done, the SEO team's content is final, think as a designer.

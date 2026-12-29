@@ -13,7 +13,7 @@ from zcc_testlib import REPO, hook, load
 
 SKILL = os.path.join(REPO, "skills", "zoho-command-center")
 REF = os.path.join(SKILL, "references")
-LEAN_SHA = "21608e7468112b23098bc8166ced102ff9412ff987a599d29be7a22ef8da16bc"
+LEAN_SHA = "f5a812bfc3723a244426b4bd3e6dc591bc933a48433dd8ca6d4c533a0d494883"
 
 
 def flat(path):

@@ -17,7 +17,7 @@ SKILL = os.path.join(REPO, "skills", "zoho-command-center")
 REF = os.path.join(SKILL, "references")
 SCRIPTS = os.path.join(SKILL, "scripts")
 # The lean rules block is the same in zoho, cwp, figma and landing; this hash pins it in every repo.
-LEAN_SHA = "21608e7468112b23098bc8166ced102ff9412ff987a599d29be7a22ef8da16bc"  # 3.11.0: rule 8 = 240k/320k
+LEAN_SHA = "f5a812bfc3723a244426b4bd3e6dc591bc933a48433dd8ca6d4c533a0d494883"  # 3.16.0: rule 10; 3.11.0: rule 8 = 240k/320k
 BLOCK = re.compile(r"<!-- lean-rules:start.*?<!-- lean-rules:end -->", re.S)
 
 
@@ -37,9 +37,9 @@ class LeanBlockTest(unittest.TestCase):
         self.assertIsNotNone(m, "SKILL.md carries the lean rules block")
         self.assertEqual(hashlib.sha256(m.group(0).encode("utf-8")).hexdigest(), LEAN_SHA)
 
-    def test_nine_rules(self):
+    def test_ten_rules(self):
         m = BLOCK.search(load(os.path.join(SKILL, "SKILL.md")))
-        self.assertEqual(len(re.findall(r"^\d\. ", m.group(0), re.M)), 9)
+        self.assertEqual(len(re.findall(r"^\d+\. ", m.group(0), re.M)), 10)
 
 
 WAIT_JOB = "Part 1 built.\nNext: merge the diff — waiting on the background seodiff run"
